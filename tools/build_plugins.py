@@ -2,7 +2,8 @@
 # Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
 """Build, test and deploy every module plugin, then prove REAPER boots and loads each one.
 
-For every 2026/Modules/<CAT>/<M> (links to the clones)/SOFTWARE/plugin crate:
+For every 2026/Modules/<CAT>/<M> (links to the clones)/SOFTWARE/plugin crate, and every plugin repo that is
+not a module (PLUGIN_REPOS: Ward-Beck-Watermark):
   1. cargo test --no-default-features          the DSP's own tests
   2. cargo xtask bundle <crate> --release       target/bundled/<crate>.vst3 and .clap
   3. deploy                                     the VST3 into ~/.vst3 and the CLAP into ~/.clap, the folders on
@@ -30,6 +31,10 @@ import tempfile
 import time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import modules_home  # noqa: E402  the module folders (2026/Modules/<CAT>/<M> -> clones)
+import wbs_home  # noqa: E402  where a repo's clone is
+
+# Plugins that are not a module's: (code on the command line, repo; the crate is the repo's root)
+PLUGIN_REPOS = [('WATERMARK', 'Ward-Beck-Watermark')]
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CORE = os.path.join(ROOT, 'Ward-Beck-Plugin-Core')
@@ -45,14 +50,18 @@ FLAGS = {a for a in sys.argv[1:] if a.startswith('--')}
 
 def crates():
     out = []
-    for toml in sorted(os.path.join(m, 'SOFTWARE', 'plugin', 'Cargo.toml') for m in modules_home.module_dirs()
-                       if os.path.exists(os.path.join(m, 'SOFTWARE', 'plugin', 'Cargo.toml'))):
+    tomls = [(os.path.join(m, 'SOFTWARE', 'plugin', 'Cargo.toml'), None) for m in modules_home.module_dirs()]
+    for code, repo in PLUGIN_REPOS:
+        d = wbs_home.repo_dir(repo)
+        if d:
+            tomls.append((os.path.join(d, 'Cargo.toml'), code))
+    for toml, code in sorted((t for t in tomls if os.path.exists(t[0])), key=lambda t: t[0]):
         d = os.path.dirname(toml)
-        code = d.split(os.sep)[-3]
+        code = code or d.split(os.sep)[-3]
         if ARGS and code not in ARGS:
             continue
         name = re.search(r'^name = "([^"]+)"', open(toml).read(), re.M).group(1)
-        lib = open(os.path.join(d, 'src', 'lib.rs')).read()
+        lib = ''.join(open(f).read() for f in glob.glob(os.path.join(d, 'src', '*.rs')))
         title = re.search(r'const NAME: &\'static str = "([^"]+)"', lib).group(1)
         out.append({'code': code, 'dir': d, 'crate': name, 'title': title})
     return out
