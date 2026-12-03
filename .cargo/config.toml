@@ -4,6 +4,22 @@
 [patch."https://github.com/WardBeckSystems/Ward-Beck-Plugin-Core"]
 wbs-panel = { path = "Ward-Beck-Plugin-Core/panel" }
 
+# The module DSP crates (Ward-Beck-Plugin-Core/inserts) from the local module clones
+[patch."https://github.com/WardBeckSystems/MODULES.DYNAMICS.M466-Limiter-Compressor-Module"]
+wbs-m466 = { path = "2026/Modules/DYNAMICS/M466/SOFTWARE/plugin" }
+[patch."https://github.com/WardBeckSystems/MODULES.DYNAMICS.M467-Noise-Gate-and-Meter-Module"]
+wbs-m467 = { path = "2026/Modules/DYNAMICS/M467/SOFTWARE/plugin" }
+[patch."https://github.com/WardBeckSystems/MODULES.FILTERS.M462-Equalizer-Module"]
+wbs-m462 = { path = "2026/Modules/FILTERS/M462/SOFTWARE/plugin" }
+[patch."https://github.com/WardBeckSystems/MODULES.FILTERS.M462A-Equalizer-Module"]
+wbs-m462a = { path = "2026/Modules/FILTERS/M462A/SOFTWARE/plugin" }
+[patch."https://github.com/WardBeckSystems/MODULES.FILTERS.M462B-Equalizer-Module"]
+wbs-m462b = { path = "2026/Modules/FILTERS/M462B/SOFTWARE/plugin" }
+[patch."https://github.com/WardBeckSystems/MODULES.FILTERS.M464-High-Pass-Low-Pass-Filter"]
+wbs-m464 = { path = "2026/Modules/FILTERS/M464/SOFTWARE/plugin" }
+[patch."https://github.com/WardBeckSystems/MODULES.FILTERS.M404-Equalizer"]
+wbs-m404 = { path = "2026/Modules/FILTERS/M404/SOFTWARE/plugin" }
+
 [env]
 PKG_CONFIG_PATH = { value = "Ward-Beck-Plugin-Core/build-shims/linux", relative = true }
 LIBRARY_PATH = { value = "Ward-Beck-Plugin-Core/build-shims/linux/lib", relative = true }
