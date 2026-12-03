@@ -35,6 +35,8 @@ import wbs_home  # noqa: E402  where a repo's clone is
 
 # Plugins that are not a module's: (code on the command line, repo; the crate is the repo's root)
 PLUGIN_REPOS = [('WATERMARK', 'Ward-Beck-Watermark')]
+# Plugins in Ward-Beck-Plugin-Core's own workspace: (code, member folder). Bundles land in the core's target/.
+CORE_PLUGINS = [('MXLBRIDGE', 'bridge')]  # WBS MXL Bridge, the conduit to MXL (docs/MXL-BRIDGE.md)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CORE = os.path.join(ROOT, 'Ward-Beck-Plugin-Core')
@@ -64,6 +66,14 @@ def crates():
         lib = ''.join(open(f).read() for f in glob.glob(os.path.join(d, 'src', '*.rs')))
         title = re.search(r'const NAME: &\'static str = "([^"]+)"', lib).group(1)
         out.append({'code': code, 'dir': d, 'crate': name, 'title': title})
+    for code, member in CORE_PLUGINS:
+        d = os.path.join(CORE, member)
+        if not os.path.exists(os.path.join(d, 'Cargo.toml')) or (ARGS and code not in ARGS):
+            continue
+        name = re.search(r'^name = "([^"]+)"', open(os.path.join(d, 'Cargo.toml')).read(), re.M).group(1)
+        lib = ''.join(open(f).read() for f in glob.glob(os.path.join(d, 'src', '*.rs')))
+        title = re.search(r'const NAME: &\'static str = "([^"]+)"', lib).group(1)
+        out.append({'code': code, 'dir': d, 'crate': name, 'title': title, 'target': os.path.join(CORE, 'target')})
     return out
 
 
@@ -98,7 +108,7 @@ def build(c, e):
 
 
 def deploy(c):
-    b = os.path.join(c['dir'], 'target', 'bundled')
+    b = os.path.join(c.get('target') or os.path.join(c['dir'], 'target'), 'bundled')
     vst3, clap = os.path.join(b, c['crate'] + '.vst3'), os.path.join(b, c['crate'] + '.clap')
     if not (os.path.isdir(vst3) and os.path.exists(clap)):
         return 'not built'
