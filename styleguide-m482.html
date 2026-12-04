@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ward-Beck Systems (WBS) M482 Router Keys — Styleguide</title>
+<!-- Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved. -->
+<style>
+/* ── Page chrome (not part of the look) ─────────────────────────────────────────── */
+:root {
+  --page: #111316; --page-2: #191c21; --page-line: #2e333d;
+  --page-ink: #f2efe9; --page-ink-2: #a0a4ab; --page-ink-3: #6c7077;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--page); color: var(--page-ink); font: 15px/1.5 "Helvetica Neue", Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+header { position: sticky; top: 0; z-index: 10; background: rgba(17,19,22,.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--page-line); }
+.bar { max-width: 1280px; margin: auto; padding: .8rem 2rem; display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap; }
+.bar h1 { font-size: 1rem; letter-spacing: .08em; }
+.bar nav { display: flex; gap: 1rem; font-size: .8rem; }
+.bar nav a { color: var(--page-ink-2); text-decoration: none; }
+.bar nav a:hover { color: var(--page-ink); }
+.themes { margin-left: auto; display: flex; gap: .35rem; }
+.themes button { font: 600 .7rem/1 inherit; letter-spacing: .06em; padding: .45rem .6rem; border-radius: 4px; border: 1px solid var(--page-line); background: var(--page-2); color: var(--page-ink-2); cursor: pointer; }
+.themes button[aria-pressed="true"] { color: var(--page-ink); border-color: #28a745; box-shadow: 0 0 0 1px #28a745 inset; }
+main { max-width: 1280px; margin: auto; padding: 2rem; }
+section { padding: 2.5rem 0; border-bottom: 1px solid var(--page-line); }
+h2 { font-size: .75rem; letter-spacing: .18em; text-transform: uppercase; color: var(--page-ink-3); margin-bottom: 1.2rem; }
+h3 { font-size: 1rem; margin: 1.4rem 0 .5rem; }
+p, li { color: var(--page-ink-2); max-width: 70ch; }
+ul { padding-left: 1.2rem; }
+code { font: .85em ui-monospace, Menlo, monospace; color: var(--page-ink); background: var(--page-2); padding: .1em .35em; border-radius: 3px; }
+pre { background: var(--page-2); border: 1px solid var(--page-line); border-radius: 6px; padding: 1rem; overflow: auto; font: .8rem/1.55 ui-monospace, Menlo, monospace; color: var(--page-ink); }
+.row { display: flex; gap: 3rem; flex-wrap: wrap; align-items: flex-start; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.2rem; }
+.card { background: var(--page-2); border: 1px solid var(--page-line); border-radius: 8px; padding: 1.2rem; }
+.card h4 { font-size: .8rem; letter-spacing: .08em; margin-bottom: .4rem; }
+.card.do h4 { color: #28a745; } .card.dont h4 { color: #d93829; }
+.swatches { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; }
+.sw { width: 132px; font: .7rem/1.3 ui-monospace, Menlo, monospace; color: var(--page-ink-2); }
+.sw i { display: block; height: 42px; border-radius: 4px; border: 1px solid var(--page-line); margin-bottom: .3rem; }
+footer { max-width: 1280px; margin: auto; padding: 2rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; font-size: .7rem; letter-spacing: .08em; color: var(--page-ink-3); }
+footer a { color: #28a745; text-decoration: none; }
+
+/* ══ THE LOOK ═══════════════════════════════════════════════════════════════════════
+   Everything below reads only the tokens. A theme sets the tokens and nothing else.   */
+
+/* Ward-Beck.com (default) — black anodised face, white ink */
+.m482-theme, .theme-wbs-com {
+  --m-face: #22262d; --m-face-2: #1b1e24;      /* panel, brushed */
+  --m-ink: #f2efe9;                            /* engraved lettering, rules, leader lines */
+  --m-ring: #6c7077;                           /* outer bezel ring */
+  --m-cap: #121315; --m-cap-hi: #3a3f47;       /* key cap, its dished highlight */
+  --m-lit: #28a745; --m-lit-hi: #b8f5c6;       /* latched = live = green (if it glows it goes) */
+  --m-brand: 'WBS';
+}
+/* Ward-Beck.ca — cream brushed aluminium, black ink */
+.theme-wbs-ca {
+  --m-face: #c6c3b3; --m-face-2: #b3b09f; --m-ink: #2a2b2a; --m-ring: #8c897b;
+  --m-cap: #181818; --m-cap-hi: #4a4a48; --m-lit: #28a745; --m-lit-hi: #c9f7d3; --m-brand: 'WBS';
+}
+/* McCurdy.com — typed paper, navy ink, no brand */
+.theme-mccurdy {
+  --m-face: #e5e1d5; --m-face-2: #dedad0; --m-ink: #1f2f4d; --m-ring: #8f8a7d;
+  --m-cap: #23232a; --m-cap-hi: #55555f; --m-lit: #28a745; --m-lit-hi: #c9f7d3; --m-brand: '';
+}
+/* McCurdy.ca — studio blue */
+.theme-mccurdy-dark {
+  --m-face: #263847; --m-face-2: #1e2e3b; --m-ink: #f8fafc; --m-ring: #5b7a94;
+  --m-cap: #101820; --m-cap-hi: #34495b; --m-lit: #28a745; --m-lit-hi: #c9f7d3; --m-brand: '';
+}
+/* MXL — deep navy */
+.theme-mxl {
+  --m-face: #08132e; --m-face-2: #040a1c; --m-ink: #dbe6ff; --m-ring: #2c4a96;
+  --m-cap: #020616; --m-cap-hi: #1d3470; --m-lit: #28a745; --m-lit-hi: #c9f7d3; --m-brand: 'MXL';
+}
+
+/* The face: a 3U module, 1.6 × 5.25 proportion, brushed, Robertson screws top and bottom */
+.m-face {
+  --k: 26px;                                  /* key diameter; everything scales from it */
+  position: relative; display: inline-flex; flex-direction: column; align-items: center;
+  padding: calc(var(--k) * .55) calc(var(--k) * .45) calc(var(--k) * .9);
+  background: repeating-linear-gradient(0deg, transparent 0 2px, rgb(255 255 255 / .025) 2px 3px), linear-gradient(90deg, var(--m-face-2), var(--m-face) 30%, var(--m-face) 70%, var(--m-face-2));
+  border: 1px solid var(--m-ring); border-radius: 3px; color: var(--m-ink);
+  font: 700 calc(var(--k) * .42)/1 "Helvetica Neue", Helvetica, Arial, sans-serif; letter-spacing: .04em;
+  box-shadow: 0 10px 30px rgb(0 0 0 / .45);
+}
+.m-top { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: calc(var(--k) * .4); width: 100%; margin-bottom: calc(var(--k) * 1.1); }
+.m-top .brand::before { content: var(--m-brand); }
+.m-top .model { text-align: right; }
+.m-screw { width: calc(var(--k) * .6); height: calc(var(--k) * .6); border-radius: 50%; border: 1px solid var(--m-ring); background:
+  linear-gradient(var(--m-cap), var(--m-cap)) center / 32% 32% no-repeat,   /* the Robertson square */
+  radial-gradient(circle at 35% 30%, var(--m-cap-hi), #1a1b1d 70%); box-shadow: 0 0 0 2px rgb(255 255 255 / .08); }
+.m-foot { position: absolute; bottom: calc(var(--k) * .25); left: 50%; translate: -50% 0; }
+.m-func { margin-top: calc(var(--k) * .8); text-align: center; line-height: 1.25; }
+
+/* The key: a round push button — bezel ring, gap, dished cap. Latched = the cap is lit. */
+.m-key {
+  appearance: none; border: 0; cursor: pointer; flex: none;
+  width: var(--k); height: var(--k); border-radius: 50%;
+  background: radial-gradient(circle at 38% 32%, var(--m-cap-hi), var(--m-cap) 62%);
+  box-shadow:
+    0 0 0 calc(var(--k) * .09) var(--m-face),          /* the gap */
+    0 0 0 calc(var(--k) * .16) var(--m-ring),          /* the bezel ring */
+    inset 0 calc(var(--k) * -.06) calc(var(--k) * .12) rgb(0 0 0 / .6),
+    0 2px 3px rgb(0 0 0 / .5);
+  transition: background .08s, box-shadow .08s, transform .05s;
+}
+.m-key:hover { background: radial-gradient(circle at 38% 32%, color-mix(in srgb, var(--m-cap-hi) 70%, #fff), var(--m-cap) 62%); }
+.m-key:active { transform: scale(.94); }
+.m-key:focus-visible { outline: 2px solid var(--m-lit); outline-offset: calc(var(--k) * .25); }
+.m-key[aria-pressed="true"] {
+  background: radial-gradient(circle at 38% 32%, var(--m-lit-hi), var(--m-lit) 55%, color-mix(in srgb, var(--m-lit) 55%, #000));
+  box-shadow:
+    0 0 0 calc(var(--k) * .09) var(--m-face),
+    0 0 0 calc(var(--k) * .16) var(--m-ring),
+    0 0 calc(var(--k) * .55) color-mix(in srgb, var(--m-lit) 70%, transparent);
+}
+
+/* A column of keys, numbers outside, top to bottom = highest to lowest (as engraved) */
+.m-col { display: flex; flex-direction: column; gap: calc(var(--k) * .6); }
+.m-cell { display: flex; align-items: center; gap: calc(var(--k) * .32); height: var(--k); }
+.m-cell.right { flex-direction: row-reverse; justify-content: flex-end; }
+.m-num { width: calc(var(--k) * .7); text-align: right; }
+.m-cell.right .m-num { text-align: left; }
+
+/* Stacked lettering between columns: upright letters, a rule above and below.
+   The group's name repeats on every column of that group, never a caption elsewhere. */
+.m-legend { align-self: stretch; display: flex; flex-direction: column; align-items: center; gap: calc(var(--k) * .12); }
+.m-legend b { writing-mode: vertical-lr; text-orientation: upright; letter-spacing: .08em; font-weight: 700; line-height: 1; }
+.m-legend::before, .m-legend::after { content: ''; width: 1.5px; flex: 1 1 0; min-height: calc(var(--k) * .3); background: var(--m-ink); }
+.m-legend.open-top::before, .m-legend.open-bottom::after { background: none; }
+.m-legend.gap { gap: calc(var(--k) * .3); }
+
+/* Leader lines (SVG, drawn by script from key to key): ink when idle, lit when the path is live */
+.m-wires { position: absolute; inset: 0; pointer-events: none; overflow: visible; }
+.m-wires path { fill: none; stroke: var(--m-ink); stroke-width: 1.5; }
+.m-wires path.live { stroke: var(--m-lit); stroke-width: 2; filter: drop-shadow(0 0 3px var(--m-lit)); }
+
+/* The knob (utility level): black skirt, tick ring */
+.m-knob { width: calc(var(--k) * 1.9); height: calc(var(--k) * 1.9); border-radius: 50%; position: relative;
+  background: radial-gradient(circle at 40% 35%, var(--m-cap-hi), var(--m-cap) 60%);
+  box-shadow: 0 0 0 calc(var(--k) * .12) var(--m-face), 0 0 0 calc(var(--k) * .2) var(--m-ring), 0 3px 6px rgb(0 0 0 / .5); }
+.m-knob::after { content: ''; position: absolute; left: 50%; top: 8%; width: 2px; height: 34%; background: var(--m-ink); translate: -50% 0; rotate: var(--rot, -40deg); transform-origin: 50% 124%; }
+.m-ticks { position: absolute; inset: calc(var(--k) * -.55); border-radius: 50%;
+  background: repeating-conic-gradient(from -135deg, var(--m-ink) 0 1.6deg, transparent 1.6deg 27deg);
+  mask: radial-gradient(circle, transparent 62%, #000 63% 70%, transparent 71%); clip-path: polygon(50% 50%, 0 100%, 0 0, 100% 0, 100% 100%); }
+
+/* The router strip: one output, one column of source keys (interlocked), name at the foot */
+.r-rack { display: flex; gap: 0; padding: 14px; border-radius: 6px; background: #0b0c0e; overflow-x: auto; }
+.r-rack .m-face { border-radius: 0; box-shadow: none; padding-inline: calc(var(--k) * .55); }
+.r-strip-legend .m-legend { flex: 1; }
+.r-strip-legend { align-self: stretch; display: flex; padding: calc(var(--k) * 1.75) calc(var(--k) * .18) calc(var(--k) * 2.6); }
+</style>
+</head>
+<body class="m482-theme">
+
+<header><div class="bar">
+  <h1>M482 · ROUTER KEYS</h1>
+  <nav><a href="#face">Face</a><a href="#key">Key</a><a href="#lettering">Lettering</a><a href="#router">Router</a><a href="#rules">Rules</a><a href="#css">CSS</a></nav>
+  <div class="themes" role="group" aria-label="Theme">
+    <button data-theme="theme-wbs-com" aria-pressed="true">WARD-BECK.COM</button>
+    <button data-theme="theme-wbs-ca" aria-pressed="false">WARD-BECK.CA</button>
+    <button data-theme="theme-mccurdy" aria-pressed="false">McCURDY.COM</button>
+    <button data-theme="theme-mccurdy-dark" aria-pressed="false">McCURDY.CA</button>
+    <button data-theme="theme-mxl" aria-pressed="false">MXL</button>
+  </div>
+</div></header>
+
+<main>
+
+<section id="face">
+  <h2>The face — Type M482 Utility Module</h2>
+  <div class="row">
+    <div class="m-face themed" id="m482" style="--k:26px">
+      <div class="m-top"><span class="brand"></span><i class="m-screw"></i><span class="model">M482</span></div>
+      <div style="display:flex; gap:calc(var(--k)*.35); align-items:stretch">
+        <div class="m-col" data-group="aux"></div>
+        <div style="display:flex; flex-direction:column; gap:calc(var(--k)*.35)">
+          <div class="m-legend" style="flex:6"><b>AUX</b></div>
+          <div class="m-legend open-top open-bottom" style="flex:1"><b>PFL</b></div>
+          <div class="m-legend" style="flex:3"><b>SPARE</b></div>
+        </div>
+        <div class="m-legend gap"><b>MIXER</b><b>INPUTS</b></div>
+        <div class="m-col" data-group="mix"></div>
+      </div>
+      <div class="m-col" id="m482-src" style="margin-top:calc(var(--k)*1.6); align-self:flex-start; margin-left:calc(var(--k)*1.05)"></div>
+      <div class="m-knob" style="margin-top:calc(var(--k)*1.6)" id="m482-knob"><i class="m-ticks"></i></div>
+      <div class="m-func">UTILITY<br>LEVEL</div>
+      <i class="m-screw m-foot"></i>
+      <svg class="m-wires" id="m482-wires"></svg>
+    </div>
+    <div style="flex:1; min-width:280px">
+      <p>The 1970s M482 face, drawn live from the tokens: two sub-selectors of round keys with their numbers engraved outside,
+        the group names stacked letter-on-letter between the columns, and a source selector below joined by leader lines.</p>
+      <h3>Why it is the router look</h3>
+      <ul>
+        <li><b>A column is a bus.</b> One key latched per column; pressing another releases it. That is a router destination choosing its source.</li>
+        <li><b>The number is the label.</b> 1…10, repeated on every column, read straight across the face. No names on the keys.</li>
+        <li><b>The group is lettering, not a header.</b> <i>AUX · PFL · SPARE · MIXER INPUTS</i> run vertically between keys, ruled above and below.</li>
+        <li><b>The wire shows the path.</b> Pick <i>AUX</i> or <i>MIX</i> and the leader line from that sub-selector lights.</li>
+      </ul>
+      <p style="margin-top:1rem">Try it: press keys on the face. Lit = latched = live.</p>
+    </div>
+  </div>
+</section>
+
+<section id="key">
+  <h2>The key</h2>
+  <div class="row themed" style="gap:2.5rem; align-items:center">
+    <div class="m-face" style="--k:64px; flex-direction:row; gap:56px; padding:44px 48px; font-size:12px">
+      <div style="text-align:center"><button class="m-key" aria-pressed="false"></button><div style="margin-top:22px">IDLE</div></div>
+      <div style="text-align:center"><button class="m-key" aria-pressed="true"></button><div style="margin-top:22px">LATCHED</div></div>
+    </div>
+    <div class="m-face" style="flex-direction:row; gap:28px; padding:26px 30px; align-items:flex-end; font-size:10px">
+      <div style="text-align:center;--k:18px"><button class="m-key" aria-pressed="false"></button><div style="margin-top:10px">18</div></div>
+      <div style="text-align:center;--k:26px"><button class="m-key" aria-pressed="true"></button><div style="margin-top:12px">26</div></div>
+      <div style="text-align:center;--k:34px"><button class="m-key" aria-pressed="false"></button><div style="margin-top:14px">34</div></div>
+    </div>
+  </div>
+  <div class="grid" style="margin-top:1.5rem">
+    <div class="card"><h4>ANATOMY</h4><p>Dished cap · a gap of panel (0.09 k) · bezel ring (0.07 k). <code>--k</code> is the cap diameter; every size, gap and type size is a fraction of it.</p></div>
+    <div class="card"><h4>STATES</h4><p>Idle: dark cap, top-left highlight. Hover: highlight lifts. Press: 94 %. Latched: the cap is lit and glows. Nothing else changes: no text, no border colour.</p></div>
+    <div class="card"><h4>SIZES</h4><p>26 px on the face (the drawing's proportion), 18 px for dense matrices, 34 px+ for touch. Pitch is always 1.6 k.</p></div>
+  </div>
+  <div class="swatches" id="swatches"></div>
+</section>
+
+<section id="lettering">
+  <h2>Lettering — text that repeats</h2>
+  <div class="row">
+    <div class="m-face themed" style="--k:22px; flex-direction:row; gap:calc(var(--k)*.4); padding-top:28px; padding-bottom:28px">
+      <div class="m-col" data-demo="1-8L"></div>
+      <div class="m-legend"><b>MIC</b></div>
+      <div class="m-col" data-demo="1-8R"></div>
+      <div class="m-legend"><b>MIC</b></div>
+      <div class="m-col" data-demo="1-8R"></div>
+    </div>
+    <div style="flex:1; min-width:280px">
+      <h3>Numbers</h3>
+      <p>Engraved beside the key, on the outer side of the column (left column: numbers left; right column: right). Highest at the top, 1 at the bottom, as on the M482.</p>
+      <h3>Group names</h3>
+      <p>Upright stacked capitals, one letter per line, centred between two columns, a hairline rule above and below that spans the keys of the group. Two words stack with a gap (<i>MIXER / INPUTS</i>).</p>
+      <p>The name repeats on <b>every</b> pair of columns that carries it — that is the only place it appears. A rack of eight strips says <i>MIC</i> four times and never in a title bar.</p>
+      <h3>Type</h3>
+      <p>Helvetica bold, 0.42 k, +0.04 em; legend letters +0.08 em. Ink is <code>--m-ink</code> only.</p>
+    </div>
+  </div>
+</section>
+
+<section id="router">
+  <h2>As the router — one strip per output</h2>
+  <p style="margin-bottom:1.2rem">Each output is a narrow M482 strip: brand and model on top, its sources as a column of interlocked keys, the output's name at the foot. Group lettering sits between the strips of a pair (meters in pairs: 1 2 · 3 4). Latched keys are the routes; the whole matrix is read as lit dots.</p>
+  <div class="r-rack themed" id="rack"></div>
+</section>
+
+<section id="rules">
+  <h2>Rules</h2>
+  <div class="grid">
+    <div class="card do"><h4>DO</h4><ul>
+      <li>One latched key per output column (interlock); OFF is a key too.</li>
+      <li>Let the lit cap be the only state — and light it everywhere the route shows (if it glows it goes).</li>
+      <li>Read tokens only; a theme changes materials, never the layout.</li>
+      <li>Scale everything from <code>--k</code>; keep the 1.6 k pitch so rows line up across strips.</li>
+      <li>Grow sideways: more outputs = more strips, with horizontal scroll; tops and bottoms always visible.</li>
+    </ul></div>
+    <div class="card dont"><h4>DON'T</h4><ul>
+      <li>Write names on the keys, or captions under them — numbers beside, group lettering between.</li>
+      <li>Repeat the group name in a header, tooltip or legend box.</li>
+      <li>Use square buttons, pills, or colour fills for idle keys.</li>
+      <li>Light a wire or key that isn't carrying audio.</li>
+      <li>Hard-code hex in a view.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section id="css">
+  <h2>CSS</h2>
+  <pre id="css-src"></pre>
+</section>
+
+</main>
+
+<footer>
+  <span>WARD-BECK SYSTEMS LTD. • 841 PROGRESS AVENUE, SCARBOROUGH, ONTARIO, CANADA</span>
+  <span><a href="https://wardbecksystems.github.io/WBSps.ca/">WBSps.ca ARCHIVE</a> • TYPE M482 UTILITY MODULE • ROUTER KEY STYLEGUIDE</span>
+</footer>
+
+<script>
+// © Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca)
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+function key(n, side = 'left', group) {
+  const c = document.createElement('div');
+  c.className = 'm-cell' + (side === 'right' ? ' right' : '');
+  c.innerHTML = `<span class="m-num">${n}</span><button class="m-key" aria-pressed="false" aria-label="${group || ''} ${n}"></button>`;
+  return c;
+}
+// Interlock: one latched key per group (a column, a strip)
+document.addEventListener('click', e => {
+  const k = e.target.closest('.m-key');
+  if (!k) return;
+  const grp = k.closest('[data-interlock]');
+  if (grp) { $$('.m-key', grp).forEach(x => x.setAttribute('aria-pressed', x === k ? 'true' : 'false')); }
+  else k.setAttribute('aria-pressed', k.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+  drawWires();
+});
+
+/* The M482 face */
+const aux = $('[data-group="aux"]'), mix = $('[data-group="mix"]');
+aux.dataset.interlock = mix.dataset.interlock = '';
+['6','5','4','3','2','1','PFL','3','2','1'].forEach((n, i) => {
+  const c = key(n === 'PFL' ? '' : n, 'left', 'AUX'); if (i === 5) c.querySelector('.m-key').setAttribute('aria-pressed', 'true'); aux.append(c);
+});
+for (let n = 10; n >= 1; n--) { const c = key(n, 'right', 'MIX'); if (n === 3) c.querySelector('.m-key').setAttribute('aria-pressed', 'true'); mix.append(c); }
+const src = $('#m482-src'); src.dataset.interlock = '';
+['AUX','MIX','M1','M2','OFF'].forEach((n, i) => {
+  const c = key(n, 'right', 'SOURCE'); c.querySelector('.m-num').style.width = 'auto';
+  if (i === 1) c.querySelector('.m-key').setAttribute('aria-pressed', 'true'); src.append(c);
+});
+
+function centre(el, box) {
+  const r = el.getBoundingClientRect();
+  return { x: r.left + r.width / 2 - box.left, y: r.top + r.height / 2 - box.top, r: r.width / 2 };
+}
+function drawWires() {
+  const face = $('#m482'), svg = $('#m482-wires');
+  if (!face) return;
+  const box = face.getBoundingClientRect();
+  const auxLast = $$('.m-key', aux).at(-1), mixLast = $$('.m-key', mix).at(-1);
+  const [sAux, sMix] = $$('.m-key', src);
+  const a = centre(auxLast, box), m = centre(mixLast, box), ta = centre(sAux, box), tm = centre(sMix, box);
+  const k = a.r * 2, ring = a.r * 1.35;
+  const pAux = `M${a.x} ${a.y + ring} V${ta.y - ring}`;
+  const pMix = `M${m.x} ${m.y + ring} V${tm.y} H${tm.x + ring + k * 1.4}`;
+  svg.setAttribute('viewBox', `0 0 ${box.width} ${box.height}`);
+  svg.innerHTML = `<path d="${pAux}" class="${sAux.getAttribute('aria-pressed') === 'true' ? 'live' : ''}"/>` +
+                  `<path d="${pMix}" class="${sMix.getAttribute('aria-pressed') === 'true' ? 'live' : ''}"/>`;
+}
+
+/* Lettering demo */
+$$('[data-demo]').forEach(col => {
+  col.dataset.interlock = '';
+  const right = col.dataset.demo.endsWith('R');
+  for (let n = 8; n >= 1; n--) col.append(key(n, right ? 'right' : 'left', 'MIC'));
+  $$('.m-key', col)[Math.floor(Math.random() * 8)].setAttribute('aria-pressed', 'true');
+});
+
+/* Router rack: 8 outputs in pairs, 8 sources + OFF each */
+const outs = ['PGM L','PGM R','AUX 1','AUX 2','MON L','MON R','IFB 1','IFB 2'];
+const groups = ['PGM', 'AUX', 'MON', 'IFB'];
+const rack = $('#rack');
+outs.forEach((name, i) => {
+  const f = document.createElement('div');
+  f.className = 'm-face'; f.style.setProperty('--k', '20px');
+  f.innerHTML = `<div class="m-top" style="margin-bottom:calc(var(--k)*.9)"><span class="brand"></span><span></span><span class="model">R${String(i + 1).padStart(2, '0')}</span></div>`;
+  const col = document.createElement('div'); col.className = 'm-col'; col.dataset.interlock = '';
+  const right = i % 2 === 1;
+  ['OFF', 8, 7, 6, 5, 4, 3, 2, 1].forEach(n => {
+    const c = key(n === 'OFF' ? 'OFF' : n, right ? 'right' : 'left', name);
+    if (n === 'OFF') c.querySelector('.m-num').style.cssText = 'width:auto;font-size:.8em';
+    col.append(c);
+  });
+  $$('.m-key', col)[1 + ((i * 3) % 8)].setAttribute('aria-pressed', 'true');
+  f.append(col);
+  const fn = document.createElement('div'); fn.className = 'm-func'; fn.textContent = name; f.append(fn);
+  rack.append(f);
+  if (!right) {
+    const lg = document.createElement('div'); lg.className = 'm-face r-strip-legend'; lg.style.setProperty('--k', '20px');
+    lg.innerHTML = `<div class="m-legend"><b>${groups[i / 2]}</b></div>`;
+    rack.append(lg);
+  }
+});
+
+/* Swatches + CSS source */
+function swatches() {
+  const cs = getComputedStyle($('#m482'));
+  $('#swatches').innerHTML = ['--m-face', '--m-ink', '--m-ring', '--m-cap', '--m-cap-hi', '--m-lit']
+    .map(t => { const v = cs.getPropertyValue(t).trim(); return `<div class="sw"><i style="background:${v}"></i>${t}<br>${v}</div>`; }).join('');
+}
+const cssText = document.querySelector('style').textContent;
+$('#css-src').textContent = cssText.slice(cssText.indexOf('/* ══ THE LOOK'));
+
+/* Theme switcher: the tokens move, the layout doesn't */
+$$('.themes button').forEach(b => b.addEventListener('click', () => {
+  $$('.themes button').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+  document.body.className = 'm482-theme ' + b.dataset.theme;
+  swatches(); drawWires();
+}));
+
+addEventListener('resize', drawWires);
+const qt = new URLSearchParams(location.search).get('theme');
+if (qt) $(`.themes button[data-theme="theme-${qt}"]`)?.click();
+document.fonts?.ready.then(drawWires);
+requestAnimationFrame(() => { swatches(); drawWires(); });
+</script>
+</body>
+</html>
