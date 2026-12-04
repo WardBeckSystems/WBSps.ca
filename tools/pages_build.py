@@ -23,9 +23,14 @@ PAGE_LIMIT = 100_000_000   # GitHub's own file limit
 # Not on the site (the 10 GB limit), opened from GitHub by 404.html: DXF drawings (3.6 GB, no viewer draws them) and
 # Rust build output committed with the module plugins (SOFTWARE/plugin/target/, 0.9 GB).
 OFF_SITE = re.compile(rb'(\.dxf$|(^|/)target/(release|debug)/)', re.I)
-# Repos whose small files alone would push the site past the 10 GB limit (OPENGEAR 3.7 GB, AMS 2.2 GB, DEMUX4 1.3 GB):
-# only their device simulations go on the site; every other file opens from GitHub through 404.html.
-SITE_PART = {'PRODUCTS.OPENGEAR': ('SIMULATION/',), 'PRODUCTS.AMS': ('SIMULATION/',), 'PRODUCTS.DEMUX4': ('SIMULATION/',)}
+# Repos registered for their device simulations (2026-12-04): only SIMULATION/ goes on the site; every other file opens
+# from GitHub through 404.html. In full they add 26k files and 1.5 GB (OPENGEAR, AMS and DEMUX4 alone 7 GB), and Pages
+# then spent over deploy-pages' 10-minute maximum syncing files: the deploy failed.
+SITE_PART = {n: ('SIMULATION/',) for n in (
+    'PRODUCTS.32ME', 'PRODUCTS.AMA', 'PRODUCTS.AMS', 'PRODUCTS.AMX', 'PRODUCTS.AV', 'PRODUCTS.BITBUDDY', 'PRODUCTS.BigVU',
+    'PRODUCTS.CUSTOM-SYSTEMS', 'PRODUCTS.DEMUX4', 'PRODUCTS.DMS', 'PRODUCTS.IMP', 'PRODUCTS.M400', 'PRODUCTS.MF8200',
+    'PRODUCTS.MICRO', 'PRODUCTS.MLC', 'PRODUCTS.MP-8100', 'PRODUCTS.OBSOLETE', 'PRODUCTS.OPENGEAR', 'PRODUCTS.PPM',
+    'PRODUCTS.QTP', 'PRODUCTS.QUBE', 'PRODUCTS.RLM', 'PRODUCTS.SERIALBOX', 'PRODUCTS.SLM', 'PRODUCTS.XTM4')}
 
 
 def arg(name, default):
