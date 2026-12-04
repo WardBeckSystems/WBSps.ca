@@ -3,6 +3,7 @@
 # local Ward-Beck-Plugin-Core instead of fetching it, and the Linux pkg-config shims.
 [patch."https://github.com/WardBeckSystems/Ward-Beck-Plugin-Core"]
 wbs-panel = { path = "Ward-Beck-Plugin-Core/panel" }
+wbs-inserts = { path = "Ward-Beck-Plugin-Core/inserts" }
 
 # The module DSP crates (Ward-Beck-Plugin-Core/inserts) from the local module clones
 [patch."https://github.com/WardBeckSystems/MODULES.DYNAMICS.M466-Limiter-Compressor-Module"]
