@@ -36,3 +36,5 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          timeout: 1800000   # 4.3 GB / 100k files (2026-12-04) took over the default 10 minutes to process
