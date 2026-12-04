@@ -1,0 +1,324 @@
+#!/usr/bin/env python3
+# Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
+"""Every link on the repos' pages goes to the public site, at the file's place now.
+
+    python3 tools/public_links.py [--dry-run] [--only SUBMODULE-PATH ...]
+
+The pages inside WBSps.ca's public submodules (module, console, product repos: their index.html, OCR/index.html, …) were
+written with relative links (../../../viewer.html?f=…, ../../../PAGES/…). The repos then moved (into MODULES/<CAT>/,
+CONSOLE/, …: tools/nest_home.py) and media moved out of Products/, DOCUMENTS/, Consoles/ into repos, so those links went
+nowhere. Each link is found again:
+
+1. where it points as written, from the page; for viewer links also from the viewer's folder, the root and 2026/;
+   with its leading ../ dropped, from the root;
+2. through the repo moves (tools/nest_moves.json, tools/submodule_moves.json) and any Github.WardBeckSystems/<repo>/…
+   whose repo now sits elsewhere;
+3. by file name among the published files: the one in the page's own repo, else the one sharing the most of the path.
+
+Only files git tracks (WBSps.ca's own, and each public submodule's) count, since only those are on the site. Found links
+are written as https://wardbecksystems.github.io/WBSps.ca/… (viewer links keep the viewer). A link to a file over the
+site's size limit goes to GitHub (blob for a link, raw for an embedded picture). A link that is found nowhere is left
+as it was and counted. Changed pages are left for each repository to commit.
+"""
+import json, os, re, subprocess, sys
+from collections import Counter, defaultdict
+from urllib.parse import quote, unquote
+
+TOP = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SITE = 'https://wardbecksystems.github.io/WBSps.ca/'
+SITES = ('https://wardbecksystems.github.io/WBSps.ca/', 'https://wbsps.ca/', 'https://WBSps.ca/', 'http://wbsps.ca/',
+         'https://www.wbsps.ca/', 'https://WBSps.Kuzub.com/', 'https://wbsps.kuzub.com/')
+MAX = 2_000_000                                     # tools/pages_build.py --max-bytes
+PAGE = re.compile(r'\.(html?|js|css|webmanifest)$', re.I)
+OFF_SITE = re.compile(r'(\.dxf$|(^|/)target/(release|debug)/)', re.I)
+SAFE = "/%:@&=+$,;!*~()'"
+LINK = re.compile(r'''(?P<attr>\b(?:href|src))(?P<eq>\s*=\s*)(?P<q>["'])(?P<url>[^"'<>]*)(?P=q)''')
+DRY = '--dry-run' in sys.argv
+
+
+def git(d, *a):
+    return subprocess.run(['git', '-C', d, *a], capture_output=True, text=True).stdout
+
+
+def norm(p):
+    p = os.path.normpath(p).replace(os.sep, '/')
+    return '' if p == '.' else p
+
+
+# ---- what is published -------------------------------------------------------------------------------------------
+subs = [l.split('\t', 1)[1] for l in git(TOP, 'ls-files', '-s').splitlines() if l.startswith('160000 ')]
+subs = [s for s in subs if os.path.isdir(os.path.join(TOP, s))]
+SITE_PART = {}
+try:
+    sys.path.insert(0, os.path.join(TOP, 'tools'))
+    import pages_build  # noqa: E402
+    SITE_PART = pages_build.SITE_PART
+except Exception:
+    pass
+
+size = {}           # path from TOP -> bytes (tracked, so on the site or on GitHub)
+repo_of = {}        # submodule path -> (owner/name, branch)
+for line in git(TOP, 'ls-files', '-z').split('\0'):
+    if line and not line.startswith(('.github/', '.git')):
+        p = os.path.join(TOP, line)
+        if os.path.isfile(p):
+            size[line] = os.path.getsize(p)
+for s in subs:
+    url = git(os.path.join(TOP, s), 'remote', 'get-url', 'origin').strip()
+    m = re.search(r'github\.com[:/](.+?)(?:\.git)?$', url)
+    br = git(os.path.join(TOP, s), 'rev-parse', '--abbrev-ref', 'HEAD').strip() or 'main'
+    repo_of[s] = (m.group(1) if m else None, br)
+    for line in git(os.path.join(TOP, s), 'ls-files', '-z').split('\0'):
+        if line:
+            p = os.path.join(TOP, s, line)
+            if os.path.isfile(p):
+                size[s + '/' + line] = os.path.getsize(p)
+dirs = {norm(os.path.dirname(p)) for p in size}
+for d in list(dirs):
+    while d:
+        d = norm(os.path.dirname(d))
+        dirs.add(d)
+by_name = defaultdict(list)
+by_code = defaultdict(list)     # the name without its model code (files renamed "YEAR - CODE - …" in their repo)
+for p in size:
+    by_name[os.path.basename(p).lower()].append(p)
+    parts = os.path.basename(p).split(' - ')
+    if len(parts) >= 3:
+        by_code[' - '.join(parts[:1] + parts[2:]).lower()].append(p)
+subs_sorted = sorted(subs, key=len, reverse=True)
+
+
+def sub_of(path):
+    for s in subs_sorted:
+        if path == s or path.startswith(s + '/'):
+            return s
+    return None
+
+
+def exists(path):
+    return path in size or path in dirs
+
+
+# ---- moves -------------------------------------------------------------------------------------------------------
+pairs = []
+try:
+    for _name, old, new in json.load(open(os.path.join(TOP, 'tools', 'nest_moves.json')))['moves']:
+        pairs.append((old, new))
+except Exception:
+    pass
+try:
+    pairs += list(json.load(open(os.path.join(TOP, 'tools', 'submodule_moves.json'))).items())
+except Exception:
+    pass
+home = 'WBSps.ca/Github.WardBeckSystems'
+repo_home = {os.path.basename(s): s for s in subs if s.startswith(home + '/')}
+pairs.sort(key=lambda x: len(x[0]), reverse=True)
+code_home = {}      # M470A -> the module's repo (the old [2026/|Products/]Modules/<CAT>/<CODE>/… tree)
+for n, s in repo_home.items():
+    m = re.match(r'^MODULES\.[^.]+\.([^-]+)-', n)
+    if m:
+        code_home[m.group(1).upper()] = s
+OLD_MOD = re.compile(r'^(?:2026/|Products/)?Modules/[^/]+/([^/]+)(?:/(.*))?$')
+
+
+def moved(path):
+    out = []
+    for old, new in pairs:
+        if path == old or path.startswith(old + '/'):
+            out.append(norm(new + path[len(old):]))
+            break
+    m = OLD_MOD.match(path)
+    if m and m.group(1).upper() in code_home:
+        out.append(norm(code_home[m.group(1).upper()] + '/' + (m.group(2) or '')))
+    parts = path.split('/')
+    for i, seg in enumerate(parts):
+        if seg in repo_home:
+            out.append('/'.join([repo_home[seg]] + parts[i + 1:]))
+            break
+    return out
+
+
+def by_file(path, page_sub):
+    name = os.path.basename(path).lower()
+    c = by_name.get(name, [])
+    if not c:
+        c = by_code.get(name, [])
+    if not c:     # the _small copy was dropped (picture dedupe): the full picture
+        big = re.sub(r'_small(\.[a-z0-9]+(?:\.md)?)$', r'\1', name)
+        if big != name:
+            return by_file(os.path.join(os.path.dirname(path), big), page_sub)
+    if not c:
+        return None
+    if len(c) == 1:
+        return c[0]
+    own = [p for p in c if page_sub and p.startswith(page_sub + '/')]
+    if len(own) == 1:
+        return own[0]
+    pool = own or c
+    want = path.lower().split('/')
+
+    def score(p):
+        have = p.lower().split('/')
+        n = 0
+        while n < min(len(want), len(have)) and want[-1 - n] == have[-1 - n]:
+            n += 1
+        return n
+    best = max(score(p) for p in pool)
+    top = [p for p in pool if score(p) == best]
+    if len(top) == 1:
+        return top[0]
+    return None   # ambiguous: leave it
+
+
+# Pages that were phased out (Products/): their places now.
+GONE = {'Products/Modules': 'PAGES/Modules.html', 'Products/index.html': 'index.html', 'Products': 'index.html'}
+
+
+def find(cands, page_sub):
+    seen = []
+    for c in list(cands):
+        c = (c or '').rstrip('/')
+        if c in GONE:
+            return GONE[c]
+        m = re.match(r'^Products/Modules/([^/]+)$', c)
+        if m and exists(f'PAGES/Category-{m.group(1)}.html'):
+            return f'PAGES/Category-{m.group(1)}.html'
+    for c in cands:
+        if c is None or c.startswith('..'):
+            continue
+        c = c.rstrip('/')
+        if c not in seen:
+            seen.append(c)
+    for c in seen:
+        if exists(c):
+            return c
+    for c in seen:
+        for m in moved(c):
+            if exists(m):
+                return m
+    for c in seen:
+        f = by_file(c, page_sub)
+        if f:
+            return f
+    for c in seen:      # the file is gone (a duplicate or thumbnail removed): its folder's page in the repo
+        for m in moved(c):
+            d = norm(os.path.dirname(m))
+            if m != c and d and d + '/index.html' in size:
+                return d + '/index.html'
+    return None
+
+
+def drop_up(p):
+    p = p.replace('\\', '/')
+    while p.startswith(('../', './', '/')):
+        p = p.split('/', 1)[1]
+    return norm(p) if p else ''
+
+
+def public(path, attr, frag):
+    """The URL for a published path."""
+    sz = size.get(path)
+    big = sz is not None and sz > MAX and not PAGE.search(path)
+    s = sub_of(path)
+    part = SITE_PART.get(os.path.basename(s)) if s else None
+    off = OFF_SITE.search(path) or (part and not path[len(s) + 1:].startswith(part))
+    if (big or off) and s and repo_of[s][0]:
+        name, br = repo_of[s]
+        rest = quote(path[len(s) + 1:], safe=SAFE)
+        if attr == 'src':
+            return f'https://raw.githubusercontent.com/{name}/{br}/{rest}'
+        return f'https://github.com/{name}/blob/{br}/{rest}'
+    u = SITE + quote(path, safe=SAFE)
+    if path in dirs and path not in size:
+        u += '/'
+    return u + frag
+
+
+# ---- the pages ---------------------------------------------------------------------------------------------------
+only = [norm(a) for i, a in enumerate(sys.argv) if i and sys.argv[i - 1] == '--only']
+stats, unfound, changed = Counter(), Counter(), defaultdict(int)
+
+
+def fix(page, s):
+    pdir = norm(os.path.dirname(page))
+    page_sub = sub_of(page)
+
+    def one(m):
+        attr, url = m.group('attr'), m.group('url')
+        raw = url
+        low = url.lower()
+        if not url or low.startswith(('#', 'mailto:', 'data:', 'javascript:', 'tel:', '{', '$')):
+            return m.group(0)
+        site_rel = None
+        for p in SITES:
+            if low.startswith(p.lower()):
+                site_rel = url[len(p):]
+                break
+        if site_rel is None and re.match(r'^[a-z][a-z0-9+.-]*:|^//', low):
+            return m.group(0)
+        u = url if site_rel is None else site_rel
+        u, _, frag = u.partition('#')
+        frag = '#' + frag if frag else ''
+        vm = re.match(r'^(?P<v>[^?]*viewer\.html)\?(?P<q>.*)$', u)
+        if vm:
+            q = vm.group('q')
+            fm = re.match(r'^(.*?)(?:^|&)f=([^&]*)(.*)$', q)
+            if not fm:
+                return m.group(0)
+            pre, f, post = fm.group(1), unquote(fm.group(2)), fm.group(3)
+            vdir = '' if site_rel is not None else norm(os.path.dirname(norm(os.path.join(pdir, vm.group('v')))))
+            cands = [norm(os.path.join(vdir, f)), norm(f), norm(os.path.join('2026', f)), drop_up(f)]
+            t = find(cands, page_sub)
+            if not t:
+                stats['unfound'] += 1
+                unfound[f.split('/')[0] if not f.startswith('..') else '/'.join(f.split('/')[:2])] += 1
+                return m.group(0)
+            if t in dirs and t not in size:
+                new = public(t, 'href', '')
+            else:
+                rest = (('&' + pre) if pre else '') + post
+                new = SITE + 'viewer.html?f=' + quote(t, safe=SAFE) + rest + frag
+        else:
+            path, qs = (u.split('?', 1) + [''])[:2]
+            path = unquote(path)
+            base = '' if site_rel is not None else pdir
+            cands = [norm(os.path.join(base, path)), drop_up(path)]
+            if path in ('', '.', './'):
+                cands = [norm(base)]
+            t = find(cands, page_sub)
+            if t is None and norm(os.path.join(base, path)) == '':
+                t = ''
+            if t is None:
+                stats['unfound'] += 1
+                unfound['/'.join(drop_up(path).split('/')[:2])] += 1
+                return m.group(0)
+            new = public(t, attr, '') + (('?' + qs) if qs else '') + frag if t else SITE
+        if new == raw:
+            stats['same'] += 1
+            return m.group(0)
+        stats['public'] += 1
+        return f'{attr}{m.group("eq")}{m.group("q")}{new}{m.group("q")}'
+
+    p = os.path.join(TOP, page)
+    old = open(p, encoding='utf-8', errors='surrogateescape').read()
+    new = LINK.sub(one, old)
+    if new != old:
+        changed[s] += 1
+        if not DRY:
+            open(p, 'w', encoding='utf-8', errors='surrogateescape').write(new)
+
+
+for s in subs:
+    if only and s not in only:
+        continue
+    for line in git(os.path.join(TOP, s), 'ls-files', '-z').split('\0'):
+        if line.lower().endswith(('.html', '.htm')):
+            fix(s + '/' + line, s)
+
+print(f"{sum(changed.values())} pages in {len(changed)} repos changed{' (dry run)' if DRY else ''}; links: "
+      f"{stats['public']} made public, {stats['same']} already, {stats['unfound']} not found")
+for k, v in unfound.most_common(20):
+    print(f'  not found: {v:6}  {k}')
+if not DRY:
+    with open(os.path.join(TOP, 'logs', 'public_links.repos.txt'), 'w') as fh:
+        fh.write('\n'.join(sorted(changed)) + '\n')
