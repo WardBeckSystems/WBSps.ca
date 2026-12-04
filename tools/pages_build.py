@@ -23,6 +23,9 @@ PAGE_LIMIT = 100_000_000   # GitHub's own file limit
 # Not on the site (the 10 GB limit), opened from GitHub by 404.html: DXF drawings (3.6 GB, no viewer draws them) and
 # Rust build output committed with the module plugins (SOFTWARE/plugin/target/, 0.9 GB).
 OFF_SITE = re.compile(rb'(\.dxf$|(^|/)target/(release|debug)/)', re.I)
+# Repos whose small files alone would push the site past the 10 GB limit (OPENGEAR 3.7 GB, AMS 2.2 GB, DEMUX4 1.3 GB):
+# only their device simulations go on the site; every other file opens from GitHub through 404.html.
+SITE_PART = {'PRODUCTS.OPENGEAR': ('SIMULATION/',), 'PRODUCTS.AMS': ('SIMULATION/',), 'PRODUCTS.DEMUX4': ('SIMULATION/',)}
 
 
 def arg(name, default):
@@ -106,7 +109,11 @@ def fetch_one(sub, out, limit, work):
             git(d, 'init', '-q')
             git(d, 'fetch', '-q', '--depth', '1', f'--filter=blob:limit={limit}', url, sha)
             src = d
-        n, total = write_blobs(src, small_blobs(src, sha, limit), os.path.join(out, path))
+        blobs = small_blobs(src, sha, limit)
+        part = SITE_PART.get(os.path.basename(path))
+        if part:
+            blobs = [b for b in blobs if b[0].startswith(part)]
+        n, total = write_blobs(src, blobs, os.path.join(out, path))
         return path, n, total, None
     except Exception as e:   # a submodule that cannot be read is left out, the rest still publishes
         return path, 0, 0, str(e)[:200]

@@ -4,6 +4,8 @@ window.SIM_CATALOG = [
  {
   "id": "pod33",
   "file": "pod33.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.PODS/SIMULATION/",
+  "repo": "PRODUCTS.PODS",
   "folder": "#POD #SERIES/POD33 - #Master",
   "family": "POD series",
   "tier": "full",
@@ -80,6 +82,8 @@ window.SIM_CATALOG = [
  {
   "id": "bigvu",
   "file": "bigvu.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.BigVU/SIMULATION/",
+  "repo": "PRODUCTS.BigVU",
   "folder": "Big VU - #MASTER",
   "family": "Monitors, meters & tools",
   "tier": "full",
@@ -117,6 +121,8 @@ window.SIM_CATALOG = [
  {
   "id": "ams82",
   "file": "ams82.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.AMS/SIMULATION/",
+  "repo": "PRODUCTS.AMS",
   "folder": "AMS82 - #Master",
   "family": "Monitors, meters & tools",
   "tier": "full",
@@ -197,6 +203,8 @@ window.SIM_CATALOG = [
  {
   "id": "ams81",
   "file": "ams81.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.AMS/SIMULATION/",
+  "repo": "PRODUCTS.AMS",
   "folder": "AMS81 - #Master",
   "family": "Monitors, meters & tools",
   "tier": "full",
@@ -277,6 +285,8 @@ window.SIM_CATALOG = [
  {
   "id": "ams16",
   "file": "ams16.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.AMS/SIMULATION/",
+  "repo": "PRODUCTS.AMS",
   "folder": "AMS16 - #Master",
   "family": "Monitors, meters & tools",
   "tier": "full",
@@ -353,6 +363,8 @@ window.SIM_CATALOG = [
  {
   "id": "demux4",
   "file": "demux4.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.DEMUX4/SIMULATION/",
+  "repo": "PRODUCTS.DEMUX4",
   "folder": "SA-DEMUX4 - #Master",
   "family": "Monitors, meters & tools",
   "tier": "full",
@@ -421,6 +433,8 @@ window.SIM_CATALOG = [
  {
   "id": "xtm4",
   "file": "xtm4.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.XTM4/SIMULATION/",
+  "repo": "PRODUCTS.XTM4",
   "folder": "XTM4 - #MASTER",
   "family": "Monitors, meters & tools",
   "tier": "full",
@@ -501,6 +515,8 @@ window.SIM_CATALOG = [
  {
   "id": "pod14a",
   "file": "pod14a.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.PODS/SIMULATION/",
+  "repo": "PRODUCTS.PODS",
   "folder": "#POD #SERIES/POD14A - #Master",
   "family": "POD series",
   "tier": "full",
@@ -565,6 +581,8 @@ window.SIM_CATALOG = [
  {
   "id": "mlc8",
   "file": "mlc8.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.MLC/SIMULATION/",
+  "repo": "PRODUCTS.MLC",
   "folder": "#MLC - #SERIES",
   "family": "Monitors, meters & tools",
   "tier": "full",
@@ -645,6 +663,8 @@ window.SIM_CATALOG = [
  {
   "id": "slm",
   "file": "slm.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.SLM/SIMULATION/",
+  "repo": "PRODUCTS.SLM",
   "folder": "#SLM #SERIES - To Delete",
   "family": "Monitors, meters & tools",
   "tier": "full",
@@ -721,6 +741,8 @@ window.SIM_CATALOG = [
  {
   "id": "opengear",
   "file": "opengear.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.OPENGEAR/SIMULATION/",
+  "repo": "PRODUCTS.OPENGEAR",
   "folder": "#OPENGEAR #SERIES/D6203A - #Master #OPENGEAR",
   "family": "openGear",
   "tier": "full",
@@ -798,6 +820,8 @@ window.SIM_CATALOG = [
  {
   "id": "premo",
   "file": "premo.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/Premote.WBSps.ca/SIMULATION/",
+  "repo": "Premote.WBSps.ca",
   "folder": "#PREmo #Series/RD88-MICpre",
   "family": "R&D register",
   "tier": "full",
@@ -858,6 +882,8 @@ window.SIM_CATALOG = [
  {
   "id": "abb1",
   "file": "abb1.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.BITBUDDY/SIMULATION/",
+  "repo": "PRODUCTS.BITBUDDY",
   "folder": "ABB1 - #Master",
   "family": "Monitors, meters & tools",
   "tier": "full",
@@ -939,6 +965,8 @@ window.SIM_CATALOG = [
  {
   "id": "abs1",
   "file": "abs1.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.BITBUDDY/SIMULATION/",
+  "repo": "PRODUCTS.BITBUDDY",
   "folder": "ABS1 - #Master",
   "family": "Monitors, meters & tools",
   "tier": "full",
@@ -1007,6 +1035,8 @@ window.SIM_CATALOG = [
  {
   "id": "mp8100",
   "file": "mp8100.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.MP-8100/SIMULATION/",
+  "repo": "PRODUCTS.MP-8100",
   "folder": "#MP (8100) #SERIES",
   "family": "Monitors, meters & tools",
   "tier": "light",
@@ -1079,6 +1109,8 @@ window.SIM_CATALOG = [
  {
   "id": "qubeamp",
   "file": "qubeamp.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.QUBE/SIMULATION/",
+  "repo": "PRODUCTS.QUBE",
   "folder": "#QUBE #SERIES",
   "family": "Monitors, meters & tools",
   "tier": "light",
@@ -1130,6 +1162,8 @@ window.SIM_CATALOG = [
  {
   "id": "qtp",
   "file": "qtp.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.QTP/SIMULATION/",
+  "repo": "PRODUCTS.QTP",
   "folder": "#QTP #SERIES/QTP - DB25M -  DB25F - DB25Y - DB25S - #Engineering",
   "family": "Monitors, meters & tools",
   "tier": "light",
@@ -1181,6 +1215,8 @@ window.SIM_CATALOG = [
  {
   "id": "ppm-driver",
   "file": "ppm-driver.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.PPM/SIMULATION/",
+  "repo": "PRODUCTS.PPM",
   "folder": "#PPM #SERIES",
   "family": "Monitors, meters & tools",
   "tier": "light",
@@ -1232,6 +1268,8 @@ window.SIM_CATALOG = [
  {
   "id": "amx9a",
   "file": "amx9a.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.AMX/SIMULATION/",
+  "repo": "PRODUCTS.AMX",
   "folder": "#AMX #SERIES/XXX - AMX9A - #Master #OBSOLETE",
   "family": "Obsolete products",
   "tier": "light",
@@ -1308,6 +1346,8 @@ window.SIM_CATALOG = [
  {
   "id": "32me",
   "file": "32me.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.32ME/SIMULATION/",
+  "repo": "PRODUCTS.32ME",
   "folder": "32ME-N",
   "family": "Monitors, meters & tools",
   "tier": "light",
@@ -1384,6 +1424,8 @@ window.SIM_CATALOG = [
  {
   "id": "d8200",
   "file": "d8200.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.MF8200/SIMULATION/",
+  "repo": "PRODUCTS.MF8200",
   "folder": "#MF8200 #SERIES/D8200 - #Engineering #MF82",
   "family": "8200 Distribution Series",
   "tier": "full",
@@ -1399,7 +1441,28 @@ window.SIM_CATALOG = [
    "Switch the build between D8205, D8206, D8207 and D8208",
    "Findings: TESTING lines that stop Output 2 muting, a dead 44.1 kHz option, swapped CH names"
   ],
-  "footnotes": [],
+  "footnotes": [
+   {
+    "text": "On the D8205 rear-module sheet, BNC position “5” is the AES AUDIO INPUT on both BNC1 and BNC3: the silk numbers count connectors, not outputs.",
+    "src": "#MF8200 #SERIES/8200 Series Rear Module options graphical Guides - #Engineering #Artwork #manual #MF82 #TERMINATION/D8205 - rear module options.cdr"
+   },
+   {
+    "text": "BNC3 is marked “*MF8210 Only”; BNC1 is the MF82/12 module.",
+    "src": "#MF8200 #SERIES/8200 Series Rear Module options graphical Guides - #Engineering #Artwork #manual #MF82 #TERMINATION/D8205 - rear module options.cdr"
+   },
+   {
+    "text": "The sheet captions the D8205/75 as a “Multifunction AES/EBU Audio Distribution Amplifier”.",
+    "src": "#MF8200 #SERIES/8200 Series Rear Module options graphical Guides - #Engineering #Artwork #manual #MF82 #TERMINATION/D8205 - rear module options.cdr"
+   },
+   {
+    "text": "The same sheet offers a D8205/110 build on TB8205P / TB8205P/75 pluggable screw modules with an “Unbalanced Reference Input”.",
+    "src": "#MF8200 #SERIES/8200 Series Rear Module options graphical Guides - #Engineering #Artwork #manual #MF82 #TERMINATION/D8205 - rear module options.cdr"
+   },
+   {
+    "text": "The D8200 folder holds no artwork of its own: its rear panels come from the D8205 rear-module sheet.",
+    "src": "#MF8200 #SERIES/D8200 - #Engineering #MF82"
+   }
+  ],
   "depth": "Full model",
   "tabs": [
    {
@@ -1435,6 +1498,8 @@ window.SIM_CATALOG = [
  {
   "id": "d8202",
   "file": "d8202.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.MF8200/SIMULATION/",
+  "repo": "PRODUCTS.MF8200",
   "folder": "#MF8200 #SERIES/D8202 - #Master #MF82",
   "family": "8200 Distribution Series",
   "tier": "full",
@@ -1512,6 +1577,8 @@ window.SIM_CATALOG = [
  {
   "id": "d8203",
   "file": "d8203.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.MF8200/SIMULATION/",
+  "repo": "PRODUCTS.MF8200",
   "folder": "#MF8200 #SERIES/D8203 - #Master #MF82",
   "family": "8200 Distribution Series",
   "tier": "full",
@@ -1584,6 +1651,8 @@ window.SIM_CATALOG = [
  {
   "id": "d8204",
   "file": "d8204.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.MF8200/SIMULATION/",
+  "repo": "PRODUCTS.MF8200",
   "folder": "#MF8200 #SERIES/D8204 - #Master #MF82",
   "family": "8200 Distribution Series",
   "tier": "light",
@@ -1660,6 +1729,8 @@ window.SIM_CATALOG = [
  {
   "id": "d8204a",
   "file": "d8204a.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.MF8200/SIMULATION/",
+  "repo": "PRODUCTS.MF8200",
   "folder": "#MF8200 #SERIES/D8204A - #Master #MF82",
   "family": "8200 Distribution Series",
   "tier": "full",
@@ -1733,6 +1804,8 @@ window.SIM_CATALOG = [
  {
   "id": "d8204b",
   "file": "d8204b.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.MF8200/SIMULATION/",
+  "repo": "PRODUCTS.MF8200",
   "folder": "#MF8200 #SERIES/D8204B - #Master #MF82",
   "family": "8200 Distribution Series",
   "tier": "full",
@@ -1742,6 +1815,7 @@ window.SIM_CATALOG = [
   "year": 2005,
   "summary": "MF82 plug-in card that receives one AES/EBU feed on 75 Ω coax, reclocks it through a CS8427 transceiver and drives eight 75 Ω outputs. A PIC16F874 rewrites the CS8427 every 1.6 ms, reads its UNLOCK bit, drives the LOCK / NO LOCK LEDs and an alarm, and switches the transmitter off when the input is lost.",
   "highlights": [
+   "Rear BNC modules from the CorelDRAW D8204 sheet",
    "Real ISS3 silkscreen and copper from the Gerbers",
    "Switchable cable EQ and termination with stage-by-stage levels",
    "Every SPI byte and CCLK pulse of the 2021-cycle main loop",
@@ -1749,7 +1823,24 @@ window.SIM_CATALOG = [
    "9-step tutorial from the 2012 manual",
    "Findings: a phantom second receiver, CS8420 leftovers, 20-bit output"
   ],
-  "footnotes": [],
+  "footnotes": [
+   {
+    "text": "The D8204 rear-module sheet calls the card “1x6” on BNC1 and “1x8” on BNC3; on an MF82/12 (BNC1) outputs 7 and 8 have no connector.",
+    "src": "#MF8200 #SERIES/8200 Series Rear Module options graphical Guides - #Engineering #Artwork #manual #MF82 #TERMINATION/D8204 - rear module options.cdr"
+   },
+   {
+    "text": "BNC3 is marked “*MF8210 Only”; it carries an INPUT LOOP BNC bridged to the input.",
+    "src": "#MF8200 #SERIES/8200 Series Rear Module options graphical Guides - #Engineering #Artwork #manual #MF82 #TERMINATION/D8204 - rear module options.cdr"
+   },
+   {
+    "text": "There is no rear-module sheet for the D8204B; it uses the D8204’s BNC1/BNC3 modules.",
+    "src": "#MF8200 #SERIES/8200 Series Rear Module options graphical Guides - #Engineering #Artwork #manual #MF82 #TERMINATION/README.md"
+   },
+   {
+    "text": "The “INPUT” legend on BNC1 is drawn over the input BNC’s own flange in the CorelDRAW file.",
+    "src": "#MF8200 #SERIES/8200 Series Rear Module options graphical Guides - #Engineering #Artwork #manual #MF82 #TERMINATION/D8204 - rear module options.cdr"
+   }
+  ],
   "depth": "Full model",
   "tabs": [
    {
@@ -1785,6 +1876,8 @@ window.SIM_CATALOG = [
  {
   "id": "d8204c",
   "file": "d8204c.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.MF8200/SIMULATION/",
+  "repo": "PRODUCTS.MF8200",
   "folder": "#MF8200 #SERIES/D8204C - #Master #MF82",
   "family": "8200 Distribution Series",
   "tier": "light",
@@ -1857,6 +1950,8 @@ window.SIM_CATALOG = [
  {
   "id": "d8205",
   "file": "d8205.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.MF8200/SIMULATION/",
+  "repo": "PRODUCTS.MF8200",
   "folder": "#MF8200 #SERIES/D8205 - #Master #MF82",
   "family": "8200 Distribution Series",
   "tier": "full",
@@ -1930,6 +2025,8 @@ window.SIM_CATALOG = [
  {
   "id": "d8206",
   "file": "d8206.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.MF8200/SIMULATION/",
+  "repo": "PRODUCTS.MF8200",
   "folder": "#MF8200 #SERIES/D8206 - #Master #MF82",
   "family": "8200 Distribution Series",
   "tier": "full",
@@ -2002,6 +2099,8 @@ window.SIM_CATALOG = [
  {
   "id": "d8207",
   "file": "d8207.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.MF8200/SIMULATION/",
+  "repo": "PRODUCTS.MF8200",
   "folder": "#MF8200 #SERIES/D8207 - #Engineering #MF82",
   "family": "8200 Distribution Series",
   "tier": "full",
@@ -2078,6 +2177,8 @@ window.SIM_CATALOG = [
  {
   "id": "d8208",
   "file": "d8208.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.MF8200/SIMULATION/",
+  "repo": "PRODUCTS.MF8200",
   "folder": "#MF8200 #SERIES/D8208 - #Engineering #MF82",
   "family": "8200 Distribution Series",
   "tier": "light",
@@ -2093,7 +2194,16 @@ window.SIM_CATALOG = [
    "Stereo-control jumper polarity mismatch",
    "Archived “D8208 manual” is the D8205 text"
   ],
-  "footnotes": [],
+  "footnotes": [
+   {
+    "text": "The D8208 has no rear-module sheet of its own: the 2011 master and the 2012 sheets stop at the D8207. Its rear panel here is the D8204 sheet’s BNC1.",
+    "src": "#MF8200 #SERIES/8200 Series Rear Module options graphical Guides - #Engineering #Artwork #manual #MF82 #TERMINATION/D8204 - rear module options.cdr"
+   },
+   {
+    "text": "On BNC1 the D8204 sheet’s caption reads “1x6”: the 8-output D8208 loses outputs 7 and 8 in an MF82/12 frame.",
+    "src": "#MF8200 #SERIES/8200 Series Rear Module options graphical Guides - #Engineering #Artwork #manual #MF82 #TERMINATION/D8204 - rear module options.cdr"
+   }
+  ],
   "depth": "Hardware model",
   "tabs": [
    {
@@ -2129,6 +2239,8 @@ window.SIM_CATALOG = [
  {
   "id": "d8210-d8212",
   "file": "d8210-d8212.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.MF8200/SIMULATION/",
+  "repo": "PRODUCTS.MF8200",
   "folder": "#MF8200 #SERIES/D8210 & D8212 - #Master #MF82",
   "family": "8200 Distribution Series",
   "tier": "light",
@@ -2205,6 +2317,8 @@ window.SIM_CATALOG = [
  {
   "id": "m8200-terminations",
   "file": "m8200-terminations.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.MF8200/SIMULATION/",
+  "repo": "PRODUCTS.MF8200",
   "folder": "#MF8200 #SERIES/M8200 - TERMINATIONS #MF82",
   "family": "8200 Distribution Series",
   "tier": "light",
@@ -2214,13 +2328,39 @@ window.SIM_CATALOG = [
   "year": 1998,
   "summary": "The rear termination family for 8200-series cards: screw, pluggable, solder, quick-connect and BNC modules that plug into the frame backplane with a 20-way connector. Try 60 Ω and 600 Ω build-outs into real loads, BNC loop-through, and the misfiled “Audio Bit Spitter” test board.",
   "highlights": [
+   "Each module drawn from the CorelDRAW rear-module guides",
    "13 module types from TERMINAL.DSN and the 1998 catalogue",
    "60 Ω vs 600 Ω build-out maths",
    "Old BNC boards drawn from Tango coordinates",
    "IMP1.PCB is an AES test generator",
    "Amplifier parts left in the terminal schematic"
   ],
-  "footnotes": [],
+  "footnotes": [
+   {
+    "text": "TRM.CDR, TRMSALE1.CDR and TRMSALE2.CDR (1998) keep their module outlines but lose every legend in conversion; the rendered TRM.pdf shows the text as a column of “?” glyphs.",
+    "src": "#MF8200 #SERIES/M8200 - TERMINATIONS #MF82/TRM.pdf"
+   },
+   {
+    "text": "No CorelDRAW sheet draws an ST8205: the rear-module guides use the ST8200 solder terminal for those cards.",
+    "src": "#MF8200 #SERIES/8200 Series Rear Module options graphical Guides - #Engineering #Artwork #manual #MF82 #TERMINATION/8200 Series - Rear module drawing Master.cdr"
+   },
+   {
+    "text": "On the M8203 page the TB8205 carries a “MIC OUT : 150 Ω, −60 dBm” pair in place of outputs 5–8.",
+    "src": "#MF8200 #SERIES/8200 Series Rear Module options graphical Guides - #Engineering #Artwork #manual #MF82 #TERMINATION/8200 Series - Rear module drawing Master.cdr"
+   },
+   {
+    "text": "On the M8203 page the TB8205P’s input positions read “NOT CONNECTED”, beside a “PASSIVE INPUT LOOP” block.",
+    "src": "#MF8200 #SERIES/8200 Series Rear Module options graphical Guides - #Engineering #Artwork #manual #MF82 #TERMINATION/8200 Series - Rear module drawing Master.cdr"
+   },
+   {
+    "text": "The 2011 master draws the TB8204P and the TB8204P/600 as one drawing headed “TB8204P & TB8204P/600”.",
+    "src": "#MF8200 #SERIES/8200 Series Rear Module options graphical Guides - #Engineering #Artwork #manual #MF82 #TERMINATION/8200 Series - Rear module drawing Master.cdr"
+   },
+   {
+    "text": "The screw-terminal TB8204 is headed “TB204 & TB8204/600” on the M8204 & M8204A page, with the 8 missing.",
+    "src": "#MF8200 #SERIES/8200 Series Rear Module options graphical Guides - #Engineering #Artwork #manual #MF82 #TERMINATION/8200 Series - Rear module drawing Master.cdr"
+   }
+  ],
   "depth": "Hardware model",
   "tabs": [
    {
@@ -2256,6 +2396,8 @@ window.SIM_CATALOG = [
  {
   "id": "m8200-extender-handle",
   "file": "m8200-extender-handle.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.MF8200/SIMULATION/",
+  "repo": "PRODUCTS.MF8200",
   "folder": "#MF8200 #SERIES/M8200 Extender, handle  - #Master #MF82",
   "family": "8200 Distribution Series",
   "tier": "light",
@@ -2271,7 +2413,28 @@ window.SIM_CATALOG = [
    "Three pin-numbering schemes",
    "Mis-named BNC panels"
   ],
-  "footnotes": [],
+  "footnotes": [
+   {
+    "text": "The D8204A sheet draws BNC2 with four 3-way analog blocks; the BNC-XX.PCB BNC2 set has only two PHEN3 positions.",
+    "src": "#MF8200 #SERIES/8200 Series Rear Module options graphical Guides - #Engineering #Artwork #manual #MF82 #TERMINATION/D8204A - rear module options.cdr"
+   },
+   {
+    "text": "ANALOG R. OUT2 +/− doubles as the CONFIDENCE / NO-LOCK alarm pair “by setting the jumpers” on both BNC2 and BNC4.",
+    "src": "#MF8200 #SERIES/8200 Series Rear Module options graphical Guides - #Engineering #Artwork #manual #MF82 #TERMINATION/D8204A - rear module options.cdr"
+   },
+   {
+    "text": "The D8204A sheet calls the card a “1x4 AES/EBU Distribution Amplifier & Digital to Analog Converter”.",
+    "src": "#MF8200 #SERIES/8200 Series Rear Module options graphical Guides - #Engineering #Artwork #manual #MF82 #TERMINATION/D8204A - rear module options.cdr"
+   },
+   {
+    "text": "BNC3 and BNC4 are both marked “*MF8210 Only”; only they have an INPUT LOOP BNC.",
+    "src": "#MF8200 #SERIES/8200 Series Rear Module options graphical Guides - #Engineering #Artwork #manual #MF82 #TERMINATION/D8204 - rear module options.cdr"
+   },
+   {
+    "text": "No CorelDRAW art exists for the E8200D extender or the M8200-004 handle; they are drawn from the mechanical PDFs.",
+    "src": "#MF8200 #SERIES/M8200 Extender, handle  - #Master #MF82/M8200 - Handle #MECHANICAL/M8200-004 handle.pdf"
+   }
+  ],
   "depth": "Hardware model",
   "tabs": [
    {
@@ -2307,6 +2470,8 @@ window.SIM_CATALOG = [
  {
   "id": "m8201",
   "file": "m8201.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.MF8200/SIMULATION/",
+  "repo": "PRODUCTS.MF8200",
   "folder": "#MF8200 #SERIES/M8201 - #Engineering #MF82",
   "family": "8200 Distribution Series",
   "tier": "light",
@@ -2357,6 +2522,8 @@ window.SIM_CATALOG = [
  {
   "id": "m8202a",
   "file": "m8202a.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.MF8200/SIMULATION/",
+  "repo": "PRODUCTS.MF8200",
   "folder": "#MF8200 #SERIES/M8202A - #Engineering #MF82",
   "family": "8200 Distribution Series",
   "tier": "light",
@@ -2366,13 +2533,39 @@ window.SIM_CATALOG = [
   "year": 1998,
   "summary": "A balanced 1-in, 8-out analog audio DA whose gain can be swung over 30 dB by a remote pot up to 300 m away, through an SSM2018 VCA. Set it up exactly as the manual describes with the real trims on the 14-212 board, and watch headroom and clipping through each stage.",
   "highlights": [
+   "TB8202 from the CorelDRAW “M8202 TERMINAL OPTIONS” sheet",
    "Board drawn to scale with live trims",
    "Manual set-up procedure as a tutorial",
    "Remote pot → VCA ramp on the timeline",
    "60 Ω vs 600 Ω (M8202B) outputs",
    "Stage-1 clipping caution"
   ],
-  "footnotes": [],
+  "footnotes": [
+   {
+    "text": "The M8202 sheet labels the REM IN screws LOW, WIPER, HIGH from the top; the TB8202 copper has HIGH on the top screw (J55B-3).",
+    "src": "#MF8200 #SERIES/M8202A - #Engineering #MF82/M8202A - 14-212/M8202TR2.CDR"
+   },
+   {
+    "text": "The remote pot is “10 kΩ LINEAR” on the M8202 sheet but 5 kΩ on the M8208’s page for the same TB8202.",
+    "src": "#MF8200 #SERIES/8200 Series Rear Module options graphical Guides - #Engineering #Artwork #manual #MF82 #TERMINATION/8200 Series - Rear module drawing Master.cdr"
+   },
+   {
+    "text": "The ST8202 solder module brings out only OUT 1–4; OUT 5–8 positions are marked NOT USED.",
+    "src": "#MF8200 #SERIES/M8202A - #Engineering #MF82/M8202A - 14-212/M8202TR2.CDR"
+   },
+   {
+    "text": "On the ST8202 the input sits below the outputs, and HIGH and WIPER/LOW are on opposite columns.",
+    "src": "#MF8200 #SERIES/M8202A - #Engineering #MF82/M8202A - 14-212/M8202TR2.CDR"
+   },
+   {
+    "text": "The Ω in “10 kΩ” is a Symbol-font W in the CorelDRAW print; viewed without the Symbol font it reads “10 kW”.",
+    "src": "#MF8200 #SERIES/M8202A - #Engineering #MF82/M8202A - 14-212/M8202TR2.pdf"
+   },
+   {
+    "text": "M8202MAN.CDR is the manual cover: a 3 RU MF82 frame with its door dropped open. Its 1998 CorelDRAW 5 text does not survive conversion.",
+    "src": "#MF8200 #SERIES/M8202A - #Engineering #MF82/M8202A - 14-212/M8202MAN.CDR"
+   }
+  ],
   "depth": "Hardware model",
   "tabs": [
    {
@@ -2408,6 +2601,8 @@ window.SIM_CATALOG = [
  {
   "id": "m8202b",
   "file": "m8202b.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.MF8200/SIMULATION/",
+  "repo": "PRODUCTS.MF8200",
   "folder": "#MF8200 #SERIES/M8202B - #Master #MF82",
   "family": "8200 Distribution Series",
   "tier": "light",
@@ -2480,6 +2675,8 @@ window.SIM_CATALOG = [
  {
   "id": "m8202rc",
   "file": "m8202rc.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.MF8200/SIMULATION/",
+  "repo": "PRODUCTS.MF8200",
   "folder": "#MF8200 #SERIES/M8202RC - #Engineering #MF82",
   "family": "8200 Distribution Series",
   "tier": "light",
@@ -2495,7 +2692,20 @@ window.SIM_CATALOG = [
    "Shield used as the HIGH conductor",
    "Broken-wiper fault"
   ],
-  "footnotes": [],
+  "footnotes": [
+   {
+    "text": "No artwork file draws the M8202RC panel face; its layout here is inferred from the DWGs.",
+    "src": "#MF8200 #SERIES/M8202RC - #Engineering #MF82/M8202RC2.DWG"
+   },
+   {
+    "text": "The M8202 terminal sheet labels REM IN as LOW, WIPER, HIGH from the top; the TB8202 copper has HIGH on the top screw.",
+    "src": "#MF8200 #SERIES/M8202A - #Engineering #MF82/M8202A - 14-212/M8202TR2.CDR"
+   },
+   {
+    "text": "M8202TR2 draws the remote pot as “10 kΩ LINEAR”, matching RC1’s 10K LINEAR pot; the M8208 page of the 2011 master draws 5 kΩ for the same terminals.",
+    "src": "#MF8200 #SERIES/8200 Series Rear Module options graphical Guides - #Engineering #Artwork #manual #MF82 #TERMINATION/8200 Series - Rear module drawing Master.cdr"
+   }
+  ],
   "depth": "Hardware model",
   "tabs": [
    {
@@ -2531,6 +2741,8 @@ window.SIM_CATALOG = [
  {
   "id": "m8203",
   "file": "m8203.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.MF8200/SIMULATION/",
+  "repo": "PRODUCTS.MF8200",
   "folder": "#MF8200 #SERIES/M8203 - #Master #MF82",
   "family": "8200 Distribution Series",
   "tier": "light",
@@ -2599,6 +2811,8 @@ window.SIM_CATALOG = [
  {
   "id": "m8204",
   "file": "m8204.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.MF8200/SIMULATION/",
+  "repo": "PRODUCTS.MF8200",
   "folder": "#MF8200 #SERIES/M8204 - #Master #MF82",
   "family": "8200 Distribution Series",
   "tier": "light",
@@ -2671,6 +2885,8 @@ window.SIM_CATALOG = [
  {
   "id": "m8205",
   "file": "m8205.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.MF8200/SIMULATION/",
+  "repo": "PRODUCTS.MF8200",
   "folder": "#MF8200 #SERIES/M8205 - #Engineering #MF82",
   "family": "8200 Distribution Series",
   "tier": "light",
@@ -2739,6 +2955,8 @@ window.SIM_CATALOG = [
  {
   "id": "m8206",
   "file": "m8206.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.MF8200/SIMULATION/",
+  "repo": "PRODUCTS.MF8200",
   "folder": "#MF8200 #SERIES/M8206 - #Engineering #MF82",
   "family": "8200 Distribution Series",
   "tier": "light",
@@ -2811,6 +3029,8 @@ window.SIM_CATALOG = [
  {
   "id": "m8207",
   "file": "m8207.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.MF8200/SIMULATION/",
+  "repo": "PRODUCTS.MF8200",
   "folder": "#MF8200 #SERIES/M8207 - #Engineering #MF82",
   "family": "8200 Distribution Series",
   "tier": "light",
@@ -2826,7 +3046,24 @@ window.SIM_CATALOG = [
    "Board drawn from the M8207 Tango placement",
    "Shares PCB 14-278 with the M8208"
   ],
-  "footnotes": [],
+  "footnotes": [
+   {
+    "text": "Neither rear-module guide has an M8207 page; its rear panel here is the TB8205 from the M8208 page of the same PCB family.",
+    "src": "#MF8200 #SERIES/8200 Series Rear Module options graphical Guides - #Engineering #Artwork #manual #MF82 #TERMINATION/8200 Series - Rear module drawing Master.cdr"
+   },
+   {
+    "text": "On the M8208 page the TB8205 marks OUT 1 as “(DIR)” (direct, 0 Ω) and leaves positions 3–5 of both 9-way blocks without a legend.",
+    "src": "#MF8200 #SERIES/8200 Series Rear Module options graphical Guides - #Engineering #Artwork #manual #MF82 #TERMINATION/8200 Series - Rear module drawing Master.cdr"
+   },
+   {
+    "text": "The M8208 page puts the remote pot’s LOW and HIGH on positions 7 and 8 of the + column and WIPER on position 8 of the − column, and draws a 5 kΩ pot.",
+    "src": "#MF8200 #SERIES/8200 Series Rear Module options graphical Guides - #Engineering #Artwork #manual #MF82 #TERMINATION/8200 Series - Rear module drawing Master.cdr"
+   },
+   {
+    "text": "The 3-way block at the top of the TB8205 has no legend on the M8208 page.",
+    "src": "#MF8200 #SERIES/8200 Series Rear Module options graphical Guides - #Engineering #Artwork #manual #MF82 #TERMINATION/8200 Series - Rear module drawing Master.cdr"
+   }
+  ],
   "depth": "Hardware model",
   "tabs": [
    {
@@ -2862,6 +3099,8 @@ window.SIM_CATALOG = [
  {
   "id": "m8208",
   "file": "m8208.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.MF8200/SIMULATION/",
+  "repo": "PRODUCTS.MF8200",
   "folder": "#MF8200 #SERIES/M8208 - #Engineering #MF82",
   "family": "8200 Distribution Series",
   "tier": "light",
@@ -2942,6 +3181,8 @@ window.SIM_CATALOG = [
  {
   "id": "m8209",
   "file": "m8209.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.MF8200/SIMULATION/",
+  "repo": "PRODUCTS.MF8200",
   "folder": "#MF8200 #SERIES/M8209 - #Engineering #MF82",
   "family": "8200 Distribution Series",
   "tier": "light",
@@ -3018,6 +3259,8 @@ window.SIM_CATALOG = [
  {
   "id": "m8251",
   "file": "m8251.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.MF8200/SIMULATION/",
+  "repo": "PRODUCTS.MF8200",
   "folder": "#MF8200 #SERIES/M8251 - #Master  #MF82",
   "family": "8200 Distribution Series",
   "tier": "light",
@@ -3098,6 +3341,8 @@ window.SIM_CATALOG = [
  {
   "id": "m8252",
   "file": "m8252.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.MF8200/SIMULATION/",
+  "repo": "PRODUCTS.MF8200",
   "folder": "#MF8200 #SERIES/M8252 - #Master  #MF82",
   "family": "8200 Distribution Series",
   "tier": "light",
@@ -3113,7 +3358,20 @@ window.SIM_CATALOG = [
    "BNC1 / BNC3 rear modules and the looping input",
    "Findings: M8251 title block and 12 stray frame connectors left in the files"
   ],
-  "footnotes": [],
+  "footnotes": [
+   {
+    "text": "The M8252 has no rear-module artwork of its own; its BNC1/BNC3 panels are the M8251’s m8251term.cdr (2000).",
+    "src": "#MF8200 #SERIES/M8251 - #Master  #MF82/M8251 - #Engineering/m8251term.cdr"
+   },
+   {
+    "text": "The 2012 M8251 rear-module sheet places every BNC exactly where the D8204 sheet does: the same drawing with new legends.",
+    "src": "#MF8200 #SERIES/8200 Series Rear Module options graphical Guides - #Engineering #Artwork #manual #MF82 #TERMINATION/M8251 - rear module options.cdr"
+   },
+   {
+    "text": "The schematic M8252.DSN still carries the title-block name M8251.DSN and the misspelt title “EQULIZING/CLAMPING”.",
+    "src": "#MF8200 #SERIES/M8252 - #Master  #MF82/M8252 - #PCB/M8252.DSN"
+   }
+  ],
   "depth": "Hardware model",
   "tabs": [
    {
@@ -3149,6 +3407,8 @@ window.SIM_CATALOG = [
  {
   "id": "mf8212-frame",
   "file": "mf8212-frame.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.MF8200/SIMULATION/",
+  "repo": "PRODUCTS.MF8200",
   "folder": "#MF8200 #SERIES/MF8212 Frame - #Master #MF82",
   "family": "8200 Distribution Series",
   "tier": "light",
@@ -3237,6 +3497,8 @@ window.SIM_CATALOG = [
  {
   "id": "mfxx",
   "file": "mfxx.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.MF8200/SIMULATION/",
+  "repo": "PRODUCTS.MF8200",
   "folder": "#MF8200 #SERIES/MFXX (DA FRAME) - #Engineering #PROBLEM #MF82",
   "family": "8200 Distribution Series",
   "tier": "light",
@@ -3313,6 +3575,8 @@ window.SIM_CATALOG = [
  {
   "id": "tb8201a",
   "file": "tb8201a.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.MF8200/SIMULATION/",
+  "repo": "PRODUCTS.MF8200",
   "folder": "#MF8200 #SERIES/TB8201A - #Engineering #MF82 #TERMINATION",
   "family": "8200 Distribution Series",
   "tier": "light",
@@ -3328,7 +3592,24 @@ window.SIM_CATALOG = [
    "Mate with D8204C, D8201A or D8204A",
    "Ground through the hatched pour"
   ],
-  "footnotes": [],
+  "footnotes": [
+   {
+    "text": "TB8201A&AP.cdr is stored twice: in the TB8201A folder and again in TB8201A - #PCB.",
+    "src": "#MF8200 #SERIES/TB8201A - #Engineering #MF82 #TERMINATION/TB8201A - #PCB/TB8201A&AP.cdr"
+   },
+   {
+    "text": "On the TB8201A art the output strips are numbered 1 2 3 4 G 4 3 2 1 with no A/B names; which half is A comes only from the netlist.",
+    "src": "#MF8200 #SERIES/TB8201A - #Engineering #MF82 #TERMINATION/TB8201A&AP.cdr"
+   },
+   {
+    "text": "The TB8201A art marks the third input terminal “G”; the board silk and the TB8201AP art call the same position SH.",
+    "src": "#MF8200 #SERIES/TB8201A - #Engineering #MF82 #TERMINATION/TB8201A&AP.cdr"
+   },
+   {
+    "text": "TB8201A&AP.cdr puts the pluggable TB8201AP and the fixed TB8201A side by side on one sheet, as the 2005 Gerbers put both boards on one panel.",
+    "src": "#MF8200 #SERIES/TB8201A - #Engineering #MF82 #TERMINATION/TB8201A&AP.cdr"
+   }
+  ],
   "depth": "Hardware model",
   "tabs": [
    {
@@ -3364,6 +3645,8 @@ window.SIM_CATALOG = [
  {
   "id": "tb8201ap",
   "file": "tb8201ap.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.MF8200/SIMULATION/",
+  "repo": "PRODUCTS.MF8200",
   "folder": "#MF8200 #SERIES/TB8201AP - #Engineering #MF82 #TERMINATION",
   "family": "8200 Distribution Series",
   "tier": "light",
@@ -3379,7 +3662,28 @@ window.SIM_CATALOG = [
    "The ISS2 Gerber set also carries the RLM24-6 board",
    "Mate with D8204C, D8201A or D8204A"
   ],
-  "footnotes": [],
+  "footnotes": [
+   {
+    "text": "TB8201AP.cdr is titled “M8201 TERMINAL OPTIONS”: the module’s own sheet was drawn for the M8201 card, not the D8204C / D8201A it is now paired with.",
+    "src": "#MF8200 #SERIES/TB8201AP - #Engineering #MF82 #TERMINATION/TB8201AP.cdr"
+   },
+   {
+    "text": "On the D8204C page of TB8201AP-for-D8204C&A.cdr the OUT B1 block and the B IN block are both labelled “A2 +” / “A2 −”.",
+    "src": "#MF8200 #SERIES/TB8201AP - #Engineering #MF82 #TERMINATION/TB8201AP-for-D8204C&A.cdr"
+   },
+   {
+    "text": "On the D8204A page the outputs are relabelled OUT 1–4 (unbalanced) and six terminals are marked N/C.",
+    "src": "#MF8200 #SERIES/TB8201AP - #Engineering #MF82 #TERMINATION/TB8201AP-for-D8204C&A.cdr"
+   },
+   {
+    "text": "TB8201AP-for-D8204C.cdr is stored twice in the D8204C folder (Engineering and its #ARCHIVE), besides the &A version here.",
+    "src": "#MF8200 #SERIES/D8204C - #Master #MF82/D8204C - #Engineering/TB8201AP-for-D8204C.cdr"
+   },
+   {
+    "text": "The same TB8201AP panel also appears as the left half of TB8201A&AP.cdr in the TB8201A folder.",
+    "src": "#MF8200 #SERIES/TB8201A - #Engineering #MF82 #TERMINATION/TB8201A&AP.cdr"
+   }
+  ],
   "depth": "Hardware model",
   "tabs": [
    {
@@ -3415,6 +3719,8 @@ window.SIM_CATALOG = [
  {
   "id": "tb8202",
   "file": "tb8202.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.MF8200/SIMULATION/",
+  "repo": "PRODUCTS.MF8200",
   "folder": "#MF8200 #SERIES/TB8202 - #Engineering #MF82 #TERMINATION",
   "family": "8200 Distribution Series",
   "tier": "light",
@@ -3424,13 +3730,39 @@ window.SIM_CATALOG = [
   "year": 1998,
   "summary": "Rear termination for the M8202 remote-sensitivity analog DA: balanced input, eight 60 Ω splits and the REM IN terminals for a 10 k remote pot. Seven of the eight splits share one card driver through per-leg build-out resistors on the module; OUT 4 is wired straight to a second card driver.",
   "highlights": [
+   "Panel from the CorelDRAW terminal-options sheets (M8202TR2.CDR, 2011 master)",
    "Both Tango issues drawn 1:1 from the copper",
    "Every screw traced to its EDAC contact",
    "Short one split, watch the other seven",
    "Turn the remote pot, watch the gain",
    "TB8202 vs TB8202/600 build-outs"
   ],
-  "footnotes": [],
+  "footnotes": [
+   {
+    "text": "The M8202 sheet lists REM IN as LOW, WIPER, HIGH from the top. The M8208 page and the TB8202 copper (J55B-3 = HIGH on top) list it as HIGH, WIPER, LOW.",
+    "src": "#MF8200 #SERIES/M8202A - #Engineering #MF82/M8202A - 14-212/M8202TR2.CDR"
+   },
+   {
+    "text": "The remote pot is “10 kΩ LINEAR” on the M8202 sheet and “5 kΩ” on the M8208 page, for the same TB8202 module.",
+    "src": "#MF8200 #SERIES/8200 Series Rear Module options graphical Guides - #Engineering #Artwork #manual #MF82 #TERMINATION/8200 Series - Rear module drawing Master.cdr"
+   },
+   {
+    "text": "On the M8208 page the Ω is a Symbol-font “W”. Without the font, libcdr shows it as “5 kW”.",
+    "src": "#MF8200 #SERIES/8200 Series Rear Module options graphical Guides - #Engineering #Artwork #manual #MF82 #TERMINATION/8200 Series - Rear module drawing Master.cdr"
+   },
+   {
+    "text": "The ST8202 solder module on the same M8202 sheet uses only OUT 1–4; its other output positions read NOT USED.",
+    "src": "#MF8200 #SERIES/M8202A - #Engineering #MF82/M8202A - 14-212/M8202TR2.CDR"
+   },
+   {
+    "text": "M8202TR2.CDR (2005) is a CorelDRAW 10 re-save of a 1998 sheet. The 1998 original survives as Backup_of_M8202TR2.CDR.",
+    "src": "#MF8200 #SERIES/M8202A - #Engineering #MF82/M8202A - 14-212/Backup_of_M8202TR2.CDR"
+   },
+   {
+    "text": "The sheets call the bottom terminal of each output column “GND”; the copper silk marks it “G”.",
+    "src": "#MF8200 #SERIES/M8202A - #Engineering #MF82/M8202A - 14-212/M8202TR2.CDR"
+   }
+  ],
   "depth": "Hardware model",
   "tabs": [
    {
@@ -3466,6 +3798,8 @@ window.SIM_CATALOG = [
  {
   "id": "tb8204",
   "file": "tb8204.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.MF8200/SIMULATION/",
+  "repo": "PRODUCTS.MF8200",
   "folder": "#MF8200 #SERIES/TB8204 - #Engineering #MF82 #TERMINATION",
   "family": "8200 Distribution Series",
   "tier": "light",
@@ -3475,13 +3809,35 @@ window.SIM_CATALOG = [
   "year": 1997,
   "summary": "Rear module for the M8204 dual-channel analog DA: A and B balanced inputs and four balanced outputs per channel. Outputs 1–3 of each channel share one card driver through 30 Ω per-leg build-outs on the module; output 4 has its own contacts. Two generations: the 1997 Tango screw board and the 2001 pluggable TB8204P (P-CAD netlist).",
   "highlights": [
+   "Panels from the CorelDRAW 2011 rear-module master",
    "1997 Tango board drawn 1:1, copper traced",
    "TB8204P netlist: R1–R12 = 30R",
    "Short OUT A1 and watch A2/A3",
    "TB8204P vs TB8204P/600",
    "Same copper idea as the TB8202"
   ],
-  "footnotes": [],
+  "footnotes": [
+   {
+    "text": "The “M8204 & M8204A TERMINAL OPTIONS” page heads the screw module “TB204 & TB8204/600”, with the 8 missing.",
+    "src": "#MF8200 #SERIES/8200 Series Rear Module options graphical Guides - #Engineering #Artwork #manual #MF82 #TERMINATION/8200 Series - Rear module drawing Master.cdr"
+   },
+   {
+    "text": "On the TB8204P the 2011 master puts B2 above B4 in the right-hand column. The 2012 M8204 sheet puts B4 above B2.",
+    "src": "#MF8200 #SERIES/8200 Series Rear Module options graphical Guides - #Engineering #Artwork #manual #MF82 #TERMINATION/M8204 - rear module options.cdr"
+   },
+   {
+    "text": "The TB8204P drawing is labelled “TB8204P ISS1” on the module itself.",
+    "src": "#MF8200 #SERIES/8200 Series Rear Module options graphical Guides - #Engineering #Artwork #manual #MF82 #TERMINATION/8200 Series - Rear module drawing Master.cdr"
+   },
+   {
+    "text": "The TB8204P blocks put the shield at the top of the left-hand blocks (SH, −, +) and at the bottom of the right-hand blocks (+, −, SH).",
+    "src": "#MF8200 #SERIES/8200 Series Rear Module options graphical Guides - #Engineering #Artwork #manual #MF82 #TERMINATION/8200 Series - Rear module drawing Master.cdr"
+   },
+   {
+    "text": "The sheets call the input ground “A SHIELD” / “B SHIELD” where the board silk prints “G”.",
+    "src": "#MF8200 #SERIES/8200 Series Rear Module options graphical Guides - #Engineering #Artwork #manual #MF82 #TERMINATION/8200 Series - Rear module drawing Master.cdr"
+   }
+  ],
   "depth": "Hardware model",
   "tabs": [
    {
@@ -3517,6 +3873,8 @@ window.SIM_CATALOG = [
  {
   "id": "tb8205",
   "file": "tb8205.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.MF8200/SIMULATION/",
+  "repo": "PRODUCTS.MF8200",
   "folder": "#MF8200 #SERIES/TB8205 - #Engineering #MF82 #TERMINATION",
   "family": "8200 Distribution Series",
   "tier": "light",
@@ -3532,7 +3890,28 @@ window.SIM_CATALOG = [
    "Silk vs 2012 guide labels — they disagree",
    "Six mating cards from the rear-module guides"
   ],
-  "footnotes": [],
+  "footnotes": [
+   {
+    "text": "TB8205P.CDR is kept twice, in the M8205 (1999-04-28) and M8206 (1999-04-29) folders, and neither converts with readable text (CorelDRAW 5).",
+    "src": "#MF8200 #SERIES/M8206 - #Engineering #MF82/TB8205P.CDR"
+   },
+   {
+    "text": "The guide's TB8205 page labels OUT 8 ± as “*OUT 8 +/CONFIDENCE” and “*OUT 8 −/NO-LOCK”, with the note “THIS OUTPUT CAN BE USED AS AN ALARM BY SETTING THE JUMPERS” — a D8201 feature, not the module's.",
+    "src": "#MF8200 #SERIES/8200 Series Rear Module options graphical Guides - #Engineering #Artwork #manual #MF82 #TERMINATION/8200 Series - Rear module drawing Master.cdr"
+   },
+   {
+    "text": "The TB8205 art shows the passive input loop block of ISS.2 (TB8205P2.PCB, 2000); ISS.1 (1997) has no loop.",
+    "src": "#MF8200 #SERIES/8200 Series Rear Module options graphical Guides - #Engineering #Artwork #manual #MF82 #TERMINATION/8200 Series - Rear module drawing Master.cdr"
+   },
+   {
+    "text": "The master sheet draws the TB8205 several times (D8201, D8202, D8203/110, M8208 pages) with each card's own legends.",
+    "src": "#MF8200 #SERIES/8200 Series Rear Module options graphical Guides - #Engineering #Artwork #manual #MF82 #TERMINATION/8200 Series - Rear module drawing Master.cdr"
+   },
+   {
+    "text": "The 2013 TB8205P.PCB is an empty P-CAD file; the board exists only in the 1997/2000 Tango files.",
+    "src": "#MF8200 #SERIES/TB8205 - #Engineering #MF82 #TERMINATION/TB8205P.PCB"
+   }
+  ],
   "depth": "Hardware model",
   "tabs": [
    {
@@ -3568,6 +3947,8 @@ window.SIM_CATALOG = [
  {
   "id": "aa6201a",
   "file": "aa6201a.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.OPENGEAR/SIMULATION/",
+  "repo": "PRODUCTS.OPENGEAR",
   "folder": "#OPENGEAR #SERIES/AA6201A - #Master #OPENGEAR",
   "family": "openGear",
   "tier": "full",
@@ -3637,6 +4018,8 @@ window.SIM_CATALOG = [
  {
   "id": "av6201",
   "file": "av6201.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.OPENGEAR/SIMULATION/",
+  "repo": "PRODUCTS.OPENGEAR",
   "folder": "#OPENGEAR #SERIES/AV6201 - #Master #OPENGEAR",
   "family": "openGear",
   "tier": "full",
@@ -3709,6 +4092,8 @@ window.SIM_CATALOG = [
  {
   "id": "av6201a",
   "file": "av6201a.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.OPENGEAR/SIMULATION/",
+  "repo": "PRODUCTS.OPENGEAR",
   "folder": "#OPENGEAR #SERIES/AV6201A - #Master #OPENGEAR",
   "family": "openGear",
   "tier": "light",
@@ -3777,6 +4162,8 @@ window.SIM_CATALOG = [
  {
   "id": "av6202",
   "file": "av6202.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.OPENGEAR/SIMULATION/",
+  "repo": "PRODUCTS.OPENGEAR",
   "folder": "#OPENGEAR #SERIES/AV6202 - #Master #OPENGEAR",
   "family": "openGear",
   "tier": "full",
@@ -3850,6 +4237,8 @@ window.SIM_CATALOG = [
  {
   "id": "av6202a",
   "file": "av6202a.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.OPENGEAR/SIMULATION/",
+  "repo": "PRODUCTS.OPENGEAR",
   "folder": "#OPENGEAR #SERIES/AV6202A - #Master  #OPENGEAR",
   "family": "openGear",
   "tier": "light",
@@ -3918,6 +4307,8 @@ window.SIM_CATALOG = [
  {
   "id": "d6201",
   "file": "d6201.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.OPENGEAR/SIMULATION/",
+  "repo": "PRODUCTS.OPENGEAR",
   "folder": "#OPENGEAR #SERIES/D6201  # Problem is this the same as A #OPENGEAR",
   "family": "openGear",
   "tier": "full",
@@ -3991,6 +4382,8 @@ window.SIM_CATALOG = [
  {
   "id": "d6201a",
   "file": "d6201a.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.OPENGEAR/SIMULATION/",
+  "repo": "PRODUCTS.OPENGEAR",
   "folder": "#OPENGEAR #SERIES/D6201A - #Master #OBSOLETE #OPENGEAR",
   "family": "openGear",
   "tier": "light",
@@ -4079,6 +4472,8 @@ window.SIM_CATALOG = [
  {
   "id": "d6201b",
   "file": "d6201b.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.OPENGEAR/SIMULATION/",
+  "repo": "PRODUCTS.OPENGEAR",
   "folder": "#OPENGEAR #SERIES/D6201B - #Master #OPENGEAR",
   "family": "openGear",
   "tier": "light",
@@ -4159,6 +4554,8 @@ window.SIM_CATALOG = [
  {
   "id": "d6202a",
   "file": "d6202a.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.OPENGEAR/SIMULATION/",
+  "repo": "PRODUCTS.OPENGEAR",
   "folder": "#OPENGEAR #SERIES/D6202A - #Master #OPENGEAR",
   "family": "openGear",
   "tier": "full",
@@ -4240,6 +4637,8 @@ window.SIM_CATALOG = [
  {
   "id": "d6202b",
   "file": "d6202b.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.OPENGEAR/SIMULATION/",
+  "repo": "PRODUCTS.OPENGEAR",
   "folder": "#OPENGEAR #SERIES/D6202B - #Master #OPENGEAR",
   "family": "openGear",
   "tier": "full",
@@ -4316,6 +4715,8 @@ window.SIM_CATALOG = [
  {
   "id": "d6203",
   "file": "d6203.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.OPENGEAR/SIMULATION/",
+  "repo": "PRODUCTS.OPENGEAR",
   "folder": "#OPENGEAR #SERIES/D6203 - #Master #OPENGEAR",
   "family": "openGear",
   "tier": "light",
@@ -4396,6 +4797,8 @@ window.SIM_CATALOG = [
  {
   "id": "d6204",
   "file": "d6204.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.OPENGEAR/SIMULATION/",
+  "repo": "PRODUCTS.OPENGEAR",
   "folder": "#OPENGEAR #SERIES/D6204 - #PROBLEM #OPENGEAR",
   "family": "openGear",
   "tier": "full",
@@ -4476,6 +4879,8 @@ window.SIM_CATALOG = [
  {
   "id": "d6204a",
   "file": "d6204a.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.OPENGEAR/SIMULATION/",
+  "repo": "PRODUCTS.OPENGEAR",
   "folder": "#OPENGEAR #SERIES/D6204A  #Engineering #TIM #PCB",
   "family": "openGear",
   "tier": "light",
@@ -4556,6 +4961,8 @@ window.SIM_CATALOG = [
  {
   "id": "d6207a-docs",
   "file": "d6207a-docs.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.OPENGEAR/SIMULATION/",
+  "repo": "PRODUCTS.OPENGEAR",
   "folder": "#OPENGEAR #SERIES/D6207A  #Engineering #TIM #PCB",
   "family": "openGear",
   "tier": "light",
@@ -4628,6 +5035,8 @@ window.SIM_CATALOG = [
  {
   "id": "d6207a",
   "file": "d6207a.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.OPENGEAR/SIMULATION/",
+  "repo": "PRODUCTS.OPENGEAR",
   "folder": "#OPENGEAR #SERIES/D6207A - #Master #OPENGEAR",
   "family": "openGear",
   "tier": "full",
@@ -4705,6 +5114,8 @@ window.SIM_CATALOG = [
  {
   "id": "d6208",
   "file": "d6208.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.OPENGEAR/SIMULATION/",
+  "repo": "PRODUCTS.OPENGEAR",
   "folder": "#OPENGEAR #SERIES/D6208 - #Engineering #OPENGEAR",
   "family": "openGear",
   "tier": "light",
@@ -4756,6 +5167,8 @@ window.SIM_CATALOG = [
  {
   "id": "d6208a",
   "file": "d6208a.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.OPENGEAR/SIMULATION/",
+  "repo": "PRODUCTS.OPENGEAR",
   "folder": "#OPENGEAR #SERIES/D6208A  #Engineering #TIM #PCB",
   "family": "openGear",
   "tier": "light",
@@ -4806,6 +5219,8 @@ window.SIM_CATALOG = [
  {
   "id": "m6201",
   "file": "m6201.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.OPENGEAR/SIMULATION/",
+  "repo": "PRODUCTS.OPENGEAR",
   "folder": "#OPENGEAR #SERIES/M6201 - #Engineering #OPENGEAR",
   "family": "openGear",
   "tier": "light",
@@ -4856,6 +5271,8 @@ window.SIM_CATALOG = [
  {
   "id": "m6202",
   "file": "m6202.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.OPENGEAR/SIMULATION/",
+  "repo": "PRODUCTS.OPENGEAR",
   "folder": "#OPENGEAR #SERIES/M6202 - #Master #OPENGEAR",
   "family": "openGear",
   "tier": "full",
@@ -4932,6 +5349,8 @@ window.SIM_CATALOG = [
  {
   "id": "m6202a",
   "file": "m6202a.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.OPENGEAR/SIMULATION/",
+  "repo": "PRODUCTS.OPENGEAR",
   "folder": "#OPENGEAR #SERIES/M6202A - #Master #OPENGEAR",
   "family": "openGear",
   "tier": "light",
@@ -5007,6 +5426,8 @@ window.SIM_CATALOG = [
  {
   "id": "m6202ae",
   "file": "m6202ae.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.OPENGEAR/SIMULATION/",
+  "repo": "PRODUCTS.OPENGEAR",
   "folder": "#OPENGEAR #SERIES/M6202AE - #Master #OPENGEAR",
   "family": "openGear",
   "tier": "light",
@@ -5079,6 +5500,8 @@ window.SIM_CATALOG = [
  {
   "id": "m6203",
   "file": "m6203.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.OPENGEAR/SIMULATION/",
+  "repo": "PRODUCTS.OPENGEAR",
   "folder": "#OPENGEAR #SERIES/M6203 - #Master #OPENGEAR",
   "family": "openGear",
   "tier": "full",
@@ -5155,6 +5578,8 @@ window.SIM_CATALOG = [
  {
   "id": "m6203a",
   "file": "m6203a.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.OPENGEAR/SIMULATION/",
+  "repo": "PRODUCTS.OPENGEAR",
   "folder": "#OPENGEAR #SERIES/M6203A - #Master #OPENGEAR",
   "family": "openGear",
   "tier": "light",
@@ -5235,6 +5660,8 @@ window.SIM_CATALOG = [
  {
   "id": "m6204",
   "file": "m6204.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.OPENGEAR/SIMULATION/",
+  "repo": "PRODUCTS.OPENGEAR",
   "folder": "#OPENGEAR #SERIES/M6204 - #Master #OPENGEAR",
   "family": "openGear",
   "tier": "full",
@@ -5315,6 +5742,8 @@ window.SIM_CATALOG = [
  {
   "id": "m6204a",
   "file": "m6204a.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.OPENGEAR/SIMULATION/",
+  "repo": "PRODUCTS.OPENGEAR",
   "folder": "#OPENGEAR #SERIES/M6204A - #Master #OPENGEAR",
   "family": "openGear",
   "tier": "light",
@@ -5387,6 +5816,8 @@ window.SIM_CATALOG = [
  {
   "id": "m6205",
   "file": "m6205.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.OPENGEAR/SIMULATION/",
+  "repo": "PRODUCTS.OPENGEAR",
   "folder": "#OPENGEAR #SERIES/M6205 - #Master #OPENGEAR",
   "family": "openGear",
   "tier": "full",
@@ -5471,6 +5902,8 @@ window.SIM_CATALOG = [
  {
   "id": "m6205-3g",
   "file": "m6205-3g.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.OPENGEAR/SIMULATION/",
+  "repo": "PRODUCTS.OPENGEAR",
   "folder": "#OPENGEAR #SERIES/M6205-3G - #Master #OPENGEAR",
   "family": "openGear",
   "tier": "full",
@@ -5543,6 +5976,8 @@ window.SIM_CATALOG = [
  {
   "id": "m6205c",
   "file": "m6205c.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.OPENGEAR/SIMULATION/",
+  "repo": "PRODUCTS.OPENGEAR",
   "folder": "#OPENGEAR #SERIES/M6205C - #Master #OPENGEAR",
   "family": "openGear",
   "tier": "light",
@@ -5618,6 +6053,8 @@ window.SIM_CATALOG = [
  {
   "id": "m6206",
   "file": "m6206.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.OPENGEAR/SIMULATION/",
+  "repo": "PRODUCTS.OPENGEAR",
   "folder": "#OPENGEAR #SERIES/M6206 - #Engineering #OPENGEAR",
   "family": "openGear",
   "tier": "full",
@@ -5695,6 +6132,8 @@ window.SIM_CATALOG = [
  {
   "id": "m6206a",
   "file": "m6206a.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.OPENGEAR/SIMULATION/",
+  "repo": "PRODUCTS.OPENGEAR",
   "folder": "#OPENGEAR #SERIES/M6206A - #Master #OPENGEAR",
   "family": "openGear",
   "tier": "light",
@@ -5770,6 +6209,8 @@ window.SIM_CATALOG = [
  {
   "id": "m6245a",
   "file": "m6245a.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.OPENGEAR/SIMULATION/",
+  "repo": "PRODUCTS.OPENGEAR",
   "folder": "#OPENGEAR #SERIES/M6245A #Engineering #TIM",
   "family": "openGear",
   "tier": "light",
@@ -5821,6 +6262,8 @@ window.SIM_CATALOG = [
  {
   "id": "t6201",
   "file": "t6201.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.OPENGEAR/SIMULATION/",
+  "repo": "PRODUCTS.OPENGEAR",
   "folder": "#OPENGEAR #SERIES/T6201 - #Master #OPENGEAR #TERMINATION",
   "family": "openGear",
   "tier": "light",
@@ -5897,6 +6340,8 @@ window.SIM_CATALOG = [
  {
   "id": "t6202",
   "file": "t6202.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.OPENGEAR/SIMULATION/",
+  "repo": "PRODUCTS.OPENGEAR",
   "folder": "#OPENGEAR #SERIES/T6202 - #Master #OPENGEAR #TERMINATION",
   "family": "openGear",
   "tier": "light",
@@ -5981,6 +6426,8 @@ window.SIM_CATALOG = [
  {
   "id": "t6203",
   "file": "t6203.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.OPENGEAR/SIMULATION/",
+  "repo": "PRODUCTS.OPENGEAR",
   "folder": "#OPENGEAR #SERIES/T6203 - #Master #OPENGEAR #TERMINATION",
   "family": "openGear",
   "tier": "light",
@@ -6057,6 +6504,8 @@ window.SIM_CATALOG = [
  {
   "id": "t6204",
   "file": "t6204.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.OPENGEAR/SIMULATION/",
+  "repo": "PRODUCTS.OPENGEAR",
   "folder": "#OPENGEAR #SERIES/T6204 - #Master #OPENGEAR #TERMINATION",
   "family": "openGear",
   "tier": "light",
@@ -6133,6 +6582,8 @@ window.SIM_CATALOG = [
  {
   "id": "t6301",
   "file": "t6301.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.OPENGEAR/SIMULATION/",
+  "repo": "PRODUCTS.OPENGEAR",
   "folder": "#OPENGEAR #SERIES/T6301 - #Master #OPENGEAR #TERMINATION",
   "family": "openGear",
   "tier": "light",
@@ -6205,6 +6656,8 @@ window.SIM_CATALOG = [
  {
   "id": "t6302",
   "file": "t6302.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.OPENGEAR/SIMULATION/",
+  "repo": "PRODUCTS.OPENGEAR",
   "folder": "#OPENGEAR #SERIES/T6302 - #Master #OPENGEAR #TERMINATION",
   "family": "openGear",
   "tier": "light",
@@ -6281,6 +6734,8 @@ window.SIM_CATALOG = [
  {
   "id": "t6303",
   "file": "t6303.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.OPENGEAR/SIMULATION/",
+  "repo": "PRODUCTS.OPENGEAR",
   "folder": "#OPENGEAR #SERIES/T6303 - #Master #OPENGEAR #TERMINATION",
   "family": "openGear",
   "tier": "light",
@@ -6357,6 +6812,8 @@ window.SIM_CATALOG = [
  {
   "id": "t6303a",
   "file": "t6303a.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.OPENGEAR/SIMULATION/",
+  "repo": "PRODUCTS.OPENGEAR",
   "folder": "#OPENGEAR #SERIES/T6303A - #Master #OPENGEAR #TERMINATION",
   "family": "openGear",
   "tier": "light",
@@ -6425,6 +6882,8 @@ window.SIM_CATALOG = [
  {
   "id": "t6304",
   "file": "t6304.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.OPENGEAR/SIMULATION/",
+  "repo": "PRODUCTS.OPENGEAR",
   "folder": "#OPENGEAR #SERIES/T6304 - #Master #OPENGEAR #TERMINATION",
   "family": "openGear",
   "tier": "light",
@@ -6497,6 +6956,8 @@ window.SIM_CATALOG = [
  {
   "id": "t6305",
   "file": "t6305.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.OPENGEAR/SIMULATION/",
+  "repo": "PRODUCTS.OPENGEAR",
   "folder": "#OPENGEAR #SERIES/T6305 - #Master #OPENGEAR #TERMINATION",
   "family": "openGear",
   "tier": "light",
@@ -6569,6 +7030,8 @@ window.SIM_CATALOG = [
  {
   "id": "t6306",
   "file": "t6306.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.OPENGEAR/SIMULATION/",
+  "repo": "PRODUCTS.OPENGEAR",
   "folder": "#OPENGEAR #SERIES/T6306 - #Master #OPENGEAR #TERMINATION",
   "family": "openGear",
   "tier": "light",
@@ -6641,6 +7104,8 @@ window.SIM_CATALOG = [
  {
   "id": "t6307",
   "file": "t6307.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.OPENGEAR/SIMULATION/",
+  "repo": "PRODUCTS.OPENGEAR",
   "folder": "#OPENGEAR #SERIES/T6307 - #Master #OPENGEAR #TERMINATION",
   "family": "openGear",
   "tier": "light",
@@ -6713,6 +7178,8 @@ window.SIM_CATALOG = [
  {
   "id": "t6308",
   "file": "t6308.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.OPENGEAR/SIMULATION/",
+  "repo": "PRODUCTS.OPENGEAR",
   "folder": "#OPENGEAR #SERIES/T6308 - #Master #OPENGEAR #TERMINATION",
   "family": "openGear",
   "tier": "light",
@@ -6785,6 +7252,8 @@ window.SIM_CATALOG = [
  {
   "id": "t6401",
   "file": "t6401.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.OPENGEAR/SIMULATION/",
+  "repo": "PRODUCTS.OPENGEAR",
   "folder": "#OPENGEAR #SERIES/T6401 - #Master #OPENGEAR #TERMINATION",
   "family": "openGear",
   "tier": "light",
@@ -6857,6 +7326,8 @@ window.SIM_CATALOG = [
  {
   "id": "t6402",
   "file": "t6402.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.OPENGEAR/SIMULATION/",
+  "repo": "PRODUCTS.OPENGEAR",
   "folder": "#OPENGEAR #SERIES/T6402 - #Master #OPENGEAR #TERMINATION",
   "family": "openGear",
   "tier": "light",
@@ -6929,6 +7400,8 @@ window.SIM_CATALOG = [
  {
   "id": "t6403",
   "file": "t6403.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.OPENGEAR/SIMULATION/",
+  "repo": "PRODUCTS.OPENGEAR",
   "folder": "#OPENGEAR #SERIES/T6403 - #Master #OPENGEAR #TERMINATION",
   "family": "openGear",
   "tier": "light",
@@ -7005,6 +7478,8 @@ window.SIM_CATALOG = [
  {
   "id": "t6406",
   "file": "t6406.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.OPENGEAR/SIMULATION/",
+  "repo": "PRODUCTS.OPENGEAR",
   "folder": "#OPENGEAR #SERIES/T6406 - #Master #OPENGEAR #TERMINATION",
   "family": "openGear",
   "tier": "light",
@@ -7077,6 +7552,8 @@ window.SIM_CATALOG = [
  {
   "id": "mf6220-frame",
   "file": "mf6220-frame.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.OPENGEAR/SIMULATION/",
+  "repo": "PRODUCTS.OPENGEAR",
   "folder": "#OPENGEAR #SERIES/XXX - MF6220 - FRAME  #Master #OPENGEAR #OBSOLETE",
   "family": "openGear",
   "tier": "light",
@@ -7177,6 +7654,8 @@ window.SIM_CATALOG = [
  {
   "id": "pod1-pod18-redesign",
   "file": "pod1-pod18-redesign.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.PODS/SIMULATION/",
+  "repo": "PRODUCTS.PODS",
   "folder": "#POD #SERIES/POD1  - POD18 - Redesign #RD #RD64",
   "family": "POD series",
   "tier": "light",
@@ -7245,6 +7724,8 @@ window.SIM_CATALOG = [
  {
   "id": "pod1",
   "file": "pod1.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.PODS/SIMULATION/",
+  "repo": "PRODUCTS.PODS",
   "folder": "#POD #SERIES/POD1 - #Master",
   "family": "POD series",
   "tier": "light",
@@ -7317,6 +7798,8 @@ window.SIM_CATALOG = [
  {
   "id": "pod10a",
   "file": "pod10a.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.PODS/SIMULATION/",
+  "repo": "PRODUCTS.PODS",
   "folder": "#POD #SERIES/POD10A - #Master",
   "family": "POD series",
   "tier": "full",
@@ -7385,6 +7868,8 @@ window.SIM_CATALOG = [
  {
   "id": "pod11a",
   "file": "pod11a.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.PODS/SIMULATION/",
+  "repo": "PRODUCTS.PODS",
   "folder": "#POD #SERIES/POD11A - #Master",
   "family": "POD series",
   "tier": "light",
@@ -7452,6 +7937,8 @@ window.SIM_CATALOG = [
  {
   "id": "pod12a",
   "file": "pod12a.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.PODS/SIMULATION/",
+  "repo": "PRODUCTS.PODS",
   "folder": "#POD #SERIES/POD12A - #Master",
   "family": "POD series",
   "tier": "light",
@@ -7516,6 +8003,8 @@ window.SIM_CATALOG = [
  {
   "id": "pod13a",
   "file": "pod13a.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.PODS/SIMULATION/",
+  "repo": "PRODUCTS.PODS",
   "folder": "#POD #SERIES/POD13A - #Master",
   "family": "POD series",
   "tier": "light",
@@ -7588,6 +8077,8 @@ window.SIM_CATALOG = [
  {
   "id": "pod14b-unbalance-in",
   "file": "pod14b-unbalance-in.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.PODS/SIMULATION/",
+  "repo": "PRODUCTS.PODS",
   "folder": "#POD #SERIES/POD14B - UNBALANCE IN #Master",
   "family": "POD series",
   "tier": "light",
@@ -7660,6 +8151,8 @@ window.SIM_CATALOG = [
  {
   "id": "pod15a",
   "file": "pod15a.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.PODS/SIMULATION/",
+  "repo": "PRODUCTS.PODS",
   "folder": "#POD #SERIES/POD15A - #Master",
   "family": "POD series",
   "tier": "light",
@@ -7732,6 +8225,8 @@ window.SIM_CATALOG = [
  {
   "id": "pod17",
   "file": "pod17.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.PODS/SIMULATION/",
+  "repo": "PRODUCTS.PODS",
   "folder": "#POD #SERIES/POD17 - #Master",
   "family": "POD series",
   "tier": "full",
@@ -7809,6 +8304,8 @@ window.SIM_CATALOG = [
  {
   "id": "pod18",
   "file": "pod18.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.PODS/SIMULATION/",
+  "repo": "PRODUCTS.PODS",
   "folder": "#POD #SERIES/POD18 - #Master",
   "family": "POD series",
   "tier": "light",
@@ -7876,6 +8373,8 @@ window.SIM_CATALOG = [
  {
   "id": "pod19",
   "file": "pod19.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.PODS/SIMULATION/",
+  "repo": "PRODUCTS.PODS",
   "folder": "#POD #SERIES/POD19 - #Master",
   "family": "POD series",
   "tier": "full",
@@ -7949,6 +8448,8 @@ window.SIM_CATALOG = [
  {
   "id": "pod2",
   "file": "pod2.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.PODS/SIMULATION/",
+  "repo": "PRODUCTS.PODS",
   "folder": "#POD #SERIES/POD2 - #Master",
   "family": "POD series",
   "tier": "full",
@@ -8021,6 +8522,8 @@ window.SIM_CATALOG = [
  {
   "id": "pod20",
   "file": "pod20.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.PODS/SIMULATION/",
+  "repo": "PRODUCTS.PODS",
   "folder": "#POD #SERIES/POD20 - #Master",
   "family": "POD series",
   "tier": "light",
@@ -8105,6 +8608,8 @@ window.SIM_CATALOG = [
  {
   "id": "pod21",
   "file": "pod21.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.PODS/SIMULATION/",
+  "repo": "PRODUCTS.PODS",
   "folder": "#POD #SERIES/POD21 - #Master",
   "family": "POD series",
   "tier": "full",
@@ -8181,6 +8686,8 @@ window.SIM_CATALOG = [
  {
   "id": "pod22a",
   "file": "pod22a.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.PODS/SIMULATION/",
+  "repo": "PRODUCTS.PODS",
   "folder": "#POD #SERIES/POD22A - #Master",
   "family": "POD series",
   "tier": "light",
@@ -8253,6 +8760,8 @@ window.SIM_CATALOG = [
  {
   "id": "pod23",
   "file": "pod23.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.PODS/SIMULATION/",
+  "repo": "PRODUCTS.PODS",
   "folder": "#POD #SERIES/POD23 - #Engineering",
   "family": "POD series",
   "tier": "full",
@@ -8333,6 +8842,8 @@ window.SIM_CATALOG = [
  {
   "id": "pod24",
   "file": "pod24.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.PODS/SIMULATION/",
+  "repo": "PRODUCTS.PODS",
   "folder": "#POD #SERIES/POD24 - #Master",
   "family": "POD series",
   "tier": "light",
@@ -8404,6 +8915,8 @@ window.SIM_CATALOG = [
  {
   "id": "pod25",
   "file": "pod25.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.PODS/SIMULATION/",
+  "repo": "PRODUCTS.PODS",
   "folder": "#POD #SERIES/POD25 - #Master",
   "family": "POD series",
   "tier": "full",
@@ -8476,6 +8989,8 @@ window.SIM_CATALOG = [
  {
   "id": "pod26",
   "file": "pod26.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.PODS/SIMULATION/",
+  "repo": "PRODUCTS.PODS",
   "folder": "#POD #SERIES/POD26 - #Master",
   "family": "POD series",
   "tier": "light",
@@ -8547,6 +9062,8 @@ window.SIM_CATALOG = [
  {
   "id": "pod27",
   "file": "pod27.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.PODS/SIMULATION/",
+  "repo": "PRODUCTS.PODS",
   "folder": "#POD #SERIES/POD27 - #Master",
   "family": "POD series",
   "tier": "full",
@@ -8619,6 +9136,8 @@ window.SIM_CATALOG = [
  {
   "id": "pod28",
   "file": "pod28.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.PODS/SIMULATION/",
+  "repo": "PRODUCTS.PODS",
   "folder": "#POD #SERIES/POD28 - #Master",
   "family": "POD series",
   "tier": "full",
@@ -8688,6 +9207,8 @@ window.SIM_CATALOG = [
  {
   "id": "pod29",
   "file": "pod29.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.PODS/SIMULATION/",
+  "repo": "PRODUCTS.PODS",
   "folder": "#POD #SERIES/POD29 - #Master",
   "family": "POD series",
   "tier": "light",
@@ -8763,6 +9284,8 @@ window.SIM_CATALOG = [
  {
   "id": "pod29l",
   "file": "pod29l.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.PODS/SIMULATION/",
+  "repo": "PRODUCTS.PODS",
   "folder": "#POD #SERIES/POD29L - #Master",
   "family": "POD series",
   "tier": "light",
@@ -8838,6 +9361,8 @@ window.SIM_CATALOG = [
  {
   "id": "pod30",
   "file": "pod30.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.PODS/SIMULATION/",
+  "repo": "PRODUCTS.PODS",
   "folder": "#POD #SERIES/POD30 - #Master",
   "family": "POD series",
   "tier": "full",
@@ -8907,6 +9432,8 @@ window.SIM_CATALOG = [
  {
   "id": "pod31",
   "file": "pod31.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.PODS/SIMULATION/",
+  "repo": "PRODUCTS.PODS",
   "folder": "#POD #SERIES/POD31 - #Master",
   "family": "POD series",
   "tier": "full",
@@ -8975,6 +9502,8 @@ window.SIM_CATALOG = [
  {
   "id": "pod32",
   "file": "pod32.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.PODS/SIMULATION/",
+  "repo": "PRODUCTS.PODS",
   "folder": "#POD #SERIES/POD32 - #Master",
   "family": "POD series",
   "tier": "full",
@@ -9043,6 +9572,8 @@ window.SIM_CATALOG = [
  {
   "id": "pod34",
   "file": "pod34.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.PODS/SIMULATION/",
+  "repo": "PRODUCTS.PODS",
   "folder": "#POD #SERIES/POD34 - #Master",
   "family": "POD series",
   "tier": "light",
@@ -9122,6 +9653,8 @@ window.SIM_CATALOG = [
  {
   "id": "pod3a",
   "file": "pod3a.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.PODS/SIMULATION/",
+  "repo": "PRODUCTS.PODS",
   "folder": "#POD #SERIES/POD3A - #Master",
   "family": "POD series",
   "tier": "full",
@@ -9194,6 +9727,8 @@ window.SIM_CATALOG = [
  {
   "id": "pod4",
   "file": "pod4.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.PODS/SIMULATION/",
+  "repo": "PRODUCTS.PODS",
   "folder": "#POD #SERIES/POD4 - #Master",
   "family": "POD series",
   "tier": "light",
@@ -9262,6 +9797,8 @@ window.SIM_CATALOG = [
  {
   "id": "pod5",
   "file": "pod5.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.PODS/SIMULATION/",
+  "repo": "PRODUCTS.PODS",
   "folder": "#POD #SERIES/POD5 - #Master",
   "family": "POD series",
   "tier": "light",
@@ -9329,6 +9866,8 @@ window.SIM_CATALOG = [
  {
   "id": "pod7",
   "file": "pod7.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.PODS/SIMULATION/",
+  "repo": "PRODUCTS.PODS",
   "folder": "#POD #SERIES/POD7 - #Master",
   "family": "POD series",
   "tier": "full",
@@ -9401,6 +9940,8 @@ window.SIM_CATALOG = [
  {
   "id": "pod8a",
   "file": "pod8a.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.PODS/SIMULATION/",
+  "repo": "PRODUCTS.PODS",
   "folder": "#POD #SERIES/POD8A - #Master",
   "family": "POD series",
   "tier": "light",
@@ -9480,6 +10021,8 @@ window.SIM_CATALOG = [
  {
   "id": "pod9",
   "file": "pod9.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.PODS/SIMULATION/",
+  "repo": "PRODUCTS.PODS",
   "folder": "#POD #SERIES/POD9 - #Master",
   "family": "POD series",
   "tier": "full",
@@ -9553,6 +10096,8 @@ window.SIM_CATALOG = [
  {
   "id": "ams2",
   "file": "ams2.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.AMS/SIMULATION/",
+  "repo": "PRODUCTS.AMS",
   "folder": "AMS2 - #Master",
   "family": "Monitors, meters & tools",
   "tier": "light",
@@ -9624,6 +10169,8 @@ window.SIM_CATALOG = [
  {
   "id": "ams4",
   "file": "ams4.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.AMS/SIMULATION/",
+  "repo": "PRODUCTS.AMS",
   "folder": "AMS4 - #Master",
   "family": "Monitors, meters & tools",
   "tier": "full",
@@ -9697,6 +10244,8 @@ window.SIM_CATALOG = [
  {
   "id": "ams8e",
   "file": "ams8e.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.AMS/SIMULATION/",
+  "repo": "PRODUCTS.AMS",
   "folder": "AMS8E - #Master",
   "family": "Monitors, meters & tools",
   "tier": "light",
@@ -9761,6 +10310,8 @@ window.SIM_CATALOG = [
  {
   "id": "rd-hardwareimprovements",
   "file": "rd-hardwareimprovements.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/SIMULATIONS.RD/SIMULATION/",
+  "repo": "SIMULATIONS.RD",
   "folder": "ENGINEERING - 2016 RD FILES/RD - HardwareImprovements",
   "family": "R&D register",
   "tier": "light",
@@ -9812,6 +10363,8 @@ window.SIM_CATALOG = [
  {
   "id": "rd10-cycloneiv",
   "file": "rd10-cycloneiv.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/SIMULATIONS.RD/SIMULATION/",
+  "repo": "SIMULATIONS.RD",
   "folder": "ENGINEERING - 2016 RD FILES/RD10_cycloneIV",
   "family": "R&D register",
   "tier": "full",
@@ -9864,6 +10417,8 @@ window.SIM_CATALOG = [
  {
   "id": "rd13-timinganalysis",
   "file": "rd13-timinganalysis.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/SIMULATIONS.RD/SIMULATION/",
+  "repo": "SIMULATIONS.RD",
   "folder": "ENGINEERING - 2016 RD FILES/RD13-TimingAnalysis",
   "family": "R&D register",
   "tier": "full",
@@ -9915,6 +10470,8 @@ window.SIM_CATALOG = [
  {
   "id": "rd18-pcbdesigner",
   "file": "rd18-pcbdesigner.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/SIMULATIONS.RD/SIMULATION/",
+  "repo": "SIMULATIONS.RD",
   "folder": "ENGINEERING - 2016 RD FILES/RD18-PCBDesigner",
   "family": "R&D register",
   "tier": "light",
@@ -9966,6 +10523,8 @@ window.SIM_CATALOG = [
  {
   "id": "rd19-hd-bnc",
   "file": "rd19-hd-bnc.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/SIMULATIONS.RD/SIMULATION/",
+  "repo": "SIMULATIONS.RD",
   "folder": "ENGINEERING - 2016 RD FILES/RD19-HD BNC",
   "family": "R&D register",
   "tier": "light",
@@ -10017,6 +10576,8 @@ window.SIM_CATALOG = [
  {
   "id": "rd20-veriloghdl",
   "file": "rd20-veriloghdl.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/SIMULATIONS.RD/SIMULATION/",
+  "repo": "SIMULATIONS.RD",
   "folder": "ENGINEERING - 2016 RD FILES/RD20-VerilogHDL",
   "family": "R&D register",
   "tier": "light",
@@ -10068,6 +10629,8 @@ window.SIM_CATALOG = [
  {
   "id": "rd21-audiolevelloggingnlc",
   "file": "rd21-audiolevelloggingnlc.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/SIMULATIONS.RD/SIMULATION/",
+  "repo": "SIMULATIONS.RD",
   "folder": "ENGINEERING - 2016 RD FILES/RD21-AudioLevelLoggingNLC",
   "family": "R&D register",
   "tier": "full",
@@ -10119,6 +10682,8 @@ window.SIM_CATALOG = [
  {
   "id": "rd22-madi",
   "file": "rd22-madi.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/SIMULATIONS.RD/SIMULATION/",
+  "repo": "SIMULATIONS.RD",
   "folder": "ENGINEERING - 2016 RD FILES/RD22-MADI",
   "family": "R&D register",
   "tier": "full",
@@ -10211,6 +10776,8 @@ window.SIM_CATALOG = [
  {
   "id": "rd23-ams16-3g",
   "file": "rd23-ams16-3g.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/SIMULATIONS.RD/SIMULATION/",
+  "repo": "SIMULATIONS.RD",
   "folder": "ENGINEERING - 2016 RD FILES/RD23AMS163GSDIUpgrade",
   "family": "R&D register",
   "tier": "full",
@@ -10283,6 +10850,8 @@ window.SIM_CATALOG = [
  {
   "id": "rd26-metadata-vanc-inserter",
   "file": "rd26-metadata-vanc-inserter.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/SIMULATIONS.RD/SIMULATION/",
+  "repo": "SIMULATIONS.RD",
   "folder": "ENGINEERING - 2016 RD FILES/RD26-Metadata VANC Inserter",
   "family": "R&D register",
   "tier": "light",
@@ -10334,6 +10903,8 @@ window.SIM_CATALOG = [
  {
   "id": "rd29-modularization",
   "file": "rd29-modularization.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/SIMULATIONS.RD/SIMULATION/",
+  "repo": "SIMULATIONS.RD",
   "folder": "ENGINEERING - 2016 RD FILES/RD29-Modularization",
   "family": "R&D register",
   "tier": "light",
@@ -10385,6 +10956,8 @@ window.SIM_CATALOG = [
  {
   "id": "rd37-descriptivevideomandate",
   "file": "rd37-descriptivevideomandate.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/SIMULATIONS.RD/SIMULATION/",
+  "repo": "SIMULATIONS.RD",
   "folder": "ENGINEERING - 2016 RD FILES/RD37-DescriptiveVideoMandate",
   "family": "R&D register",
   "tier": "light",
@@ -10436,6 +11009,8 @@ window.SIM_CATALOG = [
  {
   "id": "rd38-serialboxvsopengear",
   "file": "rd38-serialboxvsopengear.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/SIMULATIONS.RD/SIMULATION/",
+  "repo": "SIMULATIONS.RD",
   "folder": "ENGINEERING - 2016 RD FILES/RD38-SerialBoxVsOpenGear",
   "family": "R&D register",
   "tier": "light",
@@ -10487,6 +11062,8 @@ window.SIM_CATALOG = [
  {
   "id": "rd39-mpeg-heaac",
   "file": "rd39-mpeg-heaac.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/SIMULATIONS.RD/SIMULATION/",
+  "repo": "SIMULATIONS.RD",
   "folder": "ENGINEERING - 2016 RD FILES/RD39-MPEG-HEAAC",
   "family": "R&D register",
   "tier": "light",
@@ -10538,6 +11115,8 @@ window.SIM_CATALOG = [
  {
   "id": "rd45-dolbyd-ac3",
   "file": "rd45-dolbyd-ac3.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/SIMULATIONS.RD/SIMULATION/",
+  "repo": "SIMULATIONS.RD",
   "folder": "ENGINEERING - 2016 RD FILES/RD45-DolbyD_AC3",
   "family": "R&D register",
   "tier": "light",
@@ -10589,6 +11168,8 @@ window.SIM_CATALOG = [
  {
   "id": "rd47-analogtosdivideo",
   "file": "rd47-analogtosdivideo.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/SIMULATIONS.RD/SIMULATION/",
+  "repo": "SIMULATIONS.RD",
   "folder": "ENGINEERING - 2016 RD FILES/RD47-AnalogToSDIVideo",
   "family": "R&D register",
   "tier": "light",
@@ -10640,6 +11221,8 @@ window.SIM_CATALOG = [
  {
   "id": "rd5-incremental-compilation",
   "file": "rd5-incremental-compilation.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/SIMULATIONS.RD/SIMULATION/",
+  "repo": "SIMULATIONS.RD",
   "folder": "ENGINEERING - 2016 RD FILES/RD5-Incremental Compilation #Software #Altera #NOTES",
   "family": "R&D register",
   "tier": "light",
@@ -10691,6 +11274,8 @@ window.SIM_CATALOG = [
  {
   "id": "rd50-improvespeakerdesign",
   "file": "rd50-improvespeakerdesign.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/SIMULATIONS.RD/SIMULATION/",
+  "repo": "SIMULATIONS.RD",
   "folder": "ENGINEERING - 2016 RD FILES/RD50-ImproveSpeakerDesign",
   "family": "R&D register",
   "tier": "light",
@@ -10742,6 +11327,8 @@ window.SIM_CATALOG = [
  {
   "id": "rd53-ideviceatodadapter",
   "file": "rd53-ideviceatodadapter.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/SIMULATIONS.RD/SIMULATION/",
+  "repo": "SIMULATIONS.RD",
   "folder": "ENGINEERING - 2016 RD FILES/RD53-iDeviceAtoDAdapter",
   "family": "R&D register",
   "tier": "light",
@@ -10822,6 +11409,8 @@ window.SIM_CATALOG = [
  {
   "id": "rd54-inexpensiveswitcher",
   "file": "rd54-inexpensiveswitcher.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/SIMULATIONS.RD/SIMULATION/",
+  "repo": "SIMULATIONS.RD",
   "folder": "ENGINEERING - 2016 RD FILES/RD54-InexpensiveSwitcher",
   "family": "R&D register",
   "tier": "light",
@@ -10873,6 +11462,8 @@ window.SIM_CATALOG = [
  {
   "id": "rd56-raspberrypi",
   "file": "rd56-raspberrypi.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/SIMULATIONS.RD/SIMULATION/",
+  "repo": "SIMULATIONS.RD",
   "folder": "ENGINEERING - 2016 RD FILES/RD56-RaspberryPI",
   "family": "R&D register",
   "tier": "light",
@@ -10924,6 +11515,8 @@ window.SIM_CATALOG = [
  {
   "id": "rd57-madi-distributionamplifier",
   "file": "rd57-madi-distributionamplifier.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/SIMULATIONS.RD/SIMULATION/",
+  "repo": "SIMULATIONS.RD",
   "folder": "ENGINEERING - 2016 RD FILES/RD57-MADI_DistributionAmplifier",
   "family": "R&D register",
   "tier": "light",
@@ -10975,6 +11568,8 @@ window.SIM_CATALOG = [
  {
   "id": "rd58-adda-8ch-metering",
   "file": "rd58-adda-8ch-metering.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/SIMULATIONS.RD/SIMULATION/",
+  "repo": "SIMULATIONS.RD",
   "folder": "ENGINEERING - 2016 RD FILES/RD58-AtoD-DtoA-8chanwithMetering",
   "family": "R&D register",
   "tier": "light",
@@ -11026,6 +11621,8 @@ window.SIM_CATALOG = [
  {
   "id": "rd59-ipvideotohdmiconverter",
   "file": "rd59-ipvideotohdmiconverter.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/SIMULATIONS.RD/SIMULATION/",
+  "repo": "SIMULATIONS.RD",
   "folder": "ENGINEERING - 2016 RD FILES/RD59-IPVideoToHDMIConverter",
   "family": "R&D register",
   "tier": "light",
@@ -11077,6 +11674,8 @@ window.SIM_CATALOG = [
  {
   "id": "rd60-ams81a-iss5",
   "file": "rd60-ams81a-iss5.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/SIMULATIONS.RD/SIMULATION/",
+  "repo": "SIMULATIONS.RD",
   "folder": "ENGINEERING - 2016 RD FILES/RD60-AMS81AUsingAMS81-iss5PCB",
   "family": "R&D register",
   "tier": "full",
@@ -11149,6 +11748,8 @@ window.SIM_CATALOG = [
  {
   "id": "rd61-hdmi-player",
   "file": "rd61-hdmi-player.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/SIMULATIONS.RD/SIMULATION/",
+  "repo": "SIMULATIONS.RD",
   "folder": "ENGINEERING - 2016 RD FILES/RD61-SmallFormFactorHDMIVideoPlayer",
   "family": "R&D register",
   "tier": "light",
@@ -11200,6 +11801,8 @@ window.SIM_CATALOG = [
  {
   "id": "rd63-avbresearch",
   "file": "rd63-avbresearch.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/SIMULATIONS.RD/SIMULATION/",
+  "repo": "SIMULATIONS.RD",
   "folder": "ENGINEERING - 2016 RD FILES/RD63-AVBResearch",
   "family": "R&D register",
   "tier": "light",
@@ -11251,6 +11854,8 @@ window.SIM_CATALOG = [
  {
   "id": "rd66-mlc8-ams8e1-iss5",
   "file": "rd66-mlc8-ams8e1-iss5.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/SIMULATIONS.RD/SIMULATION/",
+  "repo": "SIMULATIONS.RD",
   "folder": "ENGINEERING - 2016 RD FILES/RD66-MLC8UsingAMS8E-1-iss5",
   "family": "R&D register",
   "tier": "full",
@@ -11324,6 +11929,8 @@ window.SIM_CATALOG = [
  {
   "id": "rd68-reducingdepthof2ruunits",
   "file": "rd68-reducingdepthof2ruunits.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/SIMULATIONS.RD/SIMULATION/",
+  "repo": "SIMULATIONS.RD",
   "folder": "ENGINEERING - 2016 RD FILES/RD68-ReducingDepthOf2RUUnits",
   "family": "R&D register",
   "tier": "light",
@@ -11375,6 +11982,8 @@ window.SIM_CATALOG = [
  {
   "id": "rd69-vidbuddy-madibuddy",
   "file": "rd69-vidbuddy-madibuddy.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/SIMULATIONS.RD/SIMULATION/",
+  "repo": "SIMULATIONS.RD",
   "folder": "ENGINEERING - 2016 RD FILES/RD69-VidBuddy_MADIBuddy",
   "family": "R&D register",
   "tier": "light",
@@ -11426,6 +12035,8 @@ window.SIM_CATALOG = [
  {
   "id": "rd70-microcontrollerresearch",
   "file": "rd70-microcontrollerresearch.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/SIMULATIONS.RD/SIMULATION/",
+  "repo": "SIMULATIONS.RD",
   "folder": "ENGINEERING - 2016 RD FILES/RD70-MicroControllerResearch",
   "family": "R&D register",
   "tier": "full",
@@ -11478,6 +12089,8 @@ window.SIM_CATALOG = [
  {
   "id": "rd71-touchdisplay",
   "file": "rd71-touchdisplay.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/SIMULATIONS.RD/SIMULATION/",
+  "repo": "SIMULATIONS.RD",
   "folder": "ENGINEERING - 2016 RD FILES/RD71-TouchDisplay",
   "family": "R&D register",
   "tier": "full",
@@ -11529,6 +12142,8 @@ window.SIM_CATALOG = [
  {
   "id": "rd72-cat1100",
   "file": "rd72-cat1100.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/SIMULATIONS.RD/SIMULATION/",
+  "repo": "SIMULATIONS.RD",
   "folder": "ENGINEERING - 2016 RD FILES/RD72-Cat1100",
   "family": "R&D register",
   "tier": "full",
@@ -11581,6 +12196,8 @@ window.SIM_CATALOG = [
  {
   "id": "rd74-t6301upgradeto3g-sdi",
   "file": "rd74-t6301upgradeto3g-sdi.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/SIMULATIONS.RD/SIMULATION/",
+  "repo": "SIMULATIONS.RD",
   "folder": "ENGINEERING - 2016 RD FILES/RD74-T6301UpgradeTo3G-SDI",
   "family": "R&D register",
   "tier": "light",
@@ -11632,6 +12249,8 @@ window.SIM_CATALOG = [
  {
   "id": "rd79-avb-monitor",
   "file": "rd79-avb-monitor.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/SIMULATIONS.RD/SIMULATION/",
+  "repo": "SIMULATIONS.RD",
   "folder": "ENGINEERING - 2016 RD FILES/RD79-AVB Monitor",
   "family": "R&D register",
   "tier": "full",
@@ -11684,6 +12303,8 @@ window.SIM_CATALOG = [
  {
   "id": "rd80-amplifier-project",
   "file": "rd80-amplifier-project.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/SIMULATIONS.RD/SIMULATION/",
+  "repo": "SIMULATIONS.RD",
   "folder": "ENGINEERING - 2016 RD FILES/RD80-Amplifier Project",
   "family": "R&D register",
   "tier": "light",
@@ -11735,6 +12356,8 @@ window.SIM_CATALOG = [
  {
   "id": "rd84-sabre",
   "file": "rd84-sabre.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/SIMULATIONS.RD/SIMULATION/",
+  "repo": "SIMULATIONS.RD",
   "folder": "ENGINEERING - 2016 RD FILES/RD84-Sabre",
   "family": "R&D register",
   "tier": "light",
@@ -11786,6 +12409,8 @@ window.SIM_CATALOG = [
  {
   "id": "rd85-archwave-ravenna-monitor",
   "file": "rd85-archwave-ravenna-monitor.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/SIMULATIONS.RD/SIMULATION/",
+  "repo": "SIMULATIONS.RD",
   "folder": "ENGINEERING - 2016 RD FILES/RD85-Archwave Ravenna Monitor",
   "family": "R&D register",
   "tier": "full",
@@ -11838,6 +12463,8 @@ window.SIM_CATALOG = [
  {
   "id": "rd86-slm1d-with-old-board",
   "file": "rd86-slm1d-with-old-board.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/SIMULATIONS.RD/SIMULATION/",
+  "repo": "SIMULATIONS.RD",
   "folder": "ENGINEERING - 2016 RD FILES/RD86-SLM1D with old board",
   "family": "R&D register",
   "tier": "full",
@@ -11853,7 +12480,40 @@ window.SIM_CATALOG = [
    "Lock LED never sent; ERROR only on the old head",
    "MM5450 frames bit by bit, both layouts"
   ],
-  "footnotes": [],
+  "footnotes": [
+   {
+    "text": "The SLM-1M7 lens scale has no signs: it reads 20 down to 0 and then 1, 2 … 20, 22 … 52 again, so “+” and “−” are left to the eye. The 57 legends match the 57 LEDs per bar.",
+    "src": "#SLM #SERIES - To Delete/SLM & SLM-RMK1&2 - #ARTWORK #DA #2016/SLM-1M7-SILK(CURVE).cdr"
+   },
+   {
+    "text": "The lens says NO LOCK and LOCK, while the 2003 SLM1 manual names the two status LEDs LOCK and ERROR.",
+    "src": "#SLM #SERIES - To Delete/SLM & SLM-RMK1&2 - #ARTWORK #DA #2016/SLM-1M7-SILK(CURVE).cdr"
+   },
+   {
+    "text": "A digital AES level meter is titled “LOUDNESS METER” on both the lens and the rear panel.",
+    "src": "#SLM #SERIES - To Delete/SLM & SLM-RMK1&2 - #ARTWORK #DA #2016/SLM-1M2-SILK(CURVE).cdr"
+   },
+   {
+    "text": "A small “PR” legend sits between the L and R letters under the bars; it labels the PR LEDs (U5 OUT1, D0 = PR in the netlist), but nothing in the archive spells out what PR stands for.",
+    "src": "#SLM #SERIES - To Delete/SLM & SLM-RMK1&2 - #ARTWORK #DA #2016/SLM-1M7-SILK(CURVE).cdr"
+   },
+   {
+    "text": "The green window border is broken on the right-hand side to make room for the NO LOCK and LOCK legends.",
+    "src": "#SLM #SERIES - To Delete/SLM & SLM-RMK1&2 - #ARTWORK #DA #2016/SLM-1M7-SILK(CURVE).cdr"
+   },
+   {
+    "text": "The rear sheet is captioned “(75/110)”: one panel for both input options, yet the INPUT legend reads “+ - G” (screw-terminal style) under a round D-flat hole.",
+    "src": "#SLM #SERIES - To Delete/SLM & SLM-RMK1&2 - #ARTWORK #DA #2016/SLM-1M2-SILK(CURVE).cdr"
+   },
+   {
+    "text": "The rear panel has a small round hole below and between INPUT and PWR with no legend at all.",
+    "src": "#SLM #SERIES - To Delete/SLM & SLM-RMK1&2 - #ARTWORK #DA #2016/SLM-1M2-SILK(CURVE).cdr"
+   },
+   {
+    "text": "Every SLM silk in the 2016 artwork folder is stored twice (live text and “(CURVE)”), each with its own PDF; the M13 pair is named with a stray space (“SLM-1M13-SILK .cdr”).",
+    "src": "#SLM #SERIES - To Delete/SLM & SLM-RMK1&2 - #ARTWORK #DA #2016/SLM-1M13-SILK .cdr"
+   }
+  ],
   "depth": "Full model",
   "tabs": [
    {
@@ -11889,6 +12549,8 @@ window.SIM_CATALOG = [
  {
   "id": "rd9-dspresearch",
   "file": "rd9-dspresearch.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/SIMULATIONS.RD/SIMULATION/",
+  "repo": "SIMULATIONS.RD",
   "folder": "ENGINEERING - 2016 RD FILES/RD9-DSPResearch",
   "family": "R&D register",
   "tier": "light",
@@ -11940,6 +12602,8 @@ window.SIM_CATALOG = [
  {
   "id": "microdriver",
   "file": "microdriver.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.MICRO/SIMULATION/",
+  "repo": "PRODUCTS.MICRO",
   "folder": "microDriver - POD6 - #Master turned into microdriver",
   "family": "Monitors, meters & tools",
   "tier": "light",
@@ -12012,6 +12676,8 @@ window.SIM_CATALOG = [
  {
   "id": "microimp4",
   "file": "microimp4.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.MICRO/SIMULATION/",
+  "repo": "PRODUCTS.MICRO",
   "folder": "microIMP4 - #Engineering",
   "family": "Monitors, meters & tools",
   "tier": "light",
@@ -12084,6 +12750,8 @@ window.SIM_CATALOG = [
  {
   "id": "micromatch",
   "file": "micromatch.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.MICRO/SIMULATION/",
+  "repo": "PRODUCTS.MICRO",
   "folder": "microMATCH - #MASTER",
   "family": "Monitors, meters & tools",
   "tier": "light",
@@ -12159,6 +12827,8 @@ window.SIM_CATALOG = [
  {
   "id": "consoles-r2k",
   "file": "consoles-r2k.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/CONSOLE/MODEL/CONSOLE.MODEL.R2K/SIMULATION/",
+  "repo": "CONSOLE.MODEL.R2K",
   "folder": "#CONSOLES - #OBSOLETE #Archive",
   "family": "Obsolete products",
   "tier": "full",
@@ -12244,6 +12914,8 @@ window.SIM_CATALOG = [
  {
   "id": "55xxxx-systems",
   "file": "55xxxx-systems.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.CUSTOM-SYSTEMS/SIMULATION/",
+  "repo": "PRODUCTS.CUSTOM-SYSTEMS",
   "folder": "#CUSTOM #SYSTEMS/#CUSTOM 55XXXX Systems - #OBSOLETE #Archive",
   "family": "Obsolete products",
   "tier": "full",
@@ -12260,7 +12932,56 @@ window.SIM_CATALOG = [
    "Two-hub token passing over the LINK",
    "Bugs: an assignment in every if, no real LED flash"
   ],
-  "footnotes": [],
+  "footnotes": [
+   {
+    "text": "In the turret silk the ON, OFF, DUMP, T/B and NEXT EVENT legends sit 260 pt (3.6 in) straight below their five rings, at the same x; the simulator puts them back under the rings.",
+    "src": "#CUSTOM #SYSTEMS/#CUSTOM 55XXXX Systems - #OBSOLETE #Archive/557572/557572-1/SILK.cdr"
+   },
+   {
+    "text": "SILK.cdr also carries a second complete set of turret legends (1–8, ON, OFF, DUMP, T/B, NEXT EVENT) parked far off the page, about 730 pt right and 2450 pt above it: a leftover copy nobody would ever print.",
+    "src": "#CUSTOM #SYSTEMS/#CUSTOM 55XXXX Systems - #OBSOLETE #Archive/557572/557572-1/SILK.cdr"
+   },
+   {
+    "text": "On the turret rear the right-hand J1 legend bar runs into the CAUTION text block, which fits J1 being a late addition (“a standard with the addition of a DB25M (J1)”).",
+    "src": "#CUSTOM #SYSTEMS/#CUSTOM 55XXXX Systems - #OBSOLETE #Archive/557572/557572-1/557572-1 Turret.txt"
+   },
+   {
+    "text": "The turret top has a half-ring with a drill crosshair at the right edge and no legend at all; its function is not stated anywhere in the job.",
+    "src": "#CUSTOM #SYSTEMS/#CUSTOM 55XXXX Systems - #OBSOLETE #Archive/557572/557572-1/SILK.cdr"
+   },
+   {
+    "text": "There is no curve version of the turret silk: SILK.cdr (2008) is live text, unlike the hub and controller sheets, which were saved as “curve” copies in 2005.",
+    "src": "#CUSTOM #SYSTEMS/#CUSTOM 55XXXX Systems - #OBSOLETE #Archive/557572/557572-1/SILK.cdr"
+   },
+   {
+    "text": "The hub silk exists three times: 554951-3SLK.cdr and Backup_of_554951-3SLK.cdr (both 12 Jul 2005, live text) and 554951-3SLKcurve.cdr (18 Jul 2005, text as curves). In the live-text copy the R2K-2 legend is broken across two lines (“R2K-” / “2”).",
+    "src": "#CUSTOM #SYSTEMS/#CUSTOM 55XXXX Systems - #OBSOLETE #Archive/557572/554951-3/554951-3SLK.cdr"
+   },
+   {
+    "text": "The hub rear caution reads “disconnect power before servicing or replacing the fuse or batteries”; no battery is named in the hub firmware or wiring files read for this model.",
+    "src": "#CUSTOM #SYSTEMS/#CUSTOM 55XXXX Systems - #OBSOLETE #Archive/557572/554951-3/554951-3SLKcurve.cdr"
+   },
+   {
+    "text": "The hub silk has TURRET, R2K-1 and R2K-2 but no LINK connector, although FUNCTIONAL-557572 links two hubs: the 2005 art predates the two-hub system.",
+    "src": "#CUSTOM #SYSTEMS/#CUSTOM 55XXXX Systems - #OBSOLETE #Archive/557572/554951-3/554951-3SLKcurve.cdr"
+   },
+   {
+    "text": "Three different mains legends: turret “115 VAC, 1 A.S.B”, hub “110-220 VAC 50-60 Hz, 1A S.B.”, controller “115 VAC, 1/2 A.S.B.” (slow-blow fuses).",
+    "src": "#CUSTOM #SYSTEMS/#CUSTOM 55XXXX Systems - #OBSOLETE #Archive/557572/554951-2/554951-2m2curve.cdr"
+   },
+   {
+    "text": "The 554951-2 rear art labels LEFT and RIGHT rows with a matching unlabelled pair of crosshairs 2 in to the right, but the firmware mixes two inputs to a single output with one level (refresh_vol writes the same value to both DACs).",
+    "src": "#CUSTOM #SYSTEMS/#CUSTOM 55XXXX Systems - #OBSOLETE #Archive/557572/554951-2/554951-2m2curve.cdr"
+   },
+   {
+    "text": "The 554951-2 rear art has a CONTROL legend with no connector outline beside it; the DB25 position comes from the functional drawing.",
+    "src": "#CUSTOM #SYSTEMS/#CUSTOM 55XXXX Systems - #OBSOLETE #Archive/557572/554951-2/554951-2m2curve.cdr"
+   },
+   {
+    "text": "R203CUSTOM.cdr (27 Mar 2008) is a terminal-block wiring sheet, not a panel; converted, its title runs together as “R2K CONSOLER203 TERMINATION” (possibly a libcdr text-placement artefact) and its AUX METER / CR MONITOR blocks are swapped against R203CUSTOM_TERMINATION.pdf.",
+    "src": "#CUSTOM #SYSTEMS/#CUSTOM 55XXXX Systems - #OBSOLETE #Archive/557572/R203/R203CUSTOM.cdr"
+   }
+  ],
   "depth": "Full model",
   "tabs": [
    {
@@ -12300,6 +13021,8 @@ window.SIM_CATALOG = [
  {
   "id": "systems-94-98",
   "file": "systems-94-98.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.CUSTOM-SYSTEMS/SIMULATION/",
+  "repo": "PRODUCTS.CUSTOM-SYSTEMS",
   "folder": "#CUSTOM #SYSTEMS/#Custom Systems 94-98",
   "family": "Obsolete products",
   "tier": "full",
@@ -12377,6 +13100,8 @@ window.SIM_CATALOG = [
  {
   "id": "serialbox",
   "file": "serialbox.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.SERIALBOX/SIMULATION/",
+  "repo": "PRODUCTS.SERIALBOX",
   "folder": "#SERIALBOX #SERIES",
   "family": "Obsolete products",
   "tier": "full",
@@ -12450,6 +13175,8 @@ window.SIM_CATALOG = [
  {
   "id": "fc6221",
   "file": "fc6221.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.OPENGEAR/SIMULATION/",
+  "repo": "PRODUCTS.OPENGEAR",
   "folder": "#OPENGEAR #SERIES/FC6221 - #Engineering #PROBLEM",
   "family": "Obsolete products",
   "tier": "light",
@@ -12501,6 +13228,8 @@ window.SIM_CATALOG = [
  {
   "id": "impxx",
   "file": "impxx.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.IMP/SIMULATION/",
+  "repo": "PRODUCTS.IMP",
   "folder": "IMPXX - #Engineering #PROBLEM",
   "family": "Obsolete products",
   "tier": "light",
@@ -12552,6 +13281,8 @@ window.SIM_CATALOG = [
  {
   "id": "obsolete-misc",
   "file": "obsolete-misc.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.OBSOLETE/SIMULATION/",
+  "repo": "PRODUCTS.OBSOLETE",
   "folder": "MISC/OBSOLETE Misc - #OBSOLETE #Archive",
   "family": "Obsolete products",
   "tier": "light",
@@ -12603,6 +13334,8 @@ window.SIM_CATALOG = [
  {
   "id": "sd405-iss1",
   "file": "sd405-iss1.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.SERIALBOX/SIMULATION/",
+  "repo": "PRODUCTS.SERIALBOX",
   "folder": "#SERIALBOX #SERIES/SERIALBOXX - #SD400/SD405/Sd405 - ISS1",
   "family": "Obsolete products",
   "tier": "light",
@@ -12678,6 +13411,8 @@ window.SIM_CATALOG = [
  {
   "id": "aip8-2a",
   "file": "aip8-2a.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.AMS/SIMULATION/",
+  "repo": "PRODUCTS.AMS",
   "folder": "AIP8-2A - #Master #Obsolete ",
   "family": "Obsolete products",
   "tier": "full",
@@ -12754,6 +13489,8 @@ window.SIM_CATALOG = [
  {
   "id": "ama",
   "file": "ama.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.AMA/SIMULATION/",
+  "repo": "PRODUCTS.AMA",
   "folder": "#AMA #SERIES/XXX - AMA - #OBSOLETE #Archive",
   "family": "Obsolete products",
   "tier": "light",
@@ -12769,7 +13506,28 @@ window.SIM_CATALOG = [
    "The differing M1 DWG explained",
    "L/R speaker posts swapped in June 2002"
   ],
-  "footnotes": [],
+  "footnotes": [
+   {
+    "text": "AMA-S1.cdr (16 May 2002) is two plates on one sheet: WHITE carries MODE, SOURCE, 0° 180°, STEREO, LEFT, RIGHT, HEADSET and SELECT SERIES; GREEN carries the wordmarks, the stripe, the L/R and −20 … 3 scale and the STEREO push-button symbol. Both carry the same LED cross-hairs, 192 px apart on the sheet.",
+    "src": "#AMA #SERIES/XXX - AMA - #OBSOLETE #Archive/AMA - #SILKS/Older Drawings/AMA-S1.cdr"
+   },
+   {
+    "text": "The 2002 front marks every one of the 20 meter LEDs and both MODE/SOURCE buttons with its own drill cross-hair; the 2015 silk marks the LEDs in pairs instead.",
+    "src": "#AMA #SERIES/XXX - AMA - #OBSOLETE #Archive/AMA - #SILKS/Older Drawings/AMA-S1.cdr"
+   },
+   {
+    "text": "The four AMA4 2015 silks in AMA - #SILKS are byte-identical copies of the ones in the AMA4 folder’s #ARTWORK #DA #2016, so the archive holds the 2015 artwork twice.",
+    "src": "#AMA #SERIES/XXX - AMA - #OBSOLETE #Archive/AMA - #SILKS/AMA4-M1-FRONT-SILK (CURVE).cdr"
+   },
+   {
+    "text": "Ama4manu_TEST.cdr (3 Oct 2003) is a manual sketch, not a silk: it draws real connectors (IEC with fuse drawer, binding posts, BNCs, euroblocks) with live-text labels, and its “115-230 VAC, 1 A.S.B” label lands on top of the IEC inlet.",
+    "src": "#AMA #SERIES/XXX - AMA - #OBSOLETE #Archive/AMA - #SILKS/Older Drawings/Ama4manu_TEST.cdr"
+   },
+   {
+    "text": "Each 2002 silk has a _TEST twin: AMA-S1_TEST.cdr saved the same day, AMA-S2_TEST.cdr a month later (19 Jun 2002) — the S2 twin is the one that swaps the speaker posts to R+ R− … L+ L−.",
+    "src": "#AMA #SERIES/XXX - AMA - #OBSOLETE #Archive/AMA - #SILKS/Older Drawings/AMA-S2_TEST.cdr"
+   }
+  ],
   "depth": "Hardware model",
   "tabs": [
    {
@@ -12809,6 +13567,8 @@ window.SIM_CATALOG = [
  {
   "id": "ama4",
   "file": "ama4.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.AMA/SIMULATION/",
+  "repo": "PRODUCTS.AMA",
   "folder": "#AMA #SERIES/XXX - AMA4 #Obsolete",
   "family": "Obsolete products",
   "tier": "light",
@@ -12886,6 +13646,8 @@ window.SIM_CATALOG = [
  {
   "id": "amx6",
   "file": "amx6.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.AMX/SIMULATION/",
+  "repo": "PRODUCTS.AMX",
   "folder": "#AMX #SERIES/XXX - AMX6 - #Master",
   "family": "Obsolete products",
   "tier": "light",
@@ -12962,6 +13724,8 @@ window.SIM_CATALOG = [
  {
   "id": "avm",
   "file": "avm.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.AV/SIMULATION/",
+  "repo": "PRODUCTS.AV",
   "folder": "#AV #SERIES/XXX - AVM - #OBSOLETE #Archive",
   "family": "Obsolete products",
   "tier": "full",
@@ -12977,7 +13741,32 @@ window.SIM_CATALOG = [
    "AVM4-1 meter table and 6-slot multiplex",
    "14-step operator tutorial"
   ],
-  "footnotes": [],
+  "footnotes": [
+   {
+    "text": "The front sheet holds the whole panel twice. The upper copy has no legends at all but draws the MODE/SOURCE display window and the STEREO and HEADSET areas as solid shapes; the lower copy carries every legend. They are a layout copy and the silk copy, not two ink plates (<span class=\"tag-inf\">inferred</span>: both carry the wordmarks and the stripe).",
+    "src": "#AV #SERIES/XXX - AVM - #OBSOLETE #Archive/AVM4 - #Master/AVM4 - #SILK/avm4-frontssv1.cdr"
+   },
+   {
+    "text": "On the meter scale the 0 dB step is printed “R”, not “0”: the live-text legend between +1 and −1 is the letter R (the same font object as the R over the right-hand column).",
+    "src": "#AV #SERIES/XXX - AVM - #OBSOLETE #Archive/AVM4 - #Master/AVM4 - #SILK/avm4-frontssv1.cdr"
+   },
+   {
+    "text": "Every front legend except WARD-BECK SYSTEMS and SELECT SERIES is live Arial text (scale, L R PK, MODE, SOURCE, PHASE 0° 180°, STEREO LEFT RIGHT, HEADSET, the AVM4 title), so the file depends on the fonts installed when it is opened. As converted, the scale numbers have ragged right edges and overlap the R LED column; the simulator sets them left-aligned just right of the LEDs.",
+    "src": "#AV #SERIES/XXX - AVM - #OBSOLETE #Archive/AVM4 - #Master/AVM4 - #SILK/avm4-frontssv1.cdr"
+   },
+   {
+    "text": "The rear sheet draws every connector body as a solid black disc or block (8 video BNCs, 4 AES BNCs, the terminal strips, the mute block) but no mains inlet at all: only “115 VAC, 1 A.S.B” and the caution text mark where it goes.",
+    "src": "#AV #SERIES/XXX - AVM - #OBSOLETE #Archive/AVM4 - #Master/AVM4 - #SILK/AVMBCKSSILK_V1.cdr"
+   },
+   {
+    "text": "The AES 110 Ω euroblocks are labelled with stacked numbers, “1 over 2” and “3 over 4”, while the AES BNCs read 1 3 on top and 2 4 below.",
+    "src": "#AV #SERIES/XXX - AVM - #OBSOLETE #Archive/AVM4 - #Master/AVM4 - #SILK/AVMBCKSSILK_V1.cdr"
+   },
+   {
+    "text": "Both silk files are stored twice, byte for byte: in AVM4 - #Master/AVM4 - #SILK and in AVM4 &amp; AVM4E - #Mechanical #Obsolete/AVM4/Silks. AVM4.cdr and AVM manual1.cdr are also duplicated in the #MANUAL sub-folder (as AVM4.cdr and AVM #manual.cdr).",
+    "src": "#AV #SERIES/XXX - AVM - #OBSOLETE #Archive/AVM4 & AVM4E - #Mechanical #Obsolete/AVM4/Silks/avm4-frontssv1.cdr"
+   }
+  ],
   "depth": "Full model",
   "tabs": [
    {
@@ -13013,6 +13802,8 @@ window.SIM_CATALOG = [
  {
   "id": "avs",
   "file": "avs.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.AV/SIMULATION/",
+  "repo": "PRODUCTS.AV",
   "folder": "#AV #SERIES/XXX - AVS - #OBSOLETE #Archive",
   "family": "Obsolete products",
   "tier": "full",
@@ -13028,7 +13819,28 @@ window.SIM_CATALOG = [
    "Audio bus borrowing (RX0/RX1) ported from do_audio1/2",
    "RAV24 and RA24 builds of the same board; 0xCF remote frames"
   ],
-  "footnotes": [],
+  "footnotes": [
+   {
+    "text": "RAV24SLK.CDR (22 Feb 1999) puts every legend on its hole: AUDIO VIDEO A/V, SWR OUT 1 2 and SOURCE SELECT 1–12 sit under the cross-hairs at 2.775 … 14.325 in. The 2015 re-draw (RAV24-FRONT&amp;REAR-SILK) moved the legends 0.88 in to the left, and the simulator had copied that origin into the AVS24-2 switch positions until 2026|59.",
+    "src": "#AV #SERIES/XXX - AVS - #OBSOLETE #Archive/RAV24/RAV24SLK.CDR"
+   },
+   {
+    "text": "The 1999 rear plate matches the 1999 rear drawing AVS24RER.BAK: two BNC rows 0.69 in apart (the later ISS 5 rear spreads them to 0.75 in), VIDEO OUTPUTS 1 2 on the first two columns, AUDIO INPUTS 1–12 and AUDIO OUTPUTS 1 2 centred on their terminal blocks, and CONTROL over the D-sub.",
+    "src": "#AV #SERIES/XXX - AVS - #OBSOLETE #Archive/RAV24/RAV24SLK.CDR"
+   },
+   {
+    "text": "The AVS folder keeps four generations of the RAV24 silk: RAV24SLK.CDR and the dark line drawing RAV24LIN.CDR (22 Feb 1999), Rav24slkWORK.cdr and Rav24slkWORKCURVE.cdr (15 Nov 2001, rear only), plus the audio-only RA24SILK.CDR (17 Dec 1998), whose front has no MODE group and its own cross-hair spacing.",
+    "src": "#AV #SERIES/XXX - AVS - #OBSOLETE #Archive/RAV24/RAV24LIN.CDR"
+   },
+   {
+    "text": "RAV24-AVS.cdr and RAV24-AVS FUNCTIONAL DIAGRAM.cdr in the folder root are the same 63,558-byte drawing saved twice on 15 Sep 2003 (identical MD5).",
+    "src": "#AV #SERIES/XXX - AVS - #OBSOLETE #Archive/RAV24-AVS FUNCTIONAL DIAGRAM.cdr"
+   },
+   {
+    "text": "Ra24manu.cdr has a Backup_of_Ra24manu.cdr from 21 Dec 1998, while the main file is dated 19 Jul 2001.",
+    "src": "#AV #SERIES/XXX - AVS - #OBSOLETE #Archive/RA24/Backup_of_Ra24manu.cdr"
+   }
+  ],
   "depth": "Full model",
   "tabs": [
    {
@@ -13064,6 +13876,8 @@ window.SIM_CATALOG = [
  {
   "id": "c6201-never-produced",
   "file": "c6201-never-produced.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.OPENGEAR/SIMULATION/",
+  "repo": "PRODUCTS.OPENGEAR",
   "folder": "#OPENGEAR #SERIES/XXX - C6201 - #Engineering NEVER PRODUCED",
   "family": "Obsolete products",
   "tier": "light",
@@ -13114,6 +13928,8 @@ window.SIM_CATALOG = [
  {
   "id": "custom-e8200",
   "file": "custom-e8200.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.CUSTOM-SYSTEMS/SIMULATION/",
+  "repo": "PRODUCTS.CUSTOM-SYSTEMS",
   "folder": "#CUSTOM #SYSTEMS/XXX - CUSTOM - E8200 - #Engineering",
   "family": "Obsolete products",
   "tier": "light",
@@ -13174,6 +13990,8 @@ window.SIM_CATALOG = [
  {
   "id": "demux1",
   "file": "demux1.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.DEMUX4/SIMULATION/",
+  "repo": "PRODUCTS.DEMUX4",
   "folder": "#DEMUX #SERIES/XXX - DEMUX1 - #Engineering #OBSOLETE",
   "family": "Obsolete products",
   "tier": "full",
@@ -13243,6 +14061,8 @@ window.SIM_CATALOG = [
  {
   "id": "demux2",
   "file": "demux2.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.DEMUX4/SIMULATION/",
+  "repo": "PRODUCTS.DEMUX4",
   "folder": "#DEMUX #SERIES/XXX - DEMUX2 - #Master #OBSOLETE",
   "family": "Obsolete products",
   "tier": "full",
@@ -13312,6 +14132,8 @@ window.SIM_CATALOG = [
  {
   "id": "demux3",
   "file": "demux3.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.DEMUX4/SIMULATION/",
+  "repo": "PRODUCTS.DEMUX4",
   "folder": "#DEMUX #SERIES/XXX - DEMUX3 - #Master #OBSOLETE",
   "family": "Obsolete products",
   "tier": "full",
@@ -13388,6 +14210,8 @@ window.SIM_CATALOG = [
  {
   "id": "dms",
   "file": "dms.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.DMS/SIMULATION/",
+  "repo": "PRODUCTS.DMS",
   "folder": "#DMS #SERIES/XXX - DMS - #OBSOLETE #Archive",
   "family": "Obsolete products",
   "tier": "full",
@@ -13403,7 +14227,40 @@ window.SIM_CATALOG = [
    "Reproduces the v100 bus collision and the start-up SDI flash (uncleared disctl)",
    "Measured main-loop pass ≈100–120 µs (not 150 cycles), EEPROM save ≈20 ms stall"
   ],
-  "footnotes": [],
+  "footnotes": [
+   {
+    "text": "DMSFRTS.cdr mixes curves and live text: WARD-BECK SYSTEMS and SELECT SERIES are curves, but “DMS-1 DIGITAL MONITOR SYSTEM” is live Hobo BT text and every legend (AUDIO, AES, SDI, GR1–GR4, SWAP, VOLUME, HEADSET and the −34 … 12 scale) is live Arial. The simulator re-anchors the live text against the archive render; the Hobo BT title shows in a substitute font.",
+    "src": "#DMS #SERIES/XXX - DMS - #OBSOLETE #Archive/DMSFRTS.cdr"
+   },
+   {
+    "text": "The 2011 front has three button windows: AUDIO and AES each alone, and one long window holding SDI, GR1, GR2, GR3, GR4 and SWAP — the six SDI-group buttons the DEMUX board makes useful.",
+    "src": "#DMS #SERIES/XXX - DMS - #OBSOLETE #Archive/DMSFRTS.cdr"
+   },
+   {
+    "text": "The meter scale is not linear: −34 −28 −22 −19 −16 −13 −10 −7 −5 −3 −1 0 1 2 3 6 9 12 under 18 LED columns, 6 dB steps at the bottom and 1 dB steps around 0.",
+    "src": "#DMS #SERIES/XXX - DMS - #OBSOLETE #Archive/DMSFRTS.cdr"
+   },
+   {
+    "text": "The SDI connectors swap order between the rear plates: the 2001 DEMUX-1 rear (DMSREAR_CURVE.cdr) reads OUTPUT then INPUT, the 2011 DEMUX-3 rear (DMSRear-Demux3.cdr) reads INPUT then OUTPUT.",
+    "src": "#DMS #SERIES/XXX - DMS - #OBSOLETE #Archive/DMSRear-Demux3.cdr"
+   },
+   {
+    "text": "The 2011 rear labels its two extra BNCs “DISEMBEDDED AES OUTPUTS” 1 and 2 — the word is spelled “DISEMBEDDED”, not “de-embedded”. In the CDR it is one live-text object on two lines; libcdr runs the lines together.",
+    "src": "#DMS #SERIES/XXX - DMS - #OBSOLETE #Archive/DMSRear-Demux3.cdr"
+   },
+   {
+    "text": "DMSREAR.CDR (5 Apr 2001, 16 KB) is the live-text original of DMSREAR_CURVE.cdr, saved the next day with the text converted to curves; read with libcdr it holds only 12 text objects and no geometry.",
+    "src": "#DMS #SERIES/XXX - DMS - #OBSOLETE #Archive/DMSREAR.CDR"
+   },
+   {
+    "text": "DMSFRTStest.cdr (6 Oct 2003) is the whole front panel drawn at 44 % scale (7.5 in wide instead of 17.1 in), saved the same day as the manual DMS1manu.cdr, probably to try the panel at manual-page size (<span class=\"tag-inf\">inferred</span>).",
+    "src": "#DMS #SERIES/XXX - DMS - #OBSOLETE #Archive/DMSFRTStest.cdr"
+   },
+   {
+    "text": "Neither rear sheet draws the connectors, only their legends and bracket lines; the IEC inlet, BNC and XLR positions here come from the legend positions (<span class=\"tag-inf\">inferred</span>).",
+    "src": "#DMS #SERIES/XXX - DMS - #OBSOLETE #Archive/DMSREAR_CURVE.cdr"
+   }
+  ],
   "depth": "Full model",
   "tabs": [
    {
@@ -13439,6 +14296,8 @@ window.SIM_CATALOG = [
  {
   "id": "dms1",
   "file": "dms1.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.DMS/SIMULATION/",
+  "repo": "PRODUCTS.DMS",
   "folder": "#DMS #SERIES/XXX - DMS1 - #Master #OBSOLETE",
   "family": "Obsolete products",
   "tier": "light",
@@ -13515,6 +14374,8 @@ window.SIM_CATALOG = [
  {
   "id": "m405m",
   "file": "m405m.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.M400/SIMULATION/",
+  "repo": "PRODUCTS.M400",
   "folder": "#M400 #SERIES - Meter Panels/XXX - M405M - #OBSOLETE #Archive",
   "family": "Obsolete products",
   "tier": "light",
@@ -13566,6 +14427,8 @@ window.SIM_CATALOG = [
  {
   "id": "m405s",
   "file": "m405s.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.M400/SIMULATION/",
+  "repo": "PRODUCTS.M400",
   "folder": "#M400 #SERIES - Meter Panels/XXX - M405S - #OBSOLETE #Archive",
   "family": "Obsolete products",
   "tier": "light",
@@ -13617,6 +14480,8 @@ window.SIM_CATALOG = [
  {
   "id": "m445",
   "file": "m445.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.M400/SIMULATION/",
+  "repo": "PRODUCTS.M400",
   "folder": "#M400 #SERIES - Meter Panels/XXX - M445 - #OBSOLETE #Archive",
   "family": "Obsolete products",
   "tier": "full",
@@ -13686,6 +14551,8 @@ window.SIM_CATALOG = [
  {
   "id": "m8245",
   "file": "m8245.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.SERIALBOX/SIMULATION/",
+  "repo": "PRODUCTS.SERIALBOX",
   "folder": "#SERIALBOX #SERIES/XXX - M8245 - #Master #OBSOLETE",
   "family": "Obsolete products",
   "tier": "light",
@@ -13737,6 +14604,8 @@ window.SIM_CATALOG = [
  {
   "id": "m8246-r2k-console-psu",
   "file": "m8246-r2k-console-psu.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/CONSOLE/MODEL/CONSOLE.MODEL.R2K/SIMULATION/",
+  "repo": "CONSOLE.MODEL.R2K",
   "folder": "#CONSOLES - #OBSOLETE #Archive/XXX - M8246 - R2K CONSOLE PSU #Master #OBSOLETE",
   "family": "Obsolete products",
   "tier": "light",
@@ -13805,6 +14674,8 @@ window.SIM_CATALOG = [
  {
   "id": "mf250-frame-for-r2k-psu",
   "file": "mf250-frame-for-r2k-psu.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/CONSOLE/MODEL/CONSOLE.MODEL.R2K/SIMULATION/",
+  "repo": "CONSOLE.MODEL.R2K",
   "folder": "#CONSOLES - #OBSOLETE #Archive/XXX - MF250 - FRAME FOR R2K PSU #Mechanical #Obsolete",
   "family": "Obsolete products",
   "tier": "light",
@@ -13873,6 +14744,8 @@ window.SIM_CATALOG = [
  {
   "id": "mlc6a",
   "file": "mlc6a.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.MLC/SIMULATION/",
+  "repo": "PRODUCTS.MLC",
   "folder": "#MLC - #SERIES/XXX - MLC6A - #OBSOLETE #Archive",
   "family": "Obsolete products",
   "tier": "full",
@@ -13949,6 +14822,8 @@ window.SIM_CATALOG = [
  {
   "id": "mlc6r",
   "file": "mlc6r.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.MLC/SIMULATION/",
+  "repo": "PRODUCTS.MLC",
   "folder": "#MLC - #SERIES/XXX - MLC6R - #OBSOLETE #Archive",
   "family": "Obsolete products",
   "tier": "light",
@@ -14000,6 +14875,8 @@ window.SIM_CATALOG = [
  {
   "id": "pod10",
   "file": "pod10.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.PODS/SIMULATION/",
+  "repo": "PRODUCTS.PODS",
   "folder": "#POD #SERIES/XXX - POD10 - #Master #OBSOLETE",
   "family": "Obsolete products",
   "tier": "full",
@@ -14077,6 +14954,8 @@ window.SIM_CATALOG = [
  {
   "id": "pod11",
   "file": "pod11.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.PODS/SIMULATION/",
+  "repo": "PRODUCTS.PODS",
   "folder": "#POD #SERIES/XXX - POD11 - #Master  #OBSOLETE",
   "family": "Obsolete products",
   "tier": "full",
@@ -14150,6 +15029,8 @@ window.SIM_CATALOG = [
  {
   "id": "pod12",
   "file": "pod12.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.PODS/SIMULATION/",
+  "repo": "PRODUCTS.PODS",
   "folder": "#POD #SERIES/XXX - POD12 - #Master #OBSOLETE",
   "family": "Obsolete products",
   "tier": "full",
@@ -14226,6 +15107,8 @@ window.SIM_CATALOG = [
  {
   "id": "pod13",
   "file": "pod13.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.PODS/SIMULATION/",
+  "repo": "PRODUCTS.PODS",
   "folder": "#POD #SERIES/XXX - POD13 - #Master #OBSOLETE",
   "family": "Obsolete products",
   "tier": "full",
@@ -14298,6 +15181,8 @@ window.SIM_CATALOG = [
  {
   "id": "pod14",
   "file": "pod14.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.PODS/SIMULATION/",
+  "repo": "PRODUCTS.PODS",
   "folder": "#POD #SERIES/XXX - POD14 - #Master #OBSOLETE",
   "family": "Obsolete products",
   "tier": "full",
@@ -14379,6 +15264,8 @@ window.SIM_CATALOG = [
  {
   "id": "pod15",
   "file": "pod15.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.PODS/SIMULATION/",
+  "repo": "PRODUCTS.PODS",
   "folder": "#POD #SERIES/XXX - POD15 - #Master #Obsolete",
   "family": "Obsolete products",
   "tier": "light",
@@ -14451,6 +15338,8 @@ window.SIM_CATALOG = [
  {
   "id": "pod16",
   "file": "pod16.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.PODS/SIMULATION/",
+  "repo": "PRODUCTS.PODS",
   "folder": "#POD #SERIES/XXX - POD16 - #Master #OBSOLETE",
   "family": "Obsolete products",
   "tier": "full",
@@ -14519,6 +15408,8 @@ window.SIM_CATALOG = [
  {
   "id": "pod22",
   "file": "pod22.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.PODS/SIMULATION/",
+  "repo": "PRODUCTS.PODS",
   "folder": "#POD #SERIES/XXX - POD22 - #Master # Obsolte",
   "family": "Obsolete products",
   "tier": "full",
@@ -14592,6 +15483,8 @@ window.SIM_CATALOG = [
  {
   "id": "qsp",
   "file": "qsp.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.OBSOLETE/SIMULATION/",
+  "repo": "PRODUCTS.OBSOLETE",
   "folder": "QSP  - #Master #OBSOLETE",
   "family": "Obsolete products",
   "tier": "light",
@@ -14676,6 +15569,8 @@ window.SIM_CATALOG = [
  {
   "id": "ra24",
   "file": "ra24.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.AV/SIMULATION/",
+  "repo": "PRODUCTS.AV",
   "folder": "#AV #SERIES/XXX - AVS - #OBSOLETE #Archive/XXX - RA24 - #Mechanical #Obsolete",
   "family": "Obsolete products",
   "tier": "light",
@@ -14747,6 +15642,8 @@ window.SIM_CATALOG = [
  {
   "id": "rav-24",
   "file": "rav-24.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.AV/SIMULATION/",
+  "repo": "PRODUCTS.AV",
   "folder": "#AV #SERIES/XXX - AVS - #OBSOLETE #Archive/XXX - RAV 24 - #Mechanical #Obsolete",
   "family": "Obsolete products",
   "tier": "light",
@@ -14762,7 +15659,40 @@ window.SIM_CATALOG = [
    "ASCII RS-232 console (#000H$ …)",
    "Main loop stepped routine by routine"
   ],
-  "footnotes": [],
+  "footnotes": [
+   {
+    "text": "The 2015 front silk prints every button legend (AUDIO VIDEO A/V, SWR OUT 1 2, SOURCE SELECT 1–12) 0.88 in to the left of the .340 in square holes drawn on the same sheet; “AUDIO” lands under the WBS logo. The squares match RAV24-FRONT ISS 2 (2.775 in to 14.325 in), so the legends are what moved.",
+    "src": "#AV #SERIES/XXX - AVS - #OBSOLETE #Archive/XXX - RAV 24 - #Mechanical #Obsolete/Silks/RAV24-FRONT&REAR-SILK (CURVE).CDR"
+   },
+   {
+    "text": "The same 0.88 in shift is on the rear plate: AUDIO INPUTS 1–12 and AUDIO OUTPUTS 1–2 (+ − G) sit 0.88 in left of their terminal-block cut-outs (8.500–14.825 in and 15.525–16.600 in on RAV24-REAR ISS 5), and the BNC legends sit one BNC pitch (0.725 in) left: VIDEO OUTPUTS “1” is printed over the D-sub, and the right-most BNC column (7.725 in) has no number. The simulator keeps outputs on the first two columns and inputs 1–12 on the next six, as before.",
+    "src": "#AV #SERIES/XXX - AVS - #OBSOLETE #Archive/XXX - RAV 24 - #Mechanical #Obsolete/Silks/RAV24-FRONT&REAR-SILK (CURVE).CDR"
+   },
+   {
+    "text": "The MODE header bar has only its right half: the left half, which would run into the WBS logo once the legends shifted left, is missing from the GREEN plate.",
+    "src": "#AV #SERIES/XXX - AVS - #OBSOLETE #Archive/XXX - RAV 24 - #Mechanical #Obsolete/Silks/RAV24-FRONT&REAR-SILK (CURVE).CDR"
+   },
+   {
+    "text": "The 1999 silk RAV24SLK.CDR and its line drawing RAV24LIN.CDR (both 22 Feb 1999) have every legend on its hole — front buttons, VIDEO OUTPUTS on the first two BNC columns, the audio legends centred on their blocks, CONTROL over the D-sub — so the 0.88 in shift was introduced in the 2015 re-draw. (The AVS plugin now shows the 1999 silk.)",
+    "src": "#AV #SERIES/XXX - AVS - #OBSOLETE #Archive/RAV24/RAV24SLK.CDR"
+   },
+   {
+    "text": "Both RAV24 panel drawings say “SILKSCREEN TO ARTWORK # RAV24-FRONT&REAR-SILK”, but the rear drawing’s title block still reads “AMS4 REAR PANEL / AMS4-REAR” (14 02 98), the template it was copied from.",
+    "src": "#AV #SERIES/XXX - AVS - #OBSOLETE #Archive/XXX - RAV 24 - #Mechanical #Obsolete/Not in ERP/RAV24-REAR ISS 5 (PANEL).pdf"
+   },
+   {
+    "text": "The rear silk numbers the BNC rows 1/2 for VIDEO OUTPUTS and then 1 3 5 7 9 11 over 2 4 6 8 10 12 for VIDEO INPUTS: odd inputs on the top row, even on the bottom.",
+    "src": "#AV #SERIES/XXX - AVS - #OBSOLETE #Archive/XXX - RAV 24 - #Mechanical #Obsolete/Silks/RAV24-FRONT&REAR-SILK (CURVE).CDR"
+   },
+   {
+    "text": "On the rear plate the caution text “115 VAC, 1/2 A.S.B. DISCONNECT POWER BEFORE SERVICING” is printed straight across the upper Detail B hole, “CONTROL” sits 0.88 in left of the DB9 cut-out it names, and the lower Detail B hole and a small round hole beside the caution have no legend at all.",
+    "src": "#AV #SERIES/XXX - AVS - #OBSOLETE #Archive/XXX - RAV 24 - #Mechanical #Obsolete/Silks/RAV24-FRONT&REAR-SILK (CURVE).CDR"
+   },
+   {
+    "text": "Four RAV24 silk generations are in the AVS folder: RAV24SLK.CDR and RAV24LIN.CDR (22 Feb 1999), Rav24slkWORK.cdr and Rav24slkWORKCURVE.cdr (15 Nov 2001), then the 2015 RAV24-FRONT&REAR-SILK pair; the RA24 (audio-only) silk RA24SILK.CDR (Dec 1998) predates them all.",
+    "src": "#AV #SERIES/XXX - AVS - #OBSOLETE #Archive/RAV24/RAV24SLK.CDR"
+   }
+  ],
   "depth": "Hardware model",
   "tabs": [
    {
@@ -14798,6 +15728,8 @@ window.SIM_CATALOG = [
  {
   "id": "rlm",
   "file": "rlm.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.RLM/SIMULATION/",
+  "repo": "PRODUCTS.RLM",
   "folder": "#RLM #SERIES/XXX - RLM  - #Master #obsolete",
   "family": "Obsolete products",
   "tier": "full",
@@ -14814,7 +15746,40 @@ window.SIM_CATALOG = [
    "What-ifs for the unused PEAK mode, old time constants and the bug fixes",
    "RLM24, analog RLM-12 and RLM2 rear panels from the real silks"
   ],
-  "footnotes": [],
+  "footnotes": [
+   {
+    "text": "The 2016 RLM2 rear silk cuts each input as an XLR-size D hole and prints “G − +” beside it, but the photographed RLM2D has a BNC fitted in that D hole: the pin legend is left over from the XLR (110 Ω) version.",
+    "src": "#RLM #SERIES/XXX - RLM  - #Master #obsolete/RLM2 - #Mechanical #Obsolete/Silks/Pics/RLM2D Rear.jpg"
+   },
+   {
+    "text": "The RLM2 rear silk puts INPUT 2 on the left and INPUT 1 on the right; the photographed unit reads INPUT 1 then INPUT 2 from the left.",
+    "src": "#RLM #SERIES/XXX - RLM  - #Master #obsolete/RLM2 - #Mechanical #Obsolete/Silks/RLM2-REAR-SILK(CURVE).cdr"
+   },
+   {
+    "text": "On the RLM2 rear a small round hole sits between the IEC inlet and the first screw with no legend, and each input has its own four-pin jumper window labelled BS1 BS0 CAL1 CAL0.",
+    "src": "#RLM #SERIES/XXX - RLM  - #Master #obsolete/RLM2 - #Mechanical #Obsolete/Silks/RLM2-REAR-SILK(CURVE).cdr"
+   },
+   {
+    "text": "RLM2 rear silks exist in four saves: RLM2-REAR-SILK.cdr and -CURVE.cdr (Feb 2006), -ISS2.cdr and its Backup_of_ (9 May 2006), then the 2016 re-draw in the RLM2 mechanical folder (16–17 May 2016).",
+    "src": "#RLM #SERIES/XXX - RLM  - #Master #obsolete/RLM - #OBSOLETE #Archive/RLM2/SILK/RLM2-REAR-SILK-ISS2.cdr"
+   },
+   {
+    "text": "The RLM12 rear silk is the analog “RLM-12 LOUDNESS METER”: three identical four-input groups, numbered 9–12, 5–8 and 1–4 from left to right as seen from the rear, each with its own ON/OFF switch window and CAL0/CAL1/BS0/BS1/PH1–PH4 jumpers.",
+    "src": "#RLM #SERIES/XXX - RLM  - #Master #obsolete/RLM - #OBSOLETE #Archive/SILK/RLM12REARcurve.cdr"
+   },
+   {
+    "text": "The RLM12 rear reads “90-240 VAC, 50-60 Hz, MAINS FUSE 5A S.B.” while the RLM24 rear reads “90-230 VAC, 1A S.B.” and has two inlets, PS1 and PS2, with the caution “DISCONNECT BOTH AC POWER SOURCES”.",
+    "src": "#RLM #SERIES/XXX - RLM  - #Master #obsolete/RLM - #OBSOLETE #Archive/SILK/RLM24REARCURVE.cdr"
+   },
+   {
+    "text": "The RLM24 rear prints a maker’s block “WARD-BECK SYSTEMS LTD / MADE IN CANADA / RLM-24” with a CE mark, and numbers its 24 AES inputs 1–12 on the top strip and 13–24 on the bottom, with a single “+ − G” key at the left of each strip.",
+    "src": "#RLM #SERIES/XXX - RLM  - #Master #obsolete/RLM - #OBSOLETE #Archive/SILK/RLM24REARCURVE.cdr"
+   },
+   {
+    "text": "Each RLM silk is kept twice, as live text and as curves: RLM12REAR.cdr / RLM12REARcurve.cdr and RLM24REAR.cdr / RLM24REARCURVE.cdr, saved the same day.",
+    "src": "#RLM #SERIES/XXX - RLM  - #Master #obsolete/RLM - #OBSOLETE #Archive/SILK/RLM24REAR.cdr"
+   }
+  ],
   "depth": "Full model",
   "tabs": [
    {
@@ -14850,6 +15815,8 @@ window.SIM_CATALOG = [
  {
   "id": "slm8",
   "file": "slm8.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.SLM/SIMULATION/",
+  "repo": "PRODUCTS.SLM",
   "folder": "#SLM #SERIES - To Delete/XXX - SLM8 - #Mechanical #Obsolete",
   "family": "Obsolete products",
   "tier": "light",
@@ -14917,6 +15884,8 @@ window.SIM_CATALOG = [
  {
   "id": "sms",
   "file": "sms.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.OBSOLETE/SIMULATION/",
+  "repo": "PRODUCTS.OBSOLETE",
   "folder": "XXX - SMS - #Engineering #OBSOLETE",
   "family": "Obsolete products",
   "tier": "full",
@@ -14932,7 +15901,36 @@ window.SIM_CATALOG = [
    "80 Hz L/R LED multiplex and MM5450 shift frames",
    "Calibration DIP switches traced into the SHARC gain table"
   ],
-  "footnotes": [],
+  "footnotes": [
+   {
+    "text": "SMSSLKS.CDR holds three plates on one sheet: a front plate with WARD-BECK SYSTEMS, SMS-4 STEREO METER SYSTEM, the INPUT 1–4 headers and the dB scales; a front plate with L/R, LOCK, PWR and SELECT SERIES; and the rear. The simulator inks the first green and the second white, as on the AMA4 and QSP sheets (<span class=\"tag-inf\">inferred</span>: the 1999 sheet does not name its plates).",
+    "src": "XXX - SMS - #Engineering #OBSOLETE/SMS - #Old Version/SMSSLKS.CDR"
+   },
+   {
+    "text": "The front has a lone drill cross-hair at the far left, level with the meters and outside every INPUT group, with no LED or legend.",
+    "src": "XXX - SMS - #Engineering #OBSOLETE/SMS - #Old Version/SMSSLKS.CDR"
+   },
+   {
+    "text": "The SMS-4 meter scale (−34 −28 −22 −19 −16 −13 −10 −7 −5 −3 −1 0 1 2 3 6 9 12, 18 LEDs) is the same scale the DMS-1 front silk prints in 2011.",
+    "src": "XXX - SMS - #Engineering #OBSOLETE/SMS - #Old Version/SMSSLKS.CDR"
+   },
+   {
+    "text": "The rear numbers the inputs INPUT 4, 3, 2, 1 from left to right, the mirror of the front; each group has ANALOG LEFT/RIGHT and AES (+ − G) terminals, a 110 Ω / 75 Ω slide-switch symbol, and a BNC marked only by a cross-hair and a leader line from “AES”.",
+    "src": "XXX - SMS - #Engineering #OBSOLETE/SMS - #Old Version/SMSSLKS.CDR"
+   },
+   {
+    "text": "The rear marks the mains inlet with one large drill cross-hair and “115 VAC, 1 A.S.B”; no inlet outline is drawn.",
+    "src": "XXX - SMS - #Engineering #OBSOLETE/SMS - #Old Version/SMSSLKS.CDR"
+   },
+   {
+    "text": "SMSSLKS.CDR is stored twice, byte for byte: in SMS - #Old Version and in #CUSTOM 55XXXX Systems - #OBSOLETE #Archive/SMS, beside a TEMP.CDR and two backups of the manual Sms4manu.cdr.",
+    "src": "#CUSTOM #SYSTEMS/#CUSTOM 55XXXX Systems - #OBSOLETE #Archive/SMS/SMSSLKS.CDR"
+   },
+   {
+    "text": "“SMS4 - #Artwork.cdr” is byte-identical to SMS4.cdr (11 Aug 2003) and is the SMS4 block diagram (“D to A CONVERTER”, “MICROCONTROLLER”, “*METER CHANNEL 1 SHOWN”), not panel artwork; no CorelDRAW file for the 2003 SMS4A panel is in the archive.",
+    "src": "XXX - SMS - #Engineering #OBSOLETE/SMS4 - #Artwork.cdr"
+   }
+  ],
   "depth": "Full model",
   "tabs": [
    {
@@ -14968,6 +15966,8 @@ window.SIM_CATALOG = [
  {
   "id": "vms",
   "file": "vms.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.OBSOLETE/SIMULATION/",
+  "repo": "PRODUCTS.OBSOLETE",
   "folder": "XXX - VMS - #Engineering #OBSOLETE",
   "family": "Obsolete products",
   "tier": "full",
@@ -15019,6 +16019,8 @@ window.SIM_CATALOG = [
  {
   "id": "st8201a",
   "file": "st8201a.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.MF8200/SIMULATION/",
+  "repo": "PRODUCTS.MF8200",
   "folder": "#MF8200 #SERIES/XXX - st8201a - #Engineering #PROBLEM",
   "family": "Obsolete products",
   "tier": "light",
@@ -15028,12 +16030,46 @@ window.SIM_CATALOG = [
   "year": 2004,
   "summary": "A passive MF8200-series rear termination with solder terminals: inputs A and B, eight balanced outputs, a 20-pin and a 2-pin header to the card. Its netlist matches the TB8201AP pluggable module net for net; the schematic carries a copied TB8204P title block.",
   "highlights": [
+   "Panel from the CorelDRAW rear-module guide (three pages)",
    "Every terminal traced to its net, header pin and TB8201AP equivalent",
    "Output 8 on the overflow header H2",
    "Card-edge net naming (A–N without G, I)",
    "The #PROBLEM explained from the files"
   ],
-  "footnotes": [],
+  "footnotes": [
+   {
+    "text": "The ST8201A has no artwork file of its own. It is drawn on three pages of the 2011 8200-series rear-module master: D8201A, M8204/A and M8209A.",
+    "src": "#MF8200 #SERIES/8200 Series Rear Module options graphical Guides - #Engineering #Artwork #manual #MF82 #TERMINATION/8200 Series - Rear module drawing Master.cdr"
+   },
+   {
+    "text": "The board has 23 solder terminals, not 21. The artwork and the netlist agree: INA ±, INB ±, OUTP/OUTN 1–8, and S3, S4, S23.",
+    "src": "#MF8200 #SERIES/XXX - st8201a - #Engineering #PROBLEM/st8201a.net"
+   },
+   {
+    "text": "On the M8204/A page the output legends are swapped: the column headed “+” reads “A OUT 1 −” … “B OUT 1 −”, while its input reads “AIN +”.",
+    "src": "#MF8200 #SERIES/8200 Series Rear Module options graphical Guides - #Engineering #Artwork #manual #MF82 #TERMINATION/8200 Series - Rear module drawing Master.cdr"
+   },
+   {
+    "text": "The M8204/A page lists the B outputs bottom-up (B OUT 4 at the top); the D8201A page lists them top-down.",
+    "src": "#MF8200 #SERIES/8200 Series Rear Module options graphical Guides - #Engineering #Artwork #manual #MF82 #TERMINATION/8200 Series - Rear module drawing Master.cdr"
+   },
+   {
+    "text": "The bottom-right terminal is “SH” on the D8201A page, “GND” on M8204/A and “SHIELD” on M8209A. The netlist ties S23 to output ground (net 2), not to the input shield.",
+    "src": "#MF8200 #SERIES/8200 Series Rear Module options graphical Guides - #Engineering #Artwork #manual #MF82 #TERMINATION/8200 Series - Rear module drawing Master.cdr"
+   },
+   {
+    "text": "On the D8201A page, OUT A1 + and OUT A1 − are also marked “*AES1 ALARM” and “*AES2 ALARM”: “THIS OUTPUT CAN BE USED AS AN ALARM BY SETTING THE JUMPERS”.",
+    "src": "#MF8200 #SERIES/8200 Series Rear Module options graphical Guides - #Engineering #Artwork #manual #MF82 #TERMINATION/8200 Series - Rear module drawing Master.cdr"
+   },
+   {
+    "text": "The M8209A uses only 11 of the 23 terminals; the other 12 legends read NOT USED.",
+    "src": "#MF8200 #SERIES/8200 Series Rear Module options graphical Guides - #Engineering #Artwork #manual #MF82 #TERMINATION/8200 Series - Rear module drawing Master.cdr"
+   },
+   {
+    "text": "The schematic’s title block reads “TB8204P PLUGGABLE TEMINATION” (sic): it was copied from another board.",
+    "src": "#MF8200 #SERIES/XXX - st8201a - #Engineering #PROBLEM/st8201a.sch"
+   }
+  ],
   "depth": "Hardware model",
   "tabs": [
    {
@@ -15069,6 +16105,8 @@ window.SIM_CATALOG = [
  {
   "id": "avb-vid-buddy",
   "file": "avb-vid-buddy.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.AV/SIMULATION/",
+  "repo": "PRODUCTS.AV",
   "folder": "#AV #SERIES/XXX- AVB  VID BUDDY - #OBSOLETE #Archive",
   "family": "Obsolete products",
   "tier": "full",
@@ -15085,7 +16123,32 @@ window.SIM_CATALOG = [
    "Battery and charging thresholds from adconv~3.asm",
    "Findings: stale protocol comments, mirrored button nets, WDT reset trick"
   ],
-  "footnotes": [],
+  "footnotes": [
+   {
+    "text": "The meter legend runs −30 −28 −24 −20 −16 −8 …: there is no −12 mark, and the reference is labelled “R”.",
+    "src": "#AV #SERIES/XXX- AVB  VID BUDDY - #OBSOLETE #Archive/AVBControls.pdf"
+   },
+   {
+    "text": "The front silk exists only as issue 1 with live text (avb1-frontssv1.cdr, 2002); the side and rear have “curve” (text-to-outline) versions from January 2004.",
+    "src": "#AV #SERIES/XXX- AVB  VID BUDDY - #OBSOLETE #Archive/AVB - #SILK/avb1-frontssv1.cdr"
+   },
+   {
+    "text": "The November 2003 rear label has the typo “450mA MAXC”.",
+    "src": "#AV #SERIES/XXX- AVB  VID BUDDY - #OBSOLETE #Archive/AVB - #SILK/avb1-REARssv3.cdr"
+   },
+   {
+    "text": "The October 2003 rear label reads “110-220 VAC 50-60 Hz”; the manual says 90–230 V.",
+    "src": "#AV #SERIES/XXX- AVB  VID BUDDY - #OBSOLETE #Archive/AVB - #SILK/avb1-REARssv2.cdr"
+   },
+   {
+    "text": "Three silks are stored twice, as Backup_of_ copies: REARssv3, REARssv3temp and sidessv2.",
+    "src": "#AV #SERIES/XXX- AVB  VID BUDDY - #OBSOLETE #Archive/AVB - #SILK/Backup_of_avb1-sidessv2.cdr"
+   },
+   {
+    "text": "AVB1Manual Page6.cdr and AVB1MANU.cdr are each stored twice: in the product folder and again in “AVB - #Archive”.",
+    "src": "#AV #SERIES/XXX- AVB  VID BUDDY - #OBSOLETE #Archive/AVB - #Archive/AVB1MANU.cdr"
+   }
+  ],
   "depth": "Full model",
   "tabs": [
    {
@@ -15121,6 +16184,8 @@ window.SIM_CATALOG = [
  {
   "id": "pod8",
   "file": "pod8.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.PODS/SIMULATION/",
+  "repo": "PRODUCTS.PODS",
   "folder": "#POD #SERIES/xxx - POD8 - #Master #OBSOLETE",
   "family": "Obsolete products",
   "tier": "light",
@@ -15201,6 +16266,8 @@ window.SIM_CATALOG = [
  {
   "id": "rlm24-2",
   "file": "rlm24-2.js",
+  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.RLM/SIMULATION/",
+  "repo": "PRODUCTS.RLM",
   "folder": "#RLM #SERIES/xxx - RLM24-2 - #Master",
   "family": "Obsolete products",
   "tier": "light",
@@ -15270,4 +16337,4 @@ window.SIM_CATALOG = [
   ]
  }
 ];
-window.SIM_PLUGIN_FILES = window.SIM_CATALOG.filter(e => e.status === "ready").map(e => e.file);
+window.SIM_PLUGIN_FILES = window.SIM_CATALOG.filter(e => e.status === "ready").map(e => e.dir + e.file);

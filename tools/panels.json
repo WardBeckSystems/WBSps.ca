@@ -1,14 +1,14 @@
 {
  "_about": "Overrides for tools/make_panels.py, by module code. src: the 2026 path of the picture/drawing to use; box: [x0, y0, x1, y1] fractions of the upright sheet; rot: turn the picture (degrees, PIL counter-clockwise) instead of the archive's turn; quad: a photo's panel corners [TL, TR, BR, BL] as [x, y] fractions; cad + from: panel art already converted to SVG and the archive file it came from; none: the reason no panel can be drawn; skip: sources never to use. long: draw a whole-console sheet at this long side (px) so one module strip keeps its detail; note: kept as data-note (a strip of a console layout, a variant sharing another's panel).",
  "M445": {
-  "cad": "siumulation-plugins/assets/m445-front-silk.svg",
+  "cad": "../WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.M400/SIMULATION/assets/m445-front-silk.svg",
   "from": "#M400 #SERIES - Meter Panels/XXX - M445 - #OBSOLETE #Archive/MECHANIC/445SILK.DWG",
   "colours": [
    "#f2f2ee"
   ]
  },
  "M405M": {
-  "cad": "siumulation-plugins/assets/m405m-front.svg",
+  "cad": "../WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.M400/SIMULATION/assets/m405m-front.svg",
   "from": "#M400 #SERIES - Meter Panels/XXX - M405M - #OBSOLETE #Archive/M405M.DWG"
  },
  "M402": {

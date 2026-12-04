@@ -87,10 +87,10 @@ footer{color:var(--ink2);font-size:12.5px;text-align:center;padding:30px 0}
 
   <h2>Adding a product</h2>
   <div class="how">
-    <div><b>1 · Copy the template</b><span class="mono">siumulation-plugins/_template.js</span> → <span class="mono">&lt;id&gt;.js</span>. It lists the drawing and timing helpers the core provides.</div>
-    <div><b>2 · List it</b>Add an entry to <span class="mono">siumulation-plugins/_manifest.json</span>, then run <span class="mono">node siumulation-plugins/tools/build_catalog.js</span>. That regenerates <span class="mono">plugins.js</span>, which this page and the simulator read.</div>
+    <div><b>1 · Copy the template</b><span class="mono">siumulation-plugins/_template.js</span> → <span class="mono">SIMULATION/&lt;id&gt;.js</span> in the device's own repository (its art goes in <span class="mono">SIMULATION/assets/</span>; the plugin finds it with <span class="mono">SIM.art(id)</span>). It lists the drawing and timing helpers the core provides.</div>
+    <div><b>2 · List it</b>Add an entry with its <span class="mono">repo</span> to <span class="mono">siumulation-plugins/_manifest.json</span>, run <span class="mono">python3 tools/sim_home.py dirs</span>, then <span class="mono">node siumulation-plugins/tools/build_catalog.js</span>. That regenerates <span class="mono">plugins.js</span>, which this page and the simulator read.</div>
     <div><b>3 · Describe it</b>Fill in <span class="mono">product, year, family, folder, summary, highlights, depth</span> in <span class="mono">SIM.register()</span>; the catalogue copies them here.</div>
-    <div><b>4 · Preview it</b>Run <span class="mono">node siumulation-plugins/tools/make_previews.js &lt;id&gt;</span>. It opens the simulation in headless Chrome and saves its front panel as <span class="mono">previews/&lt;id&gt;.png</span> for this page. Run it with no id to redraw every preview whose plugin has changed.</div>
+    <div><b>4 · Preview it</b>Run <span class="mono">node siumulation-plugins/tools/make_previews.js &lt;id&gt;</span>. It opens the simulation in headless Chrome and saves its front panel as <span class="mono">SIMULATION/&lt;id&gt;.png</span> beside the plugin for this page. Run it with no id to redraw every preview whose plugin has changed.</div>
   </div>
 </main>
 <footer>An archive by Anthony Peter Kuzub · WBSps.Kuzub.com · WBSps.ca</footer>
@@ -124,7 +124,7 @@ function card(p){
   const tabs = p.tabs && p.tabs.length ? p.tabs : [{id:'sim',label:'Simulator'}];
   const sim = `siumulation.html?plugin=${encodeURIComponent(p.id)}#${encodeURIComponent(tabs[0].id)}`;
   return `<article class="card">
-      <a class="prev" href="${sim}" title="Open the ${esc(p.product || p.name)} simulation"><img src="siumulation-plugins/previews/${encodeURIComponent(p.id)}.png" alt="${esc(p.product || p.name)} front panel, as the simulation draws it" loading="lazy" onerror="this.parentNode.remove()"></a>
+      <a class="prev" href="${sim}" title="Open the ${esc(p.product || p.name)} simulation"><img src="${p.dir ? p.dir.split('/').map(encodeURIComponent).join('/') : 'siumulation-plugins/previews/'}${encodeURIComponent(p.id)}.png" alt="${esc(p.product || p.name)} front panel, as the simulation draws it" loading="lazy" onerror="this.parentNode.remove()"></a>
       <h3>${esc(p.product || p.name)}</h3>
       <div class="meta">${p.year? yr(p.year)+' · ':''}<span class="badge ${p.depth==='Full model'?'full':''}">${esc(p.depth||'Model')}</span></div>
       <p style="margin:0">${esc(p.summary||'')}</p>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>WBS Device Simulator</title>
-<meta name="description" content="Ward-Beck Systems archive simulator: one second of a device's life in slow motion, with block diagrams, schematics, software diagrams and a hands-on tutorial. Products are added as plugins in siumulation-plugins/.">
+<meta name="description" content="Ward-Beck Systems archive simulator: one second of a device's life in slow motion, with block diagrams, schematics, software diagrams and a hands-on tutorial. Each product is a plugin in its device's own repository (SIMULATION/), listed in siumulation-plugins/plugins.js.">
 <style>
 :root{
   --bg:#f3f1ec; --panel:#ffffff; --panel2:#f8f7f3; --ink:#1d1f22; --ink2:#55595f; --line:#d9d6ce;
@@ -109,7 +109,7 @@ a.src.drive::after{content:" ↗";font-size:.8em}
 <nav class="tabs" id="tabs"></nav>
 <main id="main"><div class="empty">Loading plugins…</div></main>
 <aside id="foot"></aside>
-<div class="footer">An archive by Anthony Peter Kuzub · WBSps.Kuzub.com · WBSps.ca — simulator core v1 (2026|59). Add products by dropping a plugin file in <span class="mono">siumulation-plugins/</span> and listing it in <span class="mono">plugins.js</span>.</div>
+<div class="footer">An archive by Anthony Peter Kuzub · WBSps.Kuzub.com · WBSps.ca — simulator core v1 (2026|59). Each product is a plugin in its device's repository (<span class="mono">SIMULATION/</span>), listed in <span class="mono">siumulation-plugins/plugins.js</span>.</div>
 
 <script>
 /* =====================================================================
@@ -138,6 +138,8 @@ const SIM = window.SIM = {
   refresh(){ SIM.emit('time', SIM.t); },
   /* --- archive files: Google Drive copy first --- SIM.src('AMS16 - #Master/…/x.cdr', 'label') -> a link to that file's
      Drive copy (key 'SHUFFLER/<archive path>' in _catalog/drive/, from make_drive_links.py); plain text until one is found. */
+  /* --- art: SIM.art('ams81') -> the folder holding that product's art (its repo's SIMULATION/assets/, from the catalogue) */
+  art(id){ const e=(window.SIM_CATALOG||[]).find(x=>x.id===id); return (e && e.dir ? e.dir : 'siumulation-plugins/')+'assets/'; },
   src(path, label){ const e=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
     return `<a class="src" data-src="${e(path)}" title="${e(path)}">${e(label||path.split('/').pop())}</a>`; },
   /* --- formatting --- */
@@ -343,7 +345,7 @@ function choose(id){
   if (plugins.find(p=>p.id===id)) return activate(id);
   const e=(window.SIM_CATALOG||[]).find(x=>x.id===id); if(!e) return;
   pendingWant=id; $('#foot').innerHTML=''; $('#main').innerHTML='<div class="empty">Loading '+(e.name||e.id)+'…</div>';
-  loadScript('siumulation-plugins/'+e.file);
+  loadScript(plugFile(e));
 }
 $('#pluginSel').onchange = e=> choose(e.target.value);
 function activate(id){
@@ -402,17 +404,18 @@ new MutationObserver(()=>nameMainCard()).observe(document.getElementById('main')
 SIM.openTab = openTab;
 window.addEventListener('resize', ()=>SIM.refresh());
 
-/* ---------- load plugins listed in siumulation-plugins/plugins.js ---------- */
+/* ---------- load plugins listed in siumulation-plugins/plugins.js (each in its device repo's SIMULATION/ folder) ---------- */
+function plugFile(e){ return (e.dir || 'siumulation-plugins/') + e.file; }
 function loadScript(src){ return new Promise((res)=>{ const s=document.createElement('script'); s.src=src; s.onload=res; s.onerror=()=>{ console.warn('Plugin failed to load: '+src); res(); }; document.body.appendChild(s); }); }
 loadScript('siumulation-plugins/wiki_links.js').then(()=>loadScript('siumulation-plugins/plugins.js')).then(async ()=>{
   const qs = new URLSearchParams(location.search), only = qs.get('load'), want = qs.get('plugin');   // ?load=xyz.js tests one plugin on its own
-  if (only){ pendingWant = want; await loadScript('siumulation-plugins/'+only); }
+  if (only){ pendingWant = want; const e=(window.SIM_CATALOG||[]).find(x=>x.file===only); await loadScript(e ? plugFile(e) : only); }
   else if (window.SIM_CATALOG){
     refreshPicker();
     const ready = window.SIM_CATALOG.filter(e=>e.status==='ready');
     const e = ready.find(x=>x.id===want) || ready[0];
-    if (e){ pendingWant = e.id; await loadScript('siumulation-plugins/'+e.file); }
-  } else for (const f of (window.SIM_PLUGIN_FILES || [])) await loadScript('siumulation-plugins/'+f);
+    if (e){ pendingWant = e.id; await loadScript(plugFile(e)); }
+  } else for (const f of (window.SIM_PLUGIN_FILES || [])) await loadScript(f);
   if (plugins.length && !active) activate(plugins[0].id);
   if (!plugins.length) $('#main').innerHTML='<div class="empty">No plugins found. Expected <span class="mono">siumulation-plugins/plugins.js</span> next to this page.</div>';
 });

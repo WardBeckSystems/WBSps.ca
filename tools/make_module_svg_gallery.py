@@ -112,7 +112,9 @@ def card(m):
             f'<figure>{fig}</figure>{src}{drawings}</section>')
 
 
-ASSETS = os.path.join(ROOT, '2026', 'siumulation-plugins', 'assets')
+# the simulator art, in each device repo's SIMULATION/assets/ (siumulation-plugins/_manifest.json "dir")
+ASSETS = sorted({os.path.join(ROOT, e['dir'], 'assets')
+                 for e in json.load(open(os.path.join(ROOT, 'siumulation-plugins', '_manifest.json'))) if e.get('dir')})
 R2K = ['R201', 'R202', 'R203', 'R204', 'R205', 'R206', 'R206A', 'R207', 'R208', 'R209', 'R209A', 'R210', 'R221', 'R241',
        'R248', 'R251', 'R252', 'R254', 'R257', 'METERBRIDGE']
 
@@ -122,11 +124,12 @@ def natural(code):
 
 
 def product_card(code, link, faces, note=''):
-    """A POD or R2K module: its faces (front, rear …) from the simulator art in siumulation-plugins/assets."""
+    """A POD or R2K module: its faces (front, rear …) from the simulator art in its repo's SIMULATION/assets."""
     imgs = []
     for label, name in faces:
-        if os.path.exists(os.path.join(ASSETS, name)):
-            href = f'../siumulation-plugins/assets/{u(name)}'
+        art = next((os.path.join(d, name) for d in ASSETS if os.path.exists(os.path.join(d, name))), None)
+        if art:
+            href = u(os.path.relpath(art, os.path.dirname(OUT)))
             imgs.append(f'<a href="{href}" title="{e(label)}"><img decoding="async" alt="{e(code)} {e(label)}" src="{href}"></a>'
                         f'<small>{e(label)}</small>')
     state = 'panel' if imgs else 'nopanel'
