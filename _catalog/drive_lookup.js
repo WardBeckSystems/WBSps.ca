@@ -3,7 +3,7 @@
  * holds this path is fetched (_catalog/drive/xx.json, made by make_drive_links.py), and only when it is needed.
  *
  *   driveLookup(path) → Promise<[id, resourceKey, public?] | null>      path: a 2026 path, or ../WBSps.env/<archive path>
- *   wbsOff(img)       an <img> that did not load (the scan is not on the website): show its Drive copy instead, else a card
+ *   wbsOff(img)       an <img> that did not load (the scan is not on the website): its Drive copy, else its repo on GitHub, else a card
  *   wbsTurn(img)      an <img data-rot="90|180|270"> that loaded: redrawn upright (counter-clockwise) so it fits its box
  */
 (() => {
@@ -40,14 +40,35 @@
     cv.dataset.f = img.dataset.f || '';
     img.replaceWith(cv);
   };
+  // a repo's files: Github.WardBeckSystems/[family/[group/]]<repo>/<path> (tools/wbs_home.py path_re); every repo holds its
+  // original scans, so a scan the website does not carry is read from its repository on GitHub
+  const REPO_RE = /Github\.WardBeckSystems\/(?:(?:MODULES|CONSOLE|SUBASSEMBLY|INTERCOM|PRODUCTS)\/(?:[A-Z][A-Z0-9-]*\/)?)?([^\/]+)\/(.+)$/;
+  // a module's clone path is on the Drive map as Modules/<CAT>/<M>/<file> (as in viewer.html)
+  const MOD_RE = /Github\.WardBeckSystems\/(?:(?:MODULES|CONSOLE|SUBASSEMBLY|INTERCOM|PRODUCTS)\/(?:[A-Z][A-Z0-9-]*\/)?)?MODULES\.([A-Z0-9-]+)\.(R?[A-Z]*\d+[A-Z0-9]*?)(?:-[^\/]+)?\/(.+)$/;
+  window.wbsRepoRaw = src => {
+    const g = decodeURIComponent(src || '').match(REPO_RE);
+    return g ? `https://github.com/WardBeckSystems/${g[1]}/raw/main/${g[2].split('/').map(encodeURIComponent).join('/')}` : null;
+  };
+  // an <img> that did not load (the scan is not on the website): its Google Drive copy first, then its repository on
+  // GitHub, and only when neither has it a card
   window.wbsOff = img => {
-    const path = img.dataset.f;
     const card = () => img.replaceWith(Object.assign(document.createElement('span'), { className: 'offline', textContent: 'scan kept in the archive' }));
-    if (!path || img.dataset.tried) return card();
+    if (img.dataset.tried) return card();
     img.dataset.tried = '1';
-    window.driveLookup(path).then(d => {
-      if (!d) return card();
+    const src = decodeURIComponent(img.dataset.repo || img.getAttribute('src') || '');   // data-repo: its clone path, when src is not
+    const raw = window.wbsRepoRaw(src);
+    const mm = src.match(MOD_RE);
+    const keys = [img.dataset.f, src.replace(/^(\.\.\/)+/, ''), mm && `Modules/${mm[1]}/${mm[2]}/${mm[3]}`].filter(Boolean);
+    const repo = () => {
+      if (!raw) return card();
       img.onerror = card;
+      img.src = raw;
+      img.title = 'From its repository on GitHub';
+    };
+    const next = i => i >= keys.length ? Promise.resolve(null) : window.driveLookup(keys[i]).then(d => d || next(i + 1));
+    next(0).then(d => {
+      if (!d || (!d[2] && raw)) return repo();   // a Drive copy only signed-in staff can see loses to the public repo
+      img.onerror = repo;
       img.src = window.driveThumb(d, img.dataset.size || 640);
       if (!d[2]) img.title = 'From the archive’s Google Drive: sign in with access to see it';
     });

@@ -66,6 +66,8 @@
     im.alt = '';
     im.dataset.f = fig.dataset.f;
     im.dataset.size = size;
+    const pga = fig.querySelector('a.pg[href*="Github.WardBeckSystems"]');   // its repo copy, for wbsOff to fall back on
+    if (pga) im.dataset.repo = new URL(pga.href).searchParams.get('f') || '';
     if (fig.dataset.rot) { im.dataset.rot = fig.dataset.rot; im.onload = () => window.wbsTurn && window.wbsTurn(im); }
     if (!fig.dataset.t && !fig.style.getPropertyValue('--ar'))   // no trace to give the shape: the scan's own
       im.addEventListener('load', () => { const s = im.dataset.rot % 180 ? [im.naturalHeight, im.naturalWidth] : [im.naturalWidth, im.naturalHeight];
