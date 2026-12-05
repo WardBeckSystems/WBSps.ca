@@ -14374,8 +14374,8 @@ window.SIM_CATALOG = [
  {
   "id": "m405m",
   "file": "m405m.js",
-  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.M400/SIMULATION/",
-  "repo": "PRODUCTS.M400",
+  "dir": "WBSps.ca/Github.WardBeckSystems/MODULES/METER/MODULES.METER.M405M-Extended-Range-VU-Monitoring-System/SIMULATION/",
+  "repo": "MODULES.METER.M405M-Extended-Range-VU-Monitoring-System",
   "folder": "#M400 #SERIES - Meter Panels/XXX - M405M - #OBSOLETE #Archive",
   "family": "Obsolete products",
   "tier": "light",
@@ -14480,8 +14480,8 @@ window.SIM_CATALOG = [
  {
   "id": "m445",
   "file": "m445.js",
-  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.M400/SIMULATION/",
-  "repo": "PRODUCTS.M400",
+  "dir": "WBSps.ca/Github.WardBeckSystems/MODULES/METER/MODULES.METER.M445-Extended-Range-Meter/SIMULATION/",
+  "repo": "MODULES.METER.M445-Extended-Range-Meter",
   "folder": "#M400 #SERIES - Meter Panels/XXX - M445 - #OBSOLETE #Archive",
   "family": "Obsolete products",
   "tier": "full",
