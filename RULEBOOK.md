@@ -128,3 +128,14 @@ disagree, the rule wins; when a rule is wrong, change it here.
    - A JavaScript bundle like KiCanvas is loaded as a module (`type="module"`), so its names don't clash with the page's.
 7. **Ask only for what is the user's to decide;** otherwise pick the sensible default, do it, and say so.
 8. **Report faithfully:** what was done, what was checked, what was not, and what is waiting on whom.
+
+## 10. The XTM console
+
+The XTM (`XTM.WBSps.ca`) keeps its own rules beside its code, and they win for anything in it:
+
+- [`docs/DESIGN.md`](XTM.WBSps.ca/docs/DESIGN.md): show, don't tell; if it glows, it goes; only modules, ten to a
+  rack; one file per theme; think N channels; be lazy.
+- [`docs/MODULE-CONTRACT.md`](XTM.WBSps.ca/docs/MODULE-CONTRACT.md): the markup of every module.
+- [`docs/METERS.md`](XTM.WBSps.ca/docs/METERS.md): how meters are built; never a new meter face.
+
+Each rack is its own public repo, a submodule of the XTM, with a README that says what its modules do.
