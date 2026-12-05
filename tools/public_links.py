@@ -282,6 +282,16 @@ def fix(page, s):
             path, qs = (u.split('?', 1) + [''])[:2]
             path = unquote(path)
             base = '' if site_rel is not None else pdir
+            if site_rel is None and not path.startswith('/'):
+                # A relative link that already reaches its file stays as it is: an app's own stylesheet, icons
+                # and pages (a Vite app serves public/ at its root, so check there and beside public/ too).
+                here = norm(os.path.join(pdir, path))
+                roots = [pdir, os.path.join(pdir, 'public')]
+                if os.path.basename(pdir) == 'public':
+                    roots.append(os.path.dirname(pdir))
+                if path in ('', '.', './') or exists(here) or any(exists(norm(os.path.join(r, path))) for r in roots):
+                    stats['same'] += 1
+                    return m.group(0)
             cands = [norm(os.path.join(base, path)), drop_up(path)]
             if path in ('', '.', './'):
                 cands = [norm(base)]
