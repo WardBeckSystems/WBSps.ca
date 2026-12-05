@@ -14427,8 +14427,8 @@ window.SIM_CATALOG = [
  {
   "id": "m405s",
   "file": "m405s.js",
-  "dir": "WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.M400/SIMULATION/",
-  "repo": "PRODUCTS.M400",
+  "dir": "WBSps.ca/Github.WardBeckSystems/MODULES/METER/MODULES.METER.M405S-Stereo-Meter-Turret/SIMULATION/",
+  "repo": "MODULES.METER.M405S-Stereo-Meter-Turret",
   "folder": "#M400 #SERIES - Meter Panels/XXX - M405S - #OBSOLETE #Archive",
   "family": "Obsolete products",
   "tier": "light",
