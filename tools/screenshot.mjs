@@ -43,14 +43,16 @@ const HELP = `usage: screenshot.mjs URL|PATH [--out FILE] [--serve DIR] [--size 
   --scale N       device pixel ratio (default 1); 2-3 to read small text
   --clip X,Y,W,H  only this region (CSS pixels)
   --full          the whole page height, not just the window
-  --wait MS       wait after load before the shot (default 4000)`;
+  --wait MS       wait after load before the shot (default 4000)
+  --eval JS       run this in the page just before the shot (scroll a box, dismiss a banner); its value is printed
+  --touch         a phone or tablet: touch screen (pointer: coarse) and a mobile viewport`;
 
 const { values: o, positionals } = parseArgs({
   allowPositionals: true,
   options: {
     out: { type: 'string', default: 'screenshot.png' }, serve: { type: 'string' }, size: { type: 'string', default: '1600x1000' },
     scale: { type: 'string', default: '1' }, clip: { type: 'string' }, full: { type: 'boolean' },
-    wait: { type: 'string', default: '4000' }, help: { type: 'boolean', short: 'h' },
+    wait: { type: 'string', default: '4000' }, touch: { type: 'boolean' }, eval: { type: 'string' }, help: { type: 'boolean', short: 'h' },
   },
 });
 if (o.help || positionals.length !== 1) { console.log(HELP); process.exit(o.help ? 0 : 2); }
@@ -100,11 +102,17 @@ const send = (method, params = {}) => new Promise((res, rej) => {
 ws.onmessage = (e) => { const m = JSON.parse(e.data); if (m.id && pending[m.id]) (m.error ? pending[m.id].rej(new Error(m.error.message)) : pending[m.id].res(m.result)); };
 await new Promise((r) => { ws.onopen = r; });
 
-await send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: Number(o.scale), mobile: false });
+await send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: Number(o.scale), mobile: Boolean(o.touch) });
+if (o.touch) await send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 5 });
 await send('Page.enable');
 await sleep(o.serve ? 500 : 0);
 await send('Page.navigate', { url });
 await sleep(Number(o.wait));
+if (o.eval) {
+  const r = await send('Runtime.evaluate', { expression: o.eval, returnByValue: true, awaitPromise: true });
+  console.log('eval:', JSON.stringify(r.result?.value ?? r.exceptionDetails?.text ?? null));
+  await sleep(300);
+}
 
 const shot = { format: 'png', captureBeyondViewport: Boolean(o.full) };
 if (o.clip) { const [x, y, cw, ch] = o.clip.split(',').map(Number); shot.clip = { x, y, width: cw, height: ch, scale: 1 }; }
