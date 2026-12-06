@@ -18,8 +18,9 @@ Writes:  <page>.html beside every wiki .md; index.html in each device / job fold
          wbs_scan.js, wbs_live_panel.js, wbs_drawings.js, wbs_panel.js (all overwritten)
 Status:  active (run_all.sh, after make_contents.py). Root mode (--site): renders the site root's wiki pages in place
          (SITE/Home.html, PAGES/*.html) through make_site.publish with the page chrome, links resolved by
-         tools/where_now.py (folders without a page and files the site does not serve go to GitHub); redirect pages,
-         pages of other tools (NOT_WIKI) and pages with uncommitted changes are left. make_wiki.py calls site_page()
+         tools/where_now.py (folders without a page and files the site does not serve go to GitHub). Left: redirect
+         pages, pages of other tools (NOT_WIKI, sim_pages), pages with uncommitted changes, old-layout .md left from
+         older runs, and pages whose live .html has links its .md would lose (html_ahead). make_wiki.py calls site_page()
          itself, so this is for re-rendering after a CSS or link change. Library (tools/internal_parts.py,
          make_viewer.py and make_wiki.py import render() / site_page())
 Rerun:   safe; every page is written again from its Markdown
@@ -397,11 +398,15 @@ def site_main(args):
     dirty = make_wiki.uncommitted(args.site)   # another session's work in progress: left
     for n in names:
         why = make_wiki.owned_elsewhere(args.site, n) or ('not a wiki page' if n.removeprefix('PAGES/') in NOT_WIKI else None) \
-            or ('uncommitted changes' if n + '.html' in dirty else None)
+            or ('uncommitted changes' if n + '.html' in dirty else None) or old_layout(args.site, n)
         if why:
             states[f'left ({why})'] += 1
             continue
-        st = make_site.publish(n + '.html', site_page(n), out=args.site, dry_run=quiet)
+        page = site_page(n)
+        if html_ahead(args.site, n, page):
+            states['left (its .html is ahead of its .md)'] += 1
+            continue
+        st = make_site.publish(n + '.html', page, out=args.site, dry_run=quiet)
         states[st or 'not published'] += 1
         if st in ('new', 'changed') and args.verbose:
             print(f'{"would write" if quiet else "wrote"} {n}.html ({st})')
@@ -412,7 +417,37 @@ def site_main(args):
 
 
 # PAGES/*.md whose .html another tool writes from them in its own way (left alone by the root mode)
-NOT_WIKI = {'Potentiometers', 'Register-Potentiometers-10-0XX', 'Series-R2K', 'Series-R2K-Cool-Grey', 'Series-Renaissance'}
+OLD_ROOTS = re.compile(r'\]\(\.\./(Modules|Products|Consoles|Engineering|DOCUMENTS)/')
+
+
+def html_ahead(site, name, page):
+    """True when the live .html has links the page rendered from its .md would lose: the .html was written by a later
+    pass than its .md (another tool, a relink), so rendering it again would drop content. Such a page is left."""
+    try:
+        with open(os.path.join(site, name + '.html'), encoding='utf-8') as f:
+            live = f.read()
+    except OSError:
+        return False
+    links = lambda t: {h for h in re.findall(r'<a href="([^"]+)"', t) if '_catalog/' not in h}
+    return bool(links(live) - links(page))
+
+
+def old_layout(site, name):
+    """'old layout': a page left from an older make_wiki run (make_wiki no longer makes it) whose Markdown still links
+    the 2026 folders; its .html was relinked by hand passes, and rendering the .md again would break those links."""
+    try:
+        with open(os.path.join(site, name + '.md'), encoding='utf-8') as f:
+            return 'old layout' if OLD_ROOTS.search(f.read()) else None
+    except OSError:
+        return None
+
+
+NOT_WIKI = {'Potentiometers', 'Register-Potentiometers-10-0XX', 'Series-R2K', 'Series-R2K-Cool-Grey', 'Series-Renaissance',
+            # tools/engineering/make_engineering_sheets.py
+            'Engineering', 'Boards-in-KiCad', 'Gerbers-and-Plots', 'OrCAD-Schematics', 'RTO-144-Connections', 'Test-Procedures',
+            # tools/split_parts.py
+            'Parts-by-device', 'Parts-electromechanical', 'Parts-hardware', 'Parts-other', 'Parts-passive',
+            'Parts-semiconductor', 'Parts-wbs-custom'}
 
 
 def main():
