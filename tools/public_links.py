@@ -48,6 +48,14 @@ from urllib.parse import quote, unquote
 
 TOP = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://wardbecksystems.github.io/WBSps.ca/'
+# The repo folder served as the site root (tools/pages_build.py SITE_ROOT, 2026-12-06): a repo path inside it is its
+# URL path without it; links written before the move named the repo path itself.
+SITE_ROOT = 'WBSps.ca/'
+WBSPS_REPO = 'WardBeckSystems/WBSps.ca'
+
+
+def site_path(path):
+    return path[len(SITE_ROOT):] if path.startswith(SITE_ROOT) else path
 SITES = ('https://wardbecksystems.github.io/WBSps.ca/', 'https://wbsps.ca/', 'https://WBSps.ca/', 'http://wbsps.ca/',
          'https://www.wbsps.ca/', 'https://WBSps.Kuzub.com/', 'https://wbsps.kuzub.com/')
 MAX = 1_000_000                                     # tools/pages_build.py --max-bytes in .github/workflows/pages.yml
@@ -212,6 +220,34 @@ def by_file(path, page_sub):
 GONE = {'Products/Modules': 'PAGES/Modules.html', 'Products/index.html': 'index.html', 'Products': 'index.html'}
 
 
+_dispersed = None
+
+
+def dispersed(c):
+    """Where a file of the emptied DOCUMENTS repo or Engineering/ folder went (2026-12-06):
+    _catalog/documents_dispersed.tsv and engineering_dispersed.tsv, old path -> repo, path."""
+    global _dispersed
+    if _dispersed is None:
+        _dispersed = {}
+        import wbs_home
+        for name, pre in (('documents_dispersed.tsv', 'DOCUMENTS/'), ('engineering_dispersed.tsv', '')):
+            f = os.path.join(TOP, SITE_ROOT, '_catalog', name)
+            if not os.path.exists(f):
+                continue
+            for l in open(f, encoding='utf-8'):
+                x = l.rstrip('\n').split('\t')
+                if l.startswith('#') or len(x) < 3:
+                    continue
+                try:
+                    _dispersed[pre + x[0]] = wbs_home.rel(x[1]) + '/' + x[2]
+                except Exception:
+                    pass
+    for pre in ('WBSps.ca/Github.WardBeckSystems/', 'Github.WardBeckSystems/', ''):
+        if c.startswith(pre) and c[len(pre):] in _dispersed:
+            return _dispersed[c[len(pre):]]
+    return None
+
+
 def find(cands, page_sub):
     seen = []
     for c in list(cands):
@@ -219,8 +255,11 @@ def find(cands, page_sub):
         if c in GONE:
             return GONE[c]
         m = re.match(r'^Products/Modules/([^/]+)$', c)
-        if m and exists(f'PAGES/Category-{m.group(1)}.html'):
-            return f'PAGES/Category-{m.group(1)}.html'
+        if m and exists(f'{SITE_ROOT}PAGES/Category-{m.group(1)}.html'):
+            return f'{SITE_ROOT}PAGES/Category-{m.group(1)}.html'
+        d = dispersed(c)
+        if d and exists(d):
+            return d
     for c in cands:
         if c is None or c.startswith('..'):
             continue
@@ -266,7 +305,9 @@ def public(path, attr, frag):
         if attr == 'src':
             return f'https://raw.githubusercontent.com/{name}/{br}/{rest}'
         return f'https://github.com/{name}/blob/{br}/{rest}'
-    u = SITE + quote(path, safe=SAFE)
+    if not s and not path.startswith(SITE_ROOT):   # this repo's own files outside the site root (tools/ …): on GitHub
+        return f'https://github.com/{WBSPS_REPO}/blob/main/{quote(path, safe=SAFE)}' + frag
+    u = SITE + quote(site_path(path), safe=SAFE)
     if path in dirs and path not in size:
         u += '/'
     return u + frag
@@ -303,7 +344,8 @@ def fix(page, s):
                 return m.group(0)
             pre, f, post = fm.group(1), unquote(fm.group(2)), fm.group(3)
             vdir = '' if site_rel is not None else norm(os.path.dirname(norm(os.path.join(pdir, vm.group('v')))))
-            cands = [norm(os.path.join(vdir, f)), norm(f), norm(os.path.join('2026', f)), drop_up(f)]
+            cands = [norm(os.path.join(vdir, f)), norm(f), SITE_ROOT + norm(f), norm(os.path.join('2026', f)), drop_up(f),
+                     SITE_ROOT + drop_up(f)]
             t = find(cands, page_sub)
             if not t:
                 stats['unfound'] += 1
@@ -313,7 +355,7 @@ def fix(page, s):
                 new = public(t, 'href', '')
             else:
                 rest = (('&' + pre) if pre else '') + post
-                new = SITE + 'viewer.html?f=' + quote(t, safe=SAFE) + rest + frag
+                new = SITE + 'viewer.html?f=' + quote(site_path(t), safe=SAFE) + rest + frag
         else:
             path, qs = (u.split('?', 1) + [''])[:2]
             path = unquote(path)
@@ -325,10 +367,15 @@ def fix(page, s):
                 roots = [pdir, os.path.join(pdir, 'public')]
                 if os.path.basename(pdir) == 'public':
                     roots.append(os.path.dirname(pdir))
-                if path in ('', '.', './') or exists(here) or any(exists(norm(os.path.join(r, path))) for r in roots):
+                # Only inside the page's own repo: each repo is a site of its own too (user, 2026-12-06: "whatever the
+                # site has the repo should have its own site as well"), where a link out of the repo goes nowhere.
+                own = lambda q: page_sub and (q == page_sub or q.startswith(page_sub + '/'))
+                if path in ('', '.', './') or (exists(here) and own(here)) or \
+                        any(exists(x) and own(x) for x in (norm(os.path.join(r, path)) for r in roots)):
                     stats['same'] += 1
                     return m.group(0)
-            cands = [norm(os.path.join(base, path)), drop_up(path)]
+            cands = [norm(os.path.join(base, path)), drop_up(path), SITE_ROOT + norm(os.path.join(base, path)),
+                     SITE_ROOT + drop_up(path)]
             if path in ('', '.', './'):
                 cands = [norm(base)]
             t = find(cands, page_sub)
@@ -338,7 +385,11 @@ def fix(page, s):
                 stats['unfound'] += 1
                 unfound['/'.join(drop_up(path).split('/')[:2])] += 1
                 return m.group(0)
-            new = public(t, attr, '') + (('?' + qs) if qs else '') + frag if t else SITE
+            if t and page_sub and t.startswith(page_sub + '/') and not (OFF_SITE.search(t) or size.get(t, 0) > MAX):
+                new = quote(os.path.relpath(t, pdir).replace(os.sep, '/'), safe=SAFE) + \
+                    ('/' if t in dirs and t not in size else '') + (('?' + qs) if qs else '') + frag   # its own repo: relative
+            else:
+                new = public(t, attr, '') + (('?' + qs) if qs else '') + frag if t else SITE
         if new == raw:
             stats['same'] += 1
             return m.group(0)
