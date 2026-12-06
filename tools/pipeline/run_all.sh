@@ -14,9 +14,9 @@
 # indexes, page chrome and relinking. The pages the site serves are written in place at the WBSps.ca repo root (the
 # site: GitHub Pages serves main) by the generators in root mode, through the publishing gate (make_site.py, a
 # library now): simulator.html, viewer.html + FILE-TYPES + _catalog/folders, everything.html, index.html,
-# PAGES/index.html. There is no site/ copy any more (retired 2026-12-06, tools/REORGANIZE.md step 6). Still written
-# only into 2026/: the wiki (make_wiki.py, make_html.py), the timeline (make_timeline.py) and the catalogues the
-# viewer and pages load (drive, hotspots, rotation, traces): see tools/REORGANIZE.md for why.
+# PAGES/index.html. There is no site/ copy any more (retired 2026-12-06, tools/REORGANIZE.md step 6). Written
+# into the site root since step 6 of tools/REORGANIZE.md: the wiki (make_wiki.py), the timeline (make_timeline.py, the
+# timelines repo) and the catalogues the viewer and pages load (drive, hotspots, rotation, traces: --site).
 #
 # Reads:   WBSps.env (the drop folder) and 2026/ (the archive tree); tools/pipeline/wbs_timeline.db and data/ (links
 #          into 2026/timelines); the OCR venv 2026/extractors/ocr_tool/venv-gpu; 2026/extractors (npm build:cad)
@@ -134,17 +134,20 @@ python3 -I "$HERE/ingest_json.py" "$DB" "$ARCHIVE" "$(dirname "$ROOT")"
 python3 -I "$HERE/refresh_notes.py" "$DB" "$ROOT"
 python3 -I "$HERE/make_previews.py" "$DB" "$ROOT"
 [ -f "$HERE/data/drive_listing.csv" ] && python3 -I "$HERE/make_drive_links.py" "$DB" "$ARCHIVE"   # Google Drive copies to embed (data/drive_listing.csv from drive/drive_listing.gs)
+python3 -I "$HERE/make_drive_links.py" "$DB" --site   # root mode: the site's _catalog/drive/ slices, from the table
 python3 "$HERE/make_viewer.py" "$ROOT"   # reads 2026; writes viewer.html, FILE-TYPES, _catalog/folders at the root (markdown: no -I)
 OCR_GPU=1 "$OCR_PY" "$HERE/bom_ocr.py" "$DB" "$ROOT" || true   # re-read scanned parts lists with word positions
 python3 -I "$HERE/make_sections.py" "$DB"   # manual sections, shared boilerplate
 python3 -I "$HERE/make_mentions.py" "$DB"   # modules named in other drawings; consoles connected to the modules they show
 python3 -I "$HERE/make_consoles.py" "$DB" "$ARCHIVE"   # console lives: re-homed consoles, user consoles from PUBLIC/Members
 OCR_GPU=1 "$OCR_PY" "$HERE/hotspots.py" "$DB" "$ROOT" || true   # word positions of module numbers -> viewer hover links
+python3 -I "$HERE/hotspots.py" "$DB" --site   # root mode: the site's _catalog/hotspots.js
 python3 -I "$HERE/make_bom.py" "$DB" "$STATE"   # parts lists -> bom table, data/bom.csv
 python3 -I "$HERE/make_registers.py" "$DB"   # part-number registers and where-used
 python3 -I "$HERE/make_dates_infer.py" "$DB"   # date the undated: title blocks, price lists, jobs, documents, similar models, console_lives.json
 OCR_GPU=1 "$OCR_PY" "$HERE/audit_rotation.py" "$DB" "$ROOT" || true   # which drawings are on their side (new ones only)
 python3 -I "$HERE/make_rotation.py" "$DB"   # show them upright: the audit plus data/rotation_overrides.json
+python3 -I "$HERE/make_rotation.py" "$DB" --site   # root mode: the site's _catalog/rotation.js
 OCR_GPU=1 "$OCR_PY" "$HERE/reread_turned.py" "$DB" "$ROOT" || true   # turned drawings: title blocks read again upright
 python3 -I "$HERE/title_blocks.py" parse "$DB" "$ROOT"   # and parsed again, so the next build names them right
 OCR_GPU=1 "$OCR_PY" "$HERE/make_training.py" "$DB" --detect || true   # SVG tracer training set (word boxes for new drawings)
@@ -153,6 +156,7 @@ for f in trace_cad.js trace_cad.cjs cam.js; do   # build:cad still writes to 202
   if [ -f "$STATE/$f" ] && [ "$STATE/$f" -nt "$HERE/$f" ]; then cp "$STATE/$f" "$HERE/$f"; fi
 done
 "$OCR_PY" "$HERE/trace_drawings.py" "$DB" 2>&1 | grep -v -i warning || true   # traced SVGs: overlays + centre lines, the data the CAD files are made from
+python3 -I "$HERE/trace_drawings.py" "$DB" --site   # root mode: the site's _catalog/traces/ slices
 "$OCR_PY" "$HERE/make_curve_notes.py" "$DB" "$ROOT" || true   # beside each traced drawing "<name> (traced).json": its curves, boxes, words, wire groups; a summary in its note
 python3 -I "$TOOLS/module_extras.py"   # each module: (EXTRACTED).svg beside traced scans, KICAD/, PINOUTS/, MECHANICAL front panel, RTO.json
 python3 -I "$HERE/audio_catalog.py" "$ARCHIVE" "$DB" "$STATE"   # audio -> audio table, data/audio.csv
@@ -161,13 +165,13 @@ python3 -I "$HERE/import_cam.py" "$ARCHIVE" "$ROOT"   # Gerbers, drill tapes, pe
 python3 -I "$HERE/make_io.py" "$DB" "$ROOT"   # inputs / outputs / power read from each device's documents (Engineering/IO)
 python3 -I "$HERE/sim_pages.py" "$ROOT"   # a wiki device page for each simulation the database has no page for
 python3 -I "$HERE/sim_links.py" "$ROOT"   # device simulations (siumulation-plugins/) <-> wiki device pages
-python3 -I "$HERE/make_wiki.py" "$DB" "$ROOT" "$(dirname "$ROOT")"   # also stores modules.name
+python3 "$HERE/make_wiki.py" "$DB" "$ROOT" "$(dirname "$ROOT")"   # root mode: the site's PAGES/ + Home (.md and .html); also stores modules.name
 python3 -I "$HERE/make_packages.py" "$DB" "$ROOT"   # _packages/<code>.zip
 python3 -I "$HERE/make_sim.py" "$DB"               # simulator.html at the root
-python3 -I "$HERE/make_wiki.py" "$DB" "$ROOT" "$(dirname "$ROOT")"   # again, now that packages exist
+python3 "$HERE/make_wiki.py" "$DB" "$ROOT" "$(dirname "$ROOT")"   # again, now that packages exist
 python3 -I "$HERE/make_contents.py" "$DB" "$ROOT"   # every note and device page: its contents in order, as JSON (with the line drawing)
-python3 "$HERE/make_html.py" "$ROOT"   # HTML wiki + index.html in every model / job folder (needs the user's markdown package, so no -I)
-python3 -I "$HERE/make_timeline.py" "$DB" "$STATE"   # data/*.json and timeline.html in 2026/timelines
+# (make_html.py: make_wiki.py renders each page's .html itself; python3 make_html.py --site re-renders them after a CSS change)
+python3 "$HERE/make_timeline.py" "$DB" --root   # data/ + timeline.html in the timelines repo clone (commit + push it, then its gitlink)
 python3 -I "$HERE/make_ad_timeline.py" "$ROOT"   # ADVERTISEMENTS/index.html: the ads, brochures and press as a timeline of pictures (ad_dates.json)
 python3 -I "$HERE/make_everything.py" "$DB" "$ROOT"   # everything.html + _catalog/everything.js at the root: every distinct archive file
 # the landing page index.html at the root, from data (tools/engineering/make_index.py; tools/engineering/index_extra.json

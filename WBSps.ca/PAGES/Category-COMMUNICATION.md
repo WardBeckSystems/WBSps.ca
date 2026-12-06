@@ -13,9 +13,7 @@ title: "COMMUNICATION"
 | [M174](../Github.WardBeckSystems/MODULES/COMMUNICATION/MODULES.COMMUNICATION.M174-Intercom-Crosspoints/) |  | [1970\|3](Year-1970.md) | high | 1 |
 | [M494](../Github.WardBeckSystems/MODULES/COMMUNICATION/MODULES.COMMUNICATION.M494-Remote-Line-Talkback-Cue-Module/) | Remote Line Tb Module | [1978\|11](Year-1978.md) | high | 42 |
 | [M529](../Github.WardBeckSystems/MODULES/COMMUNICATION/MODULES.COMMUNICATION.M529-Communications-Module/) | Communication Modules | [1985\|18](Year-1985.md) | high | 68 |
-| [M7000](../Github.WardBeckSystems/MODULES/COMMUNICATION/MODULES.COMMUNICATION.M7000-7000-Series-Intercom/) |  | [1977\|10](Year-1977.md) | medium | 28 |
 | [M701](../Github.WardBeckSystems/MODULES/COMMUNICATION/MODULES.COMMUNICATION.M701-Intercom-Input-Amplifier/) | Intercom Input Amplifier | [1975\|8](Year-1975.md) | medium | 63 |
-| [M7012C](../Github.WardBeckSystems/MODULES/COMMUNICATION/MODULES.COMMUNICATION.M7012C-Intercom-Module/) |  | [1995\|28](Year-1995.md) | medium | 1 |
 | [M701D](../Github.WardBeckSystems/MODULES/COMMUNICATION/MODULES.COMMUNICATION.M701D-Intercom-Input-Amplifier/) |  | [1996\|29](Year-1996.md) | medium | 1 |
 | [M702](../Github.WardBeckSystems/MODULES/COMMUNICATION/MODULES.COMMUNICATION.M702-Intercom-Output-Amplifier/) | Intercom Output Amplifier | [1997\|30](Year-1997.md) | medium | 76 |
 | [M702D](../Github.WardBeckSystems/MODULES/COMMUNICATION/MODULES.COMMUNICATION.M702D-Intercom-Output-Amplifier/) | Intercom Output Amplifier | [1996\|29](Year-1996.md) | high | 2 |
@@ -57,6 +55,9 @@ title: "COMMUNICATION"
 | [M777](../Github.WardBeckSystems/MODULES/COMMUNICATION/MODULES.COMMUNICATION.M777-Status-Monitor-Module/) |  | [1982\|15](Year-1982.md) | high | 7 |
 | [M778](../Github.WardBeckSystems/MODULES/COMMUNICATION/MODULES.COMMUNICATION.M778-Relay-Module/) |  | [1982\|15](Year-1982.md) | low (named by) | 1 |
 | [M780](../Github.WardBeckSystems/MODULES/COMMUNICATION/MODULES.COMMUNICATION.M780-Power-Supply/) |  | [1981\|14](Year-1981.md) | high | 4 |
+| [M812B](../Github.WardBeckSystems/MODULES/COMMUNICATION/MODULES.COMMUNICATION.M812B-12x1-Audio-Input-Switcher/) | Audio Inputs 12x1 Switcher | [1975\|8](Year-1975.md) | estimate | 5 |
+| [M7000](../Github.WardBeckSystems/MODULES/COMMUNICATION/MODULES.COMMUNICATION.M7000-7000-Series-Intercom/) |  | [1977\|10](Year-1977.md) | medium | 28 |
+| [M7012C](../Github.WardBeckSystems/MODULES/COMMUNICATION/MODULES.COMMUNICATION.M7012C-Intercom-Module/) |  | [1995\|28](Year-1995.md) | medium | 1 |
 | [M7800](../Github.WardBeckSystems/MODULES/COMMUNICATION/MODULES.COMMUNICATION.M7800-Communication-Terminal/) |  | [1981\|14](Year-1981.md) | low (named by) | 5 |
 | [M7810](../Github.WardBeckSystems/MODULES/COMMUNICATION/MODULES.COMMUNICATION.M7810-Intercom-Studio-Terminal/) |  | [1982\|15](Year-1982.md) | low (named by) | 2 |
 | [M7820](../Github.WardBeckSystems/MODULES/COMMUNICATION/MODULES.COMMUNICATION.M7820-Secondary-Terminal/) |  | [1982\|15](Year-1982.md) | low (named by) | 1 |
@@ -68,4 +69,3 @@ title: "COMMUNICATION"
 | [M7880H](../Github.WardBeckSystems/MODULES/COMMUNICATION/MODULES.COMMUNICATION.M7880H-Intercom-Module/) |  | [1994\|27](Year-1994.md) | medium | 4 |
 | [M7884](../Github.WardBeckSystems/MODULES/COMMUNICATION/MODULES.COMMUNICATION.M7884-Intercom-Keypad/) |  | [1995\|28](Year-1995.md) | low (named by) | 7 |
 | [M7885A](../Github.WardBeckSystems/MODULES/COMMUNICATION/MODULES.COMMUNICATION.M7885A-Intercom-Front-Panel/) |  | [1994\|27](Year-1994.md) | medium | 4 |
-| [M812B](../Github.WardBeckSystems/MODULES/COMMUNICATION/MODULES.COMMUNICATION.M812B-12x1-Audio-Input-Switcher/) | Audio Inputs 12x1 Switcher | [1975\|8](Year-1975.md) | estimate | 5 |

@@ -29,11 +29,11 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 .sheet p canvas { max-width:100%; max-height:320px; border:1px solid var(--rule); background:#fff; margin:4px 8px 4px 0 }
 .thumbs img { width:100%; height:110px; object-fit:contain; background:#fff; border:1px solid var(--rule); display:block; margin-bottom:4px }
 .sheet details.json pre { max-height:420px; overflow:auto; font-size:12px; background:#f1ede0; padding:8px; white-space:pre }
-.sheet details.json pre { max-height:420px; overflow:auto; font-size:12px; background:#f1ede0; padding:8px; white-space:pre }
 .wbs-conn { display:flex; gap:16px; align-items:flex-start } .wbs-conn .wbs-panel { flex:none; width:96px; height:auto; margin-top:6px }
-.wbs-face { flex:none; display:flex; flex-direction:column; gap:8px; align-items:center } .wbs-face .wbs-live:not(:empty) + .wbs-panel { display:none }
+.wbs-face { flex:none; display:flex; flex-direction:column; gap:8px; align-items:center } .wbs-face .wbs-live:not(:empty) + svg.wbs-panel { display:none }
 .wbs-face .flip { font-size:12px; cursor:pointer; color:var(--link); text-decoration:underline; background:none; border:0; font-family:inherit }
-.wbs-conn .wbs-main { flex:1; min-width:0 } svg.wbs-panel.solo { width:110px; height:auto; display:block; margin:6px 0 12px }
+.wbs-conn .wbs-main { flex:1; min-width:0 } .wbs-panel.solo { width:110px; height:auto; display:block; margin:6px 0 12px }
+img.wbs-panel { background:#fff; border:1px solid var(--rule) } .wbs-panel-a:hover { background:none }
 @media (max-width:600px) { .wbs-conn .wbs-panel { width:58px } .wbs-conn { gap:8px } }
 .foot { margin-top:36px; text-align:center; color:var(--faint) }
 .sheet details { border-left:3px solid var(--rule); padding:2px 0 2px 12px; margin:8px 0 2px } .sheet details summary { cursor:pointer; font-weight:700 }
@@ -41,7 +41,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 .sheet p img { max-width:100%; height:auto; max-height:320px; border:1px solid var(--rule); background:#fff; margin:4px 8px 4px 0;
   vertical-align:top; box-shadow:0 2px 6px rgba(0,0,0,.12) }
 @media (max-width:600px) { .sheet::before { display:none } table { font-size:12.5px } }
-</style><link rel="stylesheet" href="../_catalog/wbs_skin.css?v=a167fc3f" data-wbs-skin></head><body><article class="sheet"><div class="top"><a href="../index.html">Index</a><a href="../Home.html">Wiki home</a><a href="Timeline.html">Timeline</a><a href="../search.html">Search</a><a href="../status.html">Status</a></div><h1>Eugene L. Johnson (ELJ)</h1>
+</style><link rel="stylesheet" href="../_catalog/wbs_skin.css?v=09f4b891" data-wbs-skin></head><body><article class="sheet"><div class="top"><a href="../index.html">Index</a><a href="../Home.html">Wiki home</a><a href="Timeline.html">Timeline</a><a href="../search.html">Search</a><a href="../status.html">Status</a></div><h1>Eugene L. Johnson (ELJ)</h1>
 <p><a href="People.html">← People</a></p>
 <table>
 <thead>
@@ -102,7 +102,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-ELJ.html">ELJ (Eugene L. Johnson)</a></td>
 <td></td>
 <td>3</td>
-<td><a href="../viewer.html?f=../Products/Modules/INPUT-PRE-AMPS/M461M/1975%20-%20M461M%20-%20461-01-002%20-%20SOLO%20CONTROL%20SOLO%20COMMON%20CONTROL%20(2).jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/MODULES/INPUT-PRE-AMPS/MODULES.INPUT-PRE-AMPS.M461M-Input-Module/SCHEMATICS/1975%20-%20M461M%20-%20461-01-002%20-%20SOLO%20CONTROL%20SOLO%20COMMON%20CONTROL%20%282%29.jpg">file</a></td>
 </tr>
 <tr>
 <td>461-01-002</td>
@@ -111,7 +111,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-ELJ.html">ELJ (Eugene L. Johnson)</a></td>
 <td></td>
 <td></td>
-<td><a href="../viewer.html?f=../Products/Modules/INPUT-PRE-AMPS/M461M/1975%20-%20M461M%20-%20461-01-002%20-%20SOLO%20CONTROL%20SOLO%20COMMON%20CONTROL%20(2).jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/MODULES/INPUT-PRE-AMPS/MODULES.INPUT-PRE-AMPS.M461M-Input-Module/SCHEMATICS/1975%20-%20M461M%20-%20461-01-002%20-%20SOLO%20CONTROL%20SOLO%20COMMON%20CONTROL%20%282%29.jpg">file</a></td>
 </tr>
 <tr>
 <td>461-01-002</td>
@@ -147,7 +147,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-ELJ.html">ELJ (Eugene L. Johnson)</a></td>
 <td></td>
 <td>3</td>
-<td><a href="../viewer.html?f=../Products/Modules/INPUT-PRE-AMPS/M461/1976%20-%20461-01-002%20-%20M461M%20INPUT%20MODULE%20FUNCTIONAL%20DIAGRAM%20-%20DRN%20ELJ%20-%20ISS%203%20(2).jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/MODULES/INPUT-PRE-AMPS/MODULES.INPUT-PRE-AMPS.M461-Input-Module/SCHEMATICS/1976%20-%20461-01-002%20-%20M461M%20INPUT%20MODULE%20FUNCTIONAL%20DIAGRAM%20-%20DRN%20ELJ%20-%20ISS%203%20%282%29.jpg">file</a></td>
 </tr>
 <tr>
 <td>B 468-02-026</td>
@@ -165,7 +165,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-ELJ.html">ELJ (Eugene L. Johnson)</a></td>
 <td></td>
 <td>1</td>
-<td><a href="../viewer.html?f=../PHOTOS/Drawings/1976%20-%20B%2070-8%20-%20OUTPUT%20TRANSFORMER%20TYPE%2070-8%20-%20DRN%20ELJ%20-%20ISS%201.png">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/PHOTOS/Drawings/1976%20-%20B%2070-8%20-%20OUTPUT%20TRANSFORMER%20TYPE%2070-8%20-%20DRN%20ELJ%20-%20ISS%201.png">file</a></td>
 </tr>
 <tr>
 <td>—</td>
@@ -219,7 +219,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-ELJ.html">ELJ (Eugene L. Johnson)</a></td>
 <td></td>
 <td></td>
-<td><a href="../viewer.html?f=../Products/Consoles/1970-1979/76045%20-%20CFTO/1976%20-%2076045%20-%20%5BDWG%2076-045-02-003%5D%20-%20SUB%20CHANNEL%20(2).jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/CONSOLE/Console/760045%20-%20CFTO/1976%20-%2076045%20-%20%5BDWG%2076-045-02-003%5D%20-%20SUB%20CHANNEL%20%282%29.jpg">file</a></td>
 </tr>
 <tr>
 <td>76045-02-003</td>
@@ -237,7 +237,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-ELJ.html">ELJ (Eugene L. Johnson)</a></td>
 <td></td>
 <td></td>
-<td><a href="../viewer.html?f=../Products/Consoles/1970-1979/76045%20-%20CFTO/1976%20-%2076045%20-%2076045-02-004%20(3).jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/CONSOLE/Console/760045%20-%20CFTO/1976%20-%2076045%20-%2076045-02-004%20%283%29.jpg">file</a></td>
 </tr>
 <tr>
 <td>76045-02-004</td>
@@ -264,7 +264,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-ELJ.html">ELJ (Eugene L. Johnson)</a></td>
 <td></td>
 <td></td>
-<td><a href="../viewer.html?f=../Products/Consoles/1970-1979/76045%20-%20CFTO/1976%20-%2076045%20-%2076045-02-007%20(2).jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/CONSOLE/Console/760045%20-%20CFTO/1976%20-%2076045%20-%2076045-02-007%20%282%29.jpg">file</a></td>
 </tr>
 <tr>
 <td>76045-02-007</td>
@@ -273,7 +273,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-ELJ.html">ELJ (Eugene L. Johnson)</a></td>
 <td></td>
 <td></td>
-<td><a href="../viewer.html?f=../Products/Consoles/1970-1979/76045%20-%20CFTO/1976%20-%2076045%20-%2076045-02-007%20(3).jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/CONSOLE/Console/760045%20-%20CFTO/1976%20-%2076045%20-%2076045-02-007%20%283%29.jpg">file</a></td>
 </tr>
 <tr>
 <td>76045-02-007</td>
@@ -363,7 +363,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-ELJ.html">ELJ (Eugene L. Johnson)</a></td>
 <td></td>
 <td></td>
-<td><a href="../viewer.html?f=../Products/Consoles/1970-1979/76045%20-%20CFTO/1976%20-%2076045%20-%207645-02-009%20-%20PEL%20CUE%20OSCILLATOR&%20AUX%20PROCESSIG.jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/CONSOLE/Console/760045%20-%20CFTO/1976%20-%2076045%20-%207645-02-009%20-%20PEL%20CUE%20OSCILLATOR%26%20AUX%20PROCESSIG.jpg">file</a></td>
 </tr>
 <tr>
 <td>B 458-02-001</td>
@@ -381,7 +381,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-ELJ.html">ELJ (Eugene L. Johnson)</a></td>
 <td><a href="Person-PC.html">PC</a></td>
 <td></td>
-<td><a href="../viewer.html?f=../PHOTOS/Drawings/1977%20-%20B%2076045%20-%20INPUT%20...%20SCHE%20-%20DRN%20ELJ.jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/PHOTOS/Drawings/1977%20-%20B%2076045%20-%20INPUT%20...%20SCHE%20-%20DRN%20ELJ.jpg">file</a></td>
 </tr>
 <tr>
 <td>B 76045-</td>
@@ -390,7 +390,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-ELJ.html">ELJ (Eugene L. Johnson)</a></td>
 <td><a href="Person-PC.html">PC</a></td>
 <td></td>
-<td><a href="../viewer.html?f=../PHOTOS/Drawings/1977%20-%20B%2076045%20-%20CR%20-%20DRN%20ELJ.jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/PHOTOS/Drawings/1977%20-%20B%2076045%20-%20CR%20-%20DRN%20ELJ.jpg">file</a></td>
 </tr>
 <tr>
 <td>B 76045-0</td>
@@ -444,7 +444,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-ELJ.html">ELJ (Eugene L. Johnson)</a></td>
 <td><a href="Person-PC.html">PC</a></td>
 <td>1</td>
-<td><a href="../viewer.html?f=../Products/Consoles/1970-1979/76045%20-%20CFTO/1977%20-%2076045-02-001%20-%20INPUT%20CHANNEL%20(1-24)%20SCHEMATIC%20-%20DRN%20ELJ%20-%20ISS%201.jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/CONSOLE/Console/760045%20-%20CFTO/1977%20-%2076045-02-001%20-%20INPUT%20CHANNEL%20%281-24%29%20SCHEMATIC%20-%20DRN%20ELJ%20-%20ISS%201.jpg">file</a></td>
 </tr>
 <tr>
 <td>B 76045-02-003</td>
@@ -471,7 +471,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-ELJ.html">ELJ (Eugene L. Johnson)</a></td>
 <td><a href="Person-PC.html">PC</a></td>
 <td>1</td>
-<td><a href="../viewer.html?f=../Products/Consoles/1970-1979/76045%20-%20CFTO/1977%20-%2076045-02-004%20-%20MASTER%20CHANNEL%20SCHEMATIC%20-%20DRN%20ELJ%20-%20ISS%201%20(2).jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/CONSOLE/Console/760045%20-%20CFTO/1977%20-%2076045-02-004%20-%20MASTER%20CHANNEL%20SCHEMATIC%20-%20DRN%20ELJ%20-%20ISS%201%20%282%29.jpg">file</a></td>
 </tr>
 <tr>
 <td>B 76045-02-005</td>
@@ -489,7 +489,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-ELJ.html">ELJ (Eugene L. Johnson)</a></td>
 <td><a href="Person-PC.html">PC</a></td>
 <td>1</td>
-<td><a href="../viewer.html?f=../Products/Consoles/1970-1979/76045%20-%20CFTO/1977%20-%2076045-02-005%20-%20AUX%20CHANNEL%20SCHEMATIC%20-%20DRN%20ELJ%20-%20ISS%201%20(2).jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/CONSOLE/Console/760045%20-%20CFTO/1977%20-%2076045-02-005%20-%20AUX%20CHANNEL%20SCHEMATIC%20-%20DRN%20ELJ%20-%20ISS%201%20%282%29.jpg">file</a></td>
 </tr>
 <tr>
 <td>B 76045-02-006</td>
@@ -498,7 +498,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-ELJ.html">ELJ (Eugene L. Johnson)</a></td>
 <td><a href="Person-PC.html">PC</a></td>
 <td>1</td>
-<td><a href="../viewer.html?f=../Products/Consoles/1970-1979/76045%20-%20CFTO/1977%20-%2076045-02-006%20-%20CR%20MONITOR%20">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/CONSOLE/Console/760045%20-%20CFTO/1977%20-%20%5BDWG%2076-045-02-006%5D%20-%20CR%20MONITOR%20%231%20SCHEMATIC%20-%20DRN%20ELJ%20-%20ISS%201.jpg">file</a></td>
 </tr>
 <tr>
 <td>B 76045-02-006</td>
@@ -507,7 +507,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-ELJ.html">ELJ (Eugene L. Johnson)</a></td>
 <td><a href="Person-PC.html">PC</a></td>
 <td>1</td>
-<td><a href="../viewer.html?f=../Products/Consoles/1970-1979/76045%20-%20CFTO/1977%20-%2076045-02-006%20-%20CR%20MONITOR%20">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/CONSOLE/Console/760045%20-%20CFTO/1977%20-%20%5BDWG%2076-045-02-006%5D%20-%20CR%20MONITOR%20%231%20SCHEMATIC%20-%20DRN%20ELJ%20-%20ISS%201%20%282%29.jpg">file</a></td>
 </tr>
 <tr>
 <td>B 76045-02-007</td>
@@ -516,7 +516,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-ELJ.html">ELJ (Eugene L. Johnson)</a></td>
 <td><a href="Person-PC.html">PC</a></td>
 <td>1</td>
-<td><a href="../viewer.html?f=../Products/Consoles/1970-1979/76045%20-%20CFTO/1977%20-%2076045-02-007%20-%20CR%20MONITOR%20">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/CONSOLE/Console/760045%20-%20CFTO/1977%20-%2076045-02-007%20-%20CR%20MONITOR%20%232%20SCHEMATIC%20-%20DRN%20ELJ%20-%20ISS%201.jpg">file</a></td>
 </tr>
 <tr>
 <td>B 76045-02-008</td>
@@ -534,7 +534,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-ELJ.html">ELJ (Eugene L. Johnson)</a></td>
 <td><a href="Person-PC.html">PC</a></td>
 <td>1</td>
-<td><a href="../viewer.html?f=../Products/Consoles/1970-1979/76045%20-%20CFTO/1977%20-%2076045-02-009%20-%20PFL%20CUE,%20OSCILLATOR%20&%20AUX%20PROCESSING%20MODULES,%20SCHEMATIC%20-%20DRN%20ELJ%20-%20ISS%201.jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/CONSOLE/Console/760045%20-%20CFTO/1977%20-%2076045-02-009%20-%20PFL%20CUE%2C%20OSCILLATOR%20%26%20AUX%20PROCESSING%20MODULES%2C%20SCHEMATIC%20-%20DRN%20ELJ%20-%20ISS%201.jpg">file</a></td>
 </tr>
 <tr>
 <td>B 76045-04-005</td>
@@ -543,7 +543,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-ELJ.html">ELJ (Eugene L. Johnson)</a></td>
 <td><a href="Person-PC.html">PC</a></td>
 <td>1</td>
-<td><a href="../viewer.html?f=../Products/Consoles/1970-1979/76045%20-%20CFTO/1977%20-%2076045-04-005%20-%20PADBOARD%20">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/CONSOLE/Console/760045%20-%20CFTO/1977%20-%2076045-04-005%20-%20PADBOARD%20%231%20LAYOUT%20-%20DRN%20ELJ%20-%20ISS%201.jpg">file</a></td>
 </tr>
 <tr>
 <td>B 76045-04-006</td>
@@ -552,7 +552,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-ELJ.html">ELJ (Eugene L. Johnson)</a></td>
 <td><a href="Person-PC.html">PC</a></td>
 <td>1</td>
-<td><a href="../viewer.html?f=../Products/Consoles/1970-1979/76045%20-%20CFTO/1977%20-%2076045-04-006%20-%20PADBOARD%20">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/CONSOLE/Console/760045%20-%20CFTO/1977%20-%2076045-04-006%20-%20PADBOARD%20%232%20LAYOUT%20-%20DRN%20ELJ%20-%20ISS%201.jpg">file</a></td>
 </tr>
 <tr>
 <td>D 790236-01-002</td>
@@ -561,7 +561,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-ELJ.html">ELJ (Eugene L. Johnson)</a></td>
 <td><a href="Person-PC.html">PC</a></td>
 <td>1</td>
-<td><a href="../viewer.html?f=../Products/Consoles/1970-1979/790236%20-%20Maryland%20L3242A/1978%20-%20790236-01-002%20-%20L3242A%20DC%20TALLY%20&%20LOGIC%20FUNCTIONAL%20&%20WIRING%20DIAGRAM%20-%20DRN%20ELJ%20-%20ENG%20ELJ%20-%20ISS%201.jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/CONSOLE/Console/790236%20-%20Maryland%20L3242A/1978%20-%20790236-01-002%20-%20L3242A%20DC%20TALLY%20%26%20LOGIC%20FUNCTIONAL%20%26%20WIRING%20DIAGRAM%20-%20DRN%20ELJ%20-%20ENG%20ELJ%20-%20ISS%201.jpg">file</a></td>
 </tr>
 <tr>
 <td>D 790236-01-002</td>
@@ -570,7 +570,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-ELJ.html">ELJ (Eugene L. Johnson)</a></td>
 <td><a href="Person-PC.html">PC</a></td>
 <td>1</td>
-<td><a href="../viewer.html?f=../Products/Consoles/1970-1979/790236%20-%20Maryland%20L3242A/1978%20-%20790236-01-002%20-%20L3242A%20DC%20TALLY%20&%20LOGIC%20FUNCTIONAL%20&%20WIRING%20DIAGRAM%20-%20DRN%20ELJ%20-%20ENG%20ELJ%20-%20ISS%201%20(2).jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/CONSOLE/Console/790236%20-%20Maryland%20L3242A/1978%20-%20790236-01-002%20-%20L3242A%20DC%20TALLY%20%26%20LOGIC%20FUNCTIONAL%20%26%20WIRING%20DIAGRAM%20-%20DRN%20ELJ%20-%20ENG%20ELJ%20-%20ISS%201%20%282%29.jpg">file</a></td>
 </tr>
 <tr>
 <td>B 458-02-002</td>

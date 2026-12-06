@@ -2,44 +2,51 @@
 # Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
 """Turn the timeline database and the archive tree into a Markdown wiki: one page per device, job, year, person and register.
 
-Writes, in the archive working tree: Home.md (start page); PAGES/Timeline.md (every dated item, decade by decade);
-PAGES/Year-YYYY.md; PAGES/<code>.md for every module, product and console model (dates and their evidence, prices,
-documents, drawings with their traces, connections and pinout, manual sections, parts lists, sub-items, simulations,
-footnotes, package link); PAGES/Job-<number>.md; Category-, Series-, Person-, Project-, Register-, Console- pages;
-the Modules / Products / Consoles / Advertisements / About-the-data indexes. Pages carry YAML front matter (type, year,
-category, tags) for Obsidian / Dataview; links are plain relative Markdown links. It also stores modules.name (the
-cleaned device names), parses the software listings into data/software.json, and saves the pinout drawings
-(wbs_pinout.py) into Engineering/IO. make_html.py turns the pages into the typed-paper HTML sheets.
+Makes: Home.md (start page); PAGES/Timeline.md (every dated item, decade by decade); PAGES/Year-YYYY.md;
+PAGES/<code>.md for every module, product and console model (dates and their evidence, prices, documents, drawings
+with their traces, connections and pinout, manual sections, parts lists, sub-items, simulations, footnotes, package
+link); PAGES/Job-<number>.md; Category-, Series-, Person-, Project-, Register-, Console- pages; the Modules / Products /
+Consoles / Advertisements / About-the-data indexes. Pages carry YAML front matter (type, year, category, tags) for
+Obsidian / Dataview. The database keeps 2026 paths; every file and folder link is sent through tools/where_now.py to
+where it lives now (the repos under Github.WardBeckSystems/): on the site when the site serves it, else on GitHub
+(private repos and files it cannot find: the name only, no link). Module categories come from the repo names.
+
+Root mode (the default): writes the pages in place at the site root (WBSps.ca/WBSps.ca) through make_site.publish,
+each .md and its .html (make_html.site_page: skin and page chrome). Left alone, never written over: redirect pages
+(a page moved into its own repo), pages another tool makes (OWNED_ELSEWHERE, made_by other than make_wiki) and pages
+with uncommitted changes (another session at work; --overwrite-dirty to write them anyway). Sections other tools add
+to its pages are carried over (CARRY: the Console series of make_console_series_pages.py, the Potentiometers lines of
+internal_parts.py).
 
 Reads:   DB (modules, jobs, job_modules, files, prices, title_blocks, dates, bom, sections, registers, mentions, io …);
-         ROOT_2026 (WBSps.ca/2026, the archive working tree: Engineering/RTO-144, Engineering/IO, Engineering/PCB/boards.json,
-         _packages, siumulation-plugins/_manifest.json and plugins.js, _catalog/models/index.json); tools/pipeline/data
+         the input files where they live now (RTO-144, io.json, pins.json, _catalog/engineering/boards.json, previews,
+         _catalog traces and rotation at the site); siumulation-plugins/_manifest.json and plugins.js; tools/pipeline/data
          (sim_links.json, device_links.json, names.json, inferred_years.json, software.json), projects.json;
-         PROJECT_DIR/tools/pipeline/manual_inventory.json (PROJECT_DIR = the WBSps.ca repo)
-Writes:  ROOT_2026/Home.md, ROOT_2026/PAGES/*.md and PAGES/wbs_spice.js (overwritten); Engineering/IO pinout SVGs;
-         DB column modules.name; tools/pipeline/data/software.json
-Status:  active (run_all.sh runs it twice: before and after make_packages.py). NOT in root mode: it still writes
-         2026/ (--out DIR writes Home.md and PAGES/ elsewhere, to compare). The live root wiki has moved on from what
-         it makes (2026-12-06): 355 module pages are redirects to the module repos; 152 pages come from other tools
-         (sim_pages.py, internal_parts.py, make_console_series_pages.py, the Parts / Engineering / Year sheets) or
-         older runs; the live links were moved into the clones by relink passes (9,320 link-only line changes, 1,235
-         path rules), and the database still has the old module categories, drawing names and console folders (930
-         lines of real text drift in 334 pages). A rerun at the root would drop all of that: see tools/REORGANIZE.md, step 6
-Rerun:   safe; every page is written again from the data. Never edit the .md pages by hand: fix the data, run it again
-Needs:   standard library; openpyxl / xlrd for the software listings (without them, as under python3 -I, the last
-         data/software.json is used)
+         the redirect pages at the site (their canonical links: device links go straight to the moved pages)
+Writes:  SITE/Home.md|html, SITE/PAGES/*.md|html and PAGES/wbs_spice.js (only those that differ); DB column
+         modules.name and tools/pipeline/data/software.json (not with --check / --dry-run); the Engineering/IO
+         pinout SVGs only where 2026/Engineering/IO still exists (they live in the module repos' PINOUTS/ now)
+Status:  active, root mode (tools/REORGANIZE.md step 6, 2026-12-06|59). run_all.sh runs it twice (before and after
+         make_packages.py). 845 links (388 files) stay plain names: pictures dropped by the dedupe pass and RTO-144
+         files in the private Engineering repo
+Rerun:   safe; only pages that differ are written. Never edit the .md pages by hand: fix the data, run it again
+Needs:   standard library and the python markdown package (the .html sheets); openpyxl / xlrd for the software
+         listings (without them the last data/software.json is used)
 
 Usage:
     python3 tools/pipeline/make_wiki.py --help
-    python3 tools/pipeline/make_wiki.py [DB_PATH] [ROOT_2026] [PROJECT_DIR]   # defaults: wbs_timeline.db, WBSps.ca/2026, WBSps.ca
+    python3 tools/pipeline/make_wiki.py                     # root mode: write the changed pages at the site root
+    python3 tools/pipeline/make_wiki.py --check             # write nothing; exit 1 when a page differs (drift)
+    python3 tools/pipeline/make_wiki.py --dry-run --verbose # list what would be written
     python3 tools/pipeline/make_wiki.py --out /tmp/wiki     # the same pages into /tmp/wiki (Home.md, PAGES/), to compare
-    (no --dry-run: the pages are written as the data is gathered)
+    python3 tools/pipeline/make_wiki.py --root-2026 [DB_PATH] [ROOT_2026] [PROJECT_DIR]   # the old 2026/ layout
 
 Tutorial:
     1. Run after every data step of run_all.sh (dates, sections, mentions, registers, IO, simulations).
-    2. Read the last line: how many pages are in PAGES/. A device with no page has no row in modules.
-    3. Run make_packages.py and this again (so the package links appear), then make_contents.py and make_html.py.
-    4. Open a device page in 2026/PAGES/ as HTML (after make_html.py): typed paper, never a dark panel skin.
+    2. Read the last lines: links left as plain names, then pages changed / same / left (redirect, uncommitted).
+    3. A page "left (uncommitted changes)": another session is editing it; run again once it is committed.
+    4. Then python3 tools/qc_links.py --root WBSps.ca on the changed pages, and commit them by explicit path.
+    5. Open a page in the browser: typed paper, never a dark panel skin.
 
 Related: tools/pipeline/make_html.py, tools/pipeline/make_contents.py, tools/pipeline/wbs_pinout.py,
          tools/pipeline/software_listings.py, tools/pipeline/sim_links.py, tools/pipeline/make_packages.py
@@ -51,11 +58,24 @@ from urllib.parse import quote
 HERE = os.path.dirname(os.path.abspath(__file__))
 TOP = os.path.dirname(os.path.dirname(HERE))   # the WBSps.ca repo
 sys.path.insert(0, os.path.join(TOP, 'tools'))
-from module_layout import module_dir_of, note_for  # noqa: E402  module files: note in <M>/OCR/; elsewhere beside the file
+from module_layout import KINDS, module_dir_of, note_for  # noqa: E402  module files: note in <M>/OCR/; elsewhere beside the file
+import where_now  # noqa: E402  a 2026 path -> where it lives now (the repos)
+import wbs_home  # noqa: E402
 
 # Set by main() from the command line, before build() runs (nothing is read at import).
 DB = ROOT = PROJECT = PAGES = OUT = None
+SITE = wbs_home.SITE   # the site root: the pages link files where they live now, relative to it
 SIM_PAGES, SIM_NAMES, MODELS, DEVICE_LINKS, SIM_FOOTNOTES = {}, {}, set(), {}, {}
+EXTRA = {}      # other files the pages need (PAGES/wbs_spice.js), written beside them
+MADE = {}       # page name ('Home' or 'PAGES/<name>') -> its Markdown: written at the end (write_out)
+QUIET = False   # --check / --dry-run: the database, data/software.json and the pinout drawings are not written either
+# Pages this tool never writes at the site root, whatever the data says: each has another owner. Redirect pages
+# (a device's page moved into its own repo; PAGES/<page>.html forwards there) are found at run time (owned_elsewhere).
+OWNED_ELSEWHERE = {
+    # tools/pipeline/sim_pages.py: a page for each simulation's device that has no row in modules (made_by: "sim_pages")
+    # tools/internal_parts.py, make_console_series_pages.py, make_module_svg_gallery.py: their own sheets
+    'PAGES/Parts-internal', 'PAGES/Module-SVGs',
+}
 
 
 def _sim_links():
@@ -135,7 +155,9 @@ def page_name(kind, key):
 
 
 def link(text, target):
-    return f'[{text}]({quote(target, safe="/?=&#")})'   # keep ?m=… queries working
+    if re.match(r'https?://', target):   # already a URL
+        return f'[{text}]({target})'
+    return f'[{text}]({quote(target, safe="/?=&#,")})'   # keep ?m=… queries working
 
 
 def wy(y):
@@ -147,11 +169,116 @@ def wy(y):
 
 
 def plink(kind, key, text=None):
-    return link(text or (wy(key) if kind == 'year' else str(key)), page_name(kind, key) + '.md')
+    name = page_name(kind, key)
+    if name in MOVED_PAGES:   # its page moved into its own repo (PAGES/<name>.html forwards there): link it there
+        return link(text or str(key), MOVED_PAGES[name])
+    if kind == 'year' and str(key).isdigit() and int(key) > 2026:   # a misread date (no year page): the text only
+        return esc_md(text or wy(key))
+    return link(text or (wy(key) if kind == 'year' else str(key)), name + '.md')
 
 
-def flink(dest, text=None):   # from PAGES/ to a file in 2026/
-    return link(text or os.path.basename(dest), '../' + dest)
+MOVED_PAGES = {}   # wiki page name -> its own page now (a repo's folder), read from the redirect pages (moved_pages)
+
+
+def moved_pages(site):
+    """{page name: link from PAGES/} of every PAGES/<name>.html that forwards to a page of its own (its canonical link)."""
+    out, d = {}, os.path.join(site, 'PAGES')
+    for f in sorted(os.listdir(d)) if os.path.isdir(d) else []:
+        if f.endswith('.html'):
+            with open(os.path.join(d, f), encoding='utf-8', errors='replace') as fh:
+                head = fh.read(3000)
+            m = REDIRECT.search(head) and re.search(r'<link rel="canonical" href="([^"]+)"', head)
+            if m and not re.match(r'[a-z]+:', m.group(1)):
+                out[f[:-5]] = html_mod.unescape(m.group(1))
+    return out
+
+
+TIMELINE = 'timelines/timeline.html'   # the visual timeline (main(): in the timelines repo, at the site root)
+
+
+def now(dest):
+    """Where a 2026 path (a file, or a folder ending in '/') lives now, below the site root; None when no repo has it.
+    With --root-2026 (the old layout) the path itself."""
+    if ROOT_2026_LINKS:
+        return dest
+    return where_now.where_folder(dest) if dest.endswith('/') else where_now.where_or_copy(dest)
+
+
+def href(q, embed=False):
+    """The link from PAGES/ to a site path: on the site when the site serves it (a file, or a folder with its own
+    index.html), else on GitHub (raw for a picture shown on the page: embed). Quoted, '#' and all."""
+    if ROOT_2026_LINKS:
+        return '../' + quote(q, safe='/,')
+    full = os.path.join(SITE, q)
+    if q.endswith('/') or os.path.isdir(full):
+        q = q.rstrip('/') + '/'
+        if os.path.exists(os.path.join(full, 'index.html')) and where_now.published(q):
+            return '../' + quote(q, safe='/,')
+        return where_now.github_url(q) or '../' + quote(q, safe='/,')
+    if where_now.published(q, any_size=not embed):
+        return '../' + quote(q, safe='/,')
+    return where_now.github_url(q, embed=embed) or '../' + quote(q, safe='/,')
+
+
+def flink(dest, text=None):   # from PAGES/ to a file where it lives now (tools/where_now.py)
+    q = now(dest)
+    if q is None:   # in no repo: its name, without a link that would go nowhere
+        UNFOUND[dest.split('/')[0]] += 1
+        UNFOUND_PATHS.add(dest)
+        return esc_md(text or os.path.basename(dest))
+    return f'[{text or os.path.basename(q)}]({href(q)})'
+
+
+def dlink(d, text=None):   # from PAGES/ to a folder where it lives now
+    q = now(d.rstrip('/') + '/')
+    if q is None:
+        return esc_md(text or d)
+    return f'[{text or folder_text(q)}]({href(q)})'
+
+
+def folder_rows(dirs, n):
+    """('Folder', link) rows for the first n folders that a repo holds now, each home once (a folder no repo holds, or
+    one emptied into many repos, gets no row)."""
+    rows, seen = [], set()
+    for d in dirs:
+        q = now(d.rstrip('/') + '/')
+        if q is None or q in seen:
+            continue
+        seen.add(q)
+        rows.append(('Folder', dlink(d)))
+    return rows[:n]
+
+
+def folder_text(q):
+    """A folder as a page names it: its repo, and the path inside it (Github.WardBeckSystems/… left out)."""
+    r = where_now.repo_of(q.rstrip('/') + '/x')
+    if not r:
+        return q.rstrip('/')
+    inner = os.path.dirname(r[2])
+    return r[0] + (f'/{inner}' if inner else '')
+
+
+def nlink(dest, text='note'):   # the note of a file: beside it, or <M>/OCR/<name>.md in a module repo
+    q = now(dest)
+    if q is not None and not ROOT_2026_LINKS:
+        head, name = os.path.split(q)
+        cands = [q + '.md']
+        if os.path.basename(head) in KINDS[:-1]:
+            cands.insert(0, f'{os.path.dirname(head)}/OCR/{name}.md')
+        for c in cands:
+            if os.path.exists(os.path.join(SITE, c)):
+                return f'[{text}]({href(c)})'
+    n = now(note_for(dest))
+    return f'[{text}]({href(n)})' if n else '—'
+
+
+def esc_md(t):
+    return re.sub(r'([\\`*_\[\]])', r'\\\1', str(t))
+
+
+UNFOUND_PATHS = set()
+UNFOUND = Counter()   # links left out: files no repo has (by their old top folder)
+ROOT_2026_LINKS = False   # --root-2026: link the 2026 paths as they are (the old layout, before the repos)
 
 
 SECTION_KINDS = [('general', 'General description'), ('specs', 'Specifications'), ('circuit', 'Circuit description'),
@@ -240,32 +367,183 @@ def decade(y):
 
 
 def write(name, text):
-    with open(os.path.join(PAGES, name + '.md'), 'w', encoding='utf-8') as f:
-        f.write(text)
+    MADE['PAGES/' + name] = text
+
+
+def made_text(name):
+    """A page this run made already (the software listings check what is there), else the one on disk."""
+    if 'PAGES/' + name in MADE:
+        return MADE['PAGES/' + name]
+    fp = os.path.join(PAGES, name + '.md')
+    return open(fp, encoding='utf-8').read() if os.path.exists(fp) else ''
+
+
+# Sections other tools put on pages this tool makes: carried over from the page at the site root as they are, so a
+# rerun keeps them (their owner rewrites them in place). (page, the section, 'before' / 'after', where it goes)
+CARRY = [
+    ('PAGES/Consoles', r'(?s)^## Console series\n.*?\n(?=^## )', 'before', r'^## Console models\n'),   # make_console_series_pages.py
+    ('PAGES/Project-R2K', r'^Console series: .*\n\n', 'after', r'^\[← Consoles & projects\]\(Consoles\.md\)\n\n'),   # the same
+    ('PAGES/Project-Renaisance', r'^Console series: .*\n\n', 'after', r'^\[← Consoles & projects\]\(Consoles\.md\)\n\n'),
+    ('Home', r'^- \[WBS 10 Series Potentiometers\].*\n', 'after', r'^- \[Transformers\]\(PAGES/Transformers\.md\).*\n'),   # internal_parts.py
+    ('PAGES/Registers', r'^- \[Potentiometers \(WBS 10-0XX\)\].*\n', 'after', r'^- \[Output transformers \(70-n\)\].*\n'),
+]
+
+
+def carry(site, name, text):
+    """The page with the sections other tools added to its copy at the site root (CARRY)."""
+    for page, block, where, anchor in CARRY:
+        if page != name:
+            continue
+        try:
+            with open(os.path.join(site, name + '.md'), encoding='utf-8') as f:
+                live = f.read()
+        except OSError:
+            continue
+        b = re.search(block, live, re.M)
+        a = re.search(anchor, text, re.M)
+        if not b or not a or b.group(0) in text:
+            continue
+        at = a.start() if where == 'before' else a.end()
+        text = text[:at] + b.group(0) + text[at:]
+    return text
+
+
+REDIRECT = re.compile(r'http-equiv="refresh"|location\.replace\(')
+
+
+def owned_elsewhere(site, name):
+    """Why a page at the site root is not this tool's to write (None when it is): in OWNED_ELSEWHERE, a redirect
+    (its .html forwards to the device's own repo), or a page another tool made (made_by in its front matter)."""
+    if name in OWNED_ELSEWHERE:
+        return 'listed'
+    base = os.path.join(site, name)
+    try:
+        with open(base + '.html', encoding='utf-8', errors='replace') as f:
+            if REDIRECT.search(f.read(3000)):
+                return 'redirect'
+    except OSError:
+        pass
+    try:
+        with open(base + '.md', encoding='utf-8', errors='replace') as f:
+            head = f.read(600)
+    except OSError:
+        return None
+    m = re.search(r'^made_by: "([^"]+)"', head, re.M)
+    if m and m.group(1) != 'make_wiki':
+        return m.group(1)
+    if 'own page now' in head:
+        return 'redirect'
+    return None
+
+
+def uncommitted(site):
+    """Pages under site with changes git has not committed (another session's work in progress): {'PAGES/x.md', ...}."""
+    import subprocess
+    r = subprocess.run(['git', '-C', site, 'status', '--porcelain', '--', 'PAGES', 'Home.md', 'Home.html'],
+                       capture_output=True, text=True)
+    top = subprocess.run(['git', '-C', site, 'rev-parse', '--show-toplevel'], capture_output=True, text=True).stdout.strip()
+    pre = os.path.relpath(site, top).replace(os.sep, '/') + '/' if top else ''
+    return {l[3:].strip('"').removeprefix(pre) for l in r.stdout.splitlines() if len(l) > 3}
+
+
+def write_out(args):
+    """Write the pages made (MADE): at the site root through the publishing gate, leaving every page another tool owns;
+    or plainly into --out. Returns {state: count}."""
+    states = Counter()
+    for name in list(MADE):
+        MADE[name] = carry(SITE, name, MADE[name])
+    html_of = lambda name, text: None
+    if not ROOT_2026_LINKS and not args.no_html:   # the typed-paper sheet of each page (make_html.py, site mode)
+        import make_html
+        make_html.configure(SITE, site_mode=True)
+        html_of = make_html.site_page
+    if args.out:
+        for name, text in list(MADE.items()) + [(k[:-3] if k.endswith('.md') else k + '\0', v) for k, v in EXTRA.items()]:
+            if name.endswith('\0'):   # not a page: written under its own name
+                p = os.path.join(OUT, name[:-1])
+                if not QUIET:
+                    with open(p, 'w', encoding='utf-8') as f:
+                        f.write(text)
+                continue
+            p = os.path.join(OUT, name + '.md')
+            os.makedirs(os.path.dirname(p), exist_ok=True)
+            page = html_of(name, text) if not owned_elsewhere(SITE, name) else None
+            if not QUIET:
+                with open(p, 'w', encoding='utf-8') as f:
+                    f.write(text)
+                if page:
+                    with open(p[:-3] + '.html', 'w', encoding='utf-8') as f:
+                        f.write(page)
+            states['written'] += 1
+        return states
+    import make_site   # the publishing gate: banned and private files out, every text scrubbed
+    make_site.configure(ROOT, SITE)
+    dirty = set() if args.overwrite_dirty else uncommitted(SITE)
+    for rel, text in EXTRA.items():
+        make_site.publish(rel, text, out=SITE, dry_run=QUIET)
+    for name, text in sorted(MADE.items()):
+        why = owned_elsewhere(SITE, name) or ('uncommitted changes' if {name + '.md', name + '.html'} & dirty else None)
+        if why:
+            states[f'left ({why})'] += 1
+            if why == 'uncommitted changes' and args.verbose:
+                print(f'left {name}: changed by someone and not committed')
+            continue
+        for ext, data in (('.md', text), ('.html', html_of(name, text))):
+            if data is None:
+                continue
+            st = make_site.publish(name + ext, data, out=SITE, dry_run=QUIET)
+            states[(st or 'not published') + ' ' + ext] += 1
+            if st in ('new', 'changed') and args.verbose:
+                print(f'{"would write" if QUIET else "wrote"} {name}{ext} ({st})')
+    return states
 
 
 def main():
-    global DB, ROOT, PROJECT, PAGES, OUT, SIM_PAGES, SIM_NAMES, MODELS, DEVICE_LINKS, SIM_FOOTNOTES
+    global DB, ROOT, PROJECT, PAGES, OUT, SIM_PAGES, SIM_NAMES, MODELS, DEVICE_LINKS, SIM_FOOTNOTES, QUIET, SITE, ROOT_2026_LINKS, TIMELINE
     ap = argparse.ArgumentParser(description=__doc__.split('\n', 1)[0])
     ap.add_argument('db', nargs='?', default=os.path.join(HERE, 'wbs_timeline.db'), help='the timeline database')
     ap.add_argument('root', nargs='?', default=os.path.join(TOP, '2026'), help='the archive working tree (default: WBSps.ca/2026)')
     ap.add_argument('project', nargs='?', default=TOP, help='the folder with manual_inventory.json (default: the WBSps.ca repo)')
-    ap.add_argument('--out', help='where Home.md and PAGES/ are written (default: ROOT_2026)')
+    ap.add_argument('--out', help='write Home.md and PAGES/ into this folder instead of the site root (to compare)')
+    ap.add_argument('--site', default=SITE, help='the site root the pages are written in (default: WBSps.ca/WBSps.ca)')
+    ap.add_argument('--check', action='store_true', help='write nothing; exit 1 when a page differs from what this would write')
+    ap.add_argument('--dry-run', action='store_true', help='write nothing (not the database either); count what would change')
+    ap.add_argument('--verbose', '-v', action='store_true', help='name every page that changes')
+    ap.add_argument('--root-2026', action='store_true', help='link the 2026 paths as they are (the old layout)')
+    ap.add_argument('--no-html', action='store_true', help='only the Markdown (make_html.py renders the .html)')
+    ap.add_argument('--overwrite-dirty', action='store_true',
+                    help='also write pages that have uncommitted changes (by default they are left: another session\'s work)')
     args = ap.parse_args()
+    QUIET, ROOT_2026_LINKS = args.check or args.dry_run, args.root_2026
     DB, ROOT, PROJECT = args.db, os.path.abspath(args.root), args.project
-    OUT = os.path.abspath(args.out or ROOT)
-    PAGES = os.path.join(OUT, 'PAGES')
-    # was read from TOP/2026 at import whatever ROOT was; now from the ROOT given
+    SITE = os.path.abspath(args.site)
+    OUT = os.path.abspath(args.out or SITE)
+    PAGES = os.path.join(SITE, 'PAGES')   # what is there now (the software listings look before they write)
+    sys.path.insert(0, HERE)
+    if not ROOT_2026_LINKS:
+        TIMELINE = wbs_home.url('timelines') + '/timeline.html'
+        MOVED_PAGES.update(moved_pages(SITE))
     SIM_PAGES, SIM_NAMES = _sim_links()
     MODELS, DEVICE_LINKS, SIM_FOOTNOTES = _models(), _device_links(), _sim_footnotes()
     build()
+    states = write_out(args)
+    total = len(MADE)
+    if UNFOUND:
+        print(f'{sum(UNFOUND.values())} file links left as plain names (in no repo): ' + ', '.join(f'{v} {k}' for k, v in UNFOUND.most_common()))
+    print(f'wiki: {total} pages made (PAGES/ + Home.md): ' + ', '.join(f'{v} {k}' for k, v in sorted(states.items()))
+          + (f' -> {OUT}' if args.out else '') + ('; nothing written' if QUIET else ''))
+    if args.check:
+        sys.exit(0 if all(k.split()[0] in ('same', 'not') or k.startswith('left') for k in states) else 1)
 
 
 def build():
     con = sqlite3.connect(DB)
-    os.makedirs(PAGES, exist_ok=True)
     mods = {r[0]: dict(zip(('code', 'category', 'year', 'source', 'detail', 'confidence', 'years'), r))
             for r in con.execute('SELECT * FROM modules')}
+    if not ROOT_2026_LINKS:   # a module's category is the one its repo name gives it now (MODULES.<CAT>.<M>…)
+        for c, m in mods.items():
+            if m['category'] not in PRODUCT_SERIES and m['category'] != 'CONSOLE':
+                m['category'] = where_now.module_category(c) or m['category']
     jobs = {r[0]: dict(zip(('job', 'year', 'name', 'files'), r)) for r in con.execute('SELECT * FROM jobs')}
     job_mods, mod_jobs = defaultdict(set), defaultdict(set)
     for j, c in con.execute('SELECT job, code FROM job_modules'):
@@ -317,18 +595,23 @@ def build():
 
     # the live drawing on each device page (wbs_spice.js): its RTO-144 connections as an ideal SPICE model,
     # and what it is made of / part of
-    rto_dir = os.path.join(ROOT, 'Engineering', 'RTO-144')
-    with open(os.path.join(PAGES, 'wbs_spice.js'), 'w', encoding='utf-8') as f:
-        with open(os.path.join(HERE, 'wbs_spice.js'), encoding='utf-8') as src:
-            f.write(src.read())
+    with open(os.path.join(HERE, 'wbs_spice.js'), encoding='utf-8') as src:
+        EXTRA['PAGES/wbs_spice.js'] = src.read()
+
+    def src_file(p):
+        """A file the pages read, by its 2026 path: in 2026/ when it is still there, else where it lives now."""
+        if os.path.exists(os.path.join(ROOT, p)) or ROOT_2026_LINKS:
+            return os.path.join(ROOT, p)
+        q = where_now.where(p)
+        return os.path.join(SITE, q) if q else os.path.join(ROOT, p)
 
     items_of_file = [set(x.strip() for x in (it or '').split(',') if x.strip()) for (it,) in con.execute("SELECT item FROM files WHERE item LIKE '%,%'")]
 
     def spice_block(code):
-        p = os.path.join(rto_dir, code, f'{code}.rto144.json')
+        p = src_file(f'Engineering/RTO-144/{code}/{code}.rto144.json')
         rto = _json(p) if os.path.exists(p) else None
         if not (rto and rto.get('audio')):   # no RTO-144 sheet: the connections its own documents name (make_io.py)
-            q = os.path.join(ROOT, 'Engineering', 'IO', re.sub(r'[^A-Za-z0-9.-]+', '_', code) + '.io.json')
+            q = src_file('Engineering/IO/' + re.sub(r'[^A-Za-z0-9.-]+', '_', code) + '.io.json')
             rto = _json(q) if os.path.exists(q) else rto
         slug_ = lambda t: re.sub(r'[^A-Za-z0-9]+', '-', t).strip('-')
         parts = [{'item': it, 'title': reg_items[it]['title'], 'label': it + (f' {reg_items[it]["title"][:26]}' if reg_items[it]['title'] else ''),
@@ -376,8 +659,9 @@ def build():
     sw_json = os.path.join(HERE, 'data', 'software.json')
     try:
         software = software_listings.parse()
-        with open(sw_json, 'w', encoding='utf-8') as f_:
-            json.dump(software, f_, indent=1, ensure_ascii=False)
+        if not QUIET:
+            with open(sw_json, 'w', encoding='utf-8') as f_:
+                json.dump(software, f_, indent=1, ensure_ascii=False)
     except (OSError, ImportError) as e:   # python3 -I has no openpyxl / xlrd, or the workbooks moved: the last parse
         try:
             software = _json(sw_json)
@@ -388,14 +672,15 @@ def build():
     sw_dates = sorted(x['date'] for v in (software or {}).get('devices', {}).values()
                       for x in v['parts'] + [r for t in v['tables'] for r in t['rows']] if x['date'])
     sw_span = f'{wy(sw_dates[0][:4])} – {wy(2018)}' if sw_dates else ''   # the FULL HISTORY workbook's last notes are 2018
-    io_dir = os.path.join(ROOT, 'Engineering', 'IO')
-    for f_ in (os.listdir(io_dir) if os.path.isdir(io_dir) else []):   # drawn fresh each time
+    io_dir = os.path.join(ROOT, 'Engineering', 'IO')   # the old layout: the drawings are saved there too
+    draw_io = os.path.isdir(io_dir) and not QUIET   # since 2026-12-06 they live in each module repo's PINOUTS/
+    for f_ in (os.listdir(io_dir) if draw_io else []):   # drawn fresh each time
         if f_.endswith(('.pinout.svg', '.connections.svg')):
             os.remove(os.path.join(io_dir, f_))
 
     def pinout_block(code):
         fn = re.sub(r'[^A-Za-z0-9.-]+', '_', code)
-        p = os.path.join(io_dir, fn + '.pins.json')
+        p = src_file(f'Engineering/IO/{fn}.pins.json')
         pins = _json(p) if os.path.exists(p) else None
         js = sorted({j for (j, c) in conn_ev if c == code} | set(mod_jobs.get(code, ())), key=lambda j: (jobs.get(j, {}).get('year') or 9999, j))
         jl = [(j, page_name('job', j) + '.md' if j in jobs else '#',
@@ -413,12 +698,14 @@ def build():
             return []
         in_file = lambda h: '#' if h == '#' else '../../PAGES/' + h.replace('.md', '.html', 1)   # links from Engineering/IO/
         conn_svg = wbs_pinout.connections_svg(code, titles.get(code, ''), pins, jl, pl, ml)
-        open(os.path.join(io_dir, fn + '.connections.svg'), 'w', encoding='utf-8').write(
-            wbs_pinout.connections_svg(code, titles.get(code, ''), pins, jl, pl, ml, href=in_file))
+        if draw_io:
+            open(os.path.join(io_dir, fn + '.connections.svg'), 'w', encoding='utf-8').write(
+                wbs_pinout.connections_svg(code, titles.get(code, ''), pins, jl, pl, ml, href=in_file))
         out_ = ['## Pinout & connections', '']
         if pins:
             groups = wbs_pinout.pinout_parts(pins)
-            open(os.path.join(io_dir, fn + '.pinout.svg'), 'w', encoding='utf-8').write(wbs_pinout.compose(groups))
+            if draw_io:
+                open(os.path.join(io_dir, fn + '.pinout.svg'), 'w', encoding='utf-8').write(wbs_pinout.compose(groups))
             named = [x for x in pins['pins'] if x['signal']]
             conf = Counter(x['conf'] for x in named)
             size = next((c['size'] for c in pins['connectors'] if c.get('size')), None)
@@ -432,15 +719,18 @@ def build():
                 about += f' _A {size["count"]}-pin connector, named in {flink(size["file"])}, p. {size["page"]}._'
             box = ''.join('<div style="display:flex;flex-wrap:wrap;gap:10px 16px;align-items:flex-start">' + ''.join(g) + '</div>'
                           for g in groups)
-            ev_rows = wbs_pinout.evidence_rows(pins, lambda f: '../' + quote(f))
+            ev_rows = wbs_pinout.evidence_rows(pins, lambda f: href(now(f)) if now(f) else '../' + quote(f))
             ev = ('<details><summary>Pin evidence — ' + str(len(ev_rows)) + ' contacts</summary><table><tr><th>Pin</th><th>Signal</th>'
                   '<th>Kind</th><th>Confidence</th><th>Read from</th><th>Source</th></tr>' +
                   ''.join('<tr>' + ''.join(f'<td>{c}</td>' for c in r) + '</tr>' for r in ev_rows) + '</table></details>')
             out_ += [about, '', f'<div class="wbs-pinout" style="display:flex;flex-direction:column;gap:14px;margin:8px 0 14px">{box}</div>', '']
-        out_ += [f'<div class="wbs-pinconn" style="margin:6px 0 10px">{conn_svg}</div>', '',
-                 '<p>' + ' · '.join(f'<a href="../Engineering/IO/{quote(fn + ext)}">{t}</a>' for t, ext in   # HTML, not [..](..): no thumbnail
-                                    [('pinout (SVG)', '.pinout.svg')] * bool(pins) + [('connections (SVG)', '.connections.svg')] +
-                                    [('pins (JSON)', '.pins.json')] * bool(pins)) + '</p>', '']
+        io_links = [(t, now(f'Engineering/IO/{fn}{ext}')) for t, ext in
+                    [('pinout (SVG)', '.pinout.svg')] * bool(pins) + [('connections (SVG)', '.connections.svg')] +
+                    [('pins (JSON)', '.pins.json')] * bool(pins)]
+        io_links = [(t, q) for t, q in io_links if q]   # the drawings saved in the module's repo (PINOUTS/)
+        out_ += [f'<div class="wbs-pinconn" style="margin:6px 0 10px">{conn_svg}</div>', '']
+        if io_links:   # HTML, not [..](..): no thumbnail
+            out_ += ['<p>' + ' · '.join(f'<a href="{html_mod.escape(href(q), quote=True)}">{t}</a>' for t, q in io_links) + '</p>', '']
         if pins:
             out_ += [ev, '']
         return out_
@@ -475,11 +765,13 @@ def build():
 
     # the drawings gallery: each scan with its trace laid over it (trace_drawings.py; drawn by wbs_drawings.js)
     traced = {}   # 2026 path -> [sha16, "svg dxf kicad_sch"]
-    for sh in sorted(os.listdir(os.path.join(ROOT, '_catalog', 'traces'))) if os.path.isdir(os.path.join(ROOT, '_catalog', 'traces')) else []:
+    cat_root = ROOT if ROOT_2026_LINKS else SITE   # the catalogues the pages load: at the site root
+    tdir = os.path.join(cat_root, '_catalog', 'traces')
+    for sh in sorted(os.listdir(tdir)) if os.path.isdir(tdir) else []:
         if sh.endswith('.json'):
-            traced.update(_json(os.path.join(ROOT, '_catalog', 'traces', sh)))
+            traced.update(_json(os.path.join(tdir, sh)))
     try:   # make_rotation.py: pictures shown turned (degrees counter-clockwise)
-        turned = json.loads(open(os.path.join(ROOT, '_catalog', 'rotation.js'), encoding='utf-8').read().split('=', 1)[1].strip().rstrip(';'))
+        turned = json.loads(open(os.path.join(cat_root, '_catalog', 'rotation.js'), encoding='utf-8').read().split('=', 1)[1].strip().rstrip(';'))
     except (OSError, ValueError, IndexError):
         turned = {}
     svg_head = {}
@@ -491,7 +783,7 @@ def build():
     def trace_head(tag):   # the trace's sheet facts: <svg data-*> and its viewBox
         if tag not in svg_head:
             try:
-                h = open(os.path.join(ROOT, '_traces', tag + '.svg'), encoding='utf-8').read(1500).split('>', 1)[0]
+                h = open(os.path.join(cat_root, '_traces', tag + '.svg'), encoding='utf-8').read(1500).split('>', 1)[0]
             except OSError:
                 h = ''
             svg_head[tag] = dict(re.findall(r'\b(data-[a-z]+|viewBox)="([^"]*)"', h))
@@ -511,26 +803,29 @@ def build():
             if h in seen:   # one scan filed twice shows once
                 continue
             seen.add(h)
+            q = now(p)
+            if q is None:   # in no repo: no card
+                continue
             t, tr = tb_of.get(p, {}), traced.get(p)
             hd = trace_head(tr[0]) if tr else {}
             num = hd.get('data-number') or t.get('number') or ''
             dt = hd.get('data-dtype') or (re.search(r'-(\d\d)-\d{3}', num).group(1) if re.search(r'-(\d\d)-\d{3}', num) else '')
             kind = DW_KIND.get(dt) or t.get('dtype_name') or ''
             yr = t.get('year') or (int(os.path.basename(p)[:4]) if re.match(r'(19|20)\d\d\b', os.path.basename(p)) else None)
-            title = hd.get('data-title') or t.get('title') or re.sub(r'\.\w+$', '', os.path.basename(p))
+            title = hd.get('data-title') or t.get('title') or re.sub(r'\.\w+$', '', os.path.basename(q))
             vb = (hd.get('viewBox') or '').split()
             ar = f'{float(vb[2]) / float(vb[3]):.4f}' if len(vb) == 4 and float(vb[3] or 0) else ''
-            dxf = os.path.splitext(p)[0] + ' (traced).dxf'
+            dxf = os.path.splitext(q)[0] + ' (traced).dxf'
             attrs = (f' data-f="{a(p)}"' + (f' data-t="{a(tr[0])}" data-made="{a(tr[1])}"' if tr else '') +
                      (f' data-rot="{turned[p]}"' if turned.get(p) else '') + (' data-cl="1"' if tr and dt in ('01', '02', '03', '09') else '') +
-                     (f' data-dxf="{a(dxf)}"' if tr and os.path.exists(os.path.join(ROOT, dxf)) else '') +
+                     (f' data-dxf="{a(dxf)}"' if tr and os.path.exists(os.path.join(ROOT if ROOT_2026_LINKS else SITE, dxf)) else '') +
                      (f' style="--ar:{ar}"' if ar else ''))
             cap = (f'<b>{a(num or "—")}</b>' + (f' · {a(kind)}' if kind else '') + (f' · {wy(yr)}' if yr else '') +
                    f'<br><span class="tt">{a(title)}</span>')
-            href = '../' + quote(p)
+            pg = href(q)
             cards.append((DW_ORDER.index(dt) if dt in DW_ORDER else 9, yr or 9999, num, p,
-                          f'<figure class="dw"{attrs}><a class="pg" href="{href}" title="{a(os.path.basename(p))}"></a>'
-                          f'<figcaption>{cap}<span class="cad"><a href="{href}">viewer</a></span></figcaption></figure>'))
+                          f'<figure class="dw"{attrs}><a class="pg" href="{a(pg)}" title="{a(os.path.basename(q))}"></a>'
+                          f'<figcaption>{cap}<span class="cad"><a href="{a(pg)}">viewer</a></span></figcaption></figure>'))
         cards.sort(key=lambda c: c[:4])
         if not cards:
             return [], 0
@@ -542,7 +837,7 @@ def build():
     register, events = reg.get('projects', {}), reg.get('events', {})
 
     boards_by_sha = {}   # KiCad conversions by the Engineering tools (Engineering/PCB/boards.json)
-    bj = os.path.join(ROOT, 'Engineering', 'PCB', 'boards.json')
+    bj = src_file('Engineering/PCB/boards.json')
     if os.path.exists(bj):
         for b in _json(bj):
             if b.get('sha256'):
@@ -699,10 +994,11 @@ def build():
             if kin:
                 titles[c] = titles[kin[0]]
     # store names so other pages (index.html, search, timeline.html) can show them
-    if 'name' not in [r[1] for r in con.execute('PRAGMA table_info(modules)')]:
-        con.execute('ALTER TABLE modules ADD COLUMN name TEXT')
-    con.executemany('UPDATE modules SET name = ? WHERE code = ?', [(t or None, c) for c, t in titles.items()])
-    con.commit()
+    if not QUIET:
+        if 'name' not in [r[1] for r in con.execute('PRAGMA table_info(modules)')]:
+            con.execute('ALTER TABLE modules ADD COLUMN name TEXT')
+        con.executemany('UPDATE modules SET name = ? WHERE code = ?', [(t or None, c) for c, t in titles.items()])
+        con.commit()
 
     def item_line(kind, key):
         if kind == 'job':
@@ -727,8 +1023,12 @@ def build():
         tryit += [link('KiCad symbol generator', f'../kicad.html?m={code}')]   # the generic simulator.html is retired
         if code in MODELS:   # tools/module_models.py: a 3-D model from its mechanical drawing
             tryit += [link('3-D model (STL)', f'../stl.html?m={code}')]
-        if os.path.exists(os.path.join(ROOT, '_packages', pkg)):
+        if ROOT_2026_LINKS and os.path.exists(os.path.join(ROOT, '_packages', pkg)):
             tryit.append(link('download package (zip)', f'../_packages/{pkg}'))
+        elif not ROOT_2026_LINKS:   # the package is its repo, as a zip from GitHub
+            home = next((r for r in (where_now.repo_of((now(d + '/') or '') + 'x') for d in own_dirs) if r), None)
+            if home and home[0] not in where_now.PRIVATE:
+                tryit.append(link('download package (zip)', f'https://github.com/{where_now.OWNER}/{home[0]}/archive/refs/heads/main.zip'))
         rows = [('Type', k), (group, cat_link), ('Try it', ' · '.join(tryit)),
                 ('Earliest dated evidence', f'{plink("year", m["year"])} — {kind_text(m["source"])}' if m['year'] else 'not dated yet'),
                 ('Evidence', m['detail'] or '—'), ('Confidence', m['confidence'] or '—')]
@@ -740,8 +1040,7 @@ def build():
             rows.append(('Used in jobs', ', '.join([f'{plink("job", j)} ({wy(jobs[j]["year"])})' for j in js] + others)))
         if siblings:
             rows.append(('Variants', ', '.join(plink('dev', s) for s in siblings)))
-        for d in own_dirs[:3]:
-            rows.append(('Folder', link(d, '../' + d + '/')))
+        rows += folder_rows(own_dirs, 3)
         out = [front(type=k, code=code, title=titles[code], category=m['category'], year=m['year'],
                      confidence=m['confidence'], tags=[k, slug(m['category']).lower()] + ([decade(m['year'])] if m['year'] else [])),
                f'# {code}' + (f' — {titles[code]}' if titles[code] else ''), '']
@@ -771,11 +1070,11 @@ def build():
         adl = [d for d, kd, _ in fl if kd == 'ad' and not d.startswith('ADVERTISEMENTS')]
         if adl:
             out += ['## Ads & brochures', ''] + [f'- {flink(d)}' for d in adl] + ['']
-        docs = [(y or '?', flink(d), flink(note_for(d), 'note')) for d, kd, y in fl
+        docs = [(y or '?', flink(d), nlink(d)) for d, kd, y in fl
                 if kd != 'ad' and os.path.splitext(d)[1].lower() in DOC_EXT]
-        imgs = [(y or '?', flink(d), flink(note_for(d), 'note')) for d, kd, y in fl
+        imgs = [(y or '?', flink(d), nlink(d)) for d, kd, y in fl
                 if kd != 'ad' and os.path.splitext(d)[1].lower() in IMG_EXT]
-        other = [(y or '?', flink(d), flink(note_for(d), 'note')) for d, kd, y in fl
+        other = [(y or '?', flink(d), nlink(d)) for d, kd, y in fl
                  if kd != 'ad' and os.path.splitext(d)[1].lower() not in DOC_EXT | IMG_EXT]
         for title, rows_ in (('Documents', docs), ('Photos & scans', imgs), ('Drawings & design files', other)):
             if rows_:
@@ -798,12 +1097,13 @@ def build():
             if os.path.splitext(d)[1].lower() not in ('.pcb', '.brd'):
                 continue
             b = boards_by_sha.get(sha_of.get(d))
-            links = [link('interactive viewer', '../_previews/' + d + '.html')]
+            links = [link('interactive viewer', '../_previews/' + d + '.html')] \
+                if ROOT_2026_LINKS or os.path.exists(os.path.join(SITE, '_previews', d + '.html')) else []
             if b and b.get('kicad_pcb'):
-                links.append(link('KiCad board', '../Engineering/PCB/' + b['kicad_pcb']))
+                links.append(flink('Engineering/PCB/' + b['kicad_pcb'], 'KiCad board'))
                 for side in ('top', 'bottom'):
                     if b.get(side):
-                        links.append(link(f'{side} render', '../Engineering/PCB/' + b[side]))
+                        links.append(flink('Engineering/PCB/' + b[side], f'{side} render'))
             brows.append((flink(d), (b or {}).get('title') or (b or {}).get('board', ''), ' · '.join(links)))
         if brows:
             out += [f'## Circuit boards ({len(brows)})', '', table(['File', 'Board', 'Open'], brows)]
@@ -891,7 +1191,7 @@ def build():
                      ([(link('Drawn by', STAFF), person(register[j]['drawn']))] if register.get(j, {}).get('drawn') else []) +
                      ([('Source', register[j].get('source', '') + ' (project register, tools/pipeline/projects.json)')] if j in register else []) +
                      [('Files', len(fl))] +
-                     [('Folder', link(d, '../' + d + '/')) for d in sorted({os.path.dirname(d) for d, kd, _ in fl if kd == 'job'})[:2]])]
+                     folder_rows(sorted({os.path.dirname(d) for d, kd, _ in fl if kd == 'job'}), 2))]
         if job_mods.get(j):
             out += ['## Modules in this job', '', '_Connected: listed for the job, or named in one of its own drawings._', ''] + \
                    [f'- {item_line("dev", c)}{seen_in(j, c)}' for c in sorted(job_mods[j], key=natkey) if c in mods] + ['']
@@ -908,7 +1208,7 @@ def build():
                     [(r['item'], r['location'], r['status']) for r in inv[j]])]
         if fl:
             more = f'\n_…and {len(fl) - 200} more in the folder._\n' if len(fl) > 200 else ''
-            out += [f'## Files ({len(fl)})', '', table(['File', ''], [(flink(d), flink(note_for(d), 'note')) for d, _, _ in fl[:200]]) + more]
+            out += [f'## Files ({len(fl)})', '', table(['File', ''], [(flink(d), nlink(d)) for d, _, _ in fl[:200]]) + more]
         write(page_name('job', j), '\n'.join(out))
 
     # ------------------------------------------------------------ projects without a job number (console folders)
@@ -929,7 +1229,7 @@ def build():
                f'# {name}', '', link('← Consoles & projects', 'Consoles.md'), '',
                table(['', ''], [('Years', span + ' (from the dated files in this project)'), ('Files', pj['files']),
                                 ('Job number', 'none found yet')] +
-                     [('Folder', link(d, '../' + d + '/')) for d in sorted({os.path.dirname(d) for d, _ in fl})[:3]])]
+                     folder_rows(sorted({os.path.dirname(d) for d, _ in fl}), 3))]
         if mods_p:
             out += ['## Modules', ''] + [f'- {item_line("dev", c)}' for c in mods_p] + ['']
         if ds:
@@ -937,7 +1237,7 @@ def build():
         if fl:
             more = f'\n_…and {len(fl) - 200} more._\n' if len(fl) > 200 else ''
             out += [f'## Files ({len(fl)})', '', table(['Year', 'File', ''],
-                    [(y or '?', flink(d), flink(note_for(d), 'note')) for d, y in sorted(fl, key=lambda x: (x[1] or 9999, x[0]))[:200]]) + more]
+                    [(y or '?', flink(d), nlink(d)) for d, y in sorted(fl, key=lambda x: (x[1] or 9999, x[0]))[:200]]) + more]
         write(page_name('project', name), '\n'.join(out))
 
     # ------------------------------------------------------------ years + timeline
@@ -985,7 +1285,7 @@ def build():
             if pr['kind'] == 'list price' and pr['year']:
                 price_years[pr['year']].add(pr['src'])
     tl = [front(type='index', title='Timeline'), '# Ward-Beck timeline', '',
-          '**[→ Switch to the visual timeline](../timelines/timeline.html)** (years left to right, projects wired to their modules)', '',
+          f'**[→ Switch to the visual timeline](../{TIMELINE})** (years left to right, projects wired to their modules)', '',
           'The timeline is built from **projects**: every job / serial number, dated by its number (first two digits) and by the '
           'dates on its drawings. Under each year: the modules used in those projects, then the price lists, the devices whose '
           'earliest dated document falls in that year, and the ads. Open a year for details.', '']
@@ -1072,7 +1372,7 @@ def build():
     def und_key(d):
         k = d.split('/')[-1]
         return (inferred.get(k, {}).get('year') or 9999, k)
-    out += [f'- {link(d.split("/")[-1], "../" + d + "/")} — ' +
+    out += [f'- {dlink(d, d.split("/")[-1])} — ' +
             (f'{wy(inferred[d.split("/")[-1]]["year"])}, {inferred[d.split("/")[-1]]["how"]}' if d.split('/')[-1] in inferred else 'not dated yet') +
             f' · {n} files' for d, n in sorted(und.items(), key=lambda kv: und_key(kv[0]))] + ['']
     write('Consoles', '\n'.join(out))
@@ -1124,11 +1424,18 @@ def build():
             fs = json.loads(files_s or '[]')
             if fs:
                 imgs = [(p, d) for p, d in fs if os.path.splitext(p)[1].lower() in IMG_EXT]
-                cells = ''.join(f'<a href="../viewer.html?f={quote(d or "../WBSps.env/" + p)}"><img loading="lazy" alt="" '
-                                f'src="{quote("../" + d if d else "../../WBSps.env/" + p)}"></a>' for p, d in imgs[:40])
+                if ROOT_2026_LINKS:
+                    cells = ''.join(f'<a href="../viewer.html?f={quote(d or "../WBSps.env/" + p)}"><img loading="lazy" alt="" '
+                                    f'src="{quote("../" + d if d else "../../WBSps.env/" + p)}"></a>' for p, d in imgs[:40])
+                    rows_ = [(link(os.path.basename(p), '../../WBSps.env/' + p), flink(d, 'copy') if d else '—') for p, d in fs[:120]]
+                else:   # the archive original where it lives now (the Members' photos: preservation-society)
+                    home = lambda p, d: (now(d) if d else None) or now('../WBSps.env/' + p)
+                    cells = ''.join(f'<a href="../viewer.html?f={quote(q)}"><img loading="lazy" alt="" src="{html_mod.escape(href(q, embed=True), quote=True)}"></a>'
+                                    for q in (home(p, d) for p, d in imgs[:40]) if q)
+                    rows_ = [(flink('../WBSps.env/' + p, os.path.basename(p)) if now('../WBSps.env/' + p) else esc_md(os.path.basename(p)),
+                              flink(d, 'copy') if d and now(d) else '—') for p, d in fs[:120]]
                 o += [f'## Photos & documents ({len(fs)})', '', f'<div class="thumbs">{cells}</div>', '',
-                      table(['File', 'Filed in 2026'], [(link(os.path.basename(p), '../../WBSps.env/' + p), flink(d, 'copy') if d else '—')
-                                                         for p, d in fs[:120]])]
+                      table(['File', 'Filed in 2026'], rows_)]
             write(page_name('console', n), '\n'.join(o))
         out = [front(type='index', title='Console lives'), '# Console lives', '',
                'Consoles outlive their first home. Each one here goes on being re-homed, rebuilt and recorded on by the users '
@@ -1144,7 +1451,7 @@ def build():
              table(['', ''], [('Initials', ini), ('Name', p['name'] or 'unknown — add to tools/pipeline/people.json'),
                               ('Note', p['note'] or '—'), ('Drawings', p['drawings']), ('Roles', p['roles'] or '—'),
                               ('Active (dated drawings)', f'{p["first"]}–{p["last"]}' if p['first'] else '—')] +
-                   ([('Projects', ', '.join(plink('job', j) for j in jobs_p))] if jobs_p else []))]
+                   ([('Projects', ', '.join(plink('job', j) if j in jobs else j for j in jobs_p))] if jobs_p else []))]
         if ds:
             o += ['## Drawings', '', table(DRAW_HDR, drawing_rows(ds[:300]))]
         write(page_name('person', ini), '\n'.join(o))
@@ -1201,7 +1508,8 @@ def build():
                 if users:
                     out += ['**Used in:** ' + ', '.join(plink('dev', u) if u in mods else u for u in users), '']
                 pics = [d for d in r['files'] if d.lower().endswith(('.png', '.jpg', '.jpeg', '.gif'))][:2]
-                out += [' '.join(f'[![{it}](../{quote(d)})](../{quote(d)})' for d in pics), ''] if pics else []
+                pics = [q for q in (now(d) if not ROOT_2026_LINKS else d for d in pics) if q]
+                out += [' '.join(f'[![{it}]({href(q, embed=True)})]({href(q)})' for q in pics), ''] if pics else []
         write('Transformers', '\n'.join(out))
 
     # (no Recordings page: the archive's audio list had no value as a page; timelines/data/audio.csv keeps it)
@@ -1277,8 +1585,7 @@ def build():
     if software:
         write('Software', software_listings.index_page(software, mods, front))
         for c in software['devices']:
-            fp = os.path.join(PAGES, page_name('dev', c) + '.md')
-            head = open(fp, encoding='utf-8').read(400) if os.path.exists(fp) else ''
+            head = made_text(page_name('dev', c))[:400]
             # ours to write: no page yet, our own listing page, or a placeholder sim_pages.py made (make_wiki's pages win)
             if c not in mods and (not head or 'type: "software"' in head or 'made_by: "sim_pages"' in head):
                 write(page_name('dev', c), software_listings.only_page(c, software, front))
@@ -1289,7 +1596,7 @@ def build():
             f'A wiki of the Ward-Beck Systems archive: **{n_dev}** modules, products and console models, '
             f'**{len(jobs)}** jobs, dated from **{min(years)}** to **{max(years)}**.', '',
             '## Start here', '',
-            f'- {link("Timeline", "PAGES/Timeline.md")} — everything by year ({link("visual timeline", "timelines/timeline.html")})',
+            f'- {link("Timeline", "PAGES/Timeline.md")} — everything by year ({link("visual timeline", TIMELINE)})',
             f'- {link("Everything finder", "everything.html")} — search every file in the archive, filed or not, by name, code, year or text',
             f'- {link("Device simulations", "siumulation-index.html")} — {len(SIM_NAMES)} products, one second in slow motion: front panel, tutorial, block diagram, schematics, button → firmware trace',
             f'- {link("Modules", "PAGES/Modules.md")} — by category',
@@ -1310,16 +1617,24 @@ def build():
             f'- {link("Live status", "status.html")} ({link("STATUS.md", "STATUS.md")}) — work in progress and archive figures, updated every minute', '',
             '## Folders', '',
             '| Folder | Contents |', '|---|---|',
-            '| `Modules/<CATEGORY>/<code>/` | module files, named `YEAR - CODE - title`, in kind folders (`SCHEMATICS/`, `MANUALS/`, `PHOTOS/` …); each `.md` note in `OCR/` |',
-            '| `Products/<SERIES>/<model>/` | later product lines |',
-            '| `Consoles/<decade>/<job> - <project>/` | console and project files by job number; `Consoles/Models/` for M-numbered console models |',
-            '| `ADVERTISEMENTS/` | ads, brochures, press, NAB photos |',
-            '| `PARTS/`, `PARTS.md` | inventory and parts |',
-            '| `PAGES/` | the wiki pages |',
-            '| `timelines/` | database, data exports, scripts, visual timeline |', '']
-    with open(os.path.join(OUT, 'Home.md'), 'w', encoding='utf-8') as f:
-        f.write('\n'.join(home))
-    print(f'wiki: {len(os.listdir(PAGES))} pages in PAGES/ + Home.md')
+            ] + (['| `Modules/<CATEGORY>/<code>/` | module files, named `YEAR - CODE - title`, in kind folders (`SCHEMATICS/`, `MANUALS/`, `PHOTOS/` …); each `.md` note in `OCR/` |',
+                  '| `Products/<SERIES>/<model>/` | later product lines |',
+                  '| `Consoles/<decade>/<job> - <project>/` | console and project files by job number; `Consoles/Models/` for M-numbered console models |',
+                  '| `ADVERTISEMENTS/` | ads, brochures, press, NAB photos |',
+                  '| `PARTS/`, `PARTS.md` | inventory and parts |',
+                  '| `PAGES/` | the wiki pages |',
+                  '| `timelines/` | database, data exports, scripts, visual timeline |', ''] if ROOT_2026_LINKS else [
+                  '| `Github.WardBeckSystems/MODULES/<CATEGORY>/MODULES.<CATEGORY>.<code>-<function>/` | each module its own repo: files '
+                  'named `YEAR - CODE - title` in kind folders (`SCHEMATICS/`, `MANUALS/`, `PHOTOS/` …); each `.md` note in `OCR/` |',
+                  '| `Github.WardBeckSystems/PRODUCTS/PRODUCTS.<SERIES>/<model>/` | later product lines, a repo per series |',
+                  '| `Github.WardBeckSystems/CONSOLE/Console/<job> - <project>/` | each console project its own repo (CONSOLE.\\*), '
+                  'inside the Console index; console models in CONSOLE.MODEL.\\* |',
+                  '| `Github.WardBeckSystems/INTERCOM/Intercom/<job> - <project>/` | each intercom project its own repo (INTERCOM.\\*) |',
+                  '| `Github.WardBeckSystems/ADVERTISEMENTS/`, `PHOTOS/` | ads, brochures, press, NAB photos; photographs and drawings |',
+                  '| `PARTS.md` | inventory and parts |',
+                  '| `PAGES/` | the wiki pages |',
+                  f'| `{wbs_home.url("timelines")}/` | the visual timeline and its data exports |', ''])
+    MADE['Home'] = '\n'.join(home)
 
 
 if __name__ == '__main__':

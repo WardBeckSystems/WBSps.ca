@@ -29,11 +29,11 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 .sheet p canvas { max-width:100%; max-height:320px; border:1px solid var(--rule); background:#fff; margin:4px 8px 4px 0 }
 .thumbs img { width:100%; height:110px; object-fit:contain; background:#fff; border:1px solid var(--rule); display:block; margin-bottom:4px }
 .sheet details.json pre { max-height:420px; overflow:auto; font-size:12px; background:#f1ede0; padding:8px; white-space:pre }
-.sheet details.json pre { max-height:420px; overflow:auto; font-size:12px; background:#f1ede0; padding:8px; white-space:pre }
 .wbs-conn { display:flex; gap:16px; align-items:flex-start } .wbs-conn .wbs-panel { flex:none; width:96px; height:auto; margin-top:6px }
-.wbs-face { flex:none; display:flex; flex-direction:column; gap:8px; align-items:center } .wbs-face .wbs-live:not(:empty) + .wbs-panel { display:none }
+.wbs-face { flex:none; display:flex; flex-direction:column; gap:8px; align-items:center } .wbs-face .wbs-live:not(:empty) + svg.wbs-panel { display:none }
 .wbs-face .flip { font-size:12px; cursor:pointer; color:var(--link); text-decoration:underline; background:none; border:0; font-family:inherit }
-.wbs-conn .wbs-main { flex:1; min-width:0 } svg.wbs-panel.solo { width:110px; height:auto; display:block; margin:6px 0 12px }
+.wbs-conn .wbs-main { flex:1; min-width:0 } .wbs-panel.solo { width:110px; height:auto; display:block; margin:6px 0 12px }
+img.wbs-panel { background:#fff; border:1px solid var(--rule) } .wbs-panel-a:hover { background:none }
 @media (max-width:600px) { .wbs-conn .wbs-panel { width:58px } .wbs-conn { gap:8px } }
 .foot { margin-top:36px; text-align:center; color:var(--faint) }
 .sheet details { border-left:3px solid var(--rule); padding:2px 0 2px 12px; margin:8px 0 2px } .sheet details summary { cursor:pointer; font-weight:700 }
@@ -41,7 +41,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 .sheet p img { max-width:100%; height:auto; max-height:320px; border:1px solid var(--rule); background:#fff; margin:4px 8px 4px 0;
   vertical-align:top; box-shadow:0 2px 6px rgba(0,0,0,.12) }
 @media (max-width:600px) { .sheet::before { display:none } table { font-size:12.5px } }
-</style><link rel="stylesheet" href="../_catalog/wbs_skin.css?v=a167fc3f" data-wbs-skin></head><body><article class="sheet"><div class="top"><a href="../index.html">Index</a><a href="../Home.html">Wiki home</a><a href="Timeline.html">Timeline</a><a href="../search.html">Search</a><a href="../status.html">Status</a></div><h1>DRG</h1>
+</style><link rel="stylesheet" href="../_catalog/wbs_skin.css?v=09f4b891" data-wbs-skin></head><body><article class="sheet"><div class="top"><a href="../index.html">Index</a><a href="../Home.html">Wiki home</a><a href="Timeline.html">Timeline</a><a href="../search.html">Search</a><a href="../status.html">Status</a></div><h1>DRG</h1>
 <p><a href="People.html">← People</a></p>
 <table>
 <thead>
@@ -57,7 +57,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 </tr>
 <tr>
 <td>Name</td>
-<td>unknown — add to timelines/people.json</td>
+<td>unknown — add to tools/pipeline/people.json</td>
 </tr>
 <tr>
 <td>Note</td>
@@ -129,7 +129,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DRG.html">DRG</a></td>
 <td><a href="Person-GEB.html">GEB (Gerry E. Bell)</a></td>
 <td>4</td>
-<td><a href="../viewer.html?f=../PHOTOS/Drawings/1990%20-%208-103-02-001%20-%20LOAD%20TRANSFER%20CONTROL%20SCHEMATIC%20-%20DRN%20DRG%20-%20ISS%204.jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/PHOTOS/Drawings/1990%20-%208-103-02-001%20-%20LOAD%20TRANSFER%20CONTROL%20SCHEMATIC%20-%20DRN%20DRG%20-%20ISS%204.jpg">file</a></td>
 </tr>
 <tr>
 <td>B 8000-03-012</td>
@@ -138,7 +138,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DRG.html">DRG</a></td>
 <td></td>
 <td>1</td>
-<td><a href="../viewer.html?f=../PHOTOS/Drawings/1990%20-%208000-03-012%20-%20RETAINING%20CLIP%20-%20DRN%20DRG%20-%20ISS%201.png">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/PHOTOS/Drawings/1990%20-%208000-03-012%20-%20RETAINING%20CLIP%20-%20DRN%20DRG%20-%20ISS%201.png">file</a></td>
 </tr>
 <tr>
 <td>B 900438-04-012</td>
@@ -165,7 +165,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DRG.html">DRG</a></td>
 <td></td>
 <td>2</td>
-<td><a href="../viewer.html?f=../PHOTOS/Drawings/1991%20-%208000-03-011%20-%20SHIM%20PLATE%20-%20DRN%20DRG%20-%20ISS%202.jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/PHOTOS/Drawings/1991%20-%208000-03-011%20-%20SHIM%20PLATE%20-%20DRN%20DRG%20-%20ISS%202.jpg">file</a></td>
 </tr>
 <tr>
 <td>B 8000-03-014</td>
@@ -174,7 +174,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DRG.html">DRG</a></td>
 <td></td>
 <td>2</td>
-<td><a href="../viewer.html?f=../PHOTOS/Drawings/1991%20-%208000-03-014%20-%20BEZEL%20BRACKET%20-%20DRN%20DRG%20-%20ISS%202.png">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/PHOTOS/Drawings/1991%20-%208000-03-014%20-%20BEZEL%20BRACKET%20-%20DRN%20DRG%20-%20ISS%202.png">file</a></td>
 </tr>
 <tr>
 <td>B 910044-04-070</td>
@@ -192,7 +192,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DRG.html">DRG</a></td>
 <td></td>
 <td>3</td>
-<td><a href="../viewer.html?f=../Products/8200%20SERIES/D8212/1992%20-%2082-03-002%20-%20P.C.%20GUIDE%20SUPPORT%20BAR%20UPPER%20LOWER%20FRONT%20-%20DRN%20DRG%20-%20ISS%203.jpg">file</a></td>
+<td><a href="https://github.com/WardBeckSystems/PRODUCTS.MF8200/blob/main/D8212/1992%20-%2082-03-002%20-%20P.C.%20GUIDE%20SUPPORT%20BAR%20UPPER%20LOWER%20FRONT%20-%20DRN%20DRG%20-%20ISS%203.jpg">file</a></td>
 </tr>
 <tr>
 <td>D 7-03-244</td>
@@ -201,7 +201,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DRG.html">DRG</a></td>
 <td></td>
 <td>2</td>
-<td><a href="../viewer.html?f=../PHOTOS/Drawings/1992%20-%20D%207-03-244%20-%20MF-7J%20MOUNTING%20FRAME%20DOOR%20PANEL%20-%20DRN%20DRG%20-%20ISS%202.jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/PHOTOS/Drawings/1992%20-%20D%207-03-244%20-%20MF-7J%20MOUNTING%20FRAME%20DOOR%20PANEL%20-%20DRN%20DRG%20-%20ISS%202.jpg">file</a></td>
 </tr>
 <tr>
 <td>D 920150-01-001</td>
@@ -291,7 +291,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DRG.html">DRG</a></td>
 <td></td>
 <td></td>
-<td><a href="../viewer.html?f=../Products/Modules/UNSORTED/M900/1994%20-%20900-03-009%20-%20MK%20SERIES%20TUB%20RIB,%20DIVIDER%20&%20FISH%20PAPER%20-%20DRN%20DRG.jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/MODULES/RENAISSANCE/MODULES.RENAISSANCE.M900-MK-Series-Hardware/MECHANICAL/1994%20-%20900-03-009%20-%20MK%20SERIES%20TUB%20RIB%2C%20DIVIDER%20%26%20FISH%20PAPER%20-%20DRN%20DRG.jpg">file</a></td>
 </tr>
 <tr>
 <td>D 940009-01-002</td>
@@ -309,7 +309,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DRG.html">DRG</a></td>
 <td></td>
 <td>1</td>
-<td><a href="../viewer.html?f=../Products/Consoles/1990-1999/940114/1994%20-%20940114-03-001%20-%20TIMER%20PANELS%20(3%20TYPES)%20-%20DRN%20DRG%20-%20ISS%201.jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/CONSOLE/Console/940114/1994%20-%20940114-03-001%20-%20TIMER%20PANELS%20%283%20TYPES%29%20-%20DRN%20DRG%20-%20ISS%201.jpg">file</a></td>
 </tr>
 <tr>
 <td>D 940117-03-001</td>
@@ -345,7 +345,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DRG.html">DRG</a></td>
 <td></td>
 <td>1</td>
-<td><a href="../viewer.html?f=../Products/Consoles/1990-1999/940184/1994%20-%20940184-03-005%20-%20TURRET%20BASE%20(LARGE)%20-%20DRN%20DRG%20-%20ISS%201.jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/CONSOLE/Console/940184%20-%20GLENN%20GOULD%20STUDIO/940184/1994%20-%20940184-03-005%20-%20TURRET%20BASE%20%28LARGE%29%20-%20DRN%20DRG%20-%20ISS%201.jpg">file</a></td>
 </tr>
 <tr>
 <td>D 940184-03-006</td>
@@ -354,7 +354,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DRG.html">DRG</a></td>
 <td></td>
 <td>1</td>
-<td><a href="../viewer.html?f=../Products/Consoles/1990-1999/940184/1994%20-%20940184-03-006%20-%20TURRET%20BASE%20(MEDIUM)%20-%20DRN%20DRG%20-%20ISS%201.jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/CONSOLE/Console/940184%20-%20GLENN%20GOULD%20STUDIO/940184/1994%20-%20940184-03-006%20-%20TURRET%20BASE%20%28MEDIUM%29%20-%20DRN%20DRG%20-%20ISS%201.jpg">file</a></td>
 </tr>
 <tr>
 <td>D 940184-03-007</td>
@@ -363,7 +363,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DRG.html">DRG</a></td>
 <td></td>
 <td>1</td>
-<td><a href="../viewer.html?f=../Products/Consoles/1990-1999/940184/1994%20-%20940184-03-007%20-%20TURRET%20BASE%20(SMALL)%20-%20DRN%20DRG%20-%20ISS%201.jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/CONSOLE/Console/940184%20-%20GLENN%20GOULD%20STUDIO/940184/1994%20-%20940184-03-007%20-%20TURRET%20BASE%20%28SMALL%29%20-%20DRN%20DRG%20-%20ISS%201.jpg">file</a></td>
 </tr>
 <tr>
 <td>D 940184-04-001</td>
@@ -390,7 +390,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DRG.html">DRG</a></td>
 <td></td>
 <td>2</td>
-<td><a href="../viewer.html?f=../Products/Consoles/1990-1999/940184%20-%20Glenn%20Gould%20Studio/1994%20-%20940184-04-004%20-%20GLENN%20GOULD%20STUDIO%20CENTRAL%20ELECTRONICS%20LAYOUT%20">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/CONSOLE/Console/940184%20-%20GLENN%20GOULD%20STUDIO/940184%20-%20Glenn%20Gould%20Studio/1994%20-%20940184-04-004%20-%20GLENN%20GOULD%20STUDIO%20CENTRAL%20ELECTRONICS%20LAYOUT%20%231%20-%20DRN%20DRG%20-%20ISS%202.jpg">file</a></td>
 </tr>
 <tr>
 <td>D 940184-04-005</td>
@@ -399,7 +399,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DRG.html">DRG</a></td>
 <td></td>
 <td>2</td>
-<td><a href="../viewer.html?f=../Products/Consoles/1990-1999/940184%20-%20Glenn%20Gould%20Studio/1994%20-%20940184-04-005%20-%20GLENN%20GOULD%20STUDIO%20CENTRAL%20ELECTRONICS%20LAYOUT%20">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/CONSOLE/Console/940184%20-%20GLENN%20GOULD%20STUDIO/940184%20-%20Glenn%20Gould%20Studio/1994%20-%20940184-04-005%20-%20GLENN%20GOULD%20STUDIO%20CENTRAL%20ELECTRONICS%20LAYOUT%20%232%20-%20DRN%20DRG%20-%20ISS%202.jpg">file</a></td>
 </tr>
 <tr>
 <td>D 94021-01-004</td>
@@ -435,7 +435,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DRG.html">DRG</a></td>
 <td></td>
 <td>1</td>
-<td><a href="../viewer.html?f=../Products/Consoles/1990-1999/94021%20-%20Glenn%20Gould%20Studio/1994%20-%2094021-04-004%20-%20GLENN%20GOULD%20STUDIO%20CENTRAL%20ELECTRONICS%20LAYOUT%20">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/CONSOLE/Console/940021%20-%20GLEN%20GOULD%20STUDIO/94021%20-%20Glenn%20Gould%20Studio/1994%20-%2094021-04-004%20-%20GLENN%20GOULD%20STUDIO%20CENTRAL%20ELECTRONICS%20LAYOUT%20%231%20-%20DRN%20DRG%20-%20ISS%201.jpg">file</a></td>
 </tr>
 <tr>
 <td>D 94021-04-005</td>
@@ -444,7 +444,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DRG.html">DRG</a></td>
 <td></td>
 <td>1</td>
-<td><a href="../viewer.html?f=../Products/Consoles/1990-1999/94021%20-%20Glenn%20Gould%20Studio/1994%20-%2094021-04-005%20-%20GLENN%20GOULD%20STUDIO%20CENTRAL%20ELECTRONICS%20LAYOUT%20">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/CONSOLE/Console/940021%20-%20GLEN%20GOULD%20STUDIO/94021%20-%20Glenn%20Gould%20Studio/1994%20-%2094021-04-005%20-%20GLENN%20GOULD%20STUDIO%20CENTRAL%20ELECTRONICS%20LAYOUT%20%232%20-%20DRN%20DRG%20-%20ISS%201.jpg">file</a></td>
 </tr>
 <tr>
 <td>D 94022-01-001</td>
@@ -453,7 +453,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DRG.html">DRG</a></td>
 <td></td>
 <td>1</td>
-<td><a href="../viewer.html?f=../Products/Consoles/1990-1999/94022%20-%20CENTENNIAL%20COLLEGE/1994%20-%2094022-01-001%20-%20CENTENNIAL%20COLLEGE%20INTERCOM%20SYSTEM%20FUNCTIONAL%20&%20LAYOUT%20-%20DRN%20DRG%20-%20ISS%201.jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/INTERCOM/Intercom/940022%20-%20CENTENNIAL%20COLLEGE/1994%20-%2094022-01-001%20-%20CENTENNIAL%20COLLEGE%20INTERCOM%20SYSTEM%20FUNCTIONAL%20%26%20LAYOUT%20-%20DRN%20DRG%20-%20ISS%201.jpg">file</a></td>
 </tr>
 <tr>
 <td>D 940238-03-002</td>
@@ -507,7 +507,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DRG.html">DRG</a></td>
 <td></td>
 <td>1</td>
-<td><a href="../viewer.html?f=../Products/Consoles/1990-1999/940243/1994%20-%20940243-03-002%20-%20INTERFACE%20PANEL%20(2%20RACK%20UNITS)%20-%20DRN%20DRG%20-%20ISS%201.jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/INTERCOM/Intercom/940243%20-%20Centennial%20College/940243/1994%20-%20940243-03-002%20-%20INTERFACE%20PANEL%20%282%20RACK%20UNITS%29%20-%20DRN%20DRG%20-%20ISS%201.jpg">file</a></td>
 </tr>
 <tr>
 <td>D 940246-03-002</td>
@@ -633,7 +633,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DRG.html">DRG</a></td>
 <td></td>
 <td>1</td>
-<td><a href="../viewer.html?f=../Products/Consoles/1990-1999/940444/1994%20-%20940444-03-001%20-%20MK%20SERIES%20CONNECTOR%20PANEL%20(REAR%20R.H.S.)%20-%20DRN%20DRG%20-%20ISS%201.jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/CONSOLE/Console/940444%20-%20WBZ%20Boston/940444/1994%20-%20940444-03-001%20-%20MK%20SERIES%20CONNECTOR%20PANEL%20%28REAR%20R.H.S.%29%20-%20DRN%20DRG%20-%20ISS%201.jpg">file</a></td>
 </tr>
 <tr>
 <td>D 940444-03-006</td>
@@ -696,7 +696,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DRG.html">DRG</a></td>
 <td></td>
 <td></td>
-<td><a href="../viewer.html?f=../PHOTOS/Drawings/1995%20-%20IKR-4A%20PANEL%20-%20DRN%20DRG.jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/PHOTOS/Drawings/1995%20-%20IKR-4A%20PANEL%20-%20DRN%20DRG.jpg">file</a></td>
 </tr>
 <tr>
 <td>B 445-03-010</td>
@@ -705,7 +705,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DRG.html">DRG</a></td>
 <td></td>
 <td>1</td>
-<td><a href="../viewer.html?f=../Products/Modules/METER/M445/1995%20-%20445-03-010%20-%20FRONT%20LOCK%20LATCH%20&%20BLOCK%20-%20DRN%20DRG%20-%20ISS%201.jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/MODULES/METER/MODULES.METER.M445-Extended-Range-Meter/MECHANICAL/1995%20-%20445-03-010%20-%20FRONT%20LOCK%20LATCH%20%26%20BLOCK%20-%20DRN%20DRG%20-%20ISS%201.jpg">file</a></td>
 </tr>
 <tr>
 <td>B 7000-03-035</td>
@@ -723,7 +723,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DRG.html">DRG</a></td>
 <td></td>
 <td>1</td>
-<td><a href="../viewer.html?f=../Products/8200%20SERIES/D8212E/1995%20-%208212-03-017%20-%20FISH%20PAPER%20ISOLATOR%20-%20DRN%20DRG%20-%20ISS%201.png">file</a></td>
+<td><a href="https://github.com/WardBeckSystems/PRODUCTS.MF8200/blob/main/D8212E/1995%20-%208212-03-017%20-%20FISH%20PAPER%20ISOLATOR%20-%20DRN%20DRG%20-%20ISS%201.png">file</a></td>
 </tr>
 <tr>
 <td>B 95023-04-008</td>
@@ -786,7 +786,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DRG.html">DRG</a></td>
 <td></td>
 <td>1</td>
-<td><a href="../viewer.html?f=../Products/Modules/COMMUNICATION/M7000/1995%20-%207000-03-037%20-%20IKR-10B%20(1%20RACK%20UNIT)%20PANEL%20-%20DRN%20DRG%20-%20ISS%201.jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/MODULES/COMMUNICATION/MODULES.COMMUNICATION.M7000-7000-Series-Intercom/MECHANICAL/1995%20-%207000-03-037%20-%20IKR-10B%20%281%20RACK%20UNIT%29%20PANEL%20-%20DRN%20DRG%20-%20ISS%201.jpg">file</a></td>
 </tr>
 <tr>
 <td>D 8212-03-015</td>
@@ -795,7 +795,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DRG.html">DRG</a></td>
 <td></td>
 <td>3</td>
-<td><a href="../viewer.html?f=../Products/8200%20SERIES/D8212E/1995%20-%208212-03-015%20-%20IDENT%20EXTRUSION%20COVER%20-%20DRN%20DRG%20-%20ISS%203.png">file</a></td>
+<td><a href="https://github.com/WardBeckSystems/PRODUCTS.MF8200/blob/main/D8212E/1995%20-%208212-03-015%20-%20IDENT%20EXTRUSION%20COVER%20-%20DRN%20DRG%20-%20ISS%203.png">file</a></td>
 </tr>
 <tr>
 <td>D 940443-03-008</td>
@@ -849,7 +849,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DRG.html">DRG</a></td>
 <td></td>
 <td>1</td>
-<td><a href="../viewer.html?f=../Products/Consoles/1990-1999/950177/1995%20-%20950177-03-001%20-%20CUSTOM%20SWITCH%20PANEL%20(1%20MOD%20WIDTH)%20-%20DRN%20DRG%20-%20ISS%201.jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/CONSOLE/Console/950177/1995%20-%20950177-03-001%20-%20CUSTOM%20SWITCH%20PANEL%20%281%20MOD%20WIDTH%29%20-%20DRN%20DRG%20-%20ISS%201.jpg">file</a></td>
 </tr>
 <tr>
 <td>D 950190-03-001</td>
@@ -876,7 +876,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DRG.html">DRG</a></td>
 <td></td>
 <td>1</td>
-<td><a href="../viewer.html?f=../Products/Consoles/1990-1999/950271/1995%20-%20950271-03-001%20-%20REAR%20PANEL%20FOR%20M8220%20(MODIFIED)%20-%20DRN%20DRG%20-%20ISS%201.jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/INTERCOM/Intercom/950271/1995%20-%20950271-03-001%20-%20REAR%20PANEL%20FOR%20M8220%20%28MODIFIED%29%20-%20DRN%20DRG%20-%20ISS%201.jpg">file</a></td>
 </tr>
 <tr>
 <td>D 950271-03-002</td>
@@ -885,7 +885,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DRG.html">DRG</a></td>
 <td></td>
 <td>1</td>
-<td><a href="../viewer.html?f=../Products/Consoles/1990-1999/950271/1995%20-%20950271-03-002%20-%20INTERFACE%20PANEL%20(2%20RACK%20UNITS)%20-%20DRN%20DRG%20-%20ISS%201.jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/INTERCOM/Intercom/950271/1995%20-%20950271-03-002%20-%20INTERFACE%20PANEL%20%282%20RACK%20UNITS%29%20-%20DRN%20DRG%20-%20ISS%201.jpg">file</a></td>
 </tr>
 <tr>
 <td>D 950341-03-001</td>
@@ -894,7 +894,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DRG.html">DRG</a></td>
 <td></td>
 <td>1</td>
-<td><a href="../viewer.html?f=../Products/Consoles/1990-1999/950341/1995%20-%20950341-03-001%20-%20REAR%20PANEL%20FOR%20M8220%20(MODIFIED)%20-%20DRN%20DRG%20-%20ISS%201.jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/INTERCOM/Intercom/950341/1995%20-%20950341-03-001%20-%20REAR%20PANEL%20FOR%20M8220%20%28MODIFIED%29%20-%20DRN%20DRG%20-%20ISS%201.jpg">file</a></td>
 </tr>
 <tr>
 <td>D 9832</td>
@@ -903,7 +903,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DRG.html">DRG</a></td>
 <td></td>
 <td>6</td>
-<td><a href="../viewer.html?f=../PHOTOS/Drawings/1995%20-%20D%209832%20-%20RENAISSANCE%20INTERCOM%20PANEL%20%281%20MOD%20WIDTH%29%20-%20DRN%20DRG%20-%20ISS%206.jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/PHOTOS/Drawings/1995%20-%20D%209832%20-%20RENAISSANCE%20INTERCOM%20PANEL%20%281%20MOD%20WIDTH%29%20-%20DRN%20DRG%20-%20ISS%206.jpg">file</a></td>
 </tr>
 <tr>
 <td>D 900-03-047</td>
@@ -939,7 +939,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DRG.html">DRG</a></td>
 <td></td>
 <td>1</td>
-<td><a href="../viewer.html?f=../Products/Consoles/1990-1999/960077/1996%20-%20960077-03-006%20-%20CUSTOM%20PUNCHING%20(CUSTOMER%20SUPPLIED%20PANEL)%20-%20DRN%20DRG%20-%20ISS%201.jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/CONSOLE/Console/960077/1996%20-%20960077-03-006%20-%20CUSTOM%20PUNCHING%20%28CUSTOMER%20SUPPLIED%20PANEL%29%20-%20DRN%20DRG%20-%20ISS%201.jpg">file</a></td>
 </tr>
 <tr>
 <td>D 960163-04-001</td>
@@ -993,7 +993,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DRG.html">DRG</a></td>
 <td></td>
 <td>1</td>
-<td><a href="../viewer.html?f=../Products/Consoles/1990-1999/960296/1996%20-%20960296-03-003%20-%20FRAME%20PANEL%20WING%20EXTRUSION%20&%20BRACKET%20-%20DRN%20DRG%20-%20ISS%201.jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/CONSOLE/Console/960296%20-%20CBC%20REGINA/960296/1996%20-%20960296-03-003%20-%20FRAME%20PANEL%20WING%20EXTRUSION%20%26%20BRACKET%20-%20DRN%20DRG%20-%20ISS%201.jpg">file</a></td>
 </tr>
 <tr>
 <td>D 960296-03-004</td>
@@ -1056,7 +1056,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DRG.html">DRG</a></td>
 <td></td>
 <td>1</td>
-<td><a href="../viewer.html?f=../Products/Consoles/1990-1999/960312/1996%20-%20960312-03-001%20-%20INTERCOM%20PANEL%20(24%20WAY)%20-%20DRN%20DRG%20-%20ISS%201.jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/INTERCOM/Intercom/960312/1996%20-%20960312-03-001%20-%20INTERCOM%20PANEL%20%2824%20WAY%29%20-%20DRN%20DRG%20-%20ISS%201.jpg">file</a></td>
 </tr>
 <tr>
 <td>D 960325-03-002</td>
@@ -1083,7 +1083,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DRG.html">DRG</a></td>
 <td></td>
 <td></td>
-<td><a href="../viewer.html?f=../PHOTOS/Drawings/1997%20-%20IKR-10A%20REAR%20HOUSING%20-%20DRN%20DRG.jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/PHOTOS/Drawings/1997%20-%20IKR-10A%20REAR%20HOUSING%20-%20DRN%20DRG.jpg">file</a></td>
 </tr>
 <tr>
 <td>D 7000-03-036</td>
@@ -1092,7 +1092,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DRG.html">DRG</a></td>
 <td></td>
 <td>1</td>
-<td><a href="../viewer.html?f=../Products/Modules/COMMUNICATION/M7000/1997%20-%207000-03-036%20-%20IKR-10A%20PANEL%20(2RU)%20-%20DRN%20DRG%20-%20ISS%201.jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/MODULES/COMMUNICATION/MODULES.COMMUNICATION.M7000-7000-Series-Intercom/MECHANICAL/1997%20-%207000-03-036%20-%20IKR-10A%20PANEL%20%282RU%29%20-%20DRN%20DRG%20-%20ISS%201.jpg">file</a></td>
 </tr>
 <tr>
 <td>D 7000-03-036</td>
@@ -1101,7 +1101,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DRG.html">DRG</a></td>
 <td></td>
 <td>1</td>
-<td><a href="../viewer.html?f=../Products/Modules/COMMUNICATION/M7000/1997%20-%207000-03-036%20-%20IKR-10A%20PANEL(2RU)%20-%20DRN%20DRG%20-%20ISS%201.jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/MODULES/COMMUNICATION/MODULES.COMMUNICATION.M7000-7000-Series-Intercom/MECHANICAL/1997%20-%207000-03-036%20-%20IKR-10A%20PANEL%282RU%29%20-%20DRN%20DRG%20-%20ISS%201.jpg">file</a></td>
 </tr>
 <tr>
 <td>D 970029-03-002</td>
@@ -1110,7 +1110,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DRG.html">DRG</a></td>
 <td></td>
 <td>1</td>
-<td><a href="../viewer.html?f=../Products/Consoles/1990-1999/970029/1997%20-%20970029-03-002%20-%20TURRET%20BASE%20(CUSTOM)%20-%20DRN%20DRG%20-%20ISS%201.jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/CONSOLE/Console/970029%20-%20ONTARIO%20JOCKEY%20CLUB%20CUSTOM%20CONTROL%20PANEL/970029/1997%20-%20970029-03-002%20-%20TURRET%20BASE%20%28CUSTOM%29%20-%20DRN%20DRG%20-%20ISS%201.jpg">file</a></td>
 </tr>
 <tr>
 <td>D 970177-04-001</td>
@@ -1128,7 +1128,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DRG.html">DRG</a></td>
 <td></td>
 <td>1</td>
-<td><a href="../viewer.html?f=../Products/Consoles/1990-1999/970245/1997%20-%20970245-03-001%20-%20CONNECTOR%20PANEL%20MIXER%20(4X1)%20-%20DRN%20DRG%20-%20ISS%201.jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/CONSOLE/Console/970245/1997%20-%20970245-03-001%20-%20CONNECTOR%20PANEL%20MIXER%20%284X1%29%20-%20DRN%20DRG%20-%20ISS%201.jpg">file</a></td>
 </tr>
 <tr>
 <td>D 7000-03-039</td>
@@ -1137,7 +1137,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DRG.html">DRG</a></td>
 <td></td>
 <td>1</td>
-<td><a href="../viewer.html?f=../Products/Modules/COMMUNICATION/M7000/1998%20-%207000-03-039%20-%20IKR-10B%20PANEL(2RU)%20(2X%20PCB)%20-%20DRN%20DRG%20-%20ISS%201.jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/MODULES/COMMUNICATION/MODULES.COMMUNICATION.M7000-7000-Series-Intercom/MECHANICAL/1998%20-%207000-03-039%20-%20IKR-10B%20PANEL%282RU%29%20%282X%20PCB%29%20-%20DRN%20DRG%20-%20ISS%201.jpg">file</a></td>
 </tr>
 <tr>
 <td>—</td>
@@ -1155,7 +1155,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DRG.html">DRG</a></td>
 <td></td>
 <td></td>
-<td><a href="../viewer.html?f=../Products/MICRO%20SERIES/microCOM/19xx%20-%20microCOM%20-%20DOC%20-%20SECTIONS%20CROSSPOINT%20CROSSPOINT%20NORVALLY%20OFF%20SWITCHED.jpg">file</a></td>
+<td><a href="https://github.com/WardBeckSystems/PRODUCTS.MICRO/blob/main/microCOM/19xx%20-%20microCOM%20-%20DOC%20-%20SECTIONS%20CROSSPOINT%20CROSSPOINT%20NORVALLY%20OFF%20SWITCHED.jpg">file</a></td>
 </tr>
 <tr>
 <td>—</td>
@@ -1164,7 +1164,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DRG.html">DRG</a></td>
 <td></td>
 <td></td>
-<td><a href="../viewer.html?f=../Products/MICRO%20SERIES/microCOM/19xx%20-%20microCOM%20-%20DOC%20-%20DOS%20COMPATIBLE%20COMPUTER%20SUPPLIED.jpg">file</a></td>
+<td><a href="https://github.com/WardBeckSystems/PRODUCTS.MICRO/blob/main/microCOM/19xx%20-%20microCOM%20-%20DOC%20-%20DOS%20COMPATIBLE%20COMPUTER%20SUPPLIED.jpg">file</a></td>
 </tr>
 <tr>
 <td>—</td>
@@ -1182,7 +1182,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DRG.html">DRG</a></td>
 <td></td>
 <td></td>
-<td><a href="../viewer.html?f=../PHOTOS/Drawings/19xx%20-%20BELTPACK%20INTERFACE%20REAR%20COVER%20-%20DRN%20DRG.jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/PHOTOS/Drawings/19xx%20-%20BELTPACK%20INTERFACE%20REAR%20COVER%20-%20DRN%20DRG.jpg">file</a></td>
 </tr>
 <tr>
 <td>—</td>
@@ -1191,7 +1191,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DRG.html">DRG</a></td>
 <td></td>
 <td></td>
-<td><a href="../viewer.html?f=../PHOTOS/Drawings/19xx%20-%20INTERCOM%20PANEL%2824%20WAY%29%20CONNECTOR%20BRACKET%20-%20DRN%20DRG.jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/PHOTOS/Drawings/19xx%20-%20INTERCOM%20PANEL%2824%20WAY%29%20CONNECTOR%20BRACKET%20-%20DRN%20DRG.jpg">file</a></td>
 </tr>
 <tr>
 <td>093047-04-001</td>
@@ -1209,7 +1209,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DRG.html">DRG</a></td>
 <td></td>
 <td></td>
-<td><a href="../viewer.html?f=../Products/PODS/POD6/19xx%20-%20POD6%20-%20DOC%20-%20405-03-084%20-%20REMOVE%20ALL%20BURRS%20AND%20GHARP%20EDGES%20TOLERANCES.jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/PRODUCTS/PRODUCTS.PODS/POD6/19xx%20-%20POD6%20-%20DOC%20-%20405-03-084%20-%20REMOVE%20ALL%20BURRS%20AND%20GHARP%20EDGES%20TOLERANCES.jpg">file</a></td>
 </tr>
 <tr>
 <td>445-03-016</td>
@@ -1227,7 +1227,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DRG.html">DRG</a></td>
 <td></td>
 <td>1</td>
-<td><a href="../viewer.html?f=../PHOTOS/Drawings/19xx%20-%207-03-243%20-%20MF-7J%20MOUNTING%20FRAME%20LEFT%20RIGHT%20SIDE%20PLATES%20-%20DRN%20DRG%20-%20ISS%201.jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/PHOTOS/Drawings/19xx%20-%207-03-243%20-%20MF-7J%20MOUNTING%20FRAME%20LEFT%20RIGHT%20SIDE%20PLATES%20-%20DRN%20DRG%20-%20ISS%201.jpg">file</a></td>
 </tr>
 <tr>
 <td>880651-04-015</td>
@@ -1326,7 +1326,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DRG.html">DRG</a></td>
 <td></td>
 <td></td>
-<td><a href="../viewer.html?f=../Products/Modules/FILTERS/M922/19xx%20-%20M922%20-%20DOC%20-%20922-03-001%20-%20SEE%20DETAIL%20NOTE%20ORIENTATIONS%20REQ'D%20FAR%20SIDE.jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/MODULES/RENAISSANCE/MODULES.RENAISSANCE.M922-Equalizer-Module/MECHANICAL/19xx%20-%20M922%20-%20DOC%20-%20922-03-001%20-%20SEE%20DETAIL%20NOTE%20ORIENTATIONS%20REQ%27D%20FAR%20SIDE.jpg">file</a></td>
 </tr>
 <tr>
 <td>924-03-003</td>
@@ -2163,7 +2163,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DRG.html">DRG</a></td>
 <td></td>
 <td></td>
-<td><a href="../viewer.html?f=../Products/Consoles/1990-1999/960312/1996%20-%20960312%20-%20DOC%20-%20960312-03-001%20-%20MEDIA%20CLEAN%20REQ'D.jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/INTERCOM/Intercom/960312/1996%20-%20960312%20-%20DOC%20-%20960312-03-001%20-%20MEDIA%20CLEAN%20REQ%27D.jpg">file</a></td>
 </tr>
 <tr>
 <td>960325-03-001</td>
@@ -2172,7 +2172,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DRG.html">DRG</a></td>
 <td></td>
 <td></td>
-<td><a href="../viewer.html?f=../Products/Consoles/1990-1999/960525/1996%20-%20960525%20-%20DOC%20-%20960325-03-001%20-%20REC'D%20TOLERANCES.jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/CONSOLE/Console/960525/1996%20-%20960525%20-%20DOC%20-%20960325-03-001%20-%20REC%27D%20TOLERANCES.jpg">file</a></td>
 </tr>
 <tr>
 <td>960325-03-002</td>
@@ -2181,7 +2181,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DRG.html">DRG</a></td>
 <td></td>
 <td></td>
-<td><a href="../viewer.html?f=Github.WardBeckSystems/INTERCOM/Intercom/960325%20-%20CBC%20EHQ%20CUSTOM%20IFB%20MATRIX%20SYSTEM/960325%20-%20,%20CBC%20EHQ%20CUSTOM%20IFB%20MATRIX%20SYSTEM/1996%20-%20960325%20-%20DOC%20-%20960325-03-002%20-%20IDENT%20COVER%20DETAIL%20DETAIL%20DETAIL%20SSUE%20REMSION%20DETAIL.jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/INTERCOM/Intercom/960325%20-%20CBC%20EHQ%20CUSTOM%20IFB%20MATRIX%20SYSTEM/960325%20-%20%2C%20CBC%20EHQ%20CUSTOM%20IFB%20MATRIX%20SYSTEM/1996%20-%20960325%20-%20DOC%20-%20960325-03-002%20-%20IDENT%20COVER%20DETAIL%20DETAIL%20DETAIL%20SSUE%20REMSION%20DETAIL.jpg">file</a></td>
 </tr>
 <tr>
 <td>970029-03-002</td>
@@ -2190,7 +2190,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DRG.html">DRG</a></td>
 <td></td>
 <td></td>
-<td><a href="../viewer.html?f=Github.WardBeckSystems/CONSOLE/Console/970029%20-%20ONTARIO%20JOCKEY%20CLUB%20CUSTOM%20CONTROL%20PANEL/970029%20-%20,%20ONTARIO%20JOCKEY%20CLUB%20CUSTOM%20CONTROL%20PANEL/1997%20-%20970029%20-%20DOC%20-%20970029-03-002%20-%20NOTE%20REMOVE%20BURRS%20AND%20SHARP%20EOGES%20TCLERANCES.jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/CONSOLE/Console/970029%20-%20ONTARIO%20JOCKEY%20CLUB%20CUSTOM%20CONTROL%20PANEL/970029%20-%20%2C%20ONTARIO%20JOCKEY%20CLUB%20CUSTOM%20CONTROL%20PANEL/1997%20-%20970029%20-%20DOC%20-%20970029-03-002%20-%20NOTE%20REMOVE%20BURRS%20AND%20SHARP%20EOGES%20TCLERANCES.jpg">file</a></td>
 </tr>
 <tr>
 <td>970177-04-001</td>
@@ -2208,7 +2208,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DRG.html">DRG</a></td>
 <td></td>
 <td>2</td>
-<td><a href="../viewer.html?f=../PHOTOS/Drawings/19xx%20-%208000-03-010%20-%20LENSE%20-%20DRN%20DRG%20-%20ISS%202.jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/PHOTOS/Drawings/19xx%20-%208000-03-010%20-%20LENSE%20-%20DRN%20DRG%20-%20ISS%202.jpg">file</a></td>
 </tr>
 <tr>
 <td>B 8224-03-021</td>
@@ -2217,7 +2217,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DRG.html">DRG</a></td>
 <td></td>
 <td>1</td>
-<td><a href="../viewer.html?f=../PHOTOS/Drawings/19xx%20-%208224-03-021%20-%20FRONT%20PANEL%20%28IPH-2%29%20-%20DRN%20DRG%20-%20ISS%201.png">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/PHOTOS/Drawings/19xx%20-%208224-03-021%20-%20FRONT%20PANEL%20%28IPH-2%29%20-%20DRN%20DRG%20-%20ISS%201.png">file</a></td>
 </tr>
 <tr>
 <td>B 8224-03-023</td>
@@ -2226,7 +2226,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DRG.html">DRG</a></td>
 <td></td>
 <td>1</td>
-<td><a href="../viewer.html?f=../PHOTOS/Drawings/19xx%20-%208224-03-023%20-%20REAR%20PANEL%20FOR%20IPH-1%20-%20DRN%20DRG%20-%20ISS%201.png">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/PHOTOS/Drawings/19xx%20-%208224-03-023%20-%20REAR%20PANEL%20FOR%20IPH-1%20-%20DRN%20DRG%20-%20ISS%201.png">file</a></td>
 </tr>
 <tr>
 <td>B 8224-03-026</td>
@@ -2235,7 +2235,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DRG.html">DRG</a></td>
 <td></td>
 <td>1</td>
-<td><a href="../viewer.html?f=../PHOTOS/Drawings/19xx%20-%208224-03-026%20-%20FRONT%20PANEL%20FOR%20IPH-4C,%20IPH-4D,%20IPH-4E%20-%20DRN%20DRG%20-%20ISS%201.png">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/PHOTOS/Drawings/19xx%20-%208224-03-026%20-%20FRONT%20PANEL%20FOR%20IPH-4C%2C%20IPH-4D%2C%20IPH-4E%20-%20DRN%20DRG%20-%20ISS%201.png">file</a></td>
 </tr>
 <tr>
 <td>B 8224-03-027</td>
@@ -2244,7 +2244,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DRG.html">DRG</a></td>
 <td></td>
 <td>2</td>
-<td><a href="../viewer.html?f=../PHOTOS/Drawings/19xx%20-%208224-03-027%20-%20FRONT%20PANEL%20%28IPH-1C%29%20-%20DRN%20DRG%20-%20ISS%202.png">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/PHOTOS/Drawings/19xx%20-%208224-03-027%20-%20FRONT%20PANEL%20%28IPH-1C%29%20-%20DRN%20DRG%20-%20ISS%202.png">file</a></td>
 </tr>
 <tr>
 <td>B 8224-03-028</td>
@@ -2253,7 +2253,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DRG.html">DRG</a></td>
 <td></td>
 <td>1</td>
-<td><a href="../viewer.html?f=../PHOTOS/Drawings/19xx%20-%208224-03-028%20-%20REAR%20PANEL%20FOR%20IPH-2%20-%20DRN%20DRG%20-%20ISS%201.png">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/PHOTOS/Drawings/19xx%20-%208224-03-028%20-%20REAR%20PANEL%20FOR%20IPH-2%20-%20DRN%20DRG%20-%20ISS%201.png">file</a></td>
 </tr>
 <tr>
 <td>B 8224-03-029</td>
@@ -2262,7 +2262,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DRG.html">DRG</a></td>
 <td></td>
 <td>1</td>
-<td><a href="../viewer.html?f=../PHOTOS/Drawings/19xx%20-%208224-03-029%20-%20REAR%20PANEL%20FOR%20IPH-1C,%20IPH-4C%20-%20DRN%20DRG%20-%20ISS%201.png">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/PHOTOS/Drawings/19xx%20-%208224-03-029%20-%20REAR%20PANEL%20FOR%20IPH-1C%2C%20IPH-4C%20-%20DRN%20DRG%20-%20ISS%201.png">file</a></td>
 </tr>
 <tr>
 <td>B 8224-03-030</td>
@@ -2271,7 +2271,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DRG.html">DRG</a></td>
 <td></td>
 <td>1</td>
-<td><a href="../viewer.html?f=../PHOTOS/Drawings/19xx%20-%208224-03-030%20-%20FRONT%20PANEL%20%28IPH-1%29%20-%20DRN%20DRG%20-%20ISS%201.png">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/PHOTOS/Drawings/19xx%20-%208224-03-030%20-%20FRONT%20PANEL%20%28IPH-1%29%20-%20DRN%20DRG%20-%20ISS%201.png">file</a></td>
 </tr>
 <tr>
 <td>B 8224-03-033</td>
@@ -2280,7 +2280,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DRG.html">DRG</a></td>
 <td></td>
 <td>1</td>
-<td><a href="../viewer.html?f=../PHOTOS/Drawings/19xx%20-%208224-03-033%20-%20FRONT%20PANEL%20%28IPH-1D%29%20-%20DRN%20DRG%20-%20ISS%201.png">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/PHOTOS/Drawings/19xx%20-%208224-03-033%20-%20FRONT%20PANEL%20%28IPH-1D%29%20-%20DRN%20DRG%20-%20ISS%201.png">file</a></td>
 </tr>
 <tr>
 <td>B 8224-03-034</td>
@@ -2289,7 +2289,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DRG.html">DRG</a></td>
 <td></td>
 <td>1</td>
-<td><a href="../viewer.html?f=../PHOTOS/Drawings/19xx%20-%208224-03-034%20-%20REAR%20PANEL%20FOR%20IPH-1D,%20IPH-4D%20-%20DRN%20DRG%20-%20ISS%201.png">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/PHOTOS/Drawings/19xx%20-%208224-03-034%20-%20REAR%20PANEL%20FOR%20IPH-1D%2C%20IPH-4D%20-%20DRN%20DRG%20-%20ISS%201.png">file</a></td>
 </tr>
 <tr>
 <td>B 8224-03-035</td>
@@ -2298,7 +2298,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DRG.html">DRG</a></td>
 <td></td>
 <td>1</td>
-<td><a href="../viewer.html?f=../PHOTOS/Drawings/19xx%20-%208224-03-035%20-%20FRONT%20PANEL%20%28IPH-1E%29%20-%20DRN%20DRG%20-%20ISS%201.png">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/PHOTOS/Drawings/19xx%20-%208224-03-035%20-%20FRONT%20PANEL%20%28IPH-1E%29%20-%20DRN%20DRG%20-%20ISS%201.png">file</a></td>
 </tr>
 <tr>
 <td>B 8224-03-036</td>
@@ -2307,7 +2307,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DRG.html">DRG</a></td>
 <td></td>
 <td>1</td>
-<td><a href="../viewer.html?f=../PHOTOS/Drawings/19xx%20-%208224-03-036%20-%20REAR%20PANEL%20FOR%20IPH-1E,%20IPH-4E%20-%20DRN%20DRG%20-%20ISS%201.png">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/PHOTOS/Drawings/19xx%20-%208224-03-036%20-%20REAR%20PANEL%20FOR%20IPH-1E%2C%20IPH-4E%20-%20DRN%20DRG%20-%20ISS%201.png">file</a></td>
 </tr>
 <tr>
 <td>B 8224-03-037</td>
@@ -2316,7 +2316,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DRG.html">DRG</a></td>
 <td></td>
 <td>1</td>
-<td><a href="../viewer.html?f=../PHOTOS/Drawings/19xx%20-%208224-03-037%20-%20REAR%20PANEL%20%282X%20XLR-31%29%20-%20DRN%20DRG%20-%20ISS%201.png">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/PHOTOS/Drawings/19xx%20-%208224-03-037%20-%20REAR%20PANEL%20%282X%20XLR-31%29%20-%20DRN%20DRG%20-%20ISS%201.png">file</a></td>
 </tr>
 <tr>
 <td>B 8224-03-038</td>
@@ -2325,7 +2325,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DRG.html">DRG</a></td>
 <td></td>
 <td>1</td>
-<td><a href="../viewer.html?f=../PHOTOS/Drawings/19xx%20-%208224-03-038%20-%20REAR%20PANEL%20%282X%20XLR-32%29%20-%20DRN%20DRG%20-%20ISS%201.jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/PHOTOS/Drawings/19xx%20-%208224-03-038%20-%20REAR%20PANEL%20%282X%20XLR-32%29%20-%20DRN%20DRG%20-%20ISS%201.jpg">file</a></td>
 </tr>
 <tr>
 <td>B 9815</td>
@@ -2334,7 +2334,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DRG.html">DRG</a></td>
 <td></td>
 <td>1</td>
-<td><a href="../viewer.html?f=../PHOTOS/Drawings/19xx%20-%20B%209815%20-%20BRACKET%20%28FLOATING%20NUT%20EXTRUSION%29%20-%20DRN%20DRG%20-%20ISS%201.jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/PHOTOS/Drawings/19xx%20-%20B%209815%20-%20BRACKET%20%28FLOATING%20NUT%20EXTRUSION%29%20-%20DRN%20DRG%20-%20ISS%201.jpg">file</a></td>
 </tr>
 <tr>
 <td>B 9817</td>
@@ -2343,7 +2343,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DRG.html">DRG</a></td>
 <td></td>
 <td>1</td>
-<td><a href="../viewer.html?f=../PHOTOS/Drawings/19xx%20-%20B%209817%20-%20EXTRUSION%20MODULE%20MOUNTING%20BAR%20-%20DRN%20DRG%20-%20ISS%201.jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/PHOTOS/Drawings/19xx%20-%20B%209817%20-%20EXTRUSION%20MODULE%20MOUNTING%20BAR%20-%20DRN%20DRG%20-%20ISS%201.jpg">file</a></td>
 </tr>
 <tr>
 <td>B 9818</td>
@@ -2352,7 +2352,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DRG.html">DRG</a></td>
 <td></td>
 <td>1</td>
-<td><a href="../viewer.html?f=../PHOTOS/Drawings/19xx%20-%20B%209818%20-%20EXTRUSION%20ARMREST%20%28RENAISSANCE%29%20-%20DRN%20DRG%20-%20ISS%201.jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/PHOTOS/Drawings/19xx%20-%20B%209818%20-%20EXTRUSION%20ARMREST%20%28RENAISSANCE%29%20-%20DRN%20DRG%20-%20ISS%201.jpg">file</a></td>
 </tr>
 <tr>
 <td>B 999-03-001</td>
@@ -2379,7 +2379,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DRG.html">DRG</a></td>
 <td></td>
 <td>1</td>
-<td><a href="../viewer.html?f=../Products/8200%20SERIES/MF8212/19xx%20-%2082-03-070%20-%20REAR%20HOUSING%20-%20DRN%20DRG%20-%20ISS%201.jpg">file</a></td>
+<td><a href="https://github.com/WardBeckSystems/PRODUCTS.MF8200/blob/main/MF8212/19xx%20-%2082-03-070%20-%20REAR%20HOUSING%20-%20DRN%20DRG%20-%20ISS%201.jpg">file</a></td>
 </tr>
 <tr>
 <td>D 900-03-004</td>
@@ -2406,7 +2406,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DRG.html">DRG</a></td>
 <td></td>
 <td>2</td>
-<td><a href="../viewer.html?f=../Products/Modules/UNSORTED/M900/19xx%20-%20900-03-015%20-%20MK%20SERIES%20METER%20PANELS%20(STANDARD)%20-%20DRN%20DRG%20-%20ISS%202.jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/MODULES/RENAISSANCE/MODULES.RENAISSANCE.M900-MK-Series-Hardware/MECHANICAL/19xx%20-%20900-03-015%20-%20MK%20SERIES%20METER%20PANELS%20%28STANDARD%29%20-%20DRN%20DRG%20-%20ISS%202.jpg">file</a></td>
 </tr>
 <tr>
 <td>D 900-03-017</td>
@@ -2415,7 +2415,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DRG.html">DRG</a></td>
 <td></td>
 <td>5</td>
-<td><a href="../viewer.html?f=../Products/Modules/UNSORTED/M900/19xx%20-%20900-03-017%20-%20MK%20SERIES%20BOTTOM%20PAN%20(REMOVABLE)%20-%20DRN%20DRG%20-%20ISS%205.jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/MODULES/RENAISSANCE/MODULES.RENAISSANCE.M900-MK-Series-Hardware/MECHANICAL/19xx%20-%20900-03-017%20-%20MK%20SERIES%20BOTTOM%20PAN%20%28REMOVABLE%29%20-%20DRN%20DRG%20-%20ISS%205.jpg">file</a></td>
 </tr>
 <tr>
 <td>D 900-03-018</td>
@@ -2442,7 +2442,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DRG.html">DRG</a></td>
 <td></td>
 <td>3</td>
-<td><a href="../viewer.html?f=../Products/Modules/UNSORTED/M900/19xx%20-%20900-03-027%20-%20MK%20SERIES%20CONNECTOR%20PANEL%20(REAR%20L.H.S.)%20-%20DRN%20DRG%20-%20ISS%203.jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/MODULES/RENAISSANCE/MODULES.RENAISSANCE.M900-MK-Series-Hardware/MECHANICAL/19xx%20-%20900-03-027%20-%20MK%20SERIES%20CONNECTOR%20PANEL%20%28REAR%20L.H.S.%29%20-%20DRN%20DRG%20-%20ISS%203.jpg">file</a></td>
 </tr>
 <tr>
 <td>D 900-03-030</td>
@@ -2451,7 +2451,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DRG.html">DRG</a></td>
 <td></td>
 <td>2</td>
-<td><a href="../viewer.html?f=../Products/Modules/UNSORTED/M900/19xx%20-%20900-03-030%20-%20POWER%20DISTRIBUTION%20BRACKET%20(4%20CAPACITORS)%20-%20DRN%20DRG%20-%20ISS%202.jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/MODULES/RENAISSANCE/MODULES.RENAISSANCE.M900-MK-Series-Hardware/MECHANICAL/19xx%20-%20900-03-030%20-%20POWER%20DISTRIBUTION%20BRACKET%20%284%20CAPACITORS%29%20-%20DRN%20DRG%20-%20ISS%202.jpg">file</a></td>
 </tr>
 <tr>
 <td>D 900-03-032</td>
@@ -2505,7 +2505,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DRG.html">DRG</a></td>
 <td></td>
 <td>1</td>
-<td><a href="../viewer.html?f=../Products/Modules/UNSORTED/M900/19xx%20-%20900-03-202%20-%20EQUALIZER%20MK%20SERIES%20BOTTOM%20PAN%20(REMOVABLE)%20-%20DRN%20DRG%20-%20ISS%201.jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/MODULES/RENAISSANCE/MODULES.RENAISSANCE.M900-MK-Series-Hardware/MECHANICAL/19xx%20-%20900-03-202%20-%20EQUALIZER%20MK%20SERIES%20BOTTOM%20PAN%20%28REMOVABLE%29%20-%20DRN%20DRG%20-%20ISS%201.jpg">file</a></td>
 </tr>
 <tr>
 <td>D 900-03-203</td>
@@ -2532,7 +2532,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DRG.html">DRG</a></td>
 <td></td>
 <td>1</td>
-<td><a href="../viewer.html?f=../Products/Modules/UNSORTED/M900/19xx%20-%20900-03-212%20-%20EQUALIZER%20MK%20SERIES%20BOTTOM%20PAN%20(REMOVABLE)%20-%20DRN%20DRG%20-%20ISS%201.jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/MODULES/RENAISSANCE/MODULES.RENAISSANCE.M900-MK-Series-Hardware/MECHANICAL/19xx%20-%20900-03-212%20-%20EQUALIZER%20MK%20SERIES%20BOTTOM%20PAN%20%28REMOVABLE%29%20-%20DRN%20DRG%20-%20ISS%201.jpg">file</a></td>
 </tr>
 <tr>
 <td>D 900-03-315</td>
@@ -2541,7 +2541,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DRG.html">DRG</a></td>
 <td></td>
 <td>1</td>
-<td><a href="../viewer.html?f=../Products/Modules/UNSORTED/M900/19xx%20-%20900-03-315%20-%20TV%20SERIES%20METER%20PANELS%20(STANDARD)%20-%20DRN%20DRG%20-%20ISS%201.jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/MODULES/RENAISSANCE/MODULES.RENAISSANCE.M900-MK-Series-Hardware/MECHANICAL/19xx%20-%20900-03-315%20-%20TV%20SERIES%20METER%20PANELS%20%28STANDARD%29%20-%20DRN%20DRG%20-%20ISS%201.jpg">file</a></td>
 </tr>
 <tr>
 <td>D 901-03-004</td>
@@ -2586,7 +2586,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DRG.html">DRG</a></td>
 <td></td>
 <td>3</td>
-<td><a href="../viewer.html?f=../Products/Modules/FILTERS/M922/19xx%20-%20922-03-001%20-%20M922A%20STEREO%20EQUALIZER%20MODULE%20-%20DRN%20DRG%20-%20ISS%203.jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/MODULES/RENAISSANCE/MODULES.RENAISSANCE.M922-Equalizer-Module/MECHANICAL/19xx%20-%20M922%20-%20DOC%20-%20922-03-001%20-%20SEE%20DETAIL%20NOTE%20ORIENTATIONS%20REQ%27D%20FAR%20SIDE.jpg">file</a></td>
 </tr>
 <tr>
 <td>D 924-03-001</td>
@@ -2604,7 +2604,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DRG.html">DRG</a></td>
 <td></td>
 <td>1</td>
-<td><a href="../viewer.html?f=../PHOTOS/Drawings/19xx%20-%20D%2097082M01%20-%20TURRET%20-%20DRN%20DRG%20-%20ISS%201.jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/PHOTOS/Drawings/19xx%20-%20D%2097082M01%20-%20TURRET%20-%20DRN%20DRG%20-%20ISS%201.jpg">file</a></td>
 </tr>
 <tr>
 <td>D 9793</td>
@@ -2613,7 +2613,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DRG.html">DRG</a></td>
 <td></td>
 <td>1</td>
-<td><a href="../viewer.html?f=../PHOTOS/Drawings/19xx%20-%20D%209793%20-%20REMOTE%20PANEL%20-%20DRN%20DRG%20-%20ISS%201.jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/PHOTOS/Drawings/19xx%20-%20D%209793%20-%20REMOTE%20PANEL%20-%20DRN%20DRG%20-%20ISS%201.jpg">file</a></td>
 </tr>
 <tr>
 <td>D 9803</td>
@@ -2622,7 +2622,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DRG.html">DRG</a></td>
 <td></td>
 <td>1</td>
-<td><a href="../viewer.html?f=../PHOTOS/Drawings/19xx%20-%20D%209803%20-%20JACKFIELD%20HINGE%20%28COMPRESSED%204%20IN%203%20RU%29%20-%20DRN%20DRG%20-%20ISS%201.jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/PHOTOS/Drawings/19xx%20-%20D%209803%20-%20JACKFIELD%20HINGE%20%28COMPRESSED%204%20IN%203%20RU%29%20-%20DRN%20DRG%20-%20ISS%201.jpg">file</a></td>
 </tr>
 <tr>
 <td>D 9807</td>
@@ -2631,7 +2631,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DRG.html">DRG</a></td>
 <td></td>
 <td>1</td>
-<td><a href="../viewer.html?f=../PHOTOS/Drawings/19xx%20-%20D%209807%20-%20DOUBLE%20JACKSTRIP%20BLANK%20%28COMPRESSED%29%20-%20DRN%20DRG%20-%20ISS%201.jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/PHOTOS/Drawings/19xx%20-%20D%209807%20-%20DOUBLE%20JACKSTRIP%20BLANK%20%28COMPRESSED%29%20-%20DRN%20DRG%20-%20ISS%201.jpg">file</a></td>
 </tr>
 <tr>
 <td>D 9810</td>
@@ -2640,7 +2640,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DRG.html">DRG</a></td>
 <td></td>
 <td>1</td>
-<td><a href="../viewer.html?f=../PHOTOS/Drawings/19xx%20-%20D%209810%20-%20DOUBLE%20JACKSTRIP%20%281%20X%2024%20BLANK%29%20%28COMPRESSED%204%20IN%203%20RU%29%20-%20DRN%20DRG%20-%20ISS%201.jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/PHOTOS/Drawings/19xx%20-%20D%209810%20-%20DOUBLE%20JACKSTRIP%20%281%20X%2024%20BLANK%29%20%28COMPRESSED%204%20IN%203%20RU%29%20-%20DRN%20DRG%20-%20ISS%201.jpg">file</a></td>
 </tr>
 <tr>
 <td>D 9812</td>
@@ -2649,7 +2649,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DRG.html">DRG</a></td>
 <td></td>
 <td>1</td>
-<td><a href="../viewer.html?f=../PHOTOS/Drawings/19xx%20-%20D%209812%20-%20IFB%20INTERFACE%20PANEL%20%282%20RACK%20UNIT%29%20-%20DRN%20DRG%20-%20ISS%201.jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/PHOTOS/Drawings/19xx%20-%20D%209812%20-%20IFB%20INTERFACE%20PANEL%20%282%20RACK%20UNIT%29%20-%20DRN%20DRG%20-%20ISS%201.jpg">file</a></td>
 </tr>
 <tr>
 <td>D 9827</td>
@@ -2658,7 +2658,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DRG.html">DRG</a></td>
 <td></td>
 <td>1</td>
-<td><a href="../viewer.html?f=../PHOTOS/Drawings/19xx%20-%20D%209827%20-%20TURRET%20BASE%20%28MEDIUM%29%20-%20DRN%20DRG%20-%20ISS%201.jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/PHOTOS/Drawings/19xx%20-%20D%209827%20-%20TURRET%20BASE%20%28MEDIUM%29%20-%20DRN%20DRG%20-%20ISS%201.jpg">file</a></td>
 </tr>
 <tr>
 <td>D 9835</td>
@@ -2667,7 +2667,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DRG.html">DRG</a></td>
 <td></td>
 <td>1</td>
-<td><a href="../viewer.html?f=../PHOTOS/Drawings/19xx%20-%20D%209835%20-%20REAR%20PANEL%20%28UNIVERSAL%29%20-%20DRN%20DRG%20-%20ISS%201.jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/PHOTOS/Drawings/19xx%20-%20D%209835%20-%20REAR%20PANEL%20%28UNIVERSAL%29%20-%20DRN%20DRG%20-%20ISS%201.jpg">file</a></td>
 </tr>
 <tr>
 <td>LB 1400-02-016</td>
@@ -2676,7 +2676,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DRG.html">DRG</a></td>
 <td></td>
 <td>1</td>
-<td><a href="../viewer.html?f=../PHOTOS/Drawings/19xx%20-%201400-02-016%20-%20MONITOR%20MIXDOWN%20SCHEMATIC%20-%20DRN%20DRG%20-%20ISS%201.jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/PHOTOS/Drawings/19xx%20-%201400-02-016%20-%20MONITOR%20MIXDOWN%20SCHEMATIC%20-%20DRN%20DRG%20-%20ISS%201.jpg">file</a></td>
 </tr>
 </tbody>
 </table><div class="foot">An archive by Anthony Peter Kuzub · <a href="https://wbsps.ca">WBSps.ca</a><br><small>generated from Person-DRG.md</small></div></article><script src="../_catalog/wbs_scan.js?v=875e922b"></script></body></html>

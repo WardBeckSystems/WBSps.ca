@@ -29,11 +29,11 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 .sheet p canvas { max-width:100%; max-height:320px; border:1px solid var(--rule); background:#fff; margin:4px 8px 4px 0 }
 .thumbs img { width:100%; height:110px; object-fit:contain; background:#fff; border:1px solid var(--rule); display:block; margin-bottom:4px }
 .sheet details.json pre { max-height:420px; overflow:auto; font-size:12px; background:#f1ede0; padding:8px; white-space:pre }
-.sheet details.json pre { max-height:420px; overflow:auto; font-size:12px; background:#f1ede0; padding:8px; white-space:pre }
 .wbs-conn { display:flex; gap:16px; align-items:flex-start } .wbs-conn .wbs-panel { flex:none; width:96px; height:auto; margin-top:6px }
-.wbs-face { flex:none; display:flex; flex-direction:column; gap:8px; align-items:center } .wbs-face .wbs-live:not(:empty) + .wbs-panel { display:none }
+.wbs-face { flex:none; display:flex; flex-direction:column; gap:8px; align-items:center } .wbs-face .wbs-live:not(:empty) + svg.wbs-panel { display:none }
 .wbs-face .flip { font-size:12px; cursor:pointer; color:var(--link); text-decoration:underline; background:none; border:0; font-family:inherit }
-.wbs-conn .wbs-main { flex:1; min-width:0 } svg.wbs-panel.solo { width:110px; height:auto; display:block; margin:6px 0 12px }
+.wbs-conn .wbs-main { flex:1; min-width:0 } .wbs-panel.solo { width:110px; height:auto; display:block; margin:6px 0 12px }
+img.wbs-panel { background:#fff; border:1px solid var(--rule) } .wbs-panel-a:hover { background:none }
 @media (max-width:600px) { .wbs-conn .wbs-panel { width:58px } .wbs-conn { gap:8px } }
 .foot { margin-top:36px; text-align:center; color:var(--faint) }
 .sheet details { border-left:3px solid var(--rule); padding:2px 0 2px 12px; margin:8px 0 2px } .sheet details summary { cursor:pointer; font-weight:700 }
@@ -41,7 +41,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 .sheet p img { max-width:100%; height:auto; max-height:320px; border:1px solid var(--rule); background:#fff; margin:4px 8px 4px 0;
   vertical-align:top; box-shadow:0 2px 6px rgba(0,0,0,.12) }
 @media (max-width:600px) { .sheet::before { display:none } table { font-size:12.5px } }
-</style><link rel="stylesheet" href="../_catalog/wbs_skin.css?v=a167fc3f" data-wbs-skin></head><body><article class="sheet"><div class="top"><a href="../index.html">Index</a><a href="../Home.html">Wiki home</a><a href="Timeline.html">Timeline</a><a href="../search.html">Search</a><a href="../status.html">Status</a></div><h1>Gerry E. Bell (GEB)</h1>
+</style><link rel="stylesheet" href="../_catalog/wbs_skin.css?v=09f4b891" data-wbs-skin></head><body><article class="sheet"><div class="top"><a href="../index.html">Index</a><a href="../Home.html">Wiki home</a><a href="Timeline.html">Timeline</a><a href="../search.html">Search</a><a href="../status.html">Status</a></div><h1>Gerry E. Bell (GEB)</h1>
 <p><a href="People.html">← People</a></p>
 <table>
 <thead>
@@ -77,7 +77,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 </tr>
 <tr>
 <td>Projects</td>
-<td><a href="Job-1-120.html">1-120</a>, <a href="Job-605.html">605</a>, <a href="Job-72032.html">72032</a>, <a href="Job-76045.html">76045</a>, <a href="Job-77012.html">77012</a>, <a href="Job-77024.html">77024</a>, <a href="Job-790236.html">790236</a>, <a href="Job-900438.html">900438</a>, <a href="Job-900573.html">900573</a>, <a href="Job-920004.html">920004</a>, <a href="Job-920005.html">920005</a>, <a href="Job-920008.html">920008</a>, <a href="Job-920009.html">920009</a>, <a href="Job-920383.html">920383</a>, <a href="Job-930177.html">930177</a>, <a href="Job-960134.html">960134</a></td>
+<td>1-120, 605, <a href="Job-72032.html">72032</a>, <a href="Job-76045.html">76045</a>, <a href="Job-77012.html">77012</a>, <a href="Job-77024.html">77024</a>, <a href="Job-790236.html">790236</a>, <a href="Job-900438.html">900438</a>, <a href="Job-900573.html">900573</a>, <a href="Job-920004.html">920004</a>, <a href="Job-920005.html">920005</a>, <a href="Job-920008.html">920008</a>, <a href="Job-920009.html">920009</a>, <a href="Job-920383.html">920383</a>, <a href="Job-930177.html">930177</a>, <a href="Job-960134.html">960134</a></td>
 </tr>
 </tbody>
 </table>
@@ -129,7 +129,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-GEB.html">GEB (Gerry E. Bell)</a></td>
 <td></td>
 <td>7</td>
-<td><a href="../viewer.html?f=../PHOTOS/Drawings/1973%20-%201-120-02-001%20-%20EXTENDED%20RANGE%20VU%20SCHEMATIC%20-%20DRN%20GEB%20-%20ISS%207.jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/PHOTOS/Drawings/1973%20-%201-120-02-001%20-%20EXTENDED%20RANGE%20VU%20SCHEMATIC%20-%20DRN%20GEB%20-%20ISS%207.jpg">file</a></td>
 </tr>
 <tr>
 <td>B 706-02-001</td>
@@ -201,7 +201,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-GEB.html">GEB (Gerry E. Bell)</a></td>
 <td><a href="Person-PC.html">PC</a></td>
 <td>1</td>
-<td><a href="../viewer.html?f=Github.WardBeckSystems/CONSOLE/Console/720032%20-%20CHCH%20TV,%20Hamilton/72032%20-%20Typical%20Input%20System%20Audio%20Schematic.jpg/1973%20-%2072032-02-001%20-%20TYPICAL%20INPUT%20SYSTEM%20AUDIO%20SCHEMATIC%20-%20DRN%20GEB%20-%20ISS%201.jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/CONSOLE/Console/720032%20-%20CHCH%20TV%2C%20Hamilton/72032%20-%20Typical%20Input%20System%20Audio%20Schematic.jpg/1973%20-%2072032-02-001%20-%20TYPICAL%20INPUT%20SYSTEM%20AUDIO%20SCHEMATIC%20-%20DRN%20GEB%20-%20ISS%201.jpg">file</a></td>
 </tr>
 <tr>
 <td>—</td>
@@ -219,7 +219,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-GEB.html">GEB (Gerry E. Bell)</a></td>
 <td><a href="Person-GEB.html">GEB (Gerry E. Bell)</a></td>
 <td>1</td>
-<td><a href="../viewer.html?f=../PHOTOS/Drawings/1974%20-%20A%2012003%20-%20DESIGNATION%20STRIP%20MOUNTING%20INSTRUCTION%20-%20DRN%20GEB%20-%20ISS%201.jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/PHOTOS/Drawings/1974%20-%20A%2012003%20-%20DESIGNATION%20STRIP%20MOUNTING%20INSTRUCTION%20-%20DRN%20GEB%20-%20ISS%201.jpg">file</a></td>
 </tr>
 <tr>
 <td>B 12001</td>
@@ -228,7 +228,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-GEB.html">GEB (Gerry E. Bell)</a></td>
 <td><a href="Person-GEB.html">GEB (Gerry E. Bell)</a></td>
 <td>3</td>
-<td><a href="../viewer.html?f=../PHOTOS/Drawings/1974%20-%20B%2012001%20-%20PENNY%20&%20GILES%20MONO%20ATTENUATOR%20%28WBS%20N%2012001%29%20-%20DRN%20GEB%20-%20ISS%203.jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/PHOTOS/Drawings/1974%20-%20B%2012001%20-%20PENNY%20%26%20GILES%20MONO%20ATTENUATOR%20%28WBS%20N%2012001%29%20-%20DRN%20GEB%20-%20ISS%203.jpg">file</a></td>
 </tr>
 <tr>
 <td>B 407-02-003</td>
@@ -354,7 +354,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-GEB.html">GEB (Gerry E. Bell)</a></td>
 <td></td>
 <td></td>
-<td><a href="../viewer.html?f=../Products/Modules/ROUTING/M459/1976%20-%20M459%20-%20459-02-002%20-%20LAMP%20LEVELCTL%20LEVEL.jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/CONSOLE/Console/790236%20-%20Maryland%20L3242A/1979%20-%20790236%20-%20459-02-002%20-%20LAMP%20LEVELCTL%20LEVEL%20%282%29.jpg">file</a></td>
 </tr>
 <tr>
 <td>461-01-001</td>
@@ -363,7 +363,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-GEB.html">GEB (Gerry E. Bell)</a></td>
 <td><a href="Person-RU.html">RU</a></td>
 <td></td>
-<td><a href="../viewer.html?f=../Products/Modules/INPUT-PRE-AMPS/M461/1975%20-%20M461%20-%20461-01-001%20-%20FUNCTIONAL%20DIAG%20RAM.jpg">file</a></td>
+<td>file</td>
 </tr>
 <tr>
 <td>462-01-001</td>
@@ -417,7 +417,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-GEB.html">GEB (Gerry E. Bell)</a></td>
 <td><a href="Person-PC.html">PC</a></td>
 <td></td>
-<td><a href="../viewer.html?f=../Products/Modules/ROUTING/M459/1976%20-%20B%20459-02%20-%20EFFECTS%20SW...%20MODULE%20SCH%20-%20DRN%20GEB%20(2).jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/MODULES/ROUTING/MODULES.ROUTING.M459-Effects-Switcher-Module/MANUALS/1976%20-%20B%20459-02%20-%20EFFECTS%20SW...%20MODULE%20SCH%20-%20DRN%20GEB%20%282%29.jpg">file</a></td>
 </tr>
 <tr>
 <td>B 459-02-002</td>
@@ -435,7 +435,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-GEB.html">GEB (Gerry E. Bell)</a></td>
 <td><a href="Person-PC.html">PC</a></td>
 <td>2</td>
-<td><a href="../viewer.html?f=../Products/Modules/ROUTING/M459/1976%20-%20459-02-002%20-%20M459A%20EFFECTS%20SWITCHER%20MODULE%20SCHEMATIC%20-%20DRN%20GEB%20-%20ISS%202%20(2).jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/MODULES/ROUTING/MODULES.ROUTING.M459-Effects-Switcher-Module/SCHEMATICS/1976%20-%20459-02-002%20-%20M459A%20EFFECTS%20SWITCHER%20MODULE%20SCHEMATIC%20-%20DRN%20GEB%20-%20ISS%202%20%282%29.jpg">file</a></td>
 </tr>
 <tr>
 <td>B 461-01-001</td>
@@ -462,7 +462,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-GEB.html">GEB (Gerry E. Bell)</a></td>
 <td></td>
 <td>2</td>
-<td><a href="../viewer.html?f=../Products/Modules/FILTERS/M462/1976%20-%20462-01-001%20-%20EQUALIZER%20MODULE%20FUNCTIONAL%20DIAGRAM%20-%20DRN%20GEB%20-%20ISS%202%20(2).jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/MODULES/FILTERS/MODULES.FILTERS.M462-Equalizer-Module/SCHEMATICS/1976%20-%20462-01-001%20-%20EQUALIZER%20MODULE%20FUNCTIONAL%20DIAGRAM%20-%20DRN%20GEB%20-%20ISS%202%20%282%29.jpg">file</a></td>
 </tr>
 <tr>
 <td>B 462-01-003</td>
@@ -480,7 +480,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-GEB.html">GEB (Gerry E. Bell)</a></td>
 <td></td>
 <td>2</td>
-<td><a href="../viewer.html?f=../Products/Modules/FILTERS/M462/1976%20-%20462-01-003%20-%20M462B%20EQUALIZER%20MODULE%20FUNCTIONAL%20DIAGRAM%20-%20DRN%20GEB%20-%20ISS%202%20(2).jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/MODULES/FILTERS/MODULES.FILTERS.M462-Equalizer-Module/SCHEMATICS/1976%20-%20462-01-003%20-%20M462B%20EQUALIZER%20MODULE%20FUNCTIONAL%20DIAGRAM%20-%20DRN%20GEB%20-%20ISS%202%20%282%29.jpg">file</a></td>
 </tr>
 <tr>
 <td>B 466-02-003</td>
@@ -516,7 +516,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-GEB.html">GEB (Gerry E. Bell)</a></td>
 <td></td>
 <td>9</td>
-<td><a href="../viewer.html?f=../Products/Modules/SUMMING/M473A/1977%20-%20M473A%20-%20Submaster%20Module%20(2).pdf">file</a> p.24</td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/MODULES/SUMMING/MODULES.SUMMING.M473A-Submaster-Module/MANUALS/1977%20-%20M473A%20-%20Submaster%20Module%20%282%29.pdf">file</a> p.24</td>
 </tr>
 <tr>
 <td>475-06-001</td>
@@ -588,7 +588,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-GEB.html">GEB (Gerry E. Bell)</a></td>
 <td><a href="Person-RH.html">RH</a></td>
 <td>6</td>
-<td><a href="../viewer.html?f=../Products/Modules/INPUT-PRE-AMPS/M470/1977%20-%20470-03-101%20-%20B&C%20INPUT%20MODULE%20ESCUTCHEON%20-%20DRN%20GEB%20-%20ISS%206.jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/MODULES/INPUT-PRE-AMPS/MODULES.INPUT-PRE-AMPS.M470-Input-Module/MECHANICAL/1977%20-%20470-03-101%20-%20B%26C%20INPUT%20MODULE%20ESCUTCHEON%20-%20DRN%20GEB%20-%20ISS%206.jpg">file</a></td>
 </tr>
 <tr>
 <td>462-01-001</td>
@@ -660,7 +660,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-GEB.html">GEB (Gerry E. Bell)</a></td>
 <td></td>
 <td>3</td>
-<td><a href="../viewer.html?f=../Products/Modules/INPUT-PRE-AMPS/M490/1978%20-%20490-01-001%20-%20M490A%20MIC%20INPUT%20MODULE%20FUNCTIONAL%20DIAGRAM%20-%20DRN%20GEB%20-%20ENG%20GEB%20-%20ISS%203%20(2).jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/MODULES/INPUT-PRE-AMPS/MODULES.INPUT-PRE-AMPS.M490-Stereo-Input-Module/SCHEMATICS/1978%20-%20490-01-001%20-%20M490A%20MIC%20INPUT%20MODULE%20FUNCTIONAL%20DIAGRAM%20-%20DRN%20GEB%20-%20ENG%20GEB%20-%20ISS%203%20%282%29.jpg">file</a></td>
 </tr>
 <tr>
 <td>B 490-01-002</td>
@@ -687,7 +687,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-GEB.html">GEB (Gerry E. Bell)</a></td>
 <td></td>
 <td>3</td>
-<td><a href="../viewer.html?f=../Products/Modules/INPUT-PRE-AMPS/M490/1978%20-%20490-01-003%20-%20M490C%20LINE%20INPUT%20MODULE%20FUNCTIONAL%20DIAGRAM%20-%20DRN%20GEB%20-%20ENG%20GEB%20-%20ISS%203%20(2).jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/MODULES/INPUT-PRE-AMPS/MODULES.INPUT-PRE-AMPS.M490-Stereo-Input-Module/SCHEMATICS/1978%20-%20490-01-003%20-%20M490C%20LINE%20INPUT%20MODULE%20FUNCTIONAL%20DIAGRAM%20-%20DRN%20GEB%20-%20ENG%20GEB%20-%20ISS%203%20%282%29.jpg">file</a></td>
 </tr>
 <tr>
 <td>B 490-01-004</td>
@@ -723,7 +723,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-GEB.html">GEB (Gerry E. Bell)</a></td>
 <td></td>
 <td>3</td>
-<td><a href="../viewer.html?f=../Products/Modules/INPUT-PRE-AMPS/M490/1978%20-%20490-01-006%20-%20M490F%20STEREO%20INPUT%20MODULE%20FUNCTIONAL%20DIAGRAM%20-%20DRN%20GEB%20-%20ENG%20GEB%20-%20ISS%203%20(2).jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/MODULES/INPUT-PRE-AMPS/MODULES.INPUT-PRE-AMPS.M490-Stereo-Input-Module/SCHEMATICS/1978%20-%20490-01-006%20-%20M490F%20STEREO%20INPUT%20MODULE%20FUNCTIONAL%20DIAGRAM%20-%20DRN%20GEB%20-%20ENG%20GEB%20-%20ISS%203%20%282%29.jpg">file</a></td>
 </tr>
 <tr>
 <td>B 490-04-011</td>
@@ -786,7 +786,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-GEB.html">GEB (Gerry E. Bell)</a></td>
 <td></td>
 <td>1</td>
-<td><a href="../viewer.html?f=../Products/Modules/INPUT-PRE-AMPS/M460M/1978%20-%208-109-02-001%20-%208-109%20BOOSTER%20AMPLIFIER%20SCHEMATIC%20-%20DRN%20GEB%20-%20ENG%20MRW%20-%20ISS%201.jpg">file</a></td>
+<td>file</td>
 </tr>
 <tr>
 <td>B 8-109-02-001</td>
@@ -822,7 +822,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-GEB.html">GEB (Gerry E. Bell)</a></td>
 <td></td>
 <td>1</td>
-<td><a href="../viewer.html?f=../PHOTOS/Drawings/1978%20-%208-109-02-002%20-%208-109A%20OUTPUT%20AMPLIFIER%20SCHEMATIC%20-%20DRN%20GEB%20-%20ENG%20MRW%20-%20ISS%201.jpg">file</a></td>
+<td>file</td>
 </tr>
 <tr>
 <td>B 8-109-02-002</td>
@@ -831,7 +831,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-GEB.html">GEB (Gerry E. Bell)</a></td>
 <td></td>
 <td>1</td>
-<td><a href="../viewer.html?f=../PHOTOS/Drawings/1978%20-%208-109-02-002%20-%208-109A%20OUTPUT%20AMPLIFIER%20SCHEMATIC%20-%20DRN%20GEB%20-%20ENG%20MRW%20-%20ISS%201%20%282%29.jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/PHOTOS/Drawings/1978%20-%208-109-02-002%20-%208-109A%20OUTPUT%20AMPLIFIER%20SCHEMATIC%20-%20DRN%20GEB%20-%20ENG%20MRW%20-%20ISS%201%20%282%29.jpg">file</a></td>
 </tr>
 <tr>
 <td>B 8-109-02-002</td>
@@ -885,7 +885,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-GEB.html">GEB (Gerry E. Bell)</a></td>
 <td></td>
 <td>1</td>
-<td><a href="../viewer.html?f=../PHOTOS/Drawings/1978%20-%208-109-02-006%20-%208-109E%20BOOSTER%20AMPLIFIER%20SCHEMATIC%20-%20DRN%20GEB%20-%20ENG%20MRW%20-%20ISS%201.png">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/PHOTOS/Drawings/1978%20-%208-109-02-006%20-%208-109E%20BOOSTER%20AMPLIFIER%20SCHEMATIC%20-%20DRN%20GEB%20-%20ENG%20MRW%20-%20ISS%201.png">file</a></td>
 </tr>
 <tr>
 <td>B 8-109-02-007</td>
@@ -903,7 +903,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-GEB.html">GEB (Gerry E. Bell)</a></td>
 <td></td>
 <td>1</td>
-<td><a href="../viewer.html?f=../PHOTOS/Drawings/1978%20-%208-109-02-007%20-%208-109F%20BOOSTER%20AMPLIFIER%20SCHEMATIC%20-%20DRN%20GEB%20-%20ENG%20MRW%20-%20ISS%201.jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/PHOTOS/Drawings/1978%20-%208-109-02-007%20-%208-109F%20BOOSTER%20AMPLIFIER%20SCHEMATIC%20-%20DRN%20GEB%20-%20ENG%20MRW%20-%20ISS%201.jpg">file</a></td>
 </tr>
 <tr>
 <td>B 8-109-02-007</td>
@@ -921,7 +921,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-GEB.html">GEB (Gerry E. Bell)</a></td>
 <td></td>
 <td>1</td>
-<td><a href="../viewer.html?f=../PHOTOS/Drawings/1978%20-%208-109-02-007%20-%208-109F%20BOOSTER%20AMPLIFIER%20SCHEMATIC%20-%20DRN%20GEB%20-%20ENG%20MRW%20-%20ISS%201.png">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/PHOTOS/Drawings/1978%20-%208-109-02-007%20-%208-109F%20BOOSTER%20AMPLIFIER%20SCHEMATIC%20-%20DRN%20GEB%20-%20ENG%20MRW%20-%20ISS%201.png">file</a></td>
 </tr>
 <tr>
 <td>B 80-11-2</td>
@@ -930,7 +930,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-GEB.html">GEB (Gerry E. Bell)</a></td>
 <td></td>
 <td>6</td>
-<td><a href="../viewer.html?f=../PHOTOS/Drawings/1978%20-%20B%2080-11-2%20-%20POWER%20TRANSFORMER%20TYPE%2080-11-2%20-%20DRN%20GEB%20-%20ENG%20GEB%20-%20ISS%206.png">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/PHOTOS/Drawings/1978%20-%20B%2080-11-2%20-%20POWER%20TRANSFORMER%20TYPE%2080-11-2%20-%20DRN%20GEB%20-%20ENG%20GEB%20-%20ISS%206.png">file</a></td>
 </tr>
 <tr>
 <td>B 80-21</td>
@@ -939,7 +939,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-GEB.html">GEB (Gerry E. Bell)</a></td>
 <td></td>
 <td>4</td>
-<td><a href="../viewer.html?f=../PHOTOS/Drawings/1978%20-%20B%2080-21%20-%20POWER%20TRANSFORMER%20TYPE%2080-21%20-%20DRN%20GEB%20-%20ENG%20RKB%20-%20ISS%204.png">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/PHOTOS/Drawings/1978%20-%20B%2080-21%20-%20POWER%20TRANSFORMER%20TYPE%2080-21%20-%20DRN%20GEB%20-%20ENG%20RKB%20-%20ISS%204.png">file</a></td>
 </tr>
 <tr>
 <td>B 80-23</td>
@@ -948,7 +948,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-GEB.html">GEB (Gerry E. Bell)</a></td>
 <td></td>
 <td>3</td>
-<td><a href="../viewer.html?f=../PHOTOS/Drawings/1978%20-%20B%2080-23%20-%20POWER%20TRANSFORMER%20TYPE%2080-23%20-%20DRN%20GEB%20-%20ENG%20GEB%20-%20ISS%203.png">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/PHOTOS/Drawings/1978%20-%20B%2080-23%20-%20POWER%20TRANSFORMER%20TYPE%2080-23%20-%20DRN%20GEB%20-%20ENG%20GEB%20-%20ISS%203.png">file</a></td>
 </tr>
 <tr>
 <td>B 80-11-2</td>
@@ -957,7 +957,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-GEB.html">GEB (Gerry E. Bell)</a></td>
 <td><a href="Person-RM.html">RM</a></td>
 <td>6</td>
-<td><a href="../viewer.html?f=../PHOTOS/Drawings/1979%20-%20B%2080-11-2%20-%20POWER%20TRANSFORMER%20TYPE%2080-11-2%20-%20DRN%20GEB%20-%20ENG%20GEB%20-%20ISS%206.png">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/PHOTOS/Drawings/1979%20-%20B%2080-11-2%20-%20POWER%20TRANSFORMER%20TYPE%2080-11-2%20-%20DRN%20GEB%20-%20ENG%20GEB%20-%20ISS%206.png">file</a></td>
 </tr>
 <tr>
 <td>B 80-25</td>
@@ -966,7 +966,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-GEB.html">GEB (Gerry E. Bell)</a></td>
 <td></td>
 <td>1</td>
-<td><a href="../viewer.html?f=../PHOTOS/Drawings/1979%20-%20B%2080-25%20-%2080-25%20POWER%20TRANSFORMER%20-%20DRN%20GEB%20-%20ENG%20RKB%20-%20ISS%201.png">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/PHOTOS/Drawings/1979%20-%20B%2080-25%20-%2080-25%20POWER%20TRANSFORMER%20-%20DRN%20GEB%20-%20ENG%20RKB%20-%20ISS%201.png">file</a></td>
 </tr>
 <tr>
 <td>B 80-9</td>
@@ -975,7 +975,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-GEB.html">GEB (Gerry E. Bell)</a></td>
 <td></td>
 <td>4</td>
-<td><a href="../viewer.html?f=../PHOTOS/Drawings/1979%20-%20B%2080-9%20-%2080-9%20POWER%20TRANSFORMER%20-%20DRN%20GEB%20-%20ENG%20RKB%20-%20ISS%204.png">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/PHOTOS/Drawings/1979%20-%20B%2080-9%20-%2080-9%20POWER%20TRANSFORMER%20-%20DRN%20GEB%20-%20ENG%20RKB%20-%20ISS%204.png">file</a></td>
 </tr>
 <tr>
 <td>LB 605-02-003</td>
@@ -993,7 +993,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-GEB.html">GEB (Gerry E. Bell)</a></td>
 <td><a href="Person-PC.html">PC</a></td>
 <td>2</td>
-<td><a href="../viewer.html?f=../Products/Modules/POWER/M624/1979%20-%20624-02-001%20-%2024V%20POWER%20SUPPLY%20SCHEMATIC%20-%20DRN%20GEB%20-%20ENG%20GEB%20-%20ISS%202.jpg">file</a></td>
+<td>file</td>
 </tr>
 <tr>
 <td>B 207-03-001</td>
@@ -1038,7 +1038,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-GEB.html">GEB (Gerry E. Bell)</a></td>
 <td></td>
 <td>2</td>
-<td><a href="../viewer.html?f=../PHOTOS/Drawings/1983%20-%20B%2060-11%20-%2060-11%20INPUT%20TRANSFORMER%20-%20DRN%20GEB%20-%20ENG%20GEB%20-%20ISS%202.png">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/PHOTOS/Drawings/1983%20-%20B%2060-11%20-%2060-11%20INPUT%20TRANSFORMER%20-%20DRN%20GEB%20-%20ENG%20GEB%20-%20ISS%202.png">file</a></td>
 </tr>
 <tr>
 <td>B 80-23-2</td>
@@ -1047,7 +1047,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-GEB.html">GEB (Gerry E. Bell)</a></td>
 <td></td>
 <td>1</td>
-<td><a href="../viewer.html?f=../PHOTOS/Drawings/1983%20-%20B%2080-23-2%20-%2080-23-2%20POWER%20TRANSFORMER%20-%20DRN%20GEB%20-%20ENG%20GEB%20-%20ISS%201.png">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/PHOTOS/Drawings/1983%20-%20B%2080-23-2%20-%2080-23-2%20POWER%20TRANSFORMER%20-%20DRN%20GEB%20-%20ENG%20GEB%20-%20ISS%201.png">file</a></td>
 </tr>
 <tr>
 <td>B 80-23-2</td>
@@ -1056,7 +1056,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-GEB.html">GEB (Gerry E. Bell)</a></td>
 <td></td>
 <td>1</td>
-<td><a href="../viewer.html?f=../PHOTOS/Drawings/1983%20-%20B%2080-23-2%20-%2080-23-2%20POWER%20TRANSFORMER%20-%20DRN%20GEB%20-%20ENG%20GEB%20-%20ISS%201%20%282%29.png">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/PHOTOS/Drawings/1983%20-%20B%2080-23-2%20-%2080-23-2%20POWER%20TRANSFORMER%20-%20DRN%20GEB%20-%20ENG%20GEB%20-%20ISS%201%20%282%29.png">file</a></td>
 </tr>
 <tr>
 <td>B 80-26-2</td>
@@ -1065,7 +1065,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-GEB.html">GEB (Gerry E. Bell)</a></td>
 <td></td>
 <td>3</td>
-<td><a href="../viewer.html?f=../PHOTOS/Drawings/1983%20-%20B%2080-26-2%20-%2080-26-2%20POWER%20TRANSFORMER%20-%20DRN%20GEB%20-%20ENG%20GEB%20-%20ISS%203.png">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/PHOTOS/Drawings/1983%20-%20B%2080-26-2%20-%2080-26-2%20POWER%20TRANSFORMER%20-%20DRN%20GEB%20-%20ENG%20GEB%20-%20ISS%203.png">file</a></td>
 </tr>
 <tr>
 <td>B 80-28</td>
@@ -1074,7 +1074,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-GEB.html">GEB (Gerry E. Bell)</a></td>
 <td></td>
 <td>2</td>
-<td><a href="../viewer.html?f=../PHOTOS/Drawings/1983%20-%20B%2080-28%20-%2080-28%20POWER%20TRANSFORMER%20-%20DRN%20GEB%20-%20ENG%20GEB%20-%20ISS%202.png">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/PHOTOS/Drawings/1983%20-%20B%2080-28%20-%2080-28%20POWER%20TRANSFORMER%20-%20DRN%20GEB%20-%20ENG%20GEB%20-%20ISS%202.png">file</a></td>
 </tr>
 <tr>
 <td>B 80-30</td>
@@ -1083,7 +1083,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-GEB.html">GEB (Gerry E. Bell)</a></td>
 <td></td>
 <td>3</td>
-<td><a href="../viewer.html?f=../PHOTOS/Drawings/1983%20-%20B%2080-30%20-%2080-30%20POWER%20TRANSFORMER%20-%20DRN%20GEB%20-%20ENG%20RKB%20-%20ISS%203.png">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/PHOTOS/Drawings/1983%20-%20B%2080-30%20-%2080-30%20POWER%20TRANSFORMER%20-%20DRN%20GEB%20-%20ENG%20RKB%20-%20ISS%203.png">file</a></td>
 </tr>
 <tr>
 <td>B 80-31</td>
@@ -1092,7 +1092,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-GEB.html">GEB (Gerry E. Bell)</a></td>
 <td></td>
 <td>3</td>
-<td><a href="../viewer.html?f=../PHOTOS/Drawings/1983%20-%20B%2080-31%20-%2080-31%20POWER%20TRANSFORMER%20-%20DRN%20GEB%20-%20ENG%20RKB%20-%20ISS%203.png">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/PHOTOS/Drawings/1983%20-%20B%2080-31%20-%2080-31%20POWER%20TRANSFORMER%20-%20DRN%20GEB%20-%20ENG%20RKB%20-%20ISS%203.png">file</a></td>
 </tr>
 <tr>
 <td>B 80-32</td>
@@ -1101,7 +1101,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-GEB.html">GEB (Gerry E. Bell)</a></td>
 <td></td>
 <td>2</td>
-<td><a href="../viewer.html?f=../PHOTOS/Drawings/1983%20-%20B%2080-32%20-%20POWER%20TRANSFORMER%20TYPE%2080-32%20-%20DRN%20GEB%20-%20ENG%20GEB%20-%20ISS%202.png">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/PHOTOS/Drawings/1983%20-%20B%2080-32%20-%20POWER%20TRANSFORMER%20TYPE%2080-32%20-%20DRN%20GEB%20-%20ENG%20GEB%20-%20ISS%202.png">file</a></td>
 </tr>
 <tr>
 <td>B 805-03-001</td>
@@ -1110,7 +1110,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-GEB.html">GEB (Gerry E. Bell)</a></td>
 <td></td>
 <td>3</td>
-<td><a href="../viewer.html?f=../Products/Modules/AMPLIFIERS/M805/1983%20-%20805-03-001%20-%20M805D%20E%20&%20M806D%20E%20CARD%20MOUNTING%20PLATE%20-%20DRN%20GEB%20-%20ENG%20GEB%20-%20ISS%203.jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/MODULES/AMPLIFIERS/MODULES.AMPLIFIERS.M805/MECHANICAL/1983%20-%20805-03-001%20-%20M805D%20E%20%26%20M806D%20E%20CARD%20MOUNTING%20PLATE%20-%20DRN%20GEB%20-%20ENG%20GEB%20-%20ISS%203.jpg">file</a></td>
 </tr>
 <tr>
 <td>B 805-03-003</td>
@@ -1128,7 +1128,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-GEB.html">GEB (Gerry E. Bell)</a></td>
 <td></td>
 <td>1</td>
-<td><a href="../viewer.html?f=../PHOTOS/Drawings/1983%20-%20B%209666%20-%20PENNY%20&%20GILES%20-NEW-%20SINGLE%20FADER%20SHIM%20-%20DRN%20GEB%20-%20ENG%20GEB%20-%20ISS%201.png">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/PHOTOS/Drawings/1983%20-%20B%209666%20-%20PENNY%20%26%20GILES%20-NEW-%20SINGLE%20FADER%20SHIM%20-%20DRN%20GEB%20-%20ENG%20GEB%20-%20ISS%201.png">file</a></td>
 </tr>
 <tr>
 <td>A 9362</td>
@@ -1137,7 +1137,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td></td>
 <td><a href="Person-GEB.html">GEB (Gerry E. Bell)</a></td>
 <td>4</td>
-<td><a href="../viewer.html?f=../PHOTOS/Drawings/1984%20-%20A%209362%20-%20MOUNTING%20BLOCK%20USED%20ON%20SUPPORT%20BAR%20%28MISC%29%20-%20DRN%20J%20-%20ISS%204.png">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/PHOTOS/Drawings/1984%20-%20A%209362%20-%20MOUNTING%20BLOCK%20USED%20ON%20SUPPORT%20BAR%20%28MISC%29%20-%20DRN%20J%20-%20ISS%204.png">file</a></td>
 </tr>
 <tr>
 <td>B 467-03-006</td>
@@ -1164,7 +1164,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-GEB.html">GEB (Gerry E. Bell)</a></td>
 <td>BUD</td>
 <td>4</td>
-<td><a href="../viewer.html?f=../PHOTOS/Drawings/1984%20-%20B%2080-21%20-%20POWER%20TRANSFORMER%20TYPE%2080-21%20-%20DRN%20GEB%20-%20ENG%20RKB%20-%20ISS%204.png">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/PHOTOS/Drawings/1984%20-%20B%2080-21%20-%20POWER%20TRANSFORMER%20TYPE%2080-21%20-%20DRN%20GEB%20-%20ENG%20RKB%20-%20ISS%204.png">file</a></td>
 </tr>
 <tr>
 <td>B 77012-01-004</td>
@@ -1173,7 +1173,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-GEB.html">GEB (Gerry E. Bell)</a></td>
 <td></td>
 <td>2</td>
-<td><a href="../viewer.html?f=../Products/Consoles/1970-1979/77012%20-%2004-002%20L2042%20layout%20iss%205/1985%20-%2077012-01-004%20-%20WBS%20L2042%20CONSOLE%20(STEREO%20VERSION%20B)%20FUNCTIONAL%20-%20DRN%20GEB%20-%20ENG%20GEB%20-%20ISS%202.jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/CONSOLE/Console/770012%20-%2004-002%20L2042%20layout%20iss%205/1985%20-%2077012-01-004%20-%20WBS%20L2042%20CONSOLE%20%28STEREO%20VERSION%20B%29%20FUNCTIONAL%20-%20DRN%20GEB%20-%20ENG%20GEB%20-%20ISS%202.jpg">file</a></td>
 </tr>
 <tr>
 <td>B 77012-04-011</td>
@@ -1182,7 +1182,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-GEB.html">GEB (Gerry E. Bell)</a></td>
 <td></td>
 <td>2</td>
-<td><a href="../viewer.html?f=../Products/Consoles/1970-1979/77012%20-%2004-002%20L2042%20layout%20iss%205/1985%20-%2077012-04-011%20-%20WBS%20L2042%20CONSOLE%20(STEREO%20VERSION%20B)%20LAYOUT%20-%20DRN%20GEB%20-%20ENG%20GEB%20-%20ISS%202.jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/CONSOLE/Console/770012%20-%2004-002%20L2042%20layout%20iss%205/1985%20-%2077012-04-011%20-%20WBS%20L2042%20CONSOLE%20%28STEREO%20VERSION%20B%29%20LAYOUT%20-%20DRN%20GEB%20-%20ENG%20GEB%20-%20ISS%202.jpg">file</a></td>
 </tr>
 <tr>
 <td>B 80-26-2</td>
@@ -1191,7 +1191,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-GEB.html">GEB (Gerry E. Bell)</a></td>
 <td></td>
 <td>3</td>
-<td><a href="../viewer.html?f=../PHOTOS/Drawings/1985%20-%20B%2080-26-2%20-%2080-26-2%20POWER%20TRANSFORMER%20-%20DRN%20GEB%20-%20ENG%20GEB%20-%20ISS%203.png">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/PHOTOS/Drawings/1985%20-%20B%2080-26-2%20-%2080-26-2%20POWER%20TRANSFORMER%20-%20DRN%20GEB%20-%20ENG%20GEB%20-%20ISS%203.png">file</a></td>
 </tr>
 <tr>
 <td>B 80-26-3</td>
@@ -1200,7 +1200,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-GEB.html">GEB (Gerry E. Bell)</a></td>
 <td><a href="Person-RM.html">RM</a></td>
 <td>1</td>
-<td><a href="../viewer.html?f=../PHOTOS/Drawings/1985%20-%20B%2080-26-3%20-%2080-26-3%20POWER%20TRANSFORMER%20-%20DRN%20GEB%20-%20ENG%20GEB%20-%20ISS%201.png">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/PHOTOS/Drawings/1985%20-%20B%2080-26-3%20-%2080-26-3%20POWER%20TRANSFORMER%20-%20DRN%20GEB%20-%20ENG%20GEB%20-%20ISS%201.png">file</a></td>
 </tr>
 <tr>
 <td>B 405-03-052</td>
@@ -1236,7 +1236,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-GEB.html">GEB (Gerry E. Bell)</a></td>
 <td></td>
 <td>2</td>
-<td><a href="../viewer.html?f=../PHOTOS/Drawings/1987%20-%20B%2060-16%20-%2060-16%20INPUT%20TRANSFORMER%20%28BEYER%20TR%20BV-351-005-003%29%20-%20DRN%20GEB%20-%20ISS%202.png">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/PHOTOS/Drawings/1987%20-%20B%2060-16%20-%2060-16%20INPUT%20TRANSFORMER%20%28BEYER%20TR%20BV-351-005-003%29%20-%20DRN%20GEB%20-%20ISS%202.png">file</a></td>
 </tr>
 <tr>
 <td>B 805-03-002</td>
@@ -1254,7 +1254,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-GEB.html">GEB (Gerry E. Bell)</a></td>
 <td></td>
 <td>1</td>
-<td><a href="../viewer.html?f=../Products/Modules/AMPLIFIERS/M8205/1987%20-%208205-03-005%20-%20INSULATING%20WAFER%20(USED%20ON%20PCB%2014-147%20&%2014-148)%20-%20DRN%20GEB%20-%20ENG%20GEB%20MAY%20-%20ISS%201.png">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/MODULES/AMPLIFIERS/MODULES.AMPLIFIERS.M8205-Audio-Distribution-Amplifier/MECHANICAL/1987%20-%208205-03-005%20-%20INSULATING%20WAFER%20%28USED%20ON%20PCB%2014-147%20%26%2014-148%29%20-%20DRN%20GEB%20-%20ENG%20GEB%20MAY%20-%20ISS%201.png">file</a></td>
 </tr>
 <tr>
 <td>B 80-44</td>
@@ -1263,7 +1263,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-GEB.html">GEB (Gerry E. Bell)</a></td>
 <td></td>
 <td>2</td>
-<td><a href="../viewer.html?f=../PHOTOS/Drawings/1988%20-%20B%2080-44%20-%2080-44%20SWITCHMODE%20POWER%20TRANSFORMER%20-%20DRN%20GEB%20-%20ISS%202.png">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/PHOTOS/Drawings/1988%20-%20B%2080-44%20-%2080-44%20SWITCHMODE%20POWER%20TRANSFORMER%20-%20DRN%20GEB%20-%20ISS%202.png">file</a></td>
 </tr>
 <tr>
 <td>B 80-44</td>
@@ -1272,7 +1272,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-GEB.html">GEB (Gerry E. Bell)</a></td>
 <td></td>
 <td>2</td>
-<td><a href="../viewer.html?f=../PHOTOS/Drawings/1988%20-%20B%2080-44%20-%2080-44%20SWITCHMODE%20POWER%20TRANSFORMER%20-%20DRN%20GEB%20-%20ISS%202%20%282%29.png">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/PHOTOS/Drawings/1988%20-%20B%2080-44%20-%2080-44%20SWITCHMODE%20POWER%20TRANSFORMER%20-%20DRN%20GEB%20-%20ISS%202%20%282%29.png">file</a></td>
 </tr>
 <tr>
 <td>B 8000-03-005</td>
@@ -1281,7 +1281,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DS.html">DS</a></td>
 <td><a href="Person-GEB.html">GEB (Gerry E. Bell)</a></td>
 <td>1</td>
-<td><a href="../viewer.html?f=../PHOTOS/Drawings/1988%20-%208000-03-005%20-%20COVER%20-%20DRN%20DS%20-%20ISS%201.jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/PHOTOS/Drawings/1988%20-%208000-03-005%20-%20COVER%20-%20DRN%20DS%20-%20ISS%201.jpg">file</a></td>
 </tr>
 <tr>
 <td>B 8224-03-004</td>
@@ -1290,7 +1290,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DS.html">DS</a></td>
 <td><a href="Person-GEB.html">GEB (Gerry E. Bell)</a></td>
 <td>1</td>
-<td><a href="../viewer.html?f=../PHOTOS/Drawings/1988%20-%208224-03-004%20-%20END%20CAP%20-%20DRN%20DS%20-%20ISS%201.png">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/PHOTOS/Drawings/1988%20-%208224-03-004%20-%20END%20CAP%20-%20DRN%20DS%20-%20ISS%201.png">file</a></td>
 </tr>
 <tr>
 <td>B 8224-03-005</td>
@@ -1299,7 +1299,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DS.html">DS</a></td>
 <td><a href="Person-GEB.html">GEB (Gerry E. Bell)</a></td>
 <td>2</td>
-<td><a href="../viewer.html?f=../PHOTOS/Drawings/1988%20-%208224-03-005%20-%20COVERS%20-%20DRN%20DS%20-%20ISS%202.png">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/PHOTOS/Drawings/1988%20-%208224-03-005%20-%20COVERS%20-%20DRN%20DS%20-%20ISS%202.png">file</a></td>
 </tr>
 <tr>
 <td>B 9773</td>
@@ -1308,7 +1308,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-GEB.html">GEB (Gerry E. Bell)</a></td>
 <td></td>
 <td>2</td>
-<td><a href="../viewer.html?f=../PHOTOS/Drawings/1988%20-%20B%209773%20-%20FADER%20BACKING%20PLATES%20%28USED%20TO%20MOUNT%20NEW%20STYLE%20FADER%20IN%20%27L%27%20CONSOLES%29%20-%20DRN%20GEB%20-%20ENG%20GEB%20-%20ISS%202.jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/PHOTOS/Drawings/1988%20-%20B%209773%20-%20FADER%20BACKING%20PLATES%20%28USED%20TO%20MOUNT%20NEW%20STYLE%20FADER%20IN%20%27L%27%20CONSOLES%29%20-%20DRN%20GEB%20-%20ENG%20GEB%20-%20ISS%202.jpg">file</a></td>
 </tr>
 <tr>
 <td>WBS 10-014</td>
@@ -1317,7 +1317,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-GEB.html">GEB (Gerry E. Bell)</a></td>
 <td></td>
 <td></td>
-<td><a href="../viewer.html?f=../Products/Modules/INPUT-PRE-AMPS/M470/1988%20-%20WBS%2010-014%20-%20WBS%20STANDARD%20PARTS%20POTENTIOMETER%20SINGLE%207K5%20OHM%20RZ%20(B)%20TAPER%20-%20DRN%20GEB.jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/MODULES/INPUT-PRE-AMPS/MODULES.INPUT-PRE-AMPS.M470-Input-Module/PHOTOS/1988%20-%20WBS%2010-014%20-%20WBS%20STANDARD%20PARTS%20POTENTIOMETER%20SINGLE%207K5%20OHM%20RZ%20%28B%29%20TAPER%20-%20DRN%20GEB.jpg">file</a></td>
 </tr>
 <tr>
 <td>WBS 10-014</td>
@@ -1326,7 +1326,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-GEB.html">GEB (Gerry E. Bell)</a></td>
 <td></td>
 <td>4</td>
-<td><a href="../viewer.html?f=../PHOTOS/Drawings/1988%20-%20WBS%2010-014%20-%20DRN%20GEB%20-%20ISS%204.jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/PHOTOS/Drawings/1988%20-%20WBS%2010-014%20-%20DRN%20GEB%20-%20ISS%204.jpg">file</a></td>
 </tr>
 <tr>
 <td>WBS 10-015</td>
@@ -1335,7 +1335,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-GEB.html">GEB (Gerry E. Bell)</a></td>
 <td></td>
 <td>4</td>
-<td><a href="../viewer.html?f=../PHOTOS/Drawings/1988%20-%20WBS%2010-015%20-%20DRN%20GEB%20-%20ISS%204.jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/PHOTOS/Drawings/1988%20-%20WBS%2010-015%20-%20DRN%20GEB%20-%20ISS%204.jpg">file</a></td>
 </tr>
 <tr>
 <td>B 497-03-007</td>
@@ -1353,7 +1353,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-GEB.html">GEB (Gerry E. Bell)</a></td>
 <td></td>
 <td>1</td>
-<td><a href="../viewer.html?f=../PHOTOS/Drawings/1989%20-%20B%2080-26-3%20-%2080-26-3%20POWER%20TRANSFORMER%20-%20DRN%20GEB%20-%20ENG%20GEB%20-%20ISS%201.png">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/PHOTOS/Drawings/1989%20-%20B%2080-26-3%20-%2080-26-3%20POWER%20TRANSFORMER%20-%20DRN%20GEB%20-%20ENG%20GEB%20-%20ISS%201.png">file</a></td>
 </tr>
 <tr>
 <td>B 60-12</td>
@@ -1362,7 +1362,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-GEB.html">GEB (Gerry E. Bell)</a></td>
 <td></td>
 <td>2</td>
-<td><a href="../viewer.html?f=../PHOTOS/Drawings/1990%20-%20B%2060-12%20-%2060-12%20INPUT%20TRANSFORMER%20-%20DRN%20GEB%20-%20ENG%20GEB%20-%20ISS%202.png">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/PHOTOS/Drawings/1990%20-%20B%2060-12%20-%2060-12%20INPUT%20TRANSFORMER%20-%20DRN%20GEB%20-%20ENG%20GEB%20-%20ISS%202.png">file</a></td>
 </tr>
 <tr>
 <td>B 8-103-02-001</td>
@@ -1371,7 +1371,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DRG.html">DRG</a></td>
 <td><a href="Person-GEB.html">GEB (Gerry E. Bell)</a></td>
 <td>4</td>
-<td><a href="../viewer.html?f=../PHOTOS/Drawings/1990%20-%208-103-02-001%20-%20LOAD%20TRANSFER%20CONTROL%20SCHEMATIC%20-%20DRN%20DRG%20-%20ISS%204.jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/PHOTOS/Drawings/1990%20-%208-103-02-001%20-%20LOAD%20TRANSFER%20CONTROL%20SCHEMATIC%20-%20DRN%20DRG%20-%20ISS%204.jpg">file</a></td>
 </tr>
 <tr>
 <td>B 900438-02-001</td>
@@ -1569,7 +1569,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-GEB.html">GEB (Gerry E. Bell)</a></td>
 <td></td>
 <td>1</td>
-<td><a href="../viewer.html?f=../Products/Consoles/1990-1999/900438%20-%20CHIN%20Radio/1990%20-%20900438-01-002%20-%20CHIN%20RADIO%20R1400%20RADIO%20CONSOLE%20DC%20FUNCTIONAL%20-%20DRN%20GEB%20-%20ENG%20GEB%20-%20ISS%201%20(2).jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/CONSOLE/Console/900438%20-%20CHIN%20Radio/1990%20-%20900438-01-002%20-%20CHIN%20RADIO%20R1400%20RADIO%20CONSOLE%20DC%20FUNCTIONAL%20-%20DRN%20GEB%20-%20ENG%20GEB%20-%20ISS%201%20%282%29.jpg">file</a></td>
 </tr>
 <tr>
 <td>D 900438-04-001</td>
@@ -1578,7 +1578,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-GEB.html">GEB (Gerry E. Bell)</a></td>
 <td></td>
 <td>2</td>
-<td><a href="../viewer.html?f=../Products/Consoles/1990-1999/900438%20-%20CHIN%20Radio/1990%20-%20900438-04-001%20-%20CHIN%20RADIO%20R1400%20RADIO%20CONSOLE%20OUTLINE%20&%20LAYOUT%20-%20DRN%20GEB%20-%20ENG%20GEB%20-%20ISS%202.jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/CONSOLE/Console/900438%20-%20CHIN%20Radio/1990%20-%20900438-04-001%20-%20CHIN%20RADIO%20R1400%20RADIO%20CONSOLE%20OUTLINE%20%26%20LAYOUT%20-%20DRN%20GEB%20-%20ENG%20GEB%20-%20ISS%202.jpg">file</a></td>
 </tr>
 <tr>
 <td>D 930177-01-002</td>
@@ -1605,7 +1605,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td></td>
 <td></td>
 <td>2</td>
-<td><a href="../viewer.html?f=../PHOTOS/Drawings/1999%20-%20D%20ABB-M1%20-%20ABB-1%20WARD-BECK%20AND%20LINDOS%20ENCLOSURE%20-%20ISS%202.jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/PHOTOS/Drawings/1999%20-%20D%20ABB-M1%20-%20ABB-1%20WARD-BECK%20AND%20LINDOS%20ENCLOSURE%20-%20ISS%202.jpg">file</a></td>
 </tr>
 <tr>
 <td>—</td>
@@ -1632,7 +1632,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-GEB.html">GEB (Gerry E. Bell)</a></td>
 <td></td>
 <td></td>
-<td><a href="../viewer.html?f=../Products/Modules/INPUT-PRE-AMPS/M460B/1976%20-%20M460B%20-%20Input%20Module%20(2).pdf">file</a> p.40</td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/MODULES/INPUT-PRE-AMPS/MODULES.INPUT-PRE-AMPS.M460B-Input-Module/MANUALS/1976%20-%20M460B%20-%20Input%20Module%20%282%29.pdf">file</a> p.40</td>
 </tr>
 <tr>
 <td>—</td>
@@ -1650,7 +1650,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-GEB.html">GEB (Gerry E. Bell)</a></td>
 <td></td>
 <td></td>
-<td><a href="../viewer.html?f=../Products/Modules/FILTERS/M464/1976%20-%20M464%20-%20HP%20LP%20Filter%20(2).pdf">file</a> p.26</td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/MODULES/FILTERS/MODULES.FILTERS.M464-High-Pass-Low-Pass-Filter/MANUALS/1976%20-%20M464%20-%20HP%20LP%20Filter%20%282%29.pdf">file</a> p.26</td>
 </tr>
 <tr>
 <td>—</td>
@@ -1668,7 +1668,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-GEB.html">GEB (Gerry E. Bell)</a></td>
 <td></td>
 <td></td>
-<td><a href="../viewer.html?f=../Products/Modules/POWER/M624/1968%20-%20M624%20-%20Power%20Supply%20(2).pdf">file</a> p.9</td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/MODULES/POWER/MODULES.POWER.M624-24V-Power-Supply/MANUALS/1968%20-%20M624%20-%20Power%20Supply%20%282%29.pdf">file</a> p.9</td>
 </tr>
 <tr>
 <td>—</td>
@@ -1677,7 +1677,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-GEB.html">GEB (Gerry E. Bell)</a></td>
 <td></td>
 <td></td>
-<td><a href="../viewer.html?f=../Products/Modules/SUMMING/M463LA/1974%20-%20M463LA%20-%20Submaster%20Module%20(2).pdf">file</a> p.59</td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/MODULES/SUMMING/MODULES.SUMMING.M463LA-Submaster-Module/MANUALS/1974%20-%20M463LA%20-%20Submaster%20Module%20%282%29.pdf">file</a> p.59</td>
 </tr>
 <tr>
 <td>—</td>
@@ -1686,7 +1686,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-GEB.html">GEB (Gerry E. Bell)</a></td>
 <td></td>
 <td>B</td>
-<td><a href="../viewer.html?f=../Products/Modules/SUMMING/M473A/1977%20-%20M473A%20-%20Submaster%20Module%20(2).pdf">file</a> p.22</td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/MODULES/SUMMING/MODULES.SUMMING.M473A-Submaster-Module/MANUALS/1977%20-%20M473A%20-%20Submaster%20Module%20%282%29.pdf">file</a> p.22</td>
 </tr>
 <tr>
 <td>—</td>
@@ -1695,7 +1695,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-GEB.html">GEB (Gerry E. Bell)</a></td>
 <td></td>
 <td></td>
-<td><a href="../viewer.html?f=../Products/Modules/SUMMING/M463J/1972%20-%20M463J%20-%20Submaster%20Module%20(2).pdf">file</a> p.19</td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/MODULES/SUMMING/MODULES.SUMMING.M463J-Submaster-Module/MANUALS/1972%20-%20M463J%20-%20Submaster%20Module%20%282%29.pdf">file</a> p.19</td>
 </tr>
 <tr>
 <td>—</td>
@@ -1704,7 +1704,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-GEB.html">GEB (Gerry E. Bell)</a></td>
 <td></td>
 <td></td>
-<td><a href="../viewer.html?f=../Products/Modules/SUMMING/M463J/1972%20-%20M463J%20-%20Submaster%20Module%20(2).pdf">file</a> p.32</td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/MODULES/SUMMING/MODULES.SUMMING.M463J-Submaster-Module/MANUALS/1972%20-%20M463J%20-%20Submaster%20Module%20%282%29.pdf">file</a> p.32</td>
 </tr>
 <tr>
 <td>—</td>
@@ -1713,7 +1713,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-GEB.html">GEB (Gerry E. Bell)</a></td>
 <td></td>
 <td>B</td>
-<td><a href="../viewer.html?f=../Products/Modules/SUMMING/M487/1982%20-%20M487%20-%20Dual%20Master%20Module%20(2).pdf">file</a> p.23</td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/MODULES/SUMMING/MODULES.SUMMING.M487-Dual-Master-Module/MANUALS/1982%20-%20M487%20-%20Dual%20Master%20Module%20%282%29.pdf">file</a> p.23</td>
 </tr>
 <tr>
 <td>—</td>
@@ -1722,7 +1722,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-GEB.html">GEB (Gerry E. Bell)</a></td>
 <td></td>
 <td></td>
-<td><a href="../viewer.html?f=../Products/Modules/SUMMING/M463L/1974%20-%20M463L%20-%20Submaster%20Module%20(2).pdf">file</a> p.59</td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/MODULES/SUMMING/MODULES.SUMMING.M463L-Submaster-Module/MANUALS/1974%20-%20M463L%20-%20Submaster%20Module%20%282%29.pdf">file</a> p.59</td>
 </tr>
 <tr>
 <td>—</td>
@@ -1731,7 +1731,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-GEB.html">GEB (Gerry E. Bell)</a></td>
 <td></td>
 <td></td>
-<td><a href="../viewer.html?f=../Products/Modules/SUMMING/M463AC/1986%20-%20M463AC%20-%20Master%20Module%20(2).pdf">file</a> p.33</td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/MODULES/SUMMING/MODULES.SUMMING.M463AC-Master-Module/MANUALS/1986%20-%20M463AC%20-%20Master%20Module%20%282%29.pdf">file</a> p.33</td>
 </tr>
 <tr>
 <td>—</td>
@@ -1740,7 +1740,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-GEB.html">GEB (Gerry E. Bell)</a></td>
 <td></td>
 <td></td>
-<td><a href="../viewer.html?f=../Products/Modules/AMPLIFIERS/M608/1975%20-%20M608%20-%20Audio%20DA%20(2).pdf">file</a> p.26</td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/MODULES/AMPLIFIERS/MODULES.AMPLIFIERS.M608-Audio-Distribution-Amplifier/MANUALS/1975%20-%20M608%20-%20Audio%20DA%20%282%29.pdf">file</a> p.26</td>
 </tr>
 <tr>
 <td>—</td>
@@ -1749,7 +1749,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-GEB.html">GEB (Gerry E. Bell)</a></td>
 <td></td>
 <td></td>
-<td><a href="../viewer.html?f=../Products/Modules/AMPLIFIERS/M608/1975%20-%20M608%20-%20Audio%20DA%20(2).pdf">file</a> p.27</td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/MODULES/AMPLIFIERS/MODULES.AMPLIFIERS.M608-Audio-Distribution-Amplifier/MANUALS/1975%20-%20M608%20-%20Audio%20DA%20%282%29.pdf">file</a> p.27</td>
 </tr>
 <tr>
 <td>—</td>
@@ -1848,7 +1848,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-GEB.html">GEB (Gerry E. Bell)</a></td>
 <td>ZEL</td>
 <td>3</td>
-<td><a href="../viewer.html?f=../Products/Modules/INPUT-PRE-AMPS/M470/1977%20-%20M470%20-%20ONTROL%20EXTERNAL%20PEAK%20CALIBRATION%20PEAK%20INDICATOR.jpg">file</a></td>
+<td>file</td>
 </tr>
 <tr>
 <td>—</td>
@@ -1857,7 +1857,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-GEB.html">GEB (Gerry E. Bell)</a></td>
 <td><a href="Person-REL.html">REL</a></td>
 <td>8</td>
-<td><a href="../viewer.html?f=../Products/Modules/SUMMING/M497B/1983%20-%20M497B%20-%208-109-02-004%20-%20NOMINAL%20VALUE%20(2).jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/MODULES/SUMMING/MODULES.SUMMING.M497B-Dual-Master-Module/SCHEMATICS/1983%20-%20M497B%20-%208-109-02-004%20-%20NOMINAL%20VALUE%20%282%29.jpg">file</a></td>
 </tr>
 <tr>
 <td>—</td>
@@ -1965,7 +1965,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-GEB.html">GEB (Gerry E. Bell)</a></td>
 <td></td>
 <td>2</td>
-<td><a href="../viewer.html?f=../Products/Modules/POWER/M207/1982%20-%20M207%20-%20207-02-001%20-%20COMMOU%20NOTE.jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/MODULES/POWER/MODULES.POWER.M207-Phantom-Power-Card/SCHEMATICS/19xx%20-%20207-02-001%20-%2024v%20TO%2048v%20CONVERTER%20SCHEMATIC%20-%20DRN%20GEB%20-%20ENG%20GEB%20-%20ISS%202.jpg">file</a></td>
 </tr>
 <tr>
 <td>412-02-003</td>
@@ -2118,7 +2118,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-GEB.html">GEB (Gerry E. Bell)</a></td>
 <td></td>
 <td></td>
-<td><a href="../viewer.html?f=../Products/Modules/INPUT-PRE-AMPS/M470A/1977%20-%20M470A%20-%20Input%20Module%20(2).pdf">file</a> p.18</td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/MODULES/INPUT-PRE-AMPS/MODULES.INPUT-PRE-AMPS.M470A-Input-Module/MANUALS/1977%20-%20M470A%20-%20Input%20Module%20%282%29.pdf">file</a> p.18</td>
 </tr>
 <tr>
 <td>470-01-002</td>
@@ -2145,7 +2145,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-GEB.html">GEB (Gerry E. Bell)</a></td>
 <td></td>
 <td>B</td>
-<td><a href="../viewer.html?f=../Products/Modules/SUMMING/M473/1984%20-%20M473%20-%20Submaster%20Module%20-%20User%20Guide%20(2).pdf">file</a> p.2</td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/MODULES/SUMMING/MODULES.SUMMING.M473-Submaster-Module/MANUALS/1984%20-%20M473%20-%20Submaster%20Module%20-%20User%20Guide%20%282%29.pdf">file</a> p.2</td>
 </tr>
 <tr>
 <td>473-01-001</td>
@@ -2163,7 +2163,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-GEB.html">GEB (Gerry E. Bell)</a></td>
 <td></td>
 <td>3</td>
-<td><a href="../viewer.html?f=../Products/Modules/SUMMING/M473/1984%20-%20M473%20-%20473-01-001%20-%20SUB-MASTER%20MODULE%20FUNCTIONAL%20DIAGRAM.jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/MODULES/SUMMING/MODULES.SUMMING.M473-Submaster-Module/SCHEMATICS/1978%20-%20473-01-001%20-%20SUB-MASTER%20MODULE%20FUNCTIONAL%20DIAGRAM%20-%20DRN%20GEB%20-%20ENG%20RKB%20-%20ISS%204.jpg">file</a></td>
 </tr>
 <tr>
 <td>473-01-002</td>
@@ -2199,7 +2199,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-GEB.html">GEB (Gerry E. Bell)</a></td>
 <td><a href="Person-RL.html">RL</a></td>
 <td>2</td>
-<td><a href="../viewer.html?f=../Products/Modules/MONITORING/M475/1977%20-%20M475%20-%20475-01-001%20-%20MUTED%20SOLO%20SOLOLTB%20CONTROL%20MUTE%20MUTE%20CONTROL%20MUTE.jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/MODULES/MONITORING/MODULES.MONITORING.M475-Stereo-Monitor-Module/SCHEMATICS/1977%20-%20475-01-001%20-%20MONITOR%20MODULE%20FUNCTIONAL%20DIAGRAM%20-%20DRN%20GEB%20-%20ENG%20RKB%20-%20ISS%202.jpg">file</a></td>
 </tr>
 <tr>
 <td>475-02-001</td>
@@ -2235,7 +2235,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-GEB.html">GEB (Gerry E. Bell)</a></td>
 <td></td>
 <td></td>
-<td><a href="../viewer.html?f=../Products/Modules/INPUT-PRE-AMPS/M490A/1978%20-%20M490A%20-%20490-01-001%20-%20MACHINE%20CONTROLS%20REVISED%20(2).jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/MODULES/INPUT-PRE-AMPS/MODULES.INPUT-PRE-AMPS.M490A-Mic-Input-Module/SCHEMATICS/1978%20-%20M490A%20-%20490-01-001%20-%20MACHINE%20CONTROLS%20REVISED%20%282%29.jpg">file</a></td>
 </tr>
 <tr>
 <td>490-01-001</td>
@@ -2253,7 +2253,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-GEB.html">GEB (Gerry E. Bell)</a></td>
 <td><a href="Person-RUB.html">RUB</a></td>
 <td>3</td>
-<td><a href="../viewer.html?f=../Products/Modules/INPUT-PRE-AMPS/M490A/1978%20-%20M490A%20-%20490-01-001%20-%20MACHINE%20CONTROLS%20REVISED%20(2).jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/MODULES/INPUT-PRE-AMPS/MODULES.INPUT-PRE-AMPS.M490A-Mic-Input-Module/SCHEMATICS/1978%20-%20M490A%20-%20490-01-001%20-%20MACHINE%20CONTROLS%20REVISED%20%282%29.jpg">file</a></td>
 </tr>
 <tr>
 <td>490-01-006</td>
@@ -2370,7 +2370,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-GEB.html">GEB (Gerry E. Bell)</a></td>
 <td>RLX</td>
 <td></td>
-<td><a href="../viewer.html?f=../Products/Modules/INPUT-PRE-AMPS/M490A/1978%20-%20M490A%20-%20490-04-009%20-%20IGNA%20PURPOSES%20FROM%20REMOTE%20EMFOCST%20ION'%20RELATED.jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/MODULES/INPUT-PRE-AMPS/MODULES.INPUT-PRE-AMPS.M490A-Mic-Input-Module/MECHANICAL/1978%20-%20M490A%20-%20490-04-009%20-%20IGNA%20PURPOSES%20FROM%20REMOTE%20EMFOCST%20ION%27%20RELATED.jpg">file</a></td>
 </tr>
 <tr>
 <td>490-04-009</td>
@@ -2424,7 +2424,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-GEB.html">GEB (Gerry E. Bell)</a></td>
 <td></td>
 <td></td>
-<td><a href="../viewer.html?f=../Products/Modules/POWER/M624/1979%20-%20M624%20-%20Power%20Supply%20(2).pdf">file</a> p.9</td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/MODULES/POWER/MODULES.POWER.M624-24V-Power-Supply/MANUALS/1979%20-%20M624%20-%20Power%20Supply%20%282%29.pdf">file</a> p.9</td>
 </tr>
 <tr>
 <td>66-02-003</td>
@@ -2469,7 +2469,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-GEB.html">GEB (Gerry E. Bell)</a></td>
 <td><a href="Person-REL.html">REL</a></td>
 <td>8</td>
-<td><a href="../viewer.html?f=../Products/Modules/INPUT-PRE-AMPS/M460B/1976%20-%20M460B%20-%208-109-02-001%20-%20ISSUDATE%20REVISION.jpg">file</a></td>
+<td>file</td>
 </tr>
 <tr>
 <td>8-109-02-001</td>
@@ -2523,7 +2523,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-GEB.html">GEB (Gerry E. Bell)</a></td>
 <td><a href="Person-RU.html">RU</a></td>
 <td>8</td>
-<td><a href="../viewer.html?f=../Products/Modules/INPUT-PRE-AMPS/M460M/1974%20-%20M460M%20-%208-109-02-001%20-%20NOMINAL%20VALUE%20(2).jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/MODULES/INPUT-PRE-AMPS/MODULES.INPUT-PRE-AMPS.M460M-Input-Module/SCHEMATICS/1974%20-%20M460M%20-%208-109-02-001%20-%20NOMINAL%20VALUE%20%282%29.jpg">file</a></td>
 </tr>
 <tr>
 <td>8-109-02-002</td>
@@ -2577,7 +2577,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-GEB.html">GEB (Gerry E. Bell)</a></td>
 <td></td>
 <td>B</td>
-<td><a href="../viewer.html?f=../Products/Modules/INPUT-PRE-AMPS/M460M/1974%20-%20M460M%20-%208-109-02-002%20-%20OUTPUT%20AMPLIFIER%20(2).jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/MODULES/INPUT-PRE-AMPS/MODULES.INPUT-PRE-AMPS.M460M-Input-Module/SCHEMATICS/1974%20-%20M460M%20-%208-109-02-002%20-%20OUTPUT%20AMPLIFIER%20%282%29.jpg">file</a></td>
 </tr>
 <tr>
 <td>8-109-02-002</td>
@@ -2613,7 +2613,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-GEB.html">GEB (Gerry E. Bell)</a></td>
 <td></td>
 <td>8</td>
-<td><a href="../viewer.html?f=../Products/Modules/INPUT-PRE-AMPS/M460M/1974%20-%20M460M%20-%208-109-02-002%20-%20OUTPUT%20AMPLIFIER%20(2).jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/MODULES/INPUT-PRE-AMPS/MODULES.INPUT-PRE-AMPS.M460M-Input-Module/SCHEMATICS/1974%20-%20M460M%20-%208-109-02-002%20-%20OUTPUT%20AMPLIFIER%20%282%29.jpg">file</a></td>
 </tr>
 <tr>
 <td>8-109-02-003</td>
@@ -2622,7 +2622,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-GEB.html">GEB (Gerry E. Bell)</a></td>
 <td>PUN</td>
 <td>B</td>
-<td><a href="../viewer.html?f=../Products/Modules/INPUT-PRE-AMPS/M471A/1985%20-%20M471A%20-%208-109-02-003%20-%20ISSUEDATE%20REVISION.jpg">file</a></td>
+<td>file</td>
 </tr>
 <tr>
 <td>8-109-02-004</td>
@@ -2640,7 +2640,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-GEB.html">GEB (Gerry E. Bell)</a></td>
 <td><a href="Person-RZ.html">RZ</a></td>
 <td>B</td>
-<td><a href="../viewer.html?f=../Products/Modules/SUMMING/M497B/1983%20-%20M497B%20-%208-109-02-004%20-%20NOMINAL%20VALUE%20(2).jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/MODULES/SUMMING/MODULES.SUMMING.M497B-Dual-Master-Module/SCHEMATICS/1983%20-%20M497B%20-%208-109-02-004%20-%20NOMINAL%20VALUE%20%282%29.jpg">file</a></td>
 </tr>
 <tr>
 <td>8-109-02-006</td>
@@ -2649,7 +2649,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-GEB.html">GEB (Gerry E. Bell)</a></td>
 <td></td>
 <td>B</td>
-<td><a href="../viewer.html?f=../Products/Modules/SUMMING/M497A/1978%20-%20M497A%20-%208-109-02-006%20-%20REVISION%20NOMINAL%20VALUE.jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/MODULES/SUMMING/MODULES.SUMMING.M497C-Dual-Master-Module/SCHEMATICS/1978%20-%20M497C%20-%208-109-02-006%20-%20REVISION%20NOMINAL%20VALUE.jpg">file</a></td>
 </tr>
 <tr>
 <td>8-109-02-006</td>
@@ -2658,7 +2658,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-GEB.html">GEB (Gerry E. Bell)</a></td>
 <td></td>
 <td>8</td>
-<td><a href="../viewer.html?f=../Products/Modules/SUMMING/M497A/1978%20-%20M497A%20-%208-109-02-006%20-%20REVISION%20NOMINAL%20VALUE.jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/MODULES/SUMMING/MODULES.SUMMING.M497C-Dual-Master-Module/SCHEMATICS/1978%20-%20M497C%20-%208-109-02-006%20-%20REVISION%20NOMINAL%20VALUE.jpg">file</a></td>
 </tr>
 <tr>
 <td>8-109-02-007</td>
@@ -2784,7 +2784,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-GEB.html">GEB (Gerry E. Bell)</a></td>
 <td></td>
 <td>3</td>
-<td><a href="../viewer.html?f=../Products/Modules/INPUT-PRE-AMPS/M460M/1974%20-%20M460M%20-%208-109-06-001%20-%20BOOSTER%20AMPLIFIER%20(2).jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/MODULES/INPUT-PRE-AMPS/MODULES.INPUT-PRE-AMPS.M460M-Input-Module/SCHEMATICS/1974%20-%20M460M%20-%208-109-06-001%20-%20BOOSTER%20AMPLIFIER%20%282%29.jpg">file</a></td>
 </tr>
 <tr>
 <td>8-109-06-002</td>

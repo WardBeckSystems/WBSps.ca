@@ -5,12 +5,12 @@ title: "About the data"
 
 # About the data
 
-This wiki is generated from the archive in `WBSps.env` (never modified) by `timelines/run_all.sh`. Do not hand-edit generated pages; they are rewritten on every run. Add your own pages with new names.
+This wiki is generated from the archive in `WBSps.env` (never modified) by `tools/pipeline/run_all.sh`. Do not hand-edit generated pages; they are rewritten on every run. Add your own pages with new names.
 
-- **Database:** `timelines/wbs_timeline.db` (SQLite) — see `timelines/README.md` for every table.
+- **Database:** `timelines/wbs_timeline.db` (SQLite) — see `tools/pipeline/README.md` for every table.
 - **Data files:** `timelines/data/*.csv`, `timelines/data/timeline.json`.
 - **File history:** every JSON about a file is stored in order in the `blobs` table / `file_history` view.
-- **Per-file notes:** every copied file has a `.md` note beside it with its year, origin and the dates found in it.
+- **Per-file notes:** every copied file has a `.md` note (beside it; in a module folder, in its `OCR/` folder) with its year, origin and the dates found in it.
 
 ## How dates are decided
 

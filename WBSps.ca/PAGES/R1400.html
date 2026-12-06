@@ -29,11 +29,11 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 .sheet p canvas { max-width:100%; max-height:320px; border:1px solid var(--rule); background:#fff; margin:4px 8px 4px 0 }
 .thumbs img { width:100%; height:110px; object-fit:contain; background:#fff; border:1px solid var(--rule); display:block; margin-bottom:4px }
 .sheet details.json pre { max-height:420px; overflow:auto; font-size:12px; background:#f1ede0; padding:8px; white-space:pre }
-.sheet details.json pre { max-height:420px; overflow:auto; font-size:12px; background:#f1ede0; padding:8px; white-space:pre }
 .wbs-conn { display:flex; gap:16px; align-items:flex-start } .wbs-conn .wbs-panel { flex:none; width:96px; height:auto; margin-top:6px }
-.wbs-face { flex:none; display:flex; flex-direction:column; gap:8px; align-items:center } .wbs-face .wbs-live:not(:empty) + .wbs-panel { display:none }
+.wbs-face { flex:none; display:flex; flex-direction:column; gap:8px; align-items:center } .wbs-face .wbs-live:not(:empty) + svg.wbs-panel { display:none }
 .wbs-face .flip { font-size:12px; cursor:pointer; color:var(--link); text-decoration:underline; background:none; border:0; font-family:inherit }
-.wbs-conn .wbs-main { flex:1; min-width:0 } svg.wbs-panel.solo { width:110px; height:auto; display:block; margin:6px 0 12px }
+.wbs-conn .wbs-main { flex:1; min-width:0 } .wbs-panel.solo { width:110px; height:auto; display:block; margin:6px 0 12px }
+img.wbs-panel { background:#fff; border:1px solid var(--rule) } .wbs-panel-a:hover { background:none }
 @media (max-width:600px) { .wbs-conn .wbs-panel { width:58px } .wbs-conn { gap:8px } }
 .foot { margin-top:36px; text-align:center; color:var(--faint) }
 .sheet details { border-left:3px solid var(--rule); padding:2px 0 2px 12px; margin:8px 0 2px } .sheet details summary { cursor:pointer; font-weight:700 }
@@ -41,7 +41,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 .sheet p img { max-width:100%; height:auto; max-height:320px; border:1px solid var(--rule); background:#fff; margin:4px 8px 4px 0;
   vertical-align:top; box-shadow:0 2px 6px rgba(0,0,0,.12) }
 @media (max-width:600px) { .sheet::before { display:none } table { font-size:12.5px } }
-</style><link rel="stylesheet" href="../_catalog/wbs_skin.css?v=a167fc3f" data-wbs-skin></head><body><article class="sheet"><div class="top"><a href="../index.html">Index</a><a href="../Home.html">Wiki home</a><a href="Timeline.html">Timeline</a><a href="../search.html">Search</a><a href="../status.html">Status</a></div><h1>R1400</h1>
+</style><link rel="stylesheet" href="../_catalog/wbs_skin.css?v=09f4b891" data-wbs-skin></head><body><article class="sheet"><div class="top"><a href="../index.html">Index</a><a href="../Home.html">Wiki home</a><a href="Timeline.html">Timeline</a><a href="../search.html">Search</a><a href="../status.html">Status</a></div><h1>R1400</h1>
 <table>
 <thead>
 <tr>
@@ -80,11 +80,11 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 </tr>
 <tr>
 <td>Used in jobs</td>
-<td><a href="Job-860401.html">860401</a> (1986|19), <a href="Job-870131.html">870131</a> (1987|20), <a href="Job-880273.html">880273</a> (1988|21), <a href="Job-880238.html">880238</a> (1988|21), <a href="Job-890393.html">890393</a> (1989|22), <a href="Job-890354.html">890354</a> (1989|22)</td>
+<td><a href="Job-860401.html">860401</a> (1986|19), <a href="Job-870131.html">870131</a> (1987|20), <a href="Job-880273.html">880273</a> (1988|21), <a href="Job-880238.html">880238</a> (1988|21), <a href="Job-890354.html">890354</a> (1989|22), <a href="Job-890393.html">890393</a> (1989|22)</td>
 </tr>
 <tr>
 <td>Folder</td>
-<td><a href="https://github.com/WardBeckSystems/CONSOLE.MODEL.R1400">Consoles/Models/R1400</a></td>
+<td><a href="https://github.com/WardBeckSystems/CONSOLE.MODEL.R1400">CONSOLE.MODEL.R1400</a></td>
 </tr>
 </tbody>
 </table>
@@ -96,9 +96,9 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <h2>Pinout &amp; connections</h2>
 <div class="wbs-pinconn" style="margin:6px 0 10px"><svg class="wp" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 342" width="400" height="342" role="img" aria-label="R1400 connections" style="width:100%;max-width:500px;height:auto;background:#fbfaf4"><style>.wp text{font-family:"Courier Prime","Courier New",Courier,monospace;fill:#1f1e1c;font-size:12px} .wp .f{fill:#6d6a63;font-size:10.5px} .wp .h{font-size:12.5px;font-weight:700;letter-spacing:.04em} .wp .b{font-size:17px;font-weight:700} .wp a text{fill:#1f3f6b;text-decoration:underline} .wp a:hover rect{fill:#efe9d2}</style><text x="4" y="18" class="h">R1400</text><rect x="136" y="44" width="128" height="130" fill="#f4ecd2" stroke="#1f1e1c" stroke-width="1.6"/><text x="200.0" y="70" class="b" text-anchor="middle">R1400</text><text x="200.0" y="162" class="f" text-anchor="middle">no pins read yet</text><text x="4" y="206" class="h">CONNECTED TO · CONSOLES &amp; JOBS (6)</text><a href="Job-860401.html"><rect x="4" y="214" width="192" height="34" fill="#fbfaf4" stroke="#cfcabc"/><text x="10" y="228">860401</text><text x="10" y="242" class="f">RNZ WELLINGTON - R1400 RADI…</text></a><a href="Job-870131.html"><rect x="202" y="214" width="192" height="34" fill="#fbfaf4" stroke="#cfcabc"/><text x="208" y="228">870131</text><text x="208" y="242" class="f">CFBK RADIO HUNTSVILLE - R14…</text></a><a href="Job-880238.html"><rect x="4" y="254" width="192" height="34" fill="#fbfaf4" stroke="#cfcabc"/><text x="10" y="268">880238</text><text x="10" y="282" class="f">VIDEO TELECOM INTERNATIONAL…</text></a><a href="Job-880273.html"><rect x="202" y="254" width="192" height="34" fill="#fbfaf4" stroke="#cfcabc"/><text x="208" y="268">880273</text><text x="208" y="282" class="f">WXEL-FM - CUSTOM R1400-18 R…</text></a><a href="Job-890354.html"><rect x="4" y="294" width="192" height="34" fill="#fbfaf4" stroke="#cfcabc"/><text x="10" y="308">890354</text><text x="10" y="322" class="f">STEPHEN LEACOCK C.I. - R140…</text></a><a href="Job-890393.html"><rect x="202" y="294" width="192" height="34" fill="#fbfaf4" stroke="#cfcabc"/><text x="208" y="308">890393</text><text x="208" y="322" class="f">CKCW MONCTON - R1400 RADIO …</text></a></svg></div>
 
-<p><a href="../viewer.html?f=../Engineering/IO/R1400.connections.svg">connections (SVG)</a></p>
+<p><a href="../viewer.html?f=Github.WardBeckSystems/CONSOLE/Console/R1400%20%28model%29/PINOUTS/R1400%20-%20connections.svg">connections (SVG)</a></p>
 
-<h2>Pictures</h2><div class="thumbs"><a href="../viewer.html?f=Github.WardBeckSystems/CONSOLE/Console/R1400%20%28model%29/19xx%20-%201400-04-003%20-%20RADIO%20CONSOLE%20DESK%20CUTOUT%20DETAIL%20-%20DRN%20GEB%20-%20ENG%20GEB%20-%20ISS%201.jpg"><img loading="lazy" src="https://raw.githubusercontent.com/WardBeckSystems/CONSOLE.MODEL.R1400/main/19xx%20-%201400-04-003%20-%20RADIO%20CONSOLE%20DESK%20CUTOUT%20DETAIL%20-%20DRN%20GEB%20-%20ENG%20GEB%20-%20ISS%201.jpg" alt="" data-f="Consoles/Models/R1400/19xx - 1400-04-003 - RADIO CONSOLE DESK CUTOUT DETAIL - DRN GEB - ENG GEB - ISS 1.jpg" data-size="320" onerror="wbsOff(this)" data-rot="270" onload="wbsTurn(this)">19xx - 1400-04-003 - RADIO CONSOLE DESK CUTOUT DETAIL - DRN GEB - ENG GEB - ISS 1.jpg</a></div><h2>Photos &amp; scans (1)</h2>
+<h2>Pictures</h2><div class="thumbs"><a href="../viewer.html?f=Github.WardBeckSystems/CONSOLE/Console/R1400%20%28model%29/19xx%20-%201400-04-003%20-%20RADIO%20CONSOLE%20DESK%20CUTOUT%20DETAIL%20-%20DRN%20GEB%20-%20ENG%20GEB%20-%20ISS%201.jpg"><img loading="lazy" src="https://raw.githubusercontent.com/WardBeckSystems/CONSOLE.MODEL.R1400/main/19xx%20-%201400-04-003%20-%20RADIO%20CONSOLE%20DESK%20CUTOUT%20DETAIL%20-%20DRN%20GEB%20-%20ENG%20GEB%20-%20ISS%201.jpg" alt="" data-f="Github.WardBeckSystems/CONSOLE/Console/R1400 (model)/19xx - 1400-04-003 - RADIO CONSOLE DESK CUTOUT DETAIL - DRN GEB - ENG GEB - ISS 1.jpg" data-size="320" onerror="wbsOff(this)" data-rot="270" onload="wbsTurn(this)">19xx - 1400-04-003 - RADIO CONSOLE DESK CUTOUT DETAIL - DRN GEB - ENG GEB - ISS 1.jpg</a></div><h2>Photos &amp; scans (1)</h2>
 <table>
 <thead>
 <tr>
@@ -117,7 +117,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 </table>
 <h2>Drawings (1)</h2>
 <p><em>Each scan with its trace laid over it: the slider runs from the scan to the vector drawing. Click one to see it large and save it as SVG, DXF, KiCad, PDF or PowerPoint.</em></p>
-<div class="wbs-dw" data-n="1" data-traced="1"><figure class="dw" data-f="Consoles/Models/R1400/19xx - 1400-04-003 - RADIO CONSOLE DESK CUTOUT DETAIL - DRN GEB - ENG GEB - ISS 1.jpg" data-t="8d0f1f6fda9bcd9d" data-made="svg" data-rot="270" data-dxf="Consoles/Models/R1400/19xx - 1400-04-003 - RADIO CONSOLE DESK CUTOUT DETAIL - DRN GEB - ENG GEB - ISS 1 (traced).dxf" style="--ar:1.4144"><a class="pg" href="../viewer.html?f=Github.WardBeckSystems/CONSOLE/Console/R1400%20%28model%29/19xx%20-%201400-04-003%20-%20RADIO%20CONSOLE%20DESK%20CUTOUT%20DETAIL%20-%20DRN%20GEB%20-%20ENG%20GEB%20-%20ISS%201.jpg" title="19xx - 1400-04-003 - RADIO CONSOLE DESK CUTOUT DETAIL - DRN GEB - ENG GEB - ISS 1.jpg"></a><figcaption><b>B 1400-04-003</b> · connector layout<br><span class="tt">R1400 / RADIO CONSOLE / DESK CUTOUT DETAIL</span><span class="cad"><a href="../viewer.html?f=Github.WardBeckSystems/CONSOLE/Console/R1400%20%28model%29/19xx%20-%201400-04-003%20-%20RADIO%20CONSOLE%20DESK%20CUTOUT%20DETAIL%20-%20DRN%20GEB%20-%20ENG%20GEB%20-%20ISS%201.jpg">viewer</a></span></figcaption></figure></div>
+<div class="wbs-dw" data-n="1" data-traced="0"><figure class="dw" data-f="Consoles/Models/R1400/19xx - 1400-04-003 - RADIO CONSOLE DESK CUTOUT DETAIL - DRN GEB - ENG GEB - ISS 1.jpg" data-rot="270"><a class="pg" href="../viewer.html?f=Github.WardBeckSystems/CONSOLE/Console/R1400%20%28model%29/19xx%20-%201400-04-003%20-%20RADIO%20CONSOLE%20DESK%20CUTOUT%20DETAIL%20-%20DRN%20GEB%20-%20ENG%20GEB%20-%20ISS%201.jpg" title="19xx - 1400-04-003 - RADIO CONSOLE DESK CUTOUT DETAIL - DRN GEB - ENG GEB - ISS 1.jpg"></a><figcaption><b>B 1400-04-003</b> · connector layout<br><span class="tt">R1400 / RADIO CONSOLE / DESK CUTOUT DETAIL</span><span class="cad"><a href="../viewer.html?f=Github.WardBeckSystems/CONSOLE/Console/R1400%20%28model%29/19xx%20-%201400-04-003%20-%20RADIO%20CONSOLE%20DESK%20CUTOUT%20DETAIL%20-%20DRN%20GEB%20-%20ENG%20GEB%20-%20ISS%201.jpg">viewer</a></span></figcaption></figure></div>
 
 <p><em>Read from the drawing title blocks.</em></p>
 <table>

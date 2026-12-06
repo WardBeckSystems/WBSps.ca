@@ -5,7 +5,7 @@ title: "Console lives"
 
 # Console lives
 
-Consoles outlive their first home. Each one here goes on being re-homed, rebuilt and recorded on by the users who keep them: from what the archivist knows (`timelines/console_lives.json`) and the Members folders of the archive.
+Consoles outlive their first home. Each one here goes on being re-homed, rebuilt and recorded on by the users who keep them: from what the archivist knows (`tools/pipeline/console_lives.json`) and the Members folders of the archive.
 
 | Console | Model | Owner | Kind | Years |
 |---|---|---|---|---|

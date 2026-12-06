@@ -58,8 +58,8 @@ title: "INPUT-PRE-AMPS"
 | [M490T](../Github.WardBeckSystems/MODULES/INPUT-PRE-AMPS/MODULES.INPUT-PRE-AMPS.M490T-Input-Module/) |  | [1978\|11](Year-1978.md) | family | 3 |
 | [M501](../Github.WardBeckSystems/MODULES/INPUT-PRE-AMPS/MODULES.INPUT-PRE-AMPS.M501-Preamplifier/) |  | [1968\|1](Year-1968.md) | high | 6 |
 | [M520](../Github.WardBeckSystems/MODULES/INPUT-PRE-AMPS/MODULES.INPUT-PRE-AMPS.M520-Mono-Input-Module/) | Mono Input Module | [1988\|21](Year-1988.md) | low (in use by) | 109 |
-| [M5200A](../Github.WardBeckSystems/MODULES/INPUT-PRE-AMPS/MODULES.INPUT-PRE-AMPS.M5200A-Controller-Module/) |  | [1985\|18](Year-1985.md) | high | 159 |
 | [M520A](../Github.WardBeckSystems/MODULES/INPUT-PRE-AMPS/MODULES.INPUT-PRE-AMPS.M520A-Mono-Input-Module/) |  | [1988\|21](Year-1988.md) | high | 117 |
 | [M520K](../Github.WardBeckSystems/MODULES/INPUT-PRE-AMPS/MODULES.INPUT-PRE-AMPS.M520K-Stereo-Input-Module/) | Stereo Input | [1988\|21](Year-1988.md) | family | 12 |
 | [M521](../Github.WardBeckSystems/MODULES/INPUT-PRE-AMPS/MODULES.INPUT-PRE-AMPS.M521-Stereo-Input-Module/) | Sterio Input Module Connector Layout | [1985\|18](Year-1985.md) | high | 125 |
 | [M521A](../Github.WardBeckSystems/MODULES/INPUT-PRE-AMPS/MODULES.INPUT-PRE-AMPS.M521A-Stereo-Input-Module/) | Stereo Input Module | [1982\|15](Year-1982.md) | medium | 39 |
+| [M5200A](../Github.WardBeckSystems/MODULES/INPUT-PRE-AMPS/MODULES.INPUT-PRE-AMPS.M5200A-Controller-Module/) |  | [1985\|18](Year-1985.md) | high | 159 |

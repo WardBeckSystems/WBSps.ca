@@ -12,7 +12,7 @@ tags: ["person"]
 |  |  |
 |---|---|
 | Initials | JAN |
-| Name | unknown — add to timelines/people.json |
+| Name | unknown — add to tools/pipeline/people.json |
 | Note | — |
 | Drawings | 6 |
 | Roles | engineer |

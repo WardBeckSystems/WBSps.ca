@@ -12,7 +12,7 @@ tags: ["person"]
 |  |  |
 |---|---|
 | Initials | KT |
-| Name | unknown — add to timelines/people.json |
+| Name | unknown — add to tools/pipeline/people.json |
 | Note | — |
 | Drawings | 2 |
 | Roles | approved, checked |

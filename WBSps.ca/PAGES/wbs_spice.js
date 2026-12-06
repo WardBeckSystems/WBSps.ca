@@ -1,17 +1,32 @@
 /**
- * wbs_spice.js — each wiki device page draws its module live, as a SPICE subcircuit on the typed sheet.
+ * Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
+ *
+ * wbs_spice.js: each wiki device page draws its module live as a SPICE subcircuit on the typed sheet, so its signal path can be tried.
  *
  * In the spirit of the Balanced Audio engine (spice-view.js, floating-meters.js): the netlist is generated from the
- * drawing's current values, every probe maps to a SPICE node, and the meters read those probes.
+ * drawing's current values, every probe maps to a SPICE node, and the meters read those probes. With RTO-144 data
+ * (Engineering/RTO-144/<code>/<code>.rto144.json): the module is a subcircuit symbol with its balanced audio pairs on
+ * the edge connector (pin numbers), power rails above and logic below; inside, an ideal model: generator -> R_IN
+ * (the RTO line-in impedance) -> [60-x input transformer] -> ideal E gain stage -> [70-x output transformer] -> R_OUT
+ * per leg -> the rated load, with a VU meter (0 VU = +4 dBu) and a dBu / V readout on each output. Without RTO data:
+ * the connection graph (boards, transformers and sub-assemblies it is made of; modules, consoles and jobs it is in).
  *
- * With RTO-144 data (each module repo's PINOUTS/<code>.rto144.json): the module is a subcircuit symbol with its balanced
- * audio pairs on the edge connector (pin numbers), power rails above and logic below. Inside, an ideal model:
- *   generator → R_IN (the RTO line-in impedance) → [60-x input transformer] → ideal E gain stage → [70-x output
- *   transformer] → R_OUT per leg → the rated load.  A VU meter (0 VU = +4 dBu) and a dBu / V readout on each output.
- * Without RTO data: the connection graph — the boards, transformers and sub-assemblies it is made of, and the modules,
- * consoles and jobs it is part of.
+ * Reads:   <script type="application/json" class="wbs-spice-data"> next to <div class="wbs-spice"> on the page
+ * Writes:  nothing on the server; draws into the div
+ * Status:  runtime (served on the site as PAGES/wbs_spice.js; make_wiki.py writes it there from this file)
+ * Rerun:   n/a (a browser script); edit here, then make_wiki.py writes PAGES/wbs_spice.js
+ * Needs:   a browser
  *
- * Data: <script type="application/json" class="wbs-spice-data"> next to <div class="wbs-spice">.
+ * Usage:
+ *     <div class="wbs-spice"></div><script type="application/json" class="wbs-spice-data">{...}</script>
+ *     <script src="wbs_spice.js"></script>          (make_wiki.py / make_html.py write these on device pages)
+ *
+ * Tutorial:
+ *     1. Edit this file, never PAGES/wbs_spice.js; node --check it.
+ *     2. Run make_wiki.py and make_html.py, then open a device page with RTO-144 data (and one without).
+ *     3. Change the generator level and check the VU meters and dBu readouts follow.
+ *
+ * Related: tools/pipeline/make_wiki.py, tools/pipeline/make_html.py, tools/pipeline/make_io.py, tools/pipeline/wbs_pinout.py
  */
 (() => {
   const NS = 'http://www.w3.org/2000/svg';

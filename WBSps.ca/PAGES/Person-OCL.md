@@ -12,7 +12,7 @@ tags: ["person"]
 |  |  |
 |---|---|
 | Initials | OCL |
-| Name | unknown — add to timelines/people.json |
+| Name | unknown — add to tools/pipeline/people.json |
 | Note | — |
 | Drawings | 2 |
 | Roles | drawn, engineer |
@@ -22,4 +22,4 @@ tags: ["person"]
 
 | Drawing | Title | Date | [Drawn by](People.md#drawing-staff) | [Checked by](People.md#drawing-staff) | Iss. | Source |
 |---|---|---|---|---|---|---|
-| 463-04-016 | Sub- Master Module Connector Rear View |  | [OCL](Person-OCL.md) |  | B | [file](../Modules/SUMMING/M463K/1974%20-%20M463K%20-%20Submaster%20Module.pdf) p.47 |
+| 463-04-016 | Sub- Master Module Connector Rear View |  | [OCL](Person-OCL.md) |  | B | [file](../Github.WardBeckSystems/MODULES/SUMMING/MODULES.SUMMING.M463K-Submaster-Module/MANUALS/1974%20-%20M463K%20-%20Submaster%20Module.pdf) p.47 |

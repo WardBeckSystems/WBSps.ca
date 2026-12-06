@@ -12,7 +12,7 @@ tags: ["person"]
 |  |  |
 |---|---|
 | Initials | DRC |
-| Name | unknown — add to timelines/people.json |
+| Name | unknown — add to tools/pipeline/people.json |
 | Note | — |
 | Drawings | 22 |
 | Roles | checked, drawn, engineer |

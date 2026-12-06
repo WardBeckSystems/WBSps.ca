@@ -14,9 +14,9 @@ tags: ["project", "1970s"]
 | Years | 1977–1978 (from the dated files in this project) |
 | Files | 23 |
 | Job number | none found yet |
-| Folder | [Consoles/1970-1979/77012 - 04-002 L2042 layout iss 5](../Github.WardBeckSystems/CONSOLE/Console/770012%20-%2004-002%20L2042%20layout%20iss%205/) |
-| Folder | [Consoles/1970-1979/77038 - 04-001 L3242 layout iss 1](../Github.WardBeckSystems/CONSOLE/Console/770038%20-%2004-001%20L3242%20layout%20iss%201/) |
-| Folder | [Consoles/1970-1979/78035 - 04-002 L3242A layout iss 1](../Github.WardBeckSystems/CONSOLE/Console/780035%20-%2004-002%20L3242A%20layout%20iss%201/) |
+| Folder | [CONSOLE.770012-04-002-L2042-layout-iss-5](https://github.com/WardBeckSystems/CONSOLE.770012-04-002-L2042-layout-iss-5) |
+| Folder | [CONSOLE.770038-04-001-L3242-layout-iss-1](https://github.com/WardBeckSystems/CONSOLE.770038-04-001-L3242-layout-iss-1) |
+| Folder | [CONSOLE.780035-04-002-L3242A-layout-iss-1](https://github.com/WardBeckSystems/CONSOLE.780035-04-002-L3242A-layout-iss-1) |
 
 ## Drawings (22)
 

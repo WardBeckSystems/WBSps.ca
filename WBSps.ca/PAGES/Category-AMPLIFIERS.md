@@ -63,6 +63,8 @@ title: "AMPLIFIERS"
 | [M813](../Github.WardBeckSystems/MODULES/AMPLIFIERS/MODULES.AMPLIFIERS.M813-Relay-Switcher-Logic-Card/) | Relay Switcher | [1974\|7](Year-1974.md) | high | 6 |
 | [M815](../Github.WardBeckSystems/MODULES/AMPLIFIERS/MODULES.AMPLIFIERS.M815-Distribution-Amplifier/) | Distribution Amplifier | [1975\|8](Year-1975.md) | estimate | 3 |
 | [M816](../Github.WardBeckSystems/MODULES/AMPLIFIERS/MODULES.AMPLIFIERS.M816-Distribution-Amplifier/) | Distribution Amplifier | [1975\|8](Year-1975.md) | estimate | 3 |
+| [M827](../Github.WardBeckSystems/MODULES/AMPLIFIERS/MODULES.AMPLIFIERS.M827-Power-Supply/) |  | [1972\|5](Year-1972.md) | high | 3 |
+| [M845](../Github.WardBeckSystems/MODULES/AMPLIFIERS/MODULES.AMPLIFIERS.M845-5-Volt-Regulator/) |  | [1972\|5](Year-1972.md) | high | 5 |
 | [M8200](../Github.WardBeckSystems/MODULES/AMPLIFIERS/MODULES.AMPLIFIERS.M8200-Microphone-Preamplifier/) | Microphone Preamplifier | [1993\|26](Year-1993.md) | high | 80 |
 | [M8201](../Github.WardBeckSystems/MODULES/AMPLIFIERS/MODULES.AMPLIFIERS.M8201-Announce-Channel-Control-Module/) |  | [1994\|27](Year-1994.md) | low (in use by) | 26 |
 | [M8202](../Github.WardBeckSystems/MODULES/AMPLIFIERS/MODULES.AMPLIFIERS.M8202-Remote-Sensitivity-Distribution-Amplifier/) |  | [1995\|28](Year-1995.md) | low (named by) | 15 |
@@ -70,5 +72,3 @@ title: "AMPLIFIERS"
 | [M8205](../Github.WardBeckSystems/MODULES/AMPLIFIERS/MODULES.AMPLIFIERS.M8205-Audio-Distribution-Amplifier/) | Audio Distribution Amplifier | [1995\|28](Year-1995.md) | high | 39 |
 | [M8206](../Github.WardBeckSystems/MODULES/AMPLIFIERS/MODULES.AMPLIFIERS.M8206-Matrixing-Audio-Distribution-Amplifier/) | Matrixing Amplifier | [1986\|19](Year-1986.md) | low (named by) | 37 |
 | [M8208](../Github.WardBeckSystems/MODULES/AMPLIFIERS/MODULES.AMPLIFIERS.M8208-Remote-Level-Distribution-Amplifier/) | Remote Level Distribution Amplifier | [1995\|28](Year-1995.md) | high | 17 |
-| [M827](../Github.WardBeckSystems/MODULES/AMPLIFIERS/MODULES.AMPLIFIERS.M827-Power-Supply/) |  | [1972\|5](Year-1972.md) | high | 3 |
-| [M845](../Github.WardBeckSystems/MODULES/AMPLIFIERS/MODULES.AMPLIFIERS.M845-5-Volt-Regulator/) |  | [1972\|5](Year-1972.md) | high | 5 |

@@ -20,7 +20,7 @@ Ward-Beck designed and drew its own audio transformers. The type numbers are a f
 
 [1967|0](Year-1967.md) · drawn [R BECK](Person-R-BECK.md) · 1 drawing
 
-[![60-1](../PHOTOS/Drawings/1967%20-%2060-1%20-%20INPUT%20TRANSFORMER%20TYPE%2060-1%20-%20DRN%20R%20BECK.png)](../PHOTOS/Drawings/1967%20-%2060-1%20-%20INPUT%20TRANSFORMER%20TYPE%2060-1%20-%20DRN%20R%20BECK.png)
+[![60-1](https://raw.githubusercontent.com/WardBeckSystems/PHOTOS/main/Drawings/1967%20-%2060-1%20-%20INPUT%20TRANSFORMER%20TYPE%2060-1%20-%20DRN%20R%20BECK.png)](../Github.WardBeckSystems/PHOTOS/Drawings/1967%20-%2060-1%20-%20INPUT%20TRANSFORMER%20TYPE%2060-1%20-%20DRN%20R%20BECK.png)
 
 <a id="60-2"></a>
 
@@ -28,7 +28,7 @@ Ward-Beck designed and drew its own audio transformers. The type numbers are a f
 
 [1967|0](Year-1967.md) · 1 drawing
 
-[![60-2](../PHOTOS/Drawings/1967%20-%2060-2%20-%20INPUT%20TRANSFORMER%20TYPE%2060-2%20-%20CKD%20R.%20Beck.png)](../PHOTOS/Drawings/1967%20-%2060-2%20-%20INPUT%20TRANSFORMER%20TYPE%2060-2%20-%20CKD%20R.%20Beck.png)
+[![60-2](https://raw.githubusercontent.com/WardBeckSystems/PHOTOS/main/Drawings/1967%20-%2060-2%20-%20INPUT%20TRANSFORMER%20TYPE%2060-2%20-%20CKD%20R.%20Beck.png)](../Github.WardBeckSystems/PHOTOS/Drawings/1967%20-%2060-2%20-%20INPUT%20TRANSFORMER%20TYPE%2060-2%20-%20CKD%20R.%20Beck.png)
 
 <a id="60-3"></a>
 
@@ -38,7 +38,7 @@ Ward-Beck designed and drew its own audio transformers. The type numbers are a f
 
 **Used in:** [M501](../Github.WardBeckSystems/MODULES/INPUT-PRE-AMPS/MODULES.INPUT-PRE-AMPS.M501-Preamplifier/), [M8205](../Github.WardBeckSystems/MODULES/AMPLIFIERS/MODULES.AMPLIFIERS.M8205-Audio-Distribution-Amplifier/), [M900](../Github.WardBeckSystems/MODULES/RENAISSANCE/MODULES.RENAISSANCE.M900-MK-Series-Hardware/)
 
-[![60-3](../Modules/UNSORTED/M900/19xx%20-%20900-03-046%20-%20TRANSFORMERS%2010X%2860-3%29%20BRACKET%20-%20ISS%201.jpg)](../Modules/UNSORTED/M900/19xx%20-%20900-03-046%20-%20TRANSFORMERS%2010X%2860-3%29%20BRACKET%20-%20ISS%201.jpg) [![60-3](../PHOTOS/Drawings/1967%20-%2060-3%20-%2060-3%20SYSTEM%20TRANSFORMER.png)](../PHOTOS/Drawings/1967%20-%2060-3%20-%2060-3%20SYSTEM%20TRANSFORMER.png)
+[![60-3](../Github.WardBeckSystems/MODULES/RENAISSANCE/MODULES.RENAISSANCE.M900-MK-Series-Hardware/MECHANICAL/19xx%20-%20900-03-046%20-%20TRANSFORMERS%2010X%2860-3%29%20BRACKET%20-%20ISS%201.jpg)](../Github.WardBeckSystems/MODULES/RENAISSANCE/MODULES.RENAISSANCE.M900-MK-Series-Hardware/MECHANICAL/19xx%20-%20900-03-046%20-%20TRANSFORMERS%2010X%2860-3%29%20BRACKET%20-%20ISS%201.jpg) [![60-3](https://raw.githubusercontent.com/WardBeckSystems/PHOTOS/main/Drawings/1967%20-%2060-3%20-%2060-3%20SYSTEM%20TRANSFORMER.png)](../Github.WardBeckSystems/PHOTOS/Drawings/1967%20-%2060-3%20-%2060-3%20SYSTEM%20TRANSFORMER.png)
 
 <a id="60-4"></a>
 
@@ -48,7 +48,7 @@ Ward-Beck designed and drew its own audio transformers. The type numbers are a f
 
 **Used in:** [M600](../Github.WardBeckSystems/MODULES/AMPLIFIERS/MODULES.AMPLIFIERS.M600-Universal-Amplifier/)
 
-[![60-4](../Modules/AMPLIFIERS/M600/1967%20-%2060-4%20-%2060-4%20INPUT%20TRANSFORMER.png)](../Modules/AMPLIFIERS/M600/1967%20-%2060-4%20-%2060-4%20INPUT%20TRANSFORMER.png) [![60-4](../PHOTOS/Drawings/1975%20-%20B%209315%20-%2060-4%20INPUT%20TRANSFORMER%20-%20DRN%20D.%20McFarlane%20-%20ISS%201.jpg)](../PHOTOS/Drawings/1975%20-%20B%209315%20-%2060-4%20INPUT%20TRANSFORMER%20-%20DRN%20D.%20McFarlane%20-%20ISS%201.jpg)
+[![60-4](https://raw.githubusercontent.com/WardBeckSystems/MODULES.AMPLIFIERS.M600-Universal-Amplifier/main/MANUALS/1967%20-%2060-4%20-%2060-4%20INPUT%20TRANSFORMER.png)](../Github.WardBeckSystems/MODULES/AMPLIFIERS/MODULES.AMPLIFIERS.M600-Universal-Amplifier/MANUALS/1967%20-%2060-4%20-%2060-4%20INPUT%20TRANSFORMER.png) [![60-4](https://raw.githubusercontent.com/WardBeckSystems/PHOTOS/main/Drawings/1975%20-%20B%209315%20-%2060-4%20INPUT%20TRANSFORMER%20-%20DRN%20D.%20McFarlane%20-%20ISS%201.jpg)](../Github.WardBeckSystems/PHOTOS/Drawings/1975%20-%20B%209315%20-%2060-4%20INPUT%20TRANSFORMER%20-%20DRN%20D.%20McFarlane%20-%20ISS%201.jpg)
 
 <a id="60-5"></a>
 
@@ -58,7 +58,7 @@ Ward-Beck designed and drew its own audio transformers. The type numbers are a f
 
 **Used in:** [M124](../Github.WardBeckSystems/MODULES/AMPLIFIERS/MODULES.AMPLIFIERS.M124-Line-Amplifier/), [RM401](../Github.WardBeckSystems/MODULES/METER/MODULES.METER.RM401-Noise-Suppressor/)
 
-[![60-5](../PHOTOS/Drawings/1968%20-%2060-5%20-%20INPUT%20TRANSFORMER%20TYPE%2060-5%20-%20CKD%20R.%20Bell%20-%20ISS%202.png)](../PHOTOS/Drawings/1968%20-%2060-5%20-%20INPUT%20TRANSFORMER%20TYPE%2060-5%20-%20CKD%20R.%20Bell%20-%20ISS%202.png)
+[![60-5](https://raw.githubusercontent.com/WardBeckSystems/PHOTOS/main/Drawings/1968%20-%2060-5%20-%20INPUT%20TRANSFORMER%20TYPE%2060-5%20-%20CKD%20R.%20Bell%20-%20ISS%202.png)](../Github.WardBeckSystems/PHOTOS/Drawings/1968%20-%2060-5%20-%20INPUT%20TRANSFORMER%20TYPE%2060-5%20-%20CKD%20R.%20Bell%20-%20ISS%202.png)
 
 <a id="60-6"></a>
 
@@ -66,7 +66,7 @@ Ward-Beck designed and drew its own audio transformers. The type numbers are a f
 
 [1968|1](Year-1968.md) · 1 drawing
 
-[![60-6](../PHOTOS/Drawings/1968%20-%2060-6%20-%2060-6%20SYSTEM%20BRIDGE%20TRANS%20-%20CKD%20R.%20Bell%20-%20ISS%202.png)](../PHOTOS/Drawings/1968%20-%2060-6%20-%2060-6%20SYSTEM%20BRIDGE%20TRANS%20-%20CKD%20R.%20Bell%20-%20ISS%202.png)
+[![60-6](../Github.WardBeckSystems/PHOTOS/Drawings/1968%20-%2060-6%20-%2060-6%20SYSTEM%20BRIDGE%20TRANS%20-%20CKD%20R.%20Bell%20-%20ISS%202.png)](../Github.WardBeckSystems/PHOTOS/Drawings/1968%20-%2060-6%20-%2060-6%20SYSTEM%20BRIDGE%20TRANS%20-%20CKD%20R.%20Bell%20-%20ISS%202.png)
 
 <a id="60-7"></a>
 
@@ -76,7 +76,7 @@ Ward-Beck designed and drew its own audio transformers. The type numbers are a f
 
 **Used in:** [M402](../Github.WardBeckSystems/MODULES/FILTERS/MODULES.FILTERS.M402-Equalizer/), [M402B](../Github.WardBeckSystems/MODULES/FILTERS/MODULES.FILTERS.M402B-Effects-Equalizer/), [M404](../Github.WardBeckSystems/MODULES/FILTERS/MODULES.FILTERS.M404-Equalizer/), [M404A](../Github.WardBeckSystems/MODULES/FILTERS/MODULES.FILTERS.M404A-Hi-Lo-Pass-Filter/), [M415](../Github.WardBeckSystems/MODULES/DYNAMICS/MODULES.DYNAMICS.M415-Mic-Line-Amplifier-with-Compression/), [M480](../Github.WardBeckSystems/MODULES/INPUT-PRE-AMPS/MODULES.INPUT-PRE-AMPS.M480-Input-Module/)
 
-[![60-7](../Modules/INPUT-PRE-AMPS/M480/1975%20-%20480-03-005%20-%20BRACKET%20-%20TRANS.%20%2860-7%29%20MTG%20-%20DRN%20REB%20-%20ISS%201.jpg)](../Modules/INPUT-PRE-AMPS/M480/1975%20-%20480-03-005%20-%20BRACKET%20-%20TRANS.%20%2860-7%29%20MTG%20-%20DRN%20REB%20-%20ISS%201.jpg) [![60-7](../PHOTOS/Drawings/1968%20-%2060-7%20-%2060-7%20INPUT%20TRANSFORMER%20-%20ISS%202.png)](../PHOTOS/Drawings/1968%20-%2060-7%20-%2060-7%20INPUT%20TRANSFORMER%20-%20ISS%202.png)
+[![60-7](https://raw.githubusercontent.com/WardBeckSystems/MODULES.INPUT-PRE-AMPS.M480-Input-Module/main/MECHANICAL/1975%20-%20480-03-005%20-%20BRACKET%20-%20TRANS.%20(60-7)%20MTG%20-%20DRN%20REB%20-%20ISS%201.jpg)](../Github.WardBeckSystems/MODULES/INPUT-PRE-AMPS/MODULES.INPUT-PRE-AMPS.M480-Input-Module/MECHANICAL/1975%20-%20480-03-005%20-%20BRACKET%20-%20TRANS.%20%2860-7%29%20MTG%20-%20DRN%20REB%20-%20ISS%201.jpg) [![60-7](https://raw.githubusercontent.com/WardBeckSystems/PHOTOS/main/Drawings/1968%20-%2060-7%20-%2060-7%20INPUT%20TRANSFORMER%20-%20ISS%202.png)](../Github.WardBeckSystems/PHOTOS/Drawings/1968%20-%2060-7%20-%2060-7%20INPUT%20TRANSFORMER%20-%20ISS%202.png)
 
 <a id="60-8"></a>
 
@@ -84,7 +84,7 @@ Ward-Beck designed and drew its own audio transformers. The type numbers are a f
 
 [1968|1](Year-1968.md) · 1 drawing
 
-[![60-8](../PHOTOS/Drawings/1968%20-%2060-8%20-%2060-8%20INPUT%20TRANSFORMER.png)](../PHOTOS/Drawings/1968%20-%2060-8%20-%2060-8%20INPUT%20TRANSFORMER.png)
+[![60-8](https://raw.githubusercontent.com/WardBeckSystems/PHOTOS/main/Drawings/1968%20-%2060-8%20-%2060-8%20INPUT%20TRANSFORMER.png)](../Github.WardBeckSystems/PHOTOS/Drawings/1968%20-%2060-8%20-%2060-8%20INPUT%20TRANSFORMER.png)
 
 <a id="60-9"></a>
 
@@ -94,7 +94,7 @@ Ward-Beck designed and drew its own audio transformers. The type numbers are a f
 
 **Used in:** [M441M](../Github.WardBeckSystems/MODULES/INPUT-PRE-AMPS/MODULES.INPUT-PRE-AMPS.M441M-Channel-Amplifier/)
 
-[![60-9](../PHOTOS/Drawings/1968%20-%2060-9%20-%2060-9%20INPUT%20TRANSFORMER%20-%20ISS%202.png)](../PHOTOS/Drawings/1968%20-%2060-9%20-%2060-9%20INPUT%20TRANSFORMER%20-%20ISS%202.png)
+[![60-9](../Github.WardBeckSystems/PHOTOS/Drawings/1968%20-%2060-9%20-%2060-9%20INPUT%20TRANSFORMER%20-%20ISS%202.png)](../Github.WardBeckSystems/PHOTOS/Drawings/1968%20-%2060-9%20-%2060-9%20INPUT%20TRANSFORMER%20-%20ISS%202.png)
 
 <a id="60-10"></a>
 
@@ -104,7 +104,7 @@ Ward-Beck designed and drew its own audio transformers. The type numbers are a f
 
 **Used in:** [M480A](../Github.WardBeckSystems/MODULES/INPUT-PRE-AMPS/MODULES.INPUT-PRE-AMPS.M480A-Input-Module/)
 
-[![60-10](../PHOTOS/Drawings/1975%20-%2060-10%20-%2060-10%20INPUT%20TRANSFORMER.png)](../PHOTOS/Drawings/1975%20-%2060-10%20-%2060-10%20INPUT%20TRANSFORMER.png) [![60-10](../PHOTOS/Drawings/1975%20-%20B%209314%20-%2060-10%20INPUT%20TRANSFORMER%20-%20DRN%20D.%20M%27FARLANE.png)](../PHOTOS/Drawings/1975%20-%20B%209314%20-%2060-10%20INPUT%20TRANSFORMER%20-%20DRN%20D.%20M%27FARLANE.png)
+[![60-10](https://raw.githubusercontent.com/WardBeckSystems/PHOTOS/main/Drawings/1975%20-%2060-10%20-%2060-10%20INPUT%20TRANSFORMER.png)](../Github.WardBeckSystems/PHOTOS/Drawings/1975%20-%2060-10%20-%2060-10%20INPUT%20TRANSFORMER.png) [![60-10](https://raw.githubusercontent.com/WardBeckSystems/PHOTOS/main/Drawings/1975%20-%20B%209314%20-%2060-10%20INPUT%20TRANSFORMER%20-%20DRN%20D.%20M'FARLANE.png)](../Github.WardBeckSystems/PHOTOS/Drawings/1975%20-%20B%209314%20-%2060-10%20INPUT%20TRANSFORMER%20-%20DRN%20D.%20M%27FARLANE.png)
 
 <a id="60-11"></a>
 
@@ -114,7 +114,7 @@ Ward-Beck designed and drew its own audio transformers. The type numbers are a f
 
 **Used in:** [M460M](../Github.WardBeckSystems/MODULES/INPUT-PRE-AMPS/MODULES.INPUT-PRE-AMPS.M460M-Input-Module/), [M480A](../Github.WardBeckSystems/MODULES/INPUT-PRE-AMPS/MODULES.INPUT-PRE-AMPS.M480A-Input-Module/)
 
-[![60-11](../PHOTOS/Drawings/1983%20-%20B%2060-11%20-%2060-11%20INPUT%20TRANSFORMER%20-%20DRN%20GEB%20-%20ENG%20GEB%20-%20ISS%202.png)](../PHOTOS/Drawings/1983%20-%20B%2060-11%20-%2060-11%20INPUT%20TRANSFORMER%20-%20DRN%20GEB%20-%20ENG%20GEB%20-%20ISS%202.png)
+[![60-11](https://raw.githubusercontent.com/WardBeckSystems/PHOTOS/main/Drawings/1983%20-%20B%2060-11%20-%2060-11%20INPUT%20TRANSFORMER%20-%20DRN%20GEB%20-%20ENG%20GEB%20-%20ISS%202.png)](../Github.WardBeckSystems/PHOTOS/Drawings/1983%20-%20B%2060-11%20-%2060-11%20INPUT%20TRANSFORMER%20-%20DRN%20GEB%20-%20ENG%20GEB%20-%20ISS%202.png)
 
 <a id="60-12"></a>
 
@@ -124,7 +124,7 @@ Ward-Beck designed and drew its own audio transformers. The type numbers are a f
 
 **Used in:** [M470A](../Github.WardBeckSystems/MODULES/INPUT-PRE-AMPS/MODULES.INPUT-PRE-AMPS.M470A-Input-Module/), [M470C](../Github.WardBeckSystems/MODULES/INPUT-PRE-AMPS/MODULES.INPUT-PRE-AMPS.M470C-Input-Module/), [M470E](../Github.WardBeckSystems/MODULES/INPUT-PRE-AMPS/MODULES.INPUT-PRE-AMPS.M470E-Input-Module/), [M480](../Github.WardBeckSystems/MODULES/INPUT-PRE-AMPS/MODULES.INPUT-PRE-AMPS.M480-Input-Module/), [M480B](../Github.WardBeckSystems/MODULES/INPUT-PRE-AMPS/MODULES.INPUT-PRE-AMPS.M480B-Input-Module/), [M480C](../Github.WardBeckSystems/MODULES/INPUT-PRE-AMPS/MODULES.INPUT-PRE-AMPS.M480C-Input-Module/), [M490H](../Github.WardBeckSystems/MODULES/INPUT-PRE-AMPS/MODULES.INPUT-PRE-AMPS.M490H-Line-Input-Module/), [M490J](../Github.WardBeckSystems/MODULES/INPUT-PRE-AMPS/MODULES.INPUT-PRE-AMPS.M490J-Mic-Input-Module/), [M490K](../Github.WardBeckSystems/MODULES/INPUT-PRE-AMPS/MODULES.INPUT-PRE-AMPS.M490K-Line-Input-Module/), [M520A](../Github.WardBeckSystems/MODULES/INPUT-PRE-AMPS/MODULES.INPUT-PRE-AMPS.M520A-Mono-Input-Module/)
 
-[![60-12](../PHOTOS/Drawings/1990%20-%20B%2060-12%20-%2060-12%20INPUT%20TRANSFORMER%20-%20DRN%20GEB%20-%20ENG%20GEB%20-%20ISS%202.png)](../PHOTOS/Drawings/1990%20-%20B%2060-12%20-%2060-12%20INPUT%20TRANSFORMER%20-%20DRN%20GEB%20-%20ENG%20GEB%20-%20ISS%202.png)
+[![60-12](https://raw.githubusercontent.com/WardBeckSystems/PHOTOS/main/Drawings/1990%20-%20B%2060-12%20-%2060-12%20INPUT%20TRANSFORMER%20-%20DRN%20GEB%20-%20ENG%20GEB%20-%20ISS%202.png)](../Github.WardBeckSystems/PHOTOS/Drawings/1990%20-%20B%2060-12%20-%2060-12%20INPUT%20TRANSFORMER%20-%20DRN%20GEB%20-%20ENG%20GEB%20-%20ISS%202.png)
 
 <a id="60-14"></a>
 
@@ -134,7 +134,7 @@ Ward-Beck designed and drew its own audio transformers. The type numbers are a f
 
 **Used in:** [M529](../Github.WardBeckSystems/MODULES/COMMUNICATION/MODULES.COMMUNICATION.M529-Communications-Module/), [M703B](../Github.WardBeckSystems/MODULES/COMMUNICATION/MODULES.COMMUNICATION.M703B-Intercom-Pre-and-Output-Amplifier/)
 
-[![60-14](../PHOTOS/Drawings/1978%20-%20B%2060-14%20-%2060-14%20INPUT%20TRANSFORMER%20-%20DRN%20MRW%20-%20ENG%20MRW%20-%20ISS%202.png)](../PHOTOS/Drawings/1978%20-%20B%2060-14%20-%2060-14%20INPUT%20TRANSFORMER%20-%20DRN%20MRW%20-%20ENG%20MRW%20-%20ISS%202.png) [![60-14](../PHOTOS/Drawings/1978%20-%20B%2060-14%20-%2060-14%20INPUT%20TRANSFORMER%20-%20DRN%20MRW%20-%20ENG%20MRW%20-%20ISS%203%20%282%29.png)](../PHOTOS/Drawings/1978%20-%20B%2060-14%20-%2060-14%20INPUT%20TRANSFORMER%20-%20DRN%20MRW%20-%20ENG%20MRW%20-%20ISS%203%20%282%29.png)
+[![60-14](https://raw.githubusercontent.com/WardBeckSystems/PHOTOS/main/Drawings/1978%20-%20B%2060-14%20-%2060-14%20INPUT%20TRANSFORMER%20-%20DRN%20MRW%20-%20ENG%20MRW%20-%20ISS%202.png)](../Github.WardBeckSystems/PHOTOS/Drawings/1978%20-%20B%2060-14%20-%2060-14%20INPUT%20TRANSFORMER%20-%20DRN%20MRW%20-%20ENG%20MRW%20-%20ISS%202.png) [![60-14](https://raw.githubusercontent.com/WardBeckSystems/PHOTOS/main/Drawings/1978%20-%20B%2060-14%20-%2060-14%20INPUT%20TRANSFORMER%20-%20DRN%20MRW%20-%20ENG%20MRW%20-%20ISS%203%20(2).png)](../Github.WardBeckSystems/PHOTOS/Drawings/1978%20-%20B%2060-14%20-%2060-14%20INPUT%20TRANSFORMER%20-%20DRN%20MRW%20-%20ENG%20MRW%20-%20ISS%203%20%282%29.png)
 
 <a id="60-15"></a>
 
@@ -142,7 +142,7 @@ Ward-Beck designed and drew its own audio transformers. The type numbers are a f
 
 date not read · drawn [MRW](Person-MRW.md) · 1 drawing
 
-[![60-15](../PHOTOS/Drawings/19xx%20-%20B%2060-15%20-%2060-15%20INPUT%20TRANSFORMER%20-%20DRN%20MRW%20-%20ENG%20RKB%20-%20ISS%201.png)](../PHOTOS/Drawings/19xx%20-%20B%2060-15%20-%2060-15%20INPUT%20TRANSFORMER%20-%20DRN%20MRW%20-%20ENG%20RKB%20-%20ISS%201.png)
+[![60-15](https://raw.githubusercontent.com/WardBeckSystems/PHOTOS/main/Drawings/19xx%20-%20B%2060-15%20-%2060-15%20INPUT%20TRANSFORMER%20-%20DRN%20MRW%20-%20ENG%20RKB%20-%20ISS%201.png)](../Github.WardBeckSystems/PHOTOS/Drawings/19xx%20-%20B%2060-15%20-%2060-15%20INPUT%20TRANSFORMER%20-%20DRN%20MRW%20-%20ENG%20RKB%20-%20ISS%201.png)
 
 <a id="60-16"></a>
 
@@ -150,7 +150,7 @@ date not read · drawn [MRW](Person-MRW.md) · 1 drawing
 
 [1987|20](Year-1987.md) · drawn [GEB (Gerry E. Bell)](Person-GEB.md) · 1 drawing
 
-[![60-16](../PHOTOS/Drawings/1987%20-%20B%2060-16%20-%2060-16%20INPUT%20TRANSFORMER%20%28BEYER%20TR%20BV-351-005-003%29%20-%20DRN%20GEB%20-%20ISS%202.png)](../PHOTOS/Drawings/1987%20-%20B%2060-16%20-%2060-16%20INPUT%20TRANSFORMER%20%28BEYER%20TR%20BV-351-005-003%29%20-%20DRN%20GEB%20-%20ISS%202.png)
+[![60-16](https://raw.githubusercontent.com/WardBeckSystems/PHOTOS/main/Drawings/1987%20-%20B%2060-16%20-%2060-16%20INPUT%20TRANSFORMER%20(BEYER%20TR%20BV-351-005-003)%20-%20DRN%20GEB%20-%20ISS%202.png)](../Github.WardBeckSystems/PHOTOS/Drawings/1987%20-%20B%2060-16%20-%2060-16%20INPUT%20TRANSFORMER%20%28BEYER%20TR%20BV-351-005-003%29%20-%20DRN%20GEB%20-%20ISS%202.png)
 
 <a id="60-17"></a>
 
@@ -158,7 +158,7 @@ date not read · drawn [MRW](Person-MRW.md) · 1 drawing
 
 date not read · drawn [GEB (Gerry E. Bell)](Person-GEB.md) · 1 drawing
 
-[![60-17](../PHOTOS/Drawings/19xx%20-%20B%2060-17%20-%2060-17%20COMMON%20MODE%20CHOKE%20-%20DRN%20GEB%20-%20ISS%201.png)](../PHOTOS/Drawings/19xx%20-%20B%2060-17%20-%2060-17%20COMMON%20MODE%20CHOKE%20-%20DRN%20GEB%20-%20ISS%201.png)
+[![60-17](https://raw.githubusercontent.com/WardBeckSystems/PHOTOS/main/Drawings/19xx%20-%20B%2060-17%20-%2060-17%20COMMON%20MODE%20CHOKE%20-%20DRN%20GEB%20-%20ISS%201.png)](../Github.WardBeckSystems/PHOTOS/Drawings/19xx%20-%20B%2060-17%20-%2060-17%20COMMON%20MODE%20CHOKE%20-%20DRN%20GEB%20-%20ISS%201.png)
 
 <a id="60-18"></a>
 
@@ -166,7 +166,7 @@ date not read · drawn [GEB (Gerry E. Bell)](Person-GEB.md) · 1 drawing
 
 date not read · drawn [GEB (Gerry E. Bell)](Person-GEB.md) · 1 drawing
 
-[![60-18](../PHOTOS/Drawings/19xx%20-%20B%2060-18%20-%2060-18%20TELEPHONE%20LINE%20SEIZURE%20INDUCTOR%20-%20DRN%20GEB%20-%20ISS%201.png)](../PHOTOS/Drawings/19xx%20-%20B%2060-18%20-%2060-18%20TELEPHONE%20LINE%20SEIZURE%20INDUCTOR%20-%20DRN%20GEB%20-%20ISS%201.png)
+[![60-18](https://raw.githubusercontent.com/WardBeckSystems/PHOTOS/main/Drawings/19xx%20-%20B%2060-18%20-%2060-18%20TELEPHONE%20LINE%20SEIZURE%20INDUCTOR%20-%20DRN%20GEB%20-%20ISS%201.png)](../Github.WardBeckSystems/PHOTOS/Drawings/19xx%20-%20B%2060-18%20-%2060-18%20TELEPHONE%20LINE%20SEIZURE%20INDUCTOR%20-%20DRN%20GEB%20-%20ISS%201.png)
 
 <a id="60-19"></a>
 
@@ -174,7 +174,7 @@ date not read · drawn [GEB (Gerry E. Bell)](Person-GEB.md) · 1 drawing
 
 date not read · 1 drawing
 
-[![60-19](../PHOTOS/Drawings/19xx%20-%2060-19%20-%20Power%20Transformer%20Type%2060-19.png)](../PHOTOS/Drawings/19xx%20-%2060-19%20-%20Power%20Transformer%20Type%2060-19.png)
+[![60-19](https://raw.githubusercontent.com/WardBeckSystems/PHOTOS/main/Drawings/19xx%20-%2060-19%20-%20Power%20Transformer%20Type%2060-19.png)](../Github.WardBeckSystems/PHOTOS/Drawings/19xx%20-%2060-19%20-%20Power%20Transformer%20Type%2060-19.png)
 
 <a id="output"></a>
 
@@ -186,7 +186,7 @@ date not read · 1 drawing
 
 [1966|-1](Year-1966.md) · 1 drawing
 
-[![70-1](../PHOTOS/Drawings/1966%20-%2070-1%20-%20OUTPUT%20TRANSFORMER%20TYPE%2070-1%20-%20CKD%20R.%20Beck%20-%20ISS%202.png)](../PHOTOS/Drawings/1966%20-%2070-1%20-%20OUTPUT%20TRANSFORMER%20TYPE%2070-1%20-%20CKD%20R.%20Beck%20-%20ISS%202.png)
+[![70-1](https://raw.githubusercontent.com/WardBeckSystems/PHOTOS/main/Drawings/1966%20-%2070-1%20-%20OUTPUT%20TRANSFORMER%20TYPE%2070-1%20-%20CKD%20R.%20Beck%20-%20ISS%202.png)](../Github.WardBeckSystems/PHOTOS/Drawings/1966%20-%2070-1%20-%20OUTPUT%20TRANSFORMER%20TYPE%2070-1%20-%20CKD%20R.%20Beck%20-%20ISS%202.png)
 
 <a id="70-2"></a>
 
@@ -194,7 +194,7 @@ date not read · 1 drawing
 
 [1967|0](Year-1967.md) · drawn [R BECK](Person-R-BECK.md) · 1 drawing
 
-[![70-2](../PHOTOS/Drawings/1967%20-%2070-2%20-%20OUTPUT%20TRANSFORMER%20TYPE%2070-2%20-%20DRN%20R%20BECK%20-%20ISS%202.png)](../PHOTOS/Drawings/1967%20-%2070-2%20-%20OUTPUT%20TRANSFORMER%20TYPE%2070-2%20-%20DRN%20R%20BECK%20-%20ISS%202.png)
+[![70-2](https://raw.githubusercontent.com/WardBeckSystems/PHOTOS/main/Drawings/1967%20-%2070-2%20-%20OUTPUT%20TRANSFORMER%20TYPE%2070-2%20-%20DRN%20R%20BECK%20-%20ISS%202.png)](../Github.WardBeckSystems/PHOTOS/Drawings/1967%20-%2070-2%20-%20OUTPUT%20TRANSFORMER%20TYPE%2070-2%20-%20DRN%20R%20BECK%20-%20ISS%202.png)
 
 <a id="70-3"></a>
 
@@ -204,7 +204,7 @@ date not read · 1 drawing
 
 **Used in:** [M500](../Github.WardBeckSystems/MODULES/AMPLIFIERS/MODULES.AMPLIFIERS.M500-Program-Amplifier/), [M600](../Github.WardBeckSystems/MODULES/AMPLIFIERS/MODULES.AMPLIFIERS.M600-Universal-Amplifier/)
 
-[![70-3](../PHOTOS/Drawings/1967%20-%2070-3%20-%20OUTPUT%20TRANSFORMER%20TYPE%2070-3%20-%20DRN%20R%20BECK%20-%20ISS%205.png)](../PHOTOS/Drawings/1967%20-%2070-3%20-%20OUTPUT%20TRANSFORMER%20TYPE%2070-3%20-%20DRN%20R%20BECK%20-%20ISS%205.png) [![70-3](../PHOTOS/Drawings/1975%20-%20B%209316%20-%2070-3%20OUTPUT%20TRANSFORMER%20-%20DRN%20D.%20M%27FARLANE.png)](../PHOTOS/Drawings/1975%20-%20B%209316%20-%2070-3%20OUTPUT%20TRANSFORMER%20-%20DRN%20D.%20M%27FARLANE.png)
+[![70-3](../Github.WardBeckSystems/PHOTOS/Drawings/1967%20-%2070-3%20-%20OUTPUT%20TRANSFORMER%20TYPE%2070-3%20-%20DRN%20R%20BECK%20-%20ISS%205.png)](../Github.WardBeckSystems/PHOTOS/Drawings/1967%20-%2070-3%20-%20OUTPUT%20TRANSFORMER%20TYPE%2070-3%20-%20DRN%20R%20BECK%20-%20ISS%205.png) [![70-3](https://raw.githubusercontent.com/WardBeckSystems/PHOTOS/main/Drawings/1975%20-%20B%209316%20-%2070-3%20OUTPUT%20TRANSFORMER%20-%20DRN%20D.%20M'FARLANE.png)](../Github.WardBeckSystems/PHOTOS/Drawings/1975%20-%20B%209316%20-%2070-3%20OUTPUT%20TRANSFORMER%20-%20DRN%20D.%20M%27FARLANE.png)
 
 <a id="70-4"></a>
 
@@ -212,7 +212,7 @@ date not read · 1 drawing
 
 [1967|0](Year-1967.md) · 1 drawing
 
-[![70-4](../PHOTOS/Drawings/1967%20-%2070-4%20-%2020%20WATT%20OUTPUT%20TRANSFORMER%20TYPE%2070-4.png)](../PHOTOS/Drawings/1967%20-%2070-4%20-%2020%20WATT%20OUTPUT%20TRANSFORMER%20TYPE%2070-4.png)
+[![70-4](https://raw.githubusercontent.com/WardBeckSystems/PHOTOS/main/Drawings/1967%20-%2070-4%20-%2020%20WATT%20OUTPUT%20TRANSFORMER%20TYPE%2070-4.png)](../Github.WardBeckSystems/PHOTOS/Drawings/1967%20-%2070-4%20-%2020%20WATT%20OUTPUT%20TRANSFORMER%20TYPE%2070-4.png)
 
 <a id="70-6"></a>
 
@@ -220,7 +220,7 @@ date not read · 1 drawing
 
 [1969|2](Year-1969.md) · 1 drawing
 
-[![70-6](../PHOTOS/Drawings/1969%20-%2070-6%20-%20OUTPUT%20TRANSFORMER%20TYPE%2070-6%20-%20ISS%202.png)](../PHOTOS/Drawings/1969%20-%2070-6%20-%20OUTPUT%20TRANSFORMER%20TYPE%2070-6%20-%20ISS%202.png)
+[![70-6](https://raw.githubusercontent.com/WardBeckSystems/PHOTOS/main/Drawings/1969%20-%2070-6%20-%20OUTPUT%20TRANSFORMER%20TYPE%2070-6%20-%20ISS%202.png)](../Github.WardBeckSystems/PHOTOS/Drawings/1969%20-%2070-6%20-%20OUTPUT%20TRANSFORMER%20TYPE%2070-6%20-%20ISS%202.png)
 
 <a id="70-7"></a>
 
@@ -230,7 +230,7 @@ date not read · 1 drawing
 
 **Used in:** [M450A](../Github.WardBeckSystems/MODULES/AMPLIFIERS/MODULES.AMPLIFIERS.M450A-Program-Summing-Amplifier/)
 
-[![70-7](../PHOTOS/Drawings/1974%20-%2070-7%20-%20OUTPUT%20TRANSFORMER%20TYPE%2070-7%20-%20ISS%202.png)](../PHOTOS/Drawings/1974%20-%2070-7%20-%20OUTPUT%20TRANSFORMER%20TYPE%2070-7%20-%20ISS%202.png)
+[![70-7](../Github.WardBeckSystems/PHOTOS/Drawings/1974%20-%2070-7%20-%20OUTPUT%20TRANSFORMER%20TYPE%2070-7%20-%20ISS%202.png)](../Github.WardBeckSystems/PHOTOS/Drawings/1974%20-%2070-7%20-%20OUTPUT%20TRANSFORMER%20TYPE%2070-7%20-%20ISS%202.png)
 
 <a id="70-8"></a>
 
@@ -238,7 +238,7 @@ date not read · 1 drawing
 
 [1976|9](Year-1976.md) · drawn [ELJ (Eugene L. Johnson)](Person-ELJ.md) · 1 drawing
 
-[![70-8](../PHOTOS/Drawings/1976%20-%20B%2070-8%20-%20OUTPUT%20TRANSFORMER%20TYPE%2070-8%20-%20DRN%20ELJ%20-%20ISS%201.png)](../PHOTOS/Drawings/1976%20-%20B%2070-8%20-%20OUTPUT%20TRANSFORMER%20TYPE%2070-8%20-%20DRN%20ELJ%20-%20ISS%201.png)
+[![70-8](https://raw.githubusercontent.com/WardBeckSystems/PHOTOS/main/Drawings/1976%20-%20B%2070-8%20-%20OUTPUT%20TRANSFORMER%20TYPE%2070-8%20-%20DRN%20ELJ%20-%20ISS%201.png)](../Github.WardBeckSystems/PHOTOS/Drawings/1976%20-%20B%2070-8%20-%20OUTPUT%20TRANSFORMER%20TYPE%2070-8%20-%20DRN%20ELJ%20-%20ISS%201.png)
 
 <a id="70-9"></a>
 
@@ -246,7 +246,7 @@ date not read · 1 drawing
 
 date not read · drawn [P MAHONEY](Person-P-MAHONEY.md) · 1 drawing
 
-[![70-9](../PHOTOS/Drawings/19xx%20-%20B%2070-9%20-%2070-9%20OUTPUT%20TRANSFORMER%20-%20DRN%20P.%20Mahoney%20-%20ENG%20R.%20Bell%20-%20ISS%202.png)](../PHOTOS/Drawings/19xx%20-%20B%2070-9%20-%2070-9%20OUTPUT%20TRANSFORMER%20-%20DRN%20P.%20Mahoney%20-%20ENG%20R.%20Bell%20-%20ISS%202.png)
+[![70-9](../Github.WardBeckSystems/PHOTOS/Drawings/19xx%20-%20B%2070-9%20-%2070-9%20OUTPUT%20TRANSFORMER%20-%20DRN%20P.%20Mahoney%20-%20ENG%20R.%20Bell%20-%20ISS%202.png)](../Github.WardBeckSystems/PHOTOS/Drawings/19xx%20-%20B%2070-9%20-%2070-9%20OUTPUT%20TRANSFORMER%20-%20DRN%20P.%20Mahoney%20-%20ENG%20R.%20Bell%20-%20ISS%202.png)
 
 <a id="power"></a>
 
@@ -258,7 +258,7 @@ date not read · drawn [P MAHONEY](Person-P-MAHONEY.md) · 1 drawing
 
 [1966|-1](Year-1966.md) · 1 drawing
 
-[![80-1](../PHOTOS/Drawings/1966%20-%2080-1%20-%20POWER%20TRANSFORMER%20TYPE%2080-1%20-%20CKD%20R.%20Beck.png)](../PHOTOS/Drawings/1966%20-%2080-1%20-%20POWER%20TRANSFORMER%20TYPE%2080-1%20-%20CKD%20R.%20Beck.png)
+[![80-1](https://raw.githubusercontent.com/WardBeckSystems/PHOTOS/main/Drawings/1966%20-%2080-1%20-%20POWER%20TRANSFORMER%20TYPE%2080-1%20-%20CKD%20R.%20Beck.png)](../Github.WardBeckSystems/PHOTOS/Drawings/1966%20-%2080-1%20-%20POWER%20TRANSFORMER%20TYPE%2080-1%20-%20CKD%20R.%20Beck.png)
 
 <a id="80-2"></a>
 
@@ -266,7 +266,7 @@ date not read · drawn [P MAHONEY](Person-P-MAHONEY.md) · 1 drawing
 
 [1967|0](Year-1967.md) · drawn [R BECK](Person-R-BECK.md) · 1 drawing
 
-[![80-2](../PHOTOS/Drawings/1967%20-%2080-2%20-%20POWER%20TRANSFORMER%20TYPE%2080-2%20-%20DRN%20R%20BECK%20-%20ISS%201.png)](../PHOTOS/Drawings/1967%20-%2080-2%20-%20POWER%20TRANSFORMER%20TYPE%2080-2%20-%20DRN%20R%20BECK%20-%20ISS%201.png)
+[![80-2](../Github.WardBeckSystems/PHOTOS/Drawings/1967%20-%2080-2%20-%20POWER%20TRANSFORMER%20TYPE%2080-2%20-%20DRN%20R%20BECK%20-%20ISS%201.png)](../Github.WardBeckSystems/PHOTOS/Drawings/1967%20-%2080-2%20-%20POWER%20TRANSFORMER%20TYPE%2080-2%20-%20DRN%20R%20BECK%20-%20ISS%201.png)
 
 <a id="80-5"></a>
 
@@ -274,7 +274,7 @@ date not read · drawn [P MAHONEY](Person-P-MAHONEY.md) · 1 drawing
 
 [1967|0](Year-1967.md) · drawn [R BECK](Person-R-BECK.md) · 1 drawing
 
-[![80-5](../PHOTOS/Drawings/1967%20-%2080-5%20-%20POWER%20TRANSFORMER%20TYPE%2080-5%20-%20DRN%20R%20BECK%20-%20ISS%202.png)](../PHOTOS/Drawings/1967%20-%2080-5%20-%20POWER%20TRANSFORMER%20TYPE%2080-5%20-%20DRN%20R%20BECK%20-%20ISS%202.png)
+[![80-5](https://raw.githubusercontent.com/WardBeckSystems/PHOTOS/main/Drawings/1967%20-%2080-5%20-%20POWER%20TRANSFORMER%20TYPE%2080-5%20-%20DRN%20R%20BECK%20-%20ISS%202.png)](../Github.WardBeckSystems/PHOTOS/Drawings/1967%20-%2080-5%20-%20POWER%20TRANSFORMER%20TYPE%2080-5%20-%20DRN%20R%20BECK%20-%20ISS%202.png)
 
 <a id="80-7"></a>
 
@@ -284,7 +284,7 @@ date not read · drawn [P MAHONEY](Person-P-MAHONEY.md) · 1 drawing
 
 **Used in:** [M648](../Github.WardBeckSystems/MODULES/POWER/MODULES.POWER.M648-Power-Supply/)
 
-[![80-7](../PHOTOS/Drawings/1967%20-%2080-7%20-%20POWER%20TRANSFORMER%20TYPE%2080-7%20-%20DRN%20R%20BECK%20-%20ISS%205.png)](../PHOTOS/Drawings/1967%20-%2080-7%20-%20POWER%20TRANSFORMER%20TYPE%2080-7%20-%20DRN%20R%20BECK%20-%20ISS%205.png)
+[![80-7](../Github.WardBeckSystems/PHOTOS/Drawings/1967%20-%2080-7%20-%20POWER%20TRANSFORMER%20TYPE%2080-7%20-%20DRN%20R%20BECK%20-%20ISS%205.png)](../Github.WardBeckSystems/PHOTOS/Drawings/1967%20-%2080-7%20-%20POWER%20TRANSFORMER%20TYPE%2080-7%20-%20DRN%20R%20BECK%20-%20ISS%205.png)
 
 <a id="80-8"></a>
 
@@ -292,7 +292,7 @@ date not read · drawn [P MAHONEY](Person-P-MAHONEY.md) · 1 drawing
 
 [1967|0](Year-1967.md) · 1 drawing
 
-[![80-8](../PHOTOS/Drawings/1967%20-%2080-8%20-%20POWER%20TRANSFORMER%20TYPE%2080-8%20-%20ISS%206.png)](../PHOTOS/Drawings/1967%20-%2080-8%20-%20POWER%20TRANSFORMER%20TYPE%2080-8%20-%20ISS%206.png)
+[![80-8](../Github.WardBeckSystems/PHOTOS/Drawings/1967%20-%2080-8%20-%20POWER%20TRANSFORMER%20TYPE%2080-8%20-%20ISS%206.png)](../Github.WardBeckSystems/PHOTOS/Drawings/1967%20-%2080-8%20-%20POWER%20TRANSFORMER%20TYPE%2080-8%20-%20ISS%206.png)
 
 <a id="80-9"></a>
 
@@ -302,7 +302,7 @@ date not read · drawn [P MAHONEY](Person-P-MAHONEY.md) · 1 drawing
 
 **Used in:** [M624](../Github.WardBeckSystems/MODULES/POWER/MODULES.POWER.M624-24V-Power-Supply/)
 
-[![80-9](../PHOTOS/Drawings/1979%20-%20B%2080-9%20-%2080-9%20POWER%20TRANSFORMER%20-%20DRN%20GEB%20-%20ENG%20RKB%20-%20ISS%204.png)](../PHOTOS/Drawings/1979%20-%20B%2080-9%20-%2080-9%20POWER%20TRANSFORMER%20-%20DRN%20GEB%20-%20ENG%20RKB%20-%20ISS%204.png)
+[![80-9](https://raw.githubusercontent.com/WardBeckSystems/PHOTOS/main/Drawings/1979%20-%20B%2080-9%20-%2080-9%20POWER%20TRANSFORMER%20-%20DRN%20GEB%20-%20ENG%20RKB%20-%20ISS%204.png)](../Github.WardBeckSystems/PHOTOS/Drawings/1979%20-%20B%2080-9%20-%2080-9%20POWER%20TRANSFORMER%20-%20DRN%20GEB%20-%20ENG%20RKB%20-%20ISS%204.png)
 
 <a id="80-10"></a>
 
@@ -312,7 +312,7 @@ date not read · drawn [P MAHONEY](Person-P-MAHONEY.md) · 1 drawing
 
 **Used in:** [RM401](../Github.WardBeckSystems/MODULES/METER/MODULES.METER.RM401-Noise-Suppressor/)
 
-[![80-10](../PHOTOS/Drawings/1968%20-%2080-10%20-%20POWER%20TRANSFORMER%20TYPE%2080-10%20-%20CKD%20R.%20Bell%20-%20ISS%202.png)](../PHOTOS/Drawings/1968%20-%2080-10%20-%20POWER%20TRANSFORMER%20TYPE%2080-10%20-%20CKD%20R.%20Bell%20-%20ISS%202.png) [![80-10](../PHOTOS/Drawings/1968%20-%2080-10%20-%20POWER%20TRANSFORMER%20TYPE%2080-10%20-%20DRN%20R.%20Beck%20-%20ISS%202.png)](../PHOTOS/Drawings/1968%20-%2080-10%20-%20POWER%20TRANSFORMER%20TYPE%2080-10%20-%20DRN%20R.%20Beck%20-%20ISS%202.png)
+[![80-10](https://raw.githubusercontent.com/WardBeckSystems/PHOTOS/main/Drawings/1968%20-%2080-10%20-%20POWER%20TRANSFORMER%20TYPE%2080-10%20-%20CKD%20R.%20Bell%20-%20ISS%202.png)](../Github.WardBeckSystems/PHOTOS/Drawings/1968%20-%2080-10%20-%20POWER%20TRANSFORMER%20TYPE%2080-10%20-%20CKD%20R.%20Bell%20-%20ISS%202.png) [![80-10](../Github.WardBeckSystems/PHOTOS/Drawings/1968%20-%2080-10%20-%20POWER%20TRANSFORMER%20TYPE%2080-10%20-%20DRN%20R.%20Beck%20-%20ISS%202.png)](../Github.WardBeckSystems/PHOTOS/Drawings/1968%20-%2080-10%20-%20POWER%20TRANSFORMER%20TYPE%2080-10%20-%20DRN%20R.%20Beck%20-%20ISS%202.png)
 
 <a id="80-11"></a>
 
@@ -322,7 +322,7 @@ date not read · drawn [P MAHONEY](Person-P-MAHONEY.md) · 1 drawing
 
 **Used in:** [M411](../Github.WardBeckSystems/MODULES/AMPLIFIERS/MODULES.AMPLIFIERS.M411-Transcription-Preamplifier/), [M415](../Github.WardBeckSystems/MODULES/DYNAMICS/MODULES.DYNAMICS.M415-Mic-Line-Amplifier-with-Compression/)
 
-[![80-11](../PHOTOS/Drawings/1975%20-%20B%209317%20-%2080-11%20POWER%20TRANSFORMER%20-%20DRN%20D.%20M%27FARLANE%20-%20ISS%201.png)](../PHOTOS/Drawings/1975%20-%20B%209317%20-%2080-11%20POWER%20TRANSFORMER%20-%20DRN%20D.%20M%27FARLANE%20-%20ISS%201.png) [![80-11](../PHOTOS/Drawings/1975%20-%20B%209317%20-%2080-11%20POWER%20TRANSFORMER%20-%20DRN%20D.%20M%27FARLANE.png)](../PHOTOS/Drawings/1975%20-%20B%209317%20-%2080-11%20POWER%20TRANSFORMER%20-%20DRN%20D.%20M%27FARLANE.png)
+[![80-11](../Github.WardBeckSystems/PHOTOS/Drawings/1975%20-%20B%209317%20-%2080-11%20POWER%20TRANSFORMER%20-%20DRN%20D.%20M%27FARLANE%20-%20ISS%201.png)](../Github.WardBeckSystems/PHOTOS/Drawings/1975%20-%20B%209317%20-%2080-11%20POWER%20TRANSFORMER%20-%20DRN%20D.%20M%27FARLANE%20-%20ISS%201.png) [![80-11](https://raw.githubusercontent.com/WardBeckSystems/PHOTOS/main/Drawings/1975%20-%20B%209317%20-%2080-11%20POWER%20TRANSFORMER%20-%20DRN%20D.%20M'FARLANE.png)](../Github.WardBeckSystems/PHOTOS/Drawings/1975%20-%20B%209317%20-%2080-11%20POWER%20TRANSFORMER%20-%20DRN%20D.%20M%27FARLANE.png)
 
 <a id="80-12"></a>
 
@@ -330,7 +330,7 @@ date not read · drawn [P MAHONEY](Person-P-MAHONEY.md) · 1 drawing
 
 [1969|2](Year-1969.md) · 2 drawings
 
-[![80-12](../PHOTOS/Drawings/1969%20-%2080-12%20-%20POWER%20TRANSFORMER%20TYPE%2080-12%20%282%29.png)](../PHOTOS/Drawings/1969%20-%2080-12%20-%20POWER%20TRANSFORMER%20TYPE%2080-12%20%282%29.png) [![80-12](../PHOTOS/Drawings/1969%20-%2080-12%20-%20POWER%20TRANSFORMER%20TYPE%2080-12.png)](../PHOTOS/Drawings/1969%20-%2080-12%20-%20POWER%20TRANSFORMER%20TYPE%2080-12.png)
+[![80-12](../Github.WardBeckSystems/PHOTOS/Drawings/1969%20-%2080-12%20-%20POWER%20TRANSFORMER%20TYPE%2080-12%20%282%29.png)](../Github.WardBeckSystems/PHOTOS/Drawings/1969%20-%2080-12%20-%20POWER%20TRANSFORMER%20TYPE%2080-12%20%282%29.png) [![80-12](../Github.WardBeckSystems/PHOTOS/Drawings/1969%20-%2080-12%20-%20POWER%20TRANSFORMER%20TYPE%2080-12.png)](../Github.WardBeckSystems/PHOTOS/Drawings/1969%20-%2080-12%20-%20POWER%20TRANSFORMER%20TYPE%2080-12.png)
 
 <a id="80-13"></a>
 
@@ -340,7 +340,7 @@ date not read · drawn [P MAHONEY](Person-P-MAHONEY.md) · 1 drawing
 
 **Used in:** [M621](../Github.WardBeckSystems/MODULES/AMPLIFIERS/MODULES.AMPLIFIERS.M621-20-Watt-Monitor-Amplifier/)
 
-[![80-13](../PHOTOS/Drawings/1969%20-%2080-13%20-%20POWER%20TRANSFORMER%20TYPE%2080-13%20%282%29.png)](../PHOTOS/Drawings/1969%20-%2080-13%20-%20POWER%20TRANSFORMER%20TYPE%2080-13%20%282%29.png) [![80-13](../PHOTOS/Drawings/1969%20-%2080-13%20-%20POWER%20TRANSFORMER%20TYPE%2080-13.png)](../PHOTOS/Drawings/1969%20-%2080-13%20-%20POWER%20TRANSFORMER%20TYPE%2080-13.png)
+[![80-13](../Github.WardBeckSystems/PHOTOS/Drawings/1969%20-%2080-13%20-%20POWER%20TRANSFORMER%20TYPE%2080-13%20%282%29.png)](../Github.WardBeckSystems/PHOTOS/Drawings/1969%20-%2080-13%20-%20POWER%20TRANSFORMER%20TYPE%2080-13%20%282%29.png) [![80-13](../Github.WardBeckSystems/PHOTOS/Drawings/1969%20-%2080-13%20-%20POWER%20TRANSFORMER%20TYPE%2080-13.png)](../Github.WardBeckSystems/PHOTOS/Drawings/1969%20-%2080-13%20-%20POWER%20TRANSFORMER%20TYPE%2080-13.png)
 
 <a id="80-14"></a>
 
@@ -348,7 +348,7 @@ date not read · drawn [P MAHONEY](Person-P-MAHONEY.md) · 1 drawing
 
 [1974|7](Year-1974.md) · 2 drawings
 
-[![80-14](../PHOTOS/Drawings/1974%20-%2080-14%20-%20POWER%20TRANSFORMER%2080-14%20-%20ISS%204.png)](../PHOTOS/Drawings/1974%20-%2080-14%20-%20POWER%20TRANSFORMER%2080-14%20-%20ISS%204.png) [![80-14](../PHOTOS/Drawings/19xx%20-%2080-14%20-%20POWER%20TRANSFORMER%2080-14%20-%20ISS%204.png)](../PHOTOS/Drawings/19xx%20-%2080-14%20-%20POWER%20TRANSFORMER%2080-14%20-%20ISS%204.png)
+[![80-14](https://raw.githubusercontent.com/WardBeckSystems/PHOTOS/main/Drawings/1974%20-%2080-14%20-%20POWER%20TRANSFORMER%2080-14%20-%20ISS%204.png)](../Github.WardBeckSystems/PHOTOS/Drawings/1974%20-%2080-14%20-%20POWER%20TRANSFORMER%2080-14%20-%20ISS%204.png) [![80-14](../Github.WardBeckSystems/PHOTOS/Drawings/19xx%20-%2080-14%20-%20POWER%20TRANSFORMER%2080-14%20-%20ISS%204.png)](../Github.WardBeckSystems/PHOTOS/Drawings/19xx%20-%2080-14%20-%20POWER%20TRANSFORMER%2080-14%20-%20ISS%204.png)
 
 <a id="80-15"></a>
 
@@ -356,7 +356,7 @@ date not read · drawn [P MAHONEY](Person-P-MAHONEY.md) · 1 drawing
 
 [1970|3](Year-1970.md) · 2 drawings
 
-[![80-15](../PHOTOS/Drawings/1970%20-%2080-15%20-%20POWER%20TRANSFORMER%20TYPE%2080-15%20-%20ISS%201%20%282%29.png)](../PHOTOS/Drawings/1970%20-%2080-15%20-%20POWER%20TRANSFORMER%20TYPE%2080-15%20-%20ISS%201%20%282%29.png) [![80-15](../PHOTOS/Drawings/1970%20-%2080-15%20-%20POWER%20TRANSFORMER%20TYPE%2080-15%20-%20ISS%201.png)](../PHOTOS/Drawings/1970%20-%2080-15%20-%20POWER%20TRANSFORMER%20TYPE%2080-15%20-%20ISS%201.png)
+[![80-15](../Github.WardBeckSystems/PHOTOS/Drawings/1970%20-%2080-15%20-%20POWER%20TRANSFORMER%20TYPE%2080-15%20-%20ISS%201%20%282%29.png)](../Github.WardBeckSystems/PHOTOS/Drawings/1970%20-%2080-15%20-%20POWER%20TRANSFORMER%20TYPE%2080-15%20-%20ISS%201%20%282%29.png) [![80-15](https://raw.githubusercontent.com/WardBeckSystems/PHOTOS/main/Drawings/1970%20-%2080-15%20-%20POWER%20TRANSFORMER%20TYPE%2080-15%20-%20ISS%201.png)](../Github.WardBeckSystems/PHOTOS/Drawings/1970%20-%2080-15%20-%20POWER%20TRANSFORMER%20TYPE%2080-15%20-%20ISS%201.png)
 
 <a id="80-16"></a>
 
@@ -366,7 +366,7 @@ date not read · drawn [P MAHONEY](Person-P-MAHONEY.md) · 1 drawing
 
 **Used in:** [M610](../Github.WardBeckSystems/MODULES/AMPLIFIERS/MODULES.AMPLIFIERS.M610-10-Watt-Monitor-Amplifier/)
 
-[![80-16](../PHOTOS/Drawings/1970%20-%2080-16%20-%20POWER%20TRANSFORMER%20TYPE%2080-16%20-%20ISS%202.png)](../PHOTOS/Drawings/1970%20-%2080-16%20-%20POWER%20TRANSFORMER%20TYPE%2080-16%20-%20ISS%202.png)
+[![80-16](https://raw.githubusercontent.com/WardBeckSystems/PHOTOS/main/Drawings/1970%20-%2080-16%20-%20POWER%20TRANSFORMER%20TYPE%2080-16%20-%20ISS%202.png)](../Github.WardBeckSystems/PHOTOS/Drawings/1970%20-%2080-16%20-%20POWER%20TRANSFORMER%20TYPE%2080-16%20-%20ISS%202.png)
 
 <a id="80-17"></a>
 
@@ -374,7 +374,7 @@ date not read · drawn [P MAHONEY](Person-P-MAHONEY.md) · 1 drawing
 
 [1971|4](Year-1971.md) · 2 drawings
 
-[![80-17](../PHOTOS/Drawings/1971%20-%2080-17%20-%20POWER%20TRANSFORMER%20TYPE%2080-17%20-%20ISS%206.png)](../PHOTOS/Drawings/1971%20-%2080-17%20-%20POWER%20TRANSFORMER%20TYPE%2080-17%20-%20ISS%206.png) [![80-17](../PHOTOS/Drawings/1977%20-%20POWER%20TRANSFORMER%20TYPE%2080-17.png)](../PHOTOS/Drawings/1977%20-%20POWER%20TRANSFORMER%20TYPE%2080-17.png)
+[![80-17](https://raw.githubusercontent.com/WardBeckSystems/PHOTOS/main/Drawings/1971%20-%2080-17%20-%20POWER%20TRANSFORMER%20TYPE%2080-17%20-%20ISS%206.png)](../Github.WardBeckSystems/PHOTOS/Drawings/1971%20-%2080-17%20-%20POWER%20TRANSFORMER%20TYPE%2080-17%20-%20ISS%206.png) [![80-17](https://raw.githubusercontent.com/WardBeckSystems/PHOTOS/main/Drawings/1977%20-%20POWER%20TRANSFORMER%20TYPE%2080-17.png)](../Github.WardBeckSystems/PHOTOS/Drawings/1977%20-%20POWER%20TRANSFORMER%20TYPE%2080-17.png)
 
 <a id="80-18"></a>
 
@@ -384,7 +384,7 @@ date not read · drawn [P MAHONEY](Person-P-MAHONEY.md) · 1 drawing
 
 **Used in:** [M625A](../Github.WardBeckSystems/MODULES/POWER/MODULES.POWER.M625A-Power-Supply/)
 
-[![80-18](../PHOTOS/Drawings/1972%20-%2080-18%20-%20POWER%20TRANSFORMER%20TYPE%2080-18%20-%20ISS%204.png)](../PHOTOS/Drawings/1972%20-%2080-18%20-%20POWER%20TRANSFORMER%20TYPE%2080-18%20-%20ISS%204.png)
+[![80-18](https://raw.githubusercontent.com/WardBeckSystems/PHOTOS/main/Drawings/1972%20-%2080-18%20-%20POWER%20TRANSFORMER%20TYPE%2080-18%20-%20ISS%204.png)](../Github.WardBeckSystems/PHOTOS/Drawings/1972%20-%2080-18%20-%20POWER%20TRANSFORMER%20TYPE%2080-18%20-%20ISS%204.png)
 
 <a id="80-19"></a>
 
@@ -392,7 +392,7 @@ date not read · drawn [P MAHONEY](Person-P-MAHONEY.md) · 1 drawing
 
 [1975|8](Year-1975.md) · 2 drawings
 
-[![80-19](../PHOTOS/Drawings/1975%20-%2080-19%20-%20ISS%202.png)](../PHOTOS/Drawings/1975%20-%2080-19%20-%20ISS%202.png) [![80-19](../PHOTOS/Drawings/19xx%20-%2080-19%20-%20POWER%20TRANSFORMER%20TYPE%2080-19.png)](../PHOTOS/Drawings/19xx%20-%2080-19%20-%20POWER%20TRANSFORMER%20TYPE%2080-19.png)
+[![80-19](../Github.WardBeckSystems/PHOTOS/Drawings/1975%20-%2080-19%20-%20ISS%202.png)](../Github.WardBeckSystems/PHOTOS/Drawings/1975%20-%2080-19%20-%20ISS%202.png) [![80-19](../Github.WardBeckSystems/PHOTOS/Drawings/19xx%20-%2080-19%20-%20POWER%20TRANSFORMER%20TYPE%2080-19.png)](../Github.WardBeckSystems/PHOTOS/Drawings/19xx%20-%2080-19%20-%20POWER%20TRANSFORMER%20TYPE%2080-19.png)
 
 <a id="80-20"></a>
 
@@ -402,7 +402,7 @@ date not read · drawn [P MAHONEY](Person-P-MAHONEY.md) · 1 drawing
 
 **Used in:** [M485](../Github.WardBeckSystems/MODULES/POWER/MODULES.POWER.M485-25V-Power-Supply/), [M485B](../Github.WardBeckSystems/MODULES/POWER/MODULES.POWER.M485B-25V-Power-Supply/)
 
-[![80-20](../PHOTOS/Drawings/1977%20-%2080-20%20-%20POWER%20TRANSFORMER%20TYPE%2080-20%20-%20ISS%202%20%282%29.png)](../PHOTOS/Drawings/1977%20-%2080-20%20-%20POWER%20TRANSFORMER%20TYPE%2080-20%20-%20ISS%202%20%282%29.png) [![80-20](../PHOTOS/Drawings/1977%20-%2080-20%20-%20POWER%20TRANSFORMER%20TYPE%2080-20%20-%20ISS%202.png)](../PHOTOS/Drawings/1977%20-%2080-20%20-%20POWER%20TRANSFORMER%20TYPE%2080-20%20-%20ISS%202.png)
+[![80-20](https://raw.githubusercontent.com/WardBeckSystems/PHOTOS/main/Drawings/1977%20-%2080-20%20-%20POWER%20TRANSFORMER%20TYPE%2080-20%20-%20ISS%202%20(2).png)](../Github.WardBeckSystems/PHOTOS/Drawings/1977%20-%2080-20%20-%20POWER%20TRANSFORMER%20TYPE%2080-20%20-%20ISS%202%20%282%29.png) [![80-20](../Github.WardBeckSystems/PHOTOS/Drawings/1977%20-%2080-20%20-%20POWER%20TRANSFORMER%20TYPE%2080-20%20-%20ISS%202.png)](../Github.WardBeckSystems/PHOTOS/Drawings/1977%20-%2080-20%20-%20POWER%20TRANSFORMER%20TYPE%2080-20%20-%20ISS%202.png)
 
 <a id="80-21"></a>
 
@@ -410,7 +410,7 @@ date not read · drawn [P MAHONEY](Person-P-MAHONEY.md) · 1 drawing
 
 [1978|11](Year-1978.md) · drawn [GEB (Gerry E. Bell)](Person-GEB.md) · 2 drawings
 
-[![80-21](../PHOTOS/Drawings/1978%20-%20B%2080-21%20-%20POWER%20TRANSFORMER%20TYPE%2080-21%20-%20DRN%20GEB%20-%20ENG%20RKB%20-%20ISS%204.png)](../PHOTOS/Drawings/1978%20-%20B%2080-21%20-%20POWER%20TRANSFORMER%20TYPE%2080-21%20-%20DRN%20GEB%20-%20ENG%20RKB%20-%20ISS%204.png) [![80-21](../PHOTOS/Drawings/1984%20-%20B%2080-21%20-%20POWER%20TRANSFORMER%20TYPE%2080-21%20-%20DRN%20GEB%20-%20ENG%20RKB%20-%20ISS%204.png)](../PHOTOS/Drawings/1984%20-%20B%2080-21%20-%20POWER%20TRANSFORMER%20TYPE%2080-21%20-%20DRN%20GEB%20-%20ENG%20RKB%20-%20ISS%204.png)
+[![80-21](../Github.WardBeckSystems/PHOTOS/Drawings/1978%20-%20B%2080-21%20-%20POWER%20TRANSFORMER%20TYPE%2080-21%20-%20DRN%20GEB%20-%20ENG%20RKB%20-%20ISS%204.png)](../Github.WardBeckSystems/PHOTOS/Drawings/1978%20-%20B%2080-21%20-%20POWER%20TRANSFORMER%20TYPE%2080-21%20-%20DRN%20GEB%20-%20ENG%20RKB%20-%20ISS%204.png) [![80-21](../Github.WardBeckSystems/PHOTOS/Drawings/1984%20-%20B%2080-21%20-%20POWER%20TRANSFORMER%20TYPE%2080-21%20-%20DRN%20GEB%20-%20ENG%20RKB%20-%20ISS%204.png)](../Github.WardBeckSystems/PHOTOS/Drawings/1984%20-%20B%2080-21%20-%20POWER%20TRANSFORMER%20TYPE%2080-21%20-%20DRN%20GEB%20-%20ENG%20RKB%20-%20ISS%204.png)
 
 <a id="80-22"></a>
 
@@ -420,7 +420,7 @@ date not read · drawn [P MAHONEY](Person-P-MAHONEY.md) · 1 drawing
 
 **Used in:** [M632](../Github.WardBeckSystems/MODULES/POWER/MODULES.POWER.M632-Power-Supply/)
 
-[![80-22](../PHOTOS/Drawings/1979%20-%20B%2080-22%20-%2080-22%20POWER%20TRANSFORMER%20-%20DRN%20MRW%20-%20ENG%20RKB%20-%20ISS%205.png)](../PHOTOS/Drawings/1979%20-%20B%2080-22%20-%2080-22%20POWER%20TRANSFORMER%20-%20DRN%20MRW%20-%20ENG%20RKB%20-%20ISS%205.png)
+[![80-22](../Github.WardBeckSystems/PHOTOS/Drawings/1979%20-%20B%2080-22%20-%2080-22%20POWER%20TRANSFORMER%20-%20DRN%20MRW%20-%20ENG%20RKB%20-%20ISS%205.png)](../Github.WardBeckSystems/PHOTOS/Drawings/1979%20-%20B%2080-22%20-%2080-22%20POWER%20TRANSFORMER%20-%20DRN%20MRW%20-%20ENG%20RKB%20-%20ISS%205.png)
 
 <a id="80-23"></a>
 
@@ -430,7 +430,7 @@ date not read · drawn [P MAHONEY](Person-P-MAHONEY.md) · 1 drawing
 
 **Used in:** [M605A](../Github.WardBeckSystems/MODULES/AMPLIFIERS/MODULES.AMPLIFIERS.M605A-Audio-Distribution-Amplifier/)
 
-[![80-23](../PHOTOS/Drawings/1978%20-%20B%2080-23%20-%20POWER%20TRANSFORMER%20TYPE%2080-23%20-%20DRN%20GEB%20-%20ENG%20GEB%20-%20ISS%203.png)](../PHOTOS/Drawings/1978%20-%20B%2080-23%20-%20POWER%20TRANSFORMER%20TYPE%2080-23%20-%20DRN%20GEB%20-%20ENG%20GEB%20-%20ISS%203.png)
+[![80-23](https://raw.githubusercontent.com/WardBeckSystems/PHOTOS/main/Drawings/1978%20-%20B%2080-23%20-%20POWER%20TRANSFORMER%20TYPE%2080-23%20-%20DRN%20GEB%20-%20ENG%20GEB%20-%20ISS%203.png)](../Github.WardBeckSystems/PHOTOS/Drawings/1978%20-%20B%2080-23%20-%20POWER%20TRANSFORMER%20TYPE%2080-23%20-%20DRN%20GEB%20-%20ENG%20GEB%20-%20ISS%203.png)
 
 <a id="80-24"></a>
 
@@ -440,7 +440,7 @@ date not read · drawn [P MAHONEY](Person-P-MAHONEY.md) · 1 drawing
 
 **Used in:** [M611](../Github.WardBeckSystems/MODULES/POWER/MODULES.POWER.M611-Power-Supply/)
 
-[![80-24](../PHOTOS/Drawings/1979%20-%2080-24%20POWER%20TRANSFORMER%20-%20DRN%20MRW%20-%20ENG%20RKB.png)](../PHOTOS/Drawings/1979%20-%2080-24%20POWER%20TRANSFORMER%20-%20DRN%20MRW%20-%20ENG%20RKB.png) [![80-24](../PHOTOS/Drawings/1979%20-%20B%2080-24%20-%2080-24%20POWER%20TRANSFORMER%20-%20DRN%20MRW%20-%20ENG%20RKB%20-%20ISS%204.png)](../PHOTOS/Drawings/1979%20-%20B%2080-24%20-%2080-24%20POWER%20TRANSFORMER%20-%20DRN%20MRW%20-%20ENG%20RKB%20-%20ISS%204.png)
+[![80-24](https://raw.githubusercontent.com/WardBeckSystems/PHOTOS/main/Drawings/1979%20-%2080-24%20POWER%20TRANSFORMER%20-%20DRN%20MRW%20-%20ENG%20RKB.png)](../Github.WardBeckSystems/PHOTOS/Drawings/1979%20-%2080-24%20POWER%20TRANSFORMER%20-%20DRN%20MRW%20-%20ENG%20RKB.png) [![80-24](../Github.WardBeckSystems/PHOTOS/Drawings/1979%20-%20B%2080-24%20-%2080-24%20POWER%20TRANSFORMER%20-%20DRN%20MRW%20-%20ENG%20RKB%20-%20ISS%204.png)](../Github.WardBeckSystems/PHOTOS/Drawings/1979%20-%20B%2080-24%20-%2080-24%20POWER%20TRANSFORMER%20-%20DRN%20MRW%20-%20ENG%20RKB%20-%20ISS%204.png)
 
 <a id="80-25"></a>
 
@@ -448,7 +448,7 @@ date not read · drawn [P MAHONEY](Person-P-MAHONEY.md) · 1 drawing
 
 [1979|12](Year-1979.md) · drawn [GEB (Gerry E. Bell)](Person-GEB.md) · 1 drawing
 
-[![80-25](../PHOTOS/Drawings/1979%20-%20B%2080-25%20-%2080-25%20POWER%20TRANSFORMER%20-%20DRN%20GEB%20-%20ENG%20RKB%20-%20ISS%201.png)](../PHOTOS/Drawings/1979%20-%20B%2080-25%20-%2080-25%20POWER%20TRANSFORMER%20-%20DRN%20GEB%20-%20ENG%20RKB%20-%20ISS%201.png)
+[![80-25](../Github.WardBeckSystems/PHOTOS/Drawings/1979%20-%20B%2080-25%20-%2080-25%20POWER%20TRANSFORMER%20-%20DRN%20GEB%20-%20ENG%20RKB%20-%20ISS%201.png)](../Github.WardBeckSystems/PHOTOS/Drawings/1979%20-%20B%2080-25%20-%2080-25%20POWER%20TRANSFORMER%20-%20DRN%20GEB%20-%20ENG%20RKB%20-%20ISS%201.png)
 
 <a id="80-26"></a>
 
@@ -456,7 +456,7 @@ date not read · drawn [P MAHONEY](Person-P-MAHONEY.md) · 1 drawing
 
 [1985|18](Year-1985.md) · drawn [P MAHONEY](Person-P-MAHONEY.md) · 1 drawing
 
-[![80-26](../PHOTOS/Drawings/1985%20-%20B%2080-26%20-%20POWER%20TRANSFORMER%20TYPE%2080-26%20-%20DRN%20P.%20Mahoney%20-%20ISS%203.png)](../PHOTOS/Drawings/1985%20-%20B%2080-26%20-%20POWER%20TRANSFORMER%20TYPE%2080-26%20-%20DRN%20P.%20Mahoney%20-%20ISS%203.png)
+[![80-26](../Github.WardBeckSystems/PHOTOS/Drawings/1985%20-%20B%2080-26%20-%20POWER%20TRANSFORMER%20TYPE%2080-26%20-%20DRN%20P.%20Mahoney%20-%20ISS%203.png)](../Github.WardBeckSystems/PHOTOS/Drawings/1985%20-%20B%2080-26%20-%20POWER%20TRANSFORMER%20TYPE%2080-26%20-%20DRN%20P.%20Mahoney%20-%20ISS%203.png)
 
 <a id="80-27"></a>
 
@@ -464,7 +464,7 @@ date not read · drawn [P MAHONEY](Person-P-MAHONEY.md) · 1 drawing
 
 [1983|16](Year-1983.md) · drawn [P MAHONEY](Person-P-MAHONEY.md) · 2 drawings
 
-[![80-27](../PHOTOS/Drawings/1983%20-%20B%2080-27%20-%2080-27%20POWER%20TRANSFORMER%20-%20DRN%20P.%20Mahoney%20-%20ISS%206.png)](../PHOTOS/Drawings/1983%20-%20B%2080-27%20-%2080-27%20POWER%20TRANSFORMER%20-%20DRN%20P.%20Mahoney%20-%20ISS%206.png) [![80-27](../PHOTOS/Drawings/19xx%20-%20B%2080-27%20-%2080-27%20POWER%20TRANSFORMER%20-%20DRN%20P.%20Mahoney%20-%20ISS%206.png)](../PHOTOS/Drawings/19xx%20-%20B%2080-27%20-%2080-27%20POWER%20TRANSFORMER%20-%20DRN%20P.%20Mahoney%20-%20ISS%206.png)
+[![80-27](../Github.WardBeckSystems/PHOTOS/Drawings/1983%20-%20B%2080-27%20-%2080-27%20POWER%20TRANSFORMER%20-%20DRN%20P.%20Mahoney%20-%20ISS%206.png)](../Github.WardBeckSystems/PHOTOS/Drawings/1983%20-%20B%2080-27%20-%2080-27%20POWER%20TRANSFORMER%20-%20DRN%20P.%20Mahoney%20-%20ISS%206.png) [![80-27](../Github.WardBeckSystems/PHOTOS/Drawings/19xx%20-%20B%2080-27%20-%2080-27%20POWER%20TRANSFORMER%20-%20DRN%20P.%20Mahoney%20-%20ISS%206.png)](../Github.WardBeckSystems/PHOTOS/Drawings/19xx%20-%20B%2080-27%20-%2080-27%20POWER%20TRANSFORMER%20-%20DRN%20P.%20Mahoney%20-%20ISS%206.png)
 
 <a id="80-28"></a>
 
@@ -472,7 +472,7 @@ date not read · drawn [P MAHONEY](Person-P-MAHONEY.md) · 1 drawing
 
 [1980|13](Year-1980.md) · drawn [P MAHONEY](Person-P-MAHONEY.md) · 5 drawings
 
-[![80-28](../PHOTOS/Drawings/1980%20-%20B%2080-28%20-%2080-28%20POWER%20TRANSFORMER%20-%20DRN%20P.%20Mahoney%20-%20ISS%202.png)](../PHOTOS/Drawings/1980%20-%20B%2080-28%20-%2080-28%20POWER%20TRANSFORMER%20-%20DRN%20P.%20Mahoney%20-%20ISS%202.png) [![80-28](../PHOTOS/Drawings/1982%20-%20B%2080-28%20-%2080-28%20POWER%20TRANSFORMER%20-%20DRN%20P.%20Mahoney%20-%20ISS%203.png)](../PHOTOS/Drawings/1982%20-%20B%2080-28%20-%2080-28%20POWER%20TRANSFORMER%20-%20DRN%20P.%20Mahoney%20-%20ISS%203.png)
+[![80-28](https://raw.githubusercontent.com/WardBeckSystems/PHOTOS/main/Drawings/1980%20-%20B%2080-28%20-%2080-28%20POWER%20TRANSFORMER%20-%20DRN%20P.%20Mahoney%20-%20ISS%202.png)](../Github.WardBeckSystems/PHOTOS/Drawings/1980%20-%20B%2080-28%20-%2080-28%20POWER%20TRANSFORMER%20-%20DRN%20P.%20Mahoney%20-%20ISS%202.png) [![80-28](https://raw.githubusercontent.com/WardBeckSystems/PHOTOS/main/Drawings/1982%20-%20B%2080-28%20-%2080-28%20POWER%20TRANSFORMER%20-%20DRN%20P.%20Mahoney%20-%20ISS%203.png)](../Github.WardBeckSystems/PHOTOS/Drawings/1982%20-%20B%2080-28%20-%2080-28%20POWER%20TRANSFORMER%20-%20DRN%20P.%20Mahoney%20-%20ISS%203.png)
 
 <a id="80-29"></a>
 
@@ -480,7 +480,7 @@ date not read · drawn [P MAHONEY](Person-P-MAHONEY.md) · 1 drawing
 
 [1983|16](Year-1983.md) · drawn [P MAHONEY](Person-P-MAHONEY.md) · 1 drawing
 
-[![80-29](../PHOTOS/Drawings/1983%20-%20B%2080-29%20-%2080-29%20POWER%20TRANSFORMER%20-%20DRN%20P.%20Mahoney%20-%20ISS%203.png)](../PHOTOS/Drawings/1983%20-%20B%2080-29%20-%2080-29%20POWER%20TRANSFORMER%20-%20DRN%20P.%20Mahoney%20-%20ISS%203.png)
+[![80-29](../Github.WardBeckSystems/PHOTOS/Drawings/1983%20-%20B%2080-29%20-%2080-29%20POWER%20TRANSFORMER%20-%20DRN%20P.%20Mahoney%20-%20ISS%203.png)](../Github.WardBeckSystems/PHOTOS/Drawings/1983%20-%20B%2080-29%20-%2080-29%20POWER%20TRANSFORMER%20-%20DRN%20P.%20Mahoney%20-%20ISS%203.png)
 
 <a id="80-30"></a>
 
@@ -490,7 +490,7 @@ date not read · drawn [P MAHONEY](Person-P-MAHONEY.md) · 1 drawing
 
 **Used in:** [M611](../Github.WardBeckSystems/MODULES/POWER/MODULES.POWER.M611-Power-Supply/)
 
-[![80-30](../PHOTOS/Drawings/1983%20-%20B%2080-30%20-%2080-30%20POWER%20TRANSFORMER%20-%20DRN%20GEB%20-%20ENG%20RKB%20-%20ISS%203.png)](../PHOTOS/Drawings/1983%20-%20B%2080-30%20-%2080-30%20POWER%20TRANSFORMER%20-%20DRN%20GEB%20-%20ENG%20RKB%20-%20ISS%203.png)
+[![80-30](../Github.WardBeckSystems/PHOTOS/Drawings/1983%20-%20B%2080-30%20-%2080-30%20POWER%20TRANSFORMER%20-%20DRN%20GEB%20-%20ENG%20RKB%20-%20ISS%203.png)](../Github.WardBeckSystems/PHOTOS/Drawings/1983%20-%20B%2080-30%20-%2080-30%20POWER%20TRANSFORMER%20-%20DRN%20GEB%20-%20ENG%20RKB%20-%20ISS%203.png)
 
 <a id="80-31"></a>
 
@@ -498,7 +498,7 @@ date not read · drawn [P MAHONEY](Person-P-MAHONEY.md) · 1 drawing
 
 [1983|16](Year-1983.md) · drawn [GEB (Gerry E. Bell)](Person-GEB.md) · 1 drawing
 
-[![80-31](../PHOTOS/Drawings/1983%20-%20B%2080-31%20-%2080-31%20POWER%20TRANSFORMER%20-%20DRN%20GEB%20-%20ENG%20RKB%20-%20ISS%203.png)](../PHOTOS/Drawings/1983%20-%20B%2080-31%20-%2080-31%20POWER%20TRANSFORMER%20-%20DRN%20GEB%20-%20ENG%20RKB%20-%20ISS%203.png)
+[![80-31](https://raw.githubusercontent.com/WardBeckSystems/PHOTOS/main/Drawings/1983%20-%20B%2080-31%20-%2080-31%20POWER%20TRANSFORMER%20-%20DRN%20GEB%20-%20ENG%20RKB%20-%20ISS%203.png)](../Github.WardBeckSystems/PHOTOS/Drawings/1983%20-%20B%2080-31%20-%2080-31%20POWER%20TRANSFORMER%20-%20DRN%20GEB%20-%20ENG%20RKB%20-%20ISS%203.png)
 
 <a id="80-32"></a>
 
@@ -506,7 +506,7 @@ date not read · drawn [P MAHONEY](Person-P-MAHONEY.md) · 1 drawing
 
 [1983|16](Year-1983.md) · drawn [GEB (Gerry E. Bell)](Person-GEB.md) · 1 drawing
 
-[![80-32](../PHOTOS/Drawings/1983%20-%20B%2080-32%20-%20POWER%20TRANSFORMER%20TYPE%2080-32%20-%20DRN%20GEB%20-%20ENG%20GEB%20-%20ISS%202.png)](../PHOTOS/Drawings/1983%20-%20B%2080-32%20-%20POWER%20TRANSFORMER%20TYPE%2080-32%20-%20DRN%20GEB%20-%20ENG%20GEB%20-%20ISS%202.png)
+[![80-32](https://raw.githubusercontent.com/WardBeckSystems/PHOTOS/main/Drawings/1983%20-%20B%2080-32%20-%20POWER%20TRANSFORMER%20TYPE%2080-32%20-%20DRN%20GEB%20-%20ENG%20GEB%20-%20ISS%202.png)](../Github.WardBeckSystems/PHOTOS/Drawings/1983%20-%20B%2080-32%20-%20POWER%20TRANSFORMER%20TYPE%2080-32%20-%20DRN%20GEB%20-%20ENG%20GEB%20-%20ISS%202.png)
 
 <a id="80-33"></a>
 
@@ -514,7 +514,7 @@ date not read · drawn [P MAHONEY](Person-P-MAHONEY.md) · 1 drawing
 
 [1983|16](Year-1983.md) · 2 drawings
 
-[![80-33](../PHOTOS/Drawings/1983%20-%20B%2080-33%20-%2080-33%20POWER%20TRANSFORMER%20-%20ENG%20R.%20Bell%20-%20ISS%203.png)](../PHOTOS/Drawings/1983%20-%20B%2080-33%20-%2080-33%20POWER%20TRANSFORMER%20-%20ENG%20R.%20Bell%20-%20ISS%203.png) [![80-33](../PHOTOS/Drawings/1983%20-%20B%2080-33%20-%2080-33%20POWER%20TRANSFORMER%20-%20ENG%20RM%20-%20ISS%203.png)](../PHOTOS/Drawings/1983%20-%20B%2080-33%20-%2080-33%20POWER%20TRANSFORMER%20-%20ENG%20RM%20-%20ISS%203.png)
+[![80-33](https://raw.githubusercontent.com/WardBeckSystems/PHOTOS/main/Drawings/1983%20-%20B%2080-33%20-%2080-33%20POWER%20TRANSFORMER%20-%20ENG%20R.%20Bell%20-%20ISS%203.png)](../Github.WardBeckSystems/PHOTOS/Drawings/1983%20-%20B%2080-33%20-%2080-33%20POWER%20TRANSFORMER%20-%20ENG%20R.%20Bell%20-%20ISS%203.png) [![80-33](../Github.WardBeckSystems/PHOTOS/Drawings/1983%20-%20B%2080-33%20-%2080-33%20POWER%20TRANSFORMER%20-%20ENG%20RM%20-%20ISS%203.png)](../Github.WardBeckSystems/PHOTOS/Drawings/1983%20-%20B%2080-33%20-%2080-33%20POWER%20TRANSFORMER%20-%20ENG%20RM%20-%20ISS%203.png)
 
 <a id="80-34"></a>
 
@@ -522,7 +522,7 @@ date not read · drawn [P MAHONEY](Person-P-MAHONEY.md) · 1 drawing
 
 [1985|18](Year-1985.md) · drawn [RBH](Person-RBH.md) · 2 drawings
 
-[![80-34](../PHOTOS/Drawings/1985%20-%20B%2080-34%20-%2080-34%20SWITCH%20MODE%20POWER%20TRANSFORMER%20-%20DRN%20R.%20Bell%20-%20ISS%205.png)](../PHOTOS/Drawings/1985%20-%20B%2080-34%20-%2080-34%20SWITCH%20MODE%20POWER%20TRANSFORMER%20-%20DRN%20R.%20Bell%20-%20ISS%205.png) [![80-34](../PHOTOS/Drawings/1985%20-%20B%2080-34%20-%2080-34%20SWITCHMODE%20POWER%20TRANSFORMER%20-%20DRN%20RBh%20-%20ISS%205.png)](../PHOTOS/Drawings/1985%20-%20B%2080-34%20-%2080-34%20SWITCHMODE%20POWER%20TRANSFORMER%20-%20DRN%20RBh%20-%20ISS%205.png)
+[![80-34](../Github.WardBeckSystems/PHOTOS/Drawings/1985%20-%20B%2080-34%20-%2080-34%20SWITCH%20MODE%20POWER%20TRANSFORMER%20-%20DRN%20R.%20Bell%20-%20ISS%205.png)](../Github.WardBeckSystems/PHOTOS/Drawings/1985%20-%20B%2080-34%20-%2080-34%20SWITCH%20MODE%20POWER%20TRANSFORMER%20-%20DRN%20R.%20Bell%20-%20ISS%205.png) [![80-34](../Github.WardBeckSystems/PHOTOS/Drawings/1985%20-%20B%2080-34%20-%2080-34%20SWITCHMODE%20POWER%20TRANSFORMER%20-%20DRN%20RBh%20-%20ISS%205.png)](../Github.WardBeckSystems/PHOTOS/Drawings/1985%20-%20B%2080-34%20-%2080-34%20SWITCHMODE%20POWER%20TRANSFORMER%20-%20DRN%20RBh%20-%20ISS%205.png)
 
 <a id="80-35"></a>
 
@@ -530,7 +530,7 @@ date not read · drawn [P MAHONEY](Person-P-MAHONEY.md) · 1 drawing
 
 [1985|18](Year-1985.md) · 1 drawing
 
-[![80-35](../PHOTOS/Drawings/1985%20-%20B%2080-35%20-%2080-35%20SWITCH%20MODE%20DRIVER%20TRANSFORMER%20-%20DRN%20R.%20Bell%20-%20ISS%203.png)](../PHOTOS/Drawings/1985%20-%20B%2080-35%20-%2080-35%20SWITCH%20MODE%20DRIVER%20TRANSFORMER%20-%20DRN%20R.%20Bell%20-%20ISS%203.png)
+[![80-35](https://raw.githubusercontent.com/WardBeckSystems/PHOTOS/main/Drawings/1985%20-%20B%2080-35%20-%2080-35%20SWITCH%20MODE%20DRIVER%20TRANSFORMER%20-%20DRN%20R.%20Bell%20-%20ISS%203.png)](../Github.WardBeckSystems/PHOTOS/Drawings/1985%20-%20B%2080-35%20-%2080-35%20SWITCH%20MODE%20DRIVER%20TRANSFORMER%20-%20DRN%20R.%20Bell%20-%20ISS%203.png)
 
 <a id="80-44"></a>
 
@@ -538,7 +538,7 @@ date not read · drawn [P MAHONEY](Person-P-MAHONEY.md) · 1 drawing
 
 [1988|21](Year-1988.md) · drawn [GEB (Gerry E. Bell)](Person-GEB.md) · 2 drawings
 
-[![80-44](../PHOTOS/Drawings/1988%20-%20B%2080-44%20-%2080-44%20SWITCHMODE%20POWER%20TRANSFORMER%20-%20DRN%20GEB%20-%20ISS%202%20%282%29.png)](../PHOTOS/Drawings/1988%20-%20B%2080-44%20-%2080-44%20SWITCHMODE%20POWER%20TRANSFORMER%20-%20DRN%20GEB%20-%20ISS%202%20%282%29.png) [![80-44](../PHOTOS/Drawings/1988%20-%20B%2080-44%20-%2080-44%20SWITCHMODE%20POWER%20TRANSFORMER%20-%20DRN%20GEB%20-%20ISS%202.png)](../PHOTOS/Drawings/1988%20-%20B%2080-44%20-%2080-44%20SWITCHMODE%20POWER%20TRANSFORMER%20-%20DRN%20GEB%20-%20ISS%202.png)
+[![80-44](../Github.WardBeckSystems/PHOTOS/Drawings/1988%20-%20B%2080-44%20-%2080-44%20SWITCHMODE%20POWER%20TRANSFORMER%20-%20DRN%20GEB%20-%20ISS%202%20%282%29.png)](../Github.WardBeckSystems/PHOTOS/Drawings/1988%20-%20B%2080-44%20-%2080-44%20SWITCHMODE%20POWER%20TRANSFORMER%20-%20DRN%20GEB%20-%20ISS%202%20%282%29.png) [![80-44](../Github.WardBeckSystems/PHOTOS/Drawings/1988%20-%20B%2080-44%20-%2080-44%20SWITCHMODE%20POWER%20TRANSFORMER%20-%20DRN%20GEB%20-%20ISS%202.png)](../Github.WardBeckSystems/PHOTOS/Drawings/1988%20-%20B%2080-44%20-%2080-44%20SWITCHMODE%20POWER%20TRANSFORMER%20-%20DRN%20GEB%20-%20ISS%202.png)
 
 <a id="80-45"></a>
 
@@ -546,4 +546,4 @@ date not read · drawn [P MAHONEY](Person-P-MAHONEY.md) · 1 drawing
 
 date not read · drawn [GEB (Gerry E. Bell)](Person-GEB.md) · 1 drawing
 
-[![80-45](../PHOTOS/Drawings/19xx%20-%20B%2080-45%20-%2080-45%20FILTER%20INDUCTOR%20-%20DRN%20GEB%20-%20ISS%202.png)](../PHOTOS/Drawings/19xx%20-%20B%2080-45%20-%2080-45%20FILTER%20INDUCTOR%20-%20DRN%20GEB%20-%20ISS%202.png)
+[![80-45](https://raw.githubusercontent.com/WardBeckSystems/PHOTOS/main/Drawings/19xx%20-%20B%2080-45%20-%2080-45%20FILTER%20INDUCTOR%20-%20DRN%20GEB%20-%20ISS%202.png)](../Github.WardBeckSystems/PHOTOS/Drawings/19xx%20-%20B%2080-45%20-%2080-45%20FILTER%20INDUCTOR%20-%20DRN%20GEB%20-%20ISS%202.png)

@@ -16,15 +16,21 @@ Reads:   ROOT_2026 (WBSps.ca/2026, the archive working tree: Home.md, PAGES/*.md
          tools/pipeline/wbs_timeline.db (files: SHA-256), data/banned.json, simulator_template.html and the page scripts here
 Writes:  <page>.html beside every wiki .md; index.html in each device / job folder; ROOT_2026/_catalog/wbs_reels.js,
          wbs_scan.js, wbs_live_panel.js, wbs_drawings.js, wbs_panel.js (all overwritten)
-Status:  active (run_all.sh, after make_contents.py; writes 2026/, not the root: see make_wiki.py); library
-         (tools/internal_parts.py and make_viewer.py import render(); text= and write=False render a page at the root)
+Status:  active (run_all.sh, after make_contents.py). Root mode (--site): renders the site root's wiki pages in place
+         (SITE/Home.html, PAGES/*.html) through make_site.publish with the page chrome, links resolved by
+         tools/where_now.py (folders without a page and files the site does not serve go to GitHub); redirect pages,
+         pages of other tools (NOT_WIKI) and pages with uncommitted changes are left. make_wiki.py calls site_page()
+         itself, so this is for re-rendering after a CSS or link change. Library (tools/internal_parts.py,
+         make_viewer.py and make_wiki.py import render() / site_page())
 Rerun:   safe; every page is written again from its Markdown
 Needs:   python markdown package (the user's install: run with python3, not python3 -I)
 
 Usage:
     python3 tools/pipeline/make_html.py --help
     python3 tools/pipeline/make_html.py --dry-run        # count the pages it would write, nothing written
-    python3 tools/pipeline/make_html.py [ROOT_2026]      # render every page (default ROOT_2026: WBSps.ca/2026)
+    python3 tools/pipeline/make_html.py --site            # root mode: re-render the site root's wiki pages in place
+    python3 tools/pipeline/make_html.py --site --check    # write nothing; exit 1 when a page differs
+    python3 tools/pipeline/make_html.py [ROOT_2026]      # the old layout: every page under 2026/
     from make_html import configure, render; configure(root); render(md_path, out_path)   # as a library
 
 Tutorial:
@@ -54,6 +60,8 @@ WEB_IMG = ('.jpg', '.jpeg', '.png', '.gif', '.svg', '.webp')
 _ARGV_ROOT = sys.argv[1] if len(sys.argv) > 1 else None
 ROOT = PAGES = None
 PREVIEWS, SHA, ROTATE, PANELS, BANNED = {}, {}, {}, {}, set()
+SITE_MODE = False   # configure(site, site_mode=True): pages at the site root, linking files where they live now
+where_now = None    # tools/where_now.py, imported by configure() in site mode
 
 CSS = '''
 :root { --desk:#2b2a27; --paper:#fbfaf4; --ink:#1f1e1c; --faint:#6d6a63; --rule:#cfcabc; --link:#1f3f6b; --hl:#efe9d2; }
@@ -128,8 +136,10 @@ def rewrite(href, src_dir, here_dir):
     if rel.endswith('.md') and (rel.startswith('PAGES/') or rel in ('Home.md', 'PARTS.md', 'STATUS.md', 'FILE-TYPES.md')):
         return quote(os.path.relpath(target[:-3] + '.html', here_dir).replace(os.sep, '/')) + (f'#{frag}' if frag else '')
     if href.endswith('/') or os.path.isdir(target):
-        if os.path.exists(os.path.join(target, 'index.html')) or page_for_folder(rel):
+        if os.path.exists(os.path.join(target, 'index.html')) or (page_for_folder(rel) and not SITE_MODE):
             return quote(os.path.relpath(os.path.join(target, 'index.html'), here_dir).replace(os.sep, '/'))
+        if SITE_MODE:   # a repo folder with no page of its own: the folder on GitHub (its README)
+            return where_now.github_url(rel) or href
         return href
     if os.path.splitext(rel)[1] in ('.html',) or rel.startswith('_packages/'):   # pages and downloads: keep, re-rooted
         return quote(os.path.relpath(target, here_dir).replace(os.sep, '/')) + (f'?{query}' if query else '') + (f'#{frag}' if frag else '')
@@ -154,6 +164,8 @@ def thumbs_for(md_text, src_dir, here_dir):
             continue
         ext = os.path.splitext(rel)[1].lower()
         src = rel if ext in WEB_IMG else PREVIEWS.get(rel) if PREVIEWS.get(rel, '').endswith(('.png', '.svg')) else None
+        if src and SITE_MODE and src.startswith('_previews/') and not os.path.exists(os.path.join(ROOT, src)):
+            src = None   # a preview the site does not have
         if src and SHA.get(rel) not in seen_sha:
             seen.add(rel)
             if SHA.get(rel):
@@ -165,10 +177,18 @@ def thumbs_for(md_text, src_dir, here_dir):
         return ''
     back = os.path.relpath(ROOT, here_dir).replace(os.sep, '/') + '/'
     # a scan that is not online (the GitHub site) shows a typed card instead of a broken picture
-    cells = ''.join(f'<a href="{back}viewer.html?f={quote(r)}"><img loading="lazy" src="{back}{quote(s)}" alt="" '
+    cells = ''.join(f'<a href="{back}viewer.html?f={quote(r)}"><img loading="lazy" src="{img_src(s, back)}" alt="" '
                     f'data-f="{html.escape(r, quote=True)}" data-size="320" onerror="wbsOff(this)">'
                     f'{html.escape(os.path.basename(r))}</a>' for r, s in items)
     return f'<h2>Pictures</h2><div class="thumbs">{cells}</div>'   # not online: wbsOff (drive_lookup.js) finds the Drive copy
+
+
+def img_src(s, back):
+    """A picture's src from a page: the site's copy, or (site mode) the repo's on GitHub when the site does not carry it
+    (over 1 MB, or a repo the Pages build leaves out)."""
+    if SITE_MODE and not where_now.published(s):
+        return where_now.github_url(s, embed=True) or back + quote(s)
+    return back + quote(s)
 
 
 def _rotations():
@@ -182,7 +202,15 @@ def _rotations():
 
 
 def _panels():
-    """Each module's front panel as vectors (tools/make_panels.py → <module>/MECHANICAL/<Mxxx> - front panel.svg): code → 2026 path."""
+    """Each module's front panel as vectors (tools/make_panels.py → <module>/MECHANICAL/<Mxxx> - front panel.svg): code → 2026 path
+    (site mode: code → its path in the module's repo)."""
+    if SITE_MODE:
+        out = {}
+        for f in sorted(glob.glob(os.path.join(where_now.wbs_home.HOME, 'MODULES', '**', 'MECHANICAL', '* - front panel.svg'), recursive=True)):
+            code = os.path.basename(f)[:-len(' - front panel.svg')]
+            if where_now.module_repo(code) and os.path.basename(os.path.dirname(os.path.dirname(f))) == where_now.module_repo(code):
+                out[code] = os.path.relpath(f, ROOT).replace(os.sep, '/')
+        return out
     return {os.path.basename(os.path.dirname(os.path.dirname(f))): os.path.relpath(f, ROOT).replace(os.sep, '/')
             for f in glob.glob(os.path.join(ROOT, 'Modules', '*', '*', 'MECHANICAL', '* - front panel.svg'))
             if os.path.basename(f) == os.path.basename(os.path.dirname(os.path.dirname(f))) + ' - front panel.svg'}
@@ -206,18 +234,33 @@ def _banned():   # data/banned.json, as folder_index.py: files the website never
     return {f.get('path') for f in b if f.get('path')}
 
 
-def configure(root):
+def configure(root, site_mode=False):
     """Point the renderer at an archive tree: ROOT, PAGES and what it reads once (previews, SHA-256s, rotations,
-    front panels, the ban list)."""
-    global ROOT, PAGES, PREVIEWS, SHA, ROTATE, PANELS, BANNED
+    front panels, the ban list). site_mode: root is the site root and the pages link files where they live now (the
+    repos: tools/where_now.py); the previews, SHA-256s and rotations, kept by 2026 path, are looked up by that too."""
+    global ROOT, PAGES, PREVIEWS, SHA, ROTATE, PANELS, BANNED, SITE_MODE, where_now
     ROOT = os.path.abspath(root)
     PAGES = os.path.join(ROOT, 'PAGES')
+    SITE_MODE = site_mode
+    if site_mode:
+        import where_now as _wn
+        where_now = _wn
     try:
         with open(os.path.join(ROOT, '_previews', 'manifest.json'), encoding='utf-8') as f:
             PREVIEWS = json.load(f)
     except (OSError, ValueError):
-        PREVIEWS = {}
+        try:   # at the site root: the manifest as the viewer loads it (window.PREVIEWS = {...};)
+            with open(os.path.join(ROOT, '_previews', 'manifest.js'), encoding='utf-8') as f:
+                PREVIEWS = json.loads(f.read().split('=', 1)[1].strip().rstrip(';'))
+        except (OSError, ValueError, IndexError):
+            PREVIEWS = {}
     SHA, ROTATE, PANELS, BANNED = _shas(), _rotations(), _panels(), _banned()
+    if site_mode:   # the same facts under each file's path now
+        for d in (PREVIEWS, SHA, ROTATE):
+            for k, v in list(d.items()):
+                q = where_now.where(k)
+                if q and q not in d:
+                    d[q] = v
 
 
 def _ensure():
@@ -299,6 +342,8 @@ def render(md_path, out_path=None, extra='', text=None, write=True):
         if 'data-f=' in tag or re.match(r'[a-z]+:|data:', src) or '_catalog/' in src:
             return tag
         rel = os.path.relpath(os.path.normpath(os.path.join(here, unquote(src))), ROOT).replace(os.sep, '/')
+        if SITE_MODE and rel.startswith('Github.WardBeckSystems/') and not where_now.published(rel) and where_now.github_url(rel, embed=True):
+            tag = tag.replace(f'src="{m.group(1)}"', f'src="{html.escape(where_now.github_url(rel, embed=True), quote=True)}"', 1)
         lazy_attr = '' if 'loading=' in tag else ' loading="lazy"'
         return tag[:-1].rstrip('/') + f' data-f="{html.escape(rel, quote=True)}"{lazy_attr} onerror="wbsOff(this)">'
     body = re.sub(r'<img\b[^>]*?\bsrc="([^"]+)"[^>]*>', lazy, body)
@@ -306,7 +351,7 @@ def render(md_path, out_path=None, extra='', text=None, write=True):
     back = os.path.relpath(ROOT, here).replace(os.sep, '/')
     back = '' if back == '.' else back + '/'
     nav = (f'<div class="top"><a href="{back}index.html">Index</a><a href="{back}Home.html">Wiki home</a>'
-           f'<a href="{back}PAGES/Timeline.html">Timeline</a><a href="{back}search.html">Search</a>'
+           f'<a href="{quote(os.path.relpath(os.path.join(ROOT, "PAGES", "Timeline.html"), here).replace(os.sep, "/"))}">Timeline</a><a href="{back}search.html">Search</a>'
            f'<a href="{back}status.html">Status</a></div>')
     page = (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
             f'<title>{html.escape(re.sub("<[^>]+>", "", title.group(1)) if title else "WBSps Archive")}</title>'
@@ -328,11 +373,61 @@ def render(md_path, out_path=None, extra='', text=None, write=True):
     return meta, text
 
 
+def site_page(name, text=None):
+    """The HTML sheet of a wiki page at the site root (name: 'Home' or 'PAGES/<page>'), from its Markdown (text, or the
+    .md there): rendered in site mode, with the page script and skin page_chrome.py gives every page."""
+    import page_chrome
+    md = os.path.join(ROOT, name + '.md')
+    page = render(md, md[:-3] + '.html', text=text, write=False)
+    return page_chrome.stamp(page, name + '.html')
+
+
+def site_main(args):
+    """Root mode: render the wiki pages at the site root in place (the ones tools/pipeline/make_wiki.py makes and owns;
+    every page another tool owns or that forwards to a repo is left), through the publishing gate."""
+    from collections import Counter
+    import make_site, make_wiki
+    configure(args.site, site_mode=True)
+    make_site.configure(args.root, args.site)
+    quiet = args.dry_run or args.check
+    names = ['Home'] + sorted('PAGES/' + f[:-3] for f in os.listdir(PAGES) if f.endswith('.md'))
+    if args.pages:
+        names = [n if n == 'Home' or n.startswith('PAGES/') else 'PAGES/' + n for n in args.pages]
+    states = Counter()
+    dirty = make_wiki.uncommitted(args.site)   # another session's work in progress: left
+    for n in names:
+        why = make_wiki.owned_elsewhere(args.site, n) or ('not a wiki page' if n.removeprefix('PAGES/') in NOT_WIKI else None) \
+            or ('uncommitted changes' if n + '.html' in dirty else None)
+        if why:
+            states[f'left ({why})'] += 1
+            continue
+        st = make_site.publish(n + '.html', site_page(n), out=args.site, dry_run=quiet)
+        states[st or 'not published'] += 1
+        if st in ('new', 'changed') and args.verbose:
+            print(f'{"would write" if quiet else "wrote"} {n}.html ({st})')
+    print(f'{sum(states.values())} wiki pages at {args.site}: ' + ', '.join(f'{v} {k}' for k, v in sorted(states.items()))
+          + ('; nothing written' if quiet else ''))
+    if args.check:
+        sys.exit(0 if all(k in ('same', 'not published') or k.startswith('left') for k in states) else 1)
+
+
+# PAGES/*.md whose .html another tool writes from them in its own way (left alone by the root mode)
+NOT_WIKI = {'Potentiometers', 'Register-Potentiometers-10-0XX', 'Series-R2K', 'Series-R2K-Cool-Grey', 'Series-Renaissance'}
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n', 1)[0])
     ap.add_argument('root', nargs='?', default=os.path.join(TOP, '2026'), help='the archive working tree (default: WBSps.ca/2026)')
     ap.add_argument('--dry-run', action='store_true', help='count the pages, write nothing')
+    ap.add_argument('--site', nargs='?', const=os.path.join(TOP, 'WBSps.ca'), default=None,
+                    help='root mode: render the wiki pages at this site root in place (default: WBSps.ca/WBSps.ca)')
+    ap.add_argument('--check', action='store_true', help='root mode: write nothing; exit 1 when a page differs')
+    ap.add_argument('--verbose', '-v', action='store_true', help='root mode: name every page that changes')
+    ap.add_argument('pages', nargs='*', default=[], help=argparse.SUPPRESS)
     args = ap.parse_args()
+    if args.site:
+        sys.path.insert(0, HERE)
+        return site_main(args)
     configure(args.root)
     here = HERE
     if args.dry_run:

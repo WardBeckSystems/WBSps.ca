@@ -29,11 +29,11 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 .sheet p canvas { max-width:100%; max-height:320px; border:1px solid var(--rule); background:#fff; margin:4px 8px 4px 0 }
 .thumbs img { width:100%; height:110px; object-fit:contain; background:#fff; border:1px solid var(--rule); display:block; margin-bottom:4px }
 .sheet details.json pre { max-height:420px; overflow:auto; font-size:12px; background:#f1ede0; padding:8px; white-space:pre }
-.sheet details.json pre { max-height:420px; overflow:auto; font-size:12px; background:#f1ede0; padding:8px; white-space:pre }
 .wbs-conn { display:flex; gap:16px; align-items:flex-start } .wbs-conn .wbs-panel { flex:none; width:96px; height:auto; margin-top:6px }
-.wbs-face { flex:none; display:flex; flex-direction:column; gap:8px; align-items:center } .wbs-face .wbs-live:not(:empty) + .wbs-panel { display:none }
+.wbs-face { flex:none; display:flex; flex-direction:column; gap:8px; align-items:center } .wbs-face .wbs-live:not(:empty) + svg.wbs-panel { display:none }
 .wbs-face .flip { font-size:12px; cursor:pointer; color:var(--link); text-decoration:underline; background:none; border:0; font-family:inherit }
-.wbs-conn .wbs-main { flex:1; min-width:0 } svg.wbs-panel.solo { width:110px; height:auto; display:block; margin:6px 0 12px }
+.wbs-conn .wbs-main { flex:1; min-width:0 } .wbs-panel.solo { width:110px; height:auto; display:block; margin:6px 0 12px }
+img.wbs-panel { background:#fff; border:1px solid var(--rule) } .wbs-panel-a:hover { background:none }
 @media (max-width:600px) { .wbs-conn .wbs-panel { width:58px } .wbs-conn { gap:8px } }
 .foot { margin-top:36px; text-align:center; color:var(--faint) }
 .sheet details { border-left:3px solid var(--rule); padding:2px 0 2px 12px; margin:8px 0 2px } .sheet details summary { cursor:pointer; font-weight:700 }
@@ -41,7 +41,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 .sheet p img { max-width:100%; height:auto; max-height:320px; border:1px solid var(--rule); background:#fff; margin:4px 8px 4px 0;
   vertical-align:top; box-shadow:0 2px 6px rgba(0,0,0,.12) }
 @media (max-width:600px) { .sheet::before { display:none } table { font-size:12.5px } }
-</style><link rel="stylesheet" href="../_catalog/wbs_skin.css?v=a167fc3f" data-wbs-skin></head><body><article class="sheet"><div class="top"><a href="../index.html">Index</a><a href="../Home.html">Wiki home</a><a href="Timeline.html">Timeline</a><a href="../search.html">Search</a><a href="../status.html">Status</a></div><h1>1973|6</h1>
+</style><link rel="stylesheet" href="../_catalog/wbs_skin.css?v=09f4b891" data-wbs-skin></head><body><article class="sheet"><div class="top"><a href="../index.html">Index</a><a href="../Home.html">Wiki home</a><a href="Timeline.html">Timeline</a><a href="../search.html">Search</a><a href="../status.html">Status</a></div><h1>1973|6</h1>
 <p><a href="Year-1972.html">← 1972</a> · <a href="Timeline.html">Timeline</a> · <a href="Year-1974.html">1974 →</a></p>
 <h2>Jobs</h2>
 <ul>
@@ -56,26 +56,26 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <h2>Earliest dated evidence</h2>
 <p><em>Modules, products and console models whose earliest dated document is from this year.</em></p>
 <ul>
-<li><a href="../Github.WardBeckSystems/MODULES/AMPLIFIERS/MODULES.AMPLIFIERS.M121-Remote-Gain-Amplifier/">M121</a> — Intercom Crosspoint (normaIIy OFF-switch ON) <em>(UNSORTED)</em> — used in a dated job</li>
-<li><a href="../Github.WardBeckSystems/MODULES/AMPLIFIERS/MODULES.AMPLIFIERS.M166A-Active-Summing-Module/">M166A</a> — Active Summing Module <em>(AMPLIFIERS)</em> — named in document</li>
-<li><a href="../Github.WardBeckSystems/MODULES/AMPLIFIERS/MODULES.AMPLIFIERS.M173-20-Watt-Monitor-Amplifier-Board/">M173</a> <em>(UNSORTED)</em> — title-block date</li>
-<li><a href="../Github.WardBeckSystems/MODULES/INPUT-PRE-AMPS/MODULES.INPUT-PRE-AMPS.M181-Pre-Amplifier-Board/">M181</a> <em>(UNSORTED)</em> — title-block date</li>
-<li><a href="../Github.WardBeckSystems/MODULES/AMPLIFIERS/MODULES.AMPLIFIERS.M182-Booster-Amplifier-Board/">M182</a> <em>(UNSORTED)</em> — month &amp; year</li>
-<li><a href="../Github.WardBeckSystems/MODULES/AMPLIFIERS/MODULES.AMPLIFIERS.M416-Cue-Amplifier/">M416</a> — Cue Amplifier Instruction <em>(UNSORTED)</em> — title-block date</li>
-<li><a href="../Github.WardBeckSystems/MODULES/INPUT-PRE-AMPS/MODULES.INPUT-PRE-AMPS.M441M-Channel-Amplifier/">M441M</a> — Channel Amplifier <em>(INPUT-PRE-AMPS)</em> — title-block date</li>
-<li><a href="../Github.WardBeckSystems/MODULES/AMPLIFIERS/MODULES.AMPLIFIERS.M450A-Program-Summing-Amplifier/">M450A</a> — Program Amplifer <em>(AMPLIFIERS)</em> — month &amp; year</li>
-<li><a href="../Github.WardBeckSystems/MODULES/AMPLIFIERS/MODULES.AMPLIFIERS.M629-Trickle-Charger/">M629</a> <em>(AMPLIFIERS)</em> — title block date</li>
-<li><a href="../Github.WardBeckSystems/MODULES/COMMUNICATION/MODULES.COMMUNICATION.M705-Hybrid-Network/">M705</a> <em>(COMMUNICATION)</em> — title block date</li>
-<li><a href="../Github.WardBeckSystems/MODULES/COMMUNICATION/MODULES.COMMUNICATION.M706-Transformer-Module/">M706</a> <em>(COMMUNICATION)</em> — title-block date</li>
-<li><a href="../Github.WardBeckSystems/MODULES/COMMUNICATION/MODULES.COMMUNICATION.M724-Intercom-Crosspoint/">M724</a> — Intercom Crosspoint (part mute-switch ON) <em>(COMMUNICATION)</em> — named in document</li>
-<li><a href="../Github.WardBeckSystems/MODULES/COMMUNICATION/MODULES.COMMUNICATION.M740-Lamp-Driver/">M740</a> <em>(COMMUNICATION)</em> — similar models</li>
-<li><a href="../Github.WardBeckSystems/MODULES/COMMUNICATION/MODULES.COMMUNICATION.M741-Register-Module/">M741</a> <em>(COMMUNICATION)</em> — title block date</li>
-<li><a href="../Github.WardBeckSystems/MODULES/ROUTING/MODULES.ROUTING.M804-8x1-Relay-Switcher-Module/">M804</a> <em>(AMPLIFIERS)</em> — title block date</li>
+<li><a href="../Github.WardBeckSystems/MODULES/AMPLIFIERS/MODULES.AMPLIFIERS.M121-Remote-Gain-Amplifier/index.html">M121</a> — Intercom Crosspoint (normaIIy OFF-switch ON) <em>(AMPLIFIERS)</em> — used in a dated job</li>
+<li><a href="../Github.WardBeckSystems/MODULES/AMPLIFIERS/MODULES.AMPLIFIERS.M166A-Active-Summing-Module/index.html">M166A</a> — Active Summing Module <em>(AMPLIFIERS)</em> — named in document</li>
+<li><a href="../Github.WardBeckSystems/MODULES/AMPLIFIERS/MODULES.AMPLIFIERS.M173-20-Watt-Monitor-Amplifier-Board/index.html">M173</a> <em>(AMPLIFIERS)</em> — title-block date</li>
+<li><a href="../Github.WardBeckSystems/MODULES/INPUT-PRE-AMPS/MODULES.INPUT-PRE-AMPS.M181-Pre-Amplifier-Board/index.html">M181</a> <em>(INPUT-PRE-AMPS)</em> — title-block date</li>
+<li><a href="../Github.WardBeckSystems/MODULES/AMPLIFIERS/MODULES.AMPLIFIERS.M182-Booster-Amplifier-Board/index.html">M182</a> <em>(AMPLIFIERS)</em> — month &amp; year</li>
+<li><a href="../Github.WardBeckSystems/MODULES/AMPLIFIERS/MODULES.AMPLIFIERS.M416-Cue-Amplifier/index.html">M416</a> — Cue Amplifier Instruction <em>(AMPLIFIERS)</em> — title-block date</li>
+<li><a href="../Github.WardBeckSystems/MODULES/INPUT-PRE-AMPS/MODULES.INPUT-PRE-AMPS.M441M-Channel-Amplifier/index.html">M441M</a> — Channel Amplifier <em>(INPUT-PRE-AMPS)</em> — title-block date</li>
+<li><a href="../Github.WardBeckSystems/MODULES/AMPLIFIERS/MODULES.AMPLIFIERS.M450A-Program-Summing-Amplifier/index.html">M450A</a> — Program Amplifer <em>(AMPLIFIERS)</em> — month &amp; year</li>
+<li><a href="../Github.WardBeckSystems/MODULES/AMPLIFIERS/MODULES.AMPLIFIERS.M629-Trickle-Charger/index.html">M629</a> <em>(AMPLIFIERS)</em> — title block date</li>
+<li><a href="../Github.WardBeckSystems/MODULES/COMMUNICATION/MODULES.COMMUNICATION.M705-Hybrid-Network/index.html">M705</a> <em>(COMMUNICATION)</em> — title block date</li>
+<li><a href="../Github.WardBeckSystems/MODULES/COMMUNICATION/MODULES.COMMUNICATION.M706-Transformer-Module/index.html">M706</a> <em>(COMMUNICATION)</em> — title-block date</li>
+<li><a href="../Github.WardBeckSystems/MODULES/COMMUNICATION/MODULES.COMMUNICATION.M724-Intercom-Crosspoint/index.html">M724</a> — Intercom Crosspoint (part mute-switch ON) <em>(COMMUNICATION)</em> — named in document</li>
+<li><a href="../Github.WardBeckSystems/MODULES/COMMUNICATION/MODULES.COMMUNICATION.M740-Lamp-Driver/index.html">M740</a> <em>(COMMUNICATION)</em> — similar models</li>
+<li><a href="../Github.WardBeckSystems/MODULES/COMMUNICATION/MODULES.COMMUNICATION.M741-Register-Module/index.html">M741</a> <em>(COMMUNICATION)</em> — title block date</li>
+<li><a href="../Github.WardBeckSystems/MODULES/ROUTING/MODULES.ROUTING.M804-8x1-Relay-Switcher-Module/index.html">M804</a> <em>(ROUTING)</em> — title block date</li>
 <li><a href="RM450.html">RM450</a> <em>(CONSOLE)</em> — similar models</li>
 </ul>
 <h2>Ads &amp; brochures</h2>
 <ul>
-<li><a href="../viewer.html?f=../ADVERTISEMENTS/wbsps%20-%20promo%20-%20brochure%20004%20-%2073065/1973%20-%20AD%20-%20wbsps%20-%20promo%20-%20brochure%20004%20-%20001.jpg">1973 - AD - wbsps - promo - brochure 004 - 001.jpg</a> — about 73065</li>
-<li><a href="../viewer.html?f=../ADVERTISEMENTS/wbsps%20-%20promo%20-%20brochure%20004%20-%2073065/1973%20-%20AD%20-%20wbsps%20-%20promo%20-%20brochure%20004%20-%20002.jpg">1973 - AD - wbsps - promo - brochure 004 - 002.jpg</a> — about 73065</li>
-<li><a href="../viewer.html?f=../ADVERTISEMENTS/wbsps%20-%20promo%20-%20brochure%20004%20-%2073065/1973%20-%20AD%20-%20wbsps%20-%20promo%20-%20brochure%20004%20-%20003.jpg">1973 - AD - wbsps - promo - brochure 004 - 003.jpg</a> — about 73065</li>
+<li><a href="../viewer.html?f=Github.WardBeckSystems/ADVERTISEMENTS/wbsps%20-%20promo%20-%20brochure%20004%20-%2073065/1973%20-%20AD%20-%20wbsps%20-%20promo%20-%20brochure%20004%20-%20001.jpg">1973 - AD - wbsps - promo - brochure 004 - 001.jpg</a> — about 73065</li>
+<li><a href="../viewer.html?f=Github.WardBeckSystems/ADVERTISEMENTS/wbsps%20-%20promo%20-%20brochure%20004%20-%2073065/1973%20-%20AD%20-%20wbsps%20-%20promo%20-%20brochure%20004%20-%20002.jpg">1973 - AD - wbsps - promo - brochure 004 - 002.jpg</a> — about 73065</li>
+<li><a href="../viewer.html?f=Github.WardBeckSystems/ADVERTISEMENTS/wbsps%20-%20promo%20-%20brochure%20004%20-%2073065/1973%20-%20AD%20-%20wbsps%20-%20promo%20-%20brochure%20004%20-%20003.jpg">1973 - AD - wbsps - promo - brochure 004 - 003.jpg</a> — about 73065</li>
 </ul><div class="foot">An archive by Anthony Peter Kuzub · <a href="https://wbsps.ca">WBSps.ca</a><br><small>generated from Year-1973.md</small></div></article><script src="../_catalog/wbs_scan.js?v=875e922b"></script></body></html>

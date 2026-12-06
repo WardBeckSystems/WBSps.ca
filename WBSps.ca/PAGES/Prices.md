@@ -9,7 +9,7 @@ title: "Prices"
 
 ## Undated — list price
 
-Source: [7000 series - price list.jpg](../DOCUMENTS/Communication/7000%20series%20-%20Intercom%20System/1977%20-%20PRICE%20LIST%20-%207000%20series%20-%20price%20list.jpg), [price list.jpg](../DOCUMENTS/WBSPS%20-%20To%20Be%20edited/Intercom%20System/1977%20-%20PRICE%20LIST%20-%20list.jpg)
+Source: [7000 series - price list.jpg](../Github.WardBeckSystems/MODULES/AMPLIFIERS/MODULES.AMPLIFIERS.M121-Remote-Gain-Amplifier/MANUALS/1977%20-%20M121%20-%20PRICE%20LIST%20-%207000%20series%20-%20price%20list.jpg), [price list.jpg](../Github.WardBeckSystems/MODULES/AMPLIFIERS/MODULES.AMPLIFIERS.M121-Remote-Gain-Amplifier/MANUALS/1977%20-%20M121%20-%20PRICE%20LIST%20-%20price%20list.jpg)
 
 | Model | Listed as | Price | Effective |
 |---|---|---|---|
@@ -46,7 +46,7 @@ Source: [7000 series - price list.jpg](../DOCUMENTS/Communication/7000%20series%
 
 ## 1975 — list price
 
-Source: [20170522_122029_022.jpg](../DOCUMENTS/wbsPS-NOT%20UPLOADED/1975%20-%20PRICE%20LIST%20-%20PRICE%20LIST.jpg)
+Source: [20170522_122029_022.jpg](../Github.WardBeckSystems/ADVERTISEMENTS/NAB%20photos/19xx%20-%20AD%20-%2020170522_122029_022.jpg)
 
 | Model | Listed as | Price | Effective |
 |---|---|---|---|

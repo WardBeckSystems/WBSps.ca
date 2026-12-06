@@ -25,9 +25,9 @@ _It carries on each time it is re-homed._
 
 ## Photos & documents (2)
 
-<div class="thumbs"><a href="../viewer.html?f=../../WBSps.env/PUBLIC/Members/louis%20gagnon/000_0633.JPG"><img loading="lazy" alt="" src="../../WBSps.env/PUBLIC/Members/louis%20gagnon/000_0633.JPG"></a></div>
+<div class="thumbs"><a href="../viewer.html?f=Github.WardBeckSystems/preservation-society/Members/louis%20gagnon/000_0633.JPG"><img loading="lazy" alt="" src="https://raw.githubusercontent.com/WardBeckSystems/preservation-society/main/Members/louis%20gagnon/000_0633.JPG"></a></div>
 
 | File | Filed in 2026 |
 |---|---|
-| [000_0633.JPG](../../WBSps.env/PUBLIC/Members/louis%20gagnon/000_0633.JPG) | — |
-| [New member of the Club.eml](../../WBSps.env/PUBLIC/Members/louis%20gagnon/New%20member%20of%20the%20Club.eml) | — |
+| [000_0633.JPG](https://github.com/WardBeckSystems/preservation-society/blob/main/Members/louis%20gagnon/000_0633.JPG) | — |
+| New member of the Club.eml | — |

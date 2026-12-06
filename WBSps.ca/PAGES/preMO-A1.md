@@ -11,16 +11,18 @@ tags: ["module", "ravenna-aes67", "2010s"]
 
 **▶ [Open the PREmo AES67 mic preamp (RD88) simulation](../siumulation.html?plugin=premo)** — front panel, operator tutorial, one second in slow motion, block diagram, schematics and how each control drives the firmware
 
+**▶ [preMO remote (web control panel)](../Github.WardBeckSystems/Premote.WBSps.ca/2026/web/index.html) · [PreMO manual (draft, PDF)](https://github.com/WardBeckSystems/Premote.WBSps.ca/blob/main/preMO%20remote-20261119T130500Z-1-001/preMO%20remote/PreMO%20manual%20draft.pdf)**
+
 |  |  |
 |---|---|
 | Type | module |
 | Category | [RAVENNA AES67](Category-RAVENNA-AES67.md) |
-| Try it | [full simulation: PREmo AES67 mic preamp (RD88)](../siumulation.html?plugin=premo) · [KiCad symbol generator](../kicad.html?m=preMO-A1) |
+| Try it | [full simulation: PREmo AES67 mic preamp (RD88)](../siumulation.html?plugin=premo) · [KiCad symbol generator](../kicad.html?m=preMO-A1) · [download package (zip)](https://github.com/WardBeckSystems/Premote.WBSps.ca/archive/refs/heads/main.zip) |
 | Earliest dated evidence | [2017\|50](Year-2017.md) — dated folder |
 | Evidence | in "WBS.NAB - 2017 - Rack layout images" |
 | Confidence | low (named by) |
 | All years found | [2017\|50](Year-2017.md), [2021\|54](Year-2021.md) |
-| Folder | [Products/RAVENNA AES67/preMO-A1](../Products/RAVENNA%20AES67/preMO-A1/) |
+| Folder | [Premote.WBSps.ca/preMO-A1](../Github.WardBeckSystems/Premote.WBSps.ca/preMO-A1/) |
 
 ## Front panel
 
@@ -30,8 +32,8 @@ tags: ["module", "ravenna-aes67", "2010s"]
 
 | Year | File |  |
 |---|---|---|
-| ? | [19xx - preMO-A1 - Information Sheet.jpg](../Products/RAVENNA%20AES67/preMO-A1/19xx%20-%20preMO-A1%20-%20Information%20Sheet.jpg) | [note](../Products/RAVENNA%20AES67/preMO-A1/19xx%20-%20preMO-A1%20-%20Information%20Sheet.jpg.md) |
-| ? | [19xx - preMO-A1 - Issue 1 Three Quarter View.jpg](../Products/RAVENNA%20AES67/preMO-A1/19xx%20-%20preMO-A1%20-%20Issue%201%20Three%20Quarter%20View.jpg) | [note](../Products/RAVENNA%20AES67/preMO-A1/19xx%20-%20preMO-A1%20-%20Issue%201%20Three%20Quarter%20View.jpg.md) |
+| ? | [19xx - preMO-A1 - Information Sheet.jpg](../Github.WardBeckSystems/Premote.WBSps.ca/preMO-A1/19xx%20-%20preMO-A1%20-%20Information%20Sheet.jpg) | [note](../Github.WardBeckSystems/Premote.WBSps.ca/preMO-A1/19xx%20-%20preMO-A1%20-%20Information%20Sheet.jpg.md) |
+| ? | [19xx - preMO-A1 - Issue 1 Three Quarter View.jpg](../Github.WardBeckSystems/Premote.WBSps.ca/preMO-A1/19xx%20-%20preMO-A1%20-%20Issue%201%20Three%20Quarter%20View.jpg) | [note](../Github.WardBeckSystems/Premote.WBSps.ca/preMO-A1/19xx%20-%20preMO-A1%20-%20Issue%201%20Three%20Quarter%20View.jpg.md) |
 
 ## Footnotes
 

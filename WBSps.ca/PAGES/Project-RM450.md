@@ -14,7 +14,7 @@ tags: ["project", "1970s"]
 | Years | 1973 (from the dated files in this project) |
 | Files | 1 |
 | Job number | none found yet |
-| Folder | [Consoles/Models/RM450](../Github.WardBeckSystems/CONSOLE/Console/RM450%20%28model%29/) |
+| Folder | [CONSOLE.MODEL.RM450](https://github.com/WardBeckSystems/CONSOLE.MODEL.RM450) |
 
 ## Modules
 
@@ -24,4 +24,4 @@ tags: ["project", "1970s"]
 
 | Year | File |  |
 |---|---|---|
-| ? | [19xx - RM450 - $_57-3.jpg](../Github.WardBeckSystems/CONSOLE/Console/RM450%20%28model%29/19xx%20-%20RM450%20-%20$_57-3.jpg) | [note](../Github.WardBeckSystems/CONSOLE/Console/RM450%20%28model%29/19xx%20-%20RM450%20-%20$_57-3.jpg.md) |
+| ? | [19xx - RM450 - $_57-3.jpg](../Github.WardBeckSystems/CONSOLE/Console/RM450%20%28model%29/19xx%20-%20RM450%20-%20%24_57-3.jpg) | [note](../Github.WardBeckSystems/CONSOLE/Console/RM450%20%28model%29/19xx%20-%20RM450%20-%20%24_57-3.jpg.md) |

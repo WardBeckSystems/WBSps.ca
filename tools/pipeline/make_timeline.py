@@ -12,34 +12,39 @@ timeline.json and baked into timeline_template.html.
 Reads:   DB tables modules, jobs, job_modules, files, dates, documents, projects, consoles, console_life;
          tools/pipeline/projects.json, timeline_template.html; OUT_DIR/data/software.json;
          ROOT_2026/siumulation-plugins/plugins.js and the pages under ROOT_2026 (ROOT_2026 = WBSps.ca/2026)
-Writes:  OUT_DIR/data/modules.csv, jobs.csv, job_modules.csv, files.csv, dates.csv, timeline.json and
-         OUT_DIR/timeline.html (all replaced). OUT_DIR is 2026/timelines: given tools/pipeline (as run_all.sh does), it
-         follows the data/ link there, so the page lands in 2026/timelines/timeline.html
-Status:  active (run_all.sh, after make_html.py). NOT in root mode yet: the site's timelines/ is moving into its own
-         repo (timelines, 2026-12-06, another session); give it a root mode once that home is settled, writing through
-         make_site.publish (the CSVs lose their rows about private and banned files there)
+Writes:  root mode (--root): the timelines repo clone (Github.WardBeckSystems/timelines, its own public repo and site):
+         data/modules.csv, jobs.csv, job_modules.csv, files.csv, dates.csv, timeline.json and timeline.html, through
+         make_site.publish (only what differs; the CSVs lose their rows about private and banned files), links out of
+         the repo to https://wardbecksystems.github.io/WBSps.ca/. Without --root: OUT_DIR as before (2026/timelines)
+Status:  active, root mode (tools/REORGANIZE.md step 6, 2026-12-06|59; run_all.sh, after make_html.py). Commit and
+         push the timelines repo, then record its gitlink in WBSps.ca
 Rerun:   safe; everything is rewritten from the database
 Needs:   standard library only
 
 Usage:
     python3 tools/pipeline/make_timeline.py --help
     python3 tools/pipeline/make_timeline.py --dry-run                 # count the items, nothing written
+    python3 tools/pipeline/make_timeline.py --root                    # write the timelines repo clone (root mode)
+    python3 tools/pipeline/make_timeline.py --check                   # root mode, nothing written; exit 1 on drift
     python3 tools/pipeline/make_timeline.py [DB_PATH] [OUT_DIR]        # default OUT_DIR: tools/pipeline (-> 2026/timelines)
 
 Tutorial:
     1. Add a company event or a project without a job number to projects.json if needed.
     2. Run this; it prints items (dated), firmware releases and simulations.
-    3. Open 2026/timelines/timeline.html in a browser. (The old site/ copy, make_site.py, published it as
-       timelines/timeline.html; it is retired, so the site's timeline is not refreshed by this yet.)
+    3. Open Github.WardBeckSystems/timelines/timeline.html in a browser; commit and push the timelines repo, then
+       record its gitlink in WBSps.ca (git commit -- WBSps.ca/Github.WardBeckSystems/timelines).
 
 Related: tools/pipeline/timeline_template.html, tools/pipeline/make_consoles.py, tools/pipeline/software_listings.py,
          tools/pipeline/make_site.py
 """
-import argparse, csv, json, os, re, sqlite3
-from collections import defaultdict
+import argparse, csv, io, json, os, re, sqlite3, sys
+from collections import Counter, defaultdict
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+TOP = os.path.dirname(os.path.dirname(HERE))   # the WBSps.ca repo
 DB = OUT = None   # set by main() from the command line
+SITE_URL = 'https://wardbecksystems.github.io/WBSps.ca/'   # the timelines repo is a site of its own: links out of it go here
+WANT = {}   # root mode: path in the timelines repo -> text, written through the publishing gate at the end
 
 
 def state_dir(out):
@@ -53,10 +58,15 @@ def dump(con, name, sql):
     cur = con.execute(sql)
     cols = [c[0] for c in cur.description]
     rows = cur.fetchall()
-    with open(os.path.join(OUT, 'data', name), 'w', newline='', encoding='utf-8') as f:
-        w = csv.writer(f)
-        w.writerow(cols)
-        w.writerows(rows)
+    f = io.StringIO(newline='')
+    w = csv.writer(f, **({'lineterminator': '\n'} if OUT is None else {}))   # the repo's CSVs: \n line ends
+    w.writerow(cols)
+    w.writerows(rows)
+    if OUT is None:   # root mode
+        WANT['data/' + name] = f.getvalue()
+    else:
+        with open(os.path.join(OUT, 'data', name), 'w', newline='', encoding='utf-8') as fh:
+            fh.write(f.getvalue())
     return cols, rows
 
 
@@ -67,11 +77,24 @@ def main():
     ap.add_argument('out', nargs='?', default=HERE, help='where data/ and timeline.html go (default: tools/pipeline, '
                     'which is 2026/timelines through its data/ link)')
     ap.add_argument('--dry-run', action='store_true', help='count the items, write nothing')
+    ap.add_argument('--root', action='store_true',
+                    help='root mode: write timeline.html and data/ into the timelines repo clone, through the publishing gate')
+    ap.add_argument('--check', action='store_true', help='root mode: write nothing; exit 1 when a file differs')
     args = ap.parse_args()
-    DB, OUT = args.db, state_dir(args.out)
+    root_mode = args.root or args.check
+    DB = args.db
+    state = state_dir(args.out)   # the pipeline's state (data/software.json is read from it)
+    OUT = None if root_mode else state
+    site = None
+    if root_mode:
+        sys.path.insert(0, os.path.join(TOP, 'tools'))
+        sys.path.insert(0, HERE)
+        import wbs_home, where_now
+        site = wbs_home.SITE
     con = sqlite3.connect(f'file:{DB}?mode=ro', uri=True)   # it only reads the database
     if not args.dry_run:
-        os.makedirs(os.path.join(OUT, 'data'), exist_ok=True)
+        if OUT:
+            os.makedirs(os.path.join(OUT, 'data'), exist_ok=True)
         dump(con, 'modules.csv', 'SELECT * FROM modules ORDER BY category, code')
         dump(con, 'jobs.csv', 'SELECT * FROM jobs ORDER BY year, job')
         dump(con, 'job_modules.csv', 'SELECT * FROM job_modules ORDER BY job, code')
@@ -138,15 +161,19 @@ def main():
                           'detail': what, 'years': [y], 'jobs': [], 'modules': cmods.get(n, []), 'files': 0, 'folder': '', 'ads': [],
                           'life': n, 'page': 'PAGES/Console-' + re.sub(r'[^A-Za-z0-9]+', '-', n).strip('-') + '.html'})
     # where each item's page is (folder index.html when it exists, else the wiki page)
-    root2026 = os.path.dirname(OUT) if os.path.basename(OUT) == 'timelines' else os.path.dirname(os.path.abspath(OUT))
+    root2026 = os.path.dirname(state) if os.path.basename(state) == 'timelines' else os.path.dirname(os.path.abspath(state))
+    look = site or root2026   # root mode: the pages at the site root, the folders where they live now (the repos)
     for it in items:
         slug = re.sub(r'[^A-Za-z0-9]+', '-', it['id'].split(':', 1)[-1]).strip('-')
-        cand = [os.path.join(it['folder'], 'index.html')] if it['folder'] else []
+        folder = it['folder']
+        if root_mode and folder:
+            folder = (where_now.where_folder(folder) or '').rstrip('/')
+        cand = [os.path.join(folder, 'index.html')] if folder else []
         cand += ['PAGES/' + ('Job-' if it['type'] == 'job' else 'Project-' if it['type'] == 'project' else '') + slug + '.html']
-        it['page'] = it.get('page') or next((c for c in cand if os.path.exists(os.path.join(root2026, c))), '')
+        it['page'] = it.get('page') or next((c for c in cand if os.path.exists(os.path.join(look, c))), '')
     # firmware releases (software_listings.py -> data/software.json): every dated version, by device
     releases = []
-    swp = os.path.join(OUT, 'data', 'software.json')
+    swp = os.path.join(state, 'data', 'software.json')
     if os.path.exists(swp):
         with open(swp, encoding='utf-8') as f:
             sw, seen = json.load(f), set()
@@ -162,7 +189,7 @@ def main():
         releases.sort(key=lambda r: (r['date'], r['dev']))
     # device simulations (siumulation-plugins/plugins.js): a ▶ on the devices that have one, the rest as their own chips
     sims = {}
-    cat_js = os.path.join(root2026, 'siumulation-plugins', 'plugins.js')
+    cat_js = os.path.join(look, 'siumulation-plugins', 'plugins.js')
     if os.path.exists(cat_js):
         with open(cat_js, encoding='utf-8') as f:
             body = f.read()
@@ -180,7 +207,7 @@ def main():
             sims[e['id']] = {'id': e['id'], 'name': e.get('name') or e.get('product') or e['id'], 'product': e.get('product') or '',
                              'year': e.get('year'), 'family': e.get('family') or '', 'summary': e.get('summary') or '',
                              'depth': e.get('depth') or '', 'tabs': [[t['id'], t['label']] for t in e.get('tabs') or []],
-                             'preview': prev if os.path.exists(os.path.join(root2026, prev)) else ''}
+                             'preview': prev if os.path.exists(os.path.join(look, prev)) else ''}
             key = norm(re.split(r'[ (/]', (e.get('product') or e['id']).strip())[0])
             it = by_label.get(key)
             if it:
@@ -193,17 +220,35 @@ def main():
     data = {'items': items, 'releases': releases, 'sims': sims, 'generated_from': os.path.basename(DB)}
     if args.dry_run:
         print(f'dry run: {len(items)} items ({sum(1 for i in items if i["year"])} dated), {len(releases)} firmware releases, '
-              f'{len(sims)} simulations -> {OUT}/timeline.html + data/; nothing written')
+              f'{len(sims)} simulations -> {OUT or "the timelines repo"}/timeline.html + data/; nothing written')
         return
-    with open(os.path.join(OUT, 'data', 'timeline.json'), 'w', encoding='utf-8') as f:
-        json.dump(data, f, indent=1)
-
     with open(os.path.join(HERE, 'timeline_template.html'), encoding='utf-8') as f:
         page = f.read()
     page = page.replace('/*DATA*/null', json.dumps(data).replace('</', '<\\/'))
-    with open(os.path.join(OUT, 'timeline.html'), 'w', encoding='utf-8') as f:
-        f.write(page)
     dated = sum(1 for i in items if i['year'])
+    if root_mode:
+        import make_site, page_chrome
+        page = page_chrome.stamp(page.replace('{{UP}}', SITE_URL), 'timeline.html')
+        page = page.replace('"_catalog/', f'"{SITE_URL}_catalog/')   # the page script and skin, from the site
+        WANT['data/timeline.json'] = json.dumps(data, indent=1)
+        WANT['timeline.html'] = page
+        repo = wbs_home.repo_dir('timelines')
+        make_site.configure(root2026, site)
+        states = Counter()
+        for rel, text in sorted(WANT.items()):   # publish() checks 'timelines/...' as the site layout had it
+            st = make_site.publish('timelines/' + rel, text, out=os.path.dirname(repo), dry_run=args.check)
+            states[st or 'not published'] += 1
+            if st in ('new', 'changed'):
+                print(f'{"would write" if args.check else "wrote"} {os.path.relpath(os.path.join(repo, rel), TOP)} ({st})')
+        print(f'{len(items)} items ({dated} dated), {len(releases)} firmware releases, {len(sims)} simulations -> '
+              f'{os.path.relpath(repo, TOP)}: ' + ', '.join(f'{v} {k}' for k, v in sorted(states.items())))
+        if args.check:
+            sys.exit(0 if set(states) <= {'same', 'not published'} else 1)
+        return
+    with open(os.path.join(OUT, 'data', 'timeline.json'), 'w', encoding='utf-8') as f:
+        json.dump(data, f, indent=1)
+    with open(os.path.join(OUT, 'timeline.html'), 'w', encoding='utf-8') as f:
+        f.write(page.replace('{{UP}}', '../'))
     print(f'{len(items)} items ({dated} dated), {len(releases)} firmware releases, {len(sims)} simulations -> timeline.html + data/')
 
 

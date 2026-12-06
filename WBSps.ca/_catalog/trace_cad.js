@@ -1,3 +1,31 @@
+/**
+ * Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
+ *
+ * trace_cad.js: the tracer's CAD converter for the browser (window.TraceCad), so the viewer can save a traced drawing as DXF / KiCad.
+ *
+ * GENERATED: an esbuild bundle (IIFE, global TraceCad) of 2026/extractors/src/traceCad.ts (`npm run build:cad` in
+ * 2026/extractors). Edit the TypeScript, not this file; a rebuild replaces this header. Note: build:cad writes to
+ * 2026/timelines/, not here; run_all.sh copies the result into tools/pipeline/. The same code as trace_cad.cjs:
+ * parses a traced SVG (outlines, centre lines, blocks, OCR words) and writes DXF R12, a KiCad schematic, and the
+ * viewer's other saves: TraceCad.parseTrace, convert, toDxf, toKicadSch, toPdf (vector PDF), toPptx (PowerPoint,
+ * through the bundled pptxgenjs and JSZip).
+ *
+ * Reads:   a traced SVG's text, handed in by trace_overlay.js
+ * Writes:  nothing on the server; downloads in the visitor's browser
+ * Status:  runtime (served on the site as _catalog/trace_cad.js; copied there by trace_drawings.py and make_site.py)
+ * Rerun:   n/a (generated; rebuild with npm run build:cad)
+ * Needs:   a browser
+ *
+ * Usage:
+ *     loaded on demand by trace_overlay.js from _catalog/trace_cad.js; then TraceCad.toDxf(TraceCad.parseTrace(svgText))
+ *
+ * Tutorial:
+ *     1. Edit 2026/extractors/src/traceCad.ts; run `npm run build:cad` in 2026/extractors.
+ *     2. Copy 2026/timelines/trace_cad.js here (run_all.sh does), node --check it, and run trace_drawings.py to publish.
+ *     3. In the viewer, open a traced drawing and save a DXF and a KiCad schematic.
+ *
+ * Related: tools/pipeline/trace_cad.cjs, tools/pipeline/trace_overlay.js, tools/pipeline/trace_drawings.py
+ */
 "use strict";
 var TraceCad = (() => {
   var __create = Object.create;

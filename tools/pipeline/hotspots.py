@@ -12,6 +12,8 @@ pages not read yet) are listed by page only.
 Reads:   DB tables modules, files, mentions, hot_boxes; the filed pictures and PDFs under ROOT
 Writes:  DB table hot_boxes (new pages added); ROOT/_catalog/hotspots.js:
          window.HOTSPOTS = {dest: [[page, x0, y0, x1, y1, code], ...]} with coordinates as fractions of the page
+         Root mode (--site, --check): reads no pages; SITE/_catalog/hotspots.js (each file also under its path now:
+         tools/where_now.py) through make_site.publish
 Status:  active (run_all.sh, with the OCR venv's python)
 Rerun:   incremental: pages already in hot_boxes are not read again; hotspots.js is rewritten every run
 Needs:   easyocr, Pillow, torch (the OCR venv: public/extractors/ocr_tool/venv-gpu); pdftoppm (poppler-utils);
@@ -25,6 +27,8 @@ Usage:
     python3 tools/pipeline/hotspots.py tools/pipeline/wbs_timeline.db 2026 --dry-run   # pages still to read, nothing written
     python3 tools/pipeline/hotspots.py tools/pipeline/wbs_timeline.db 2026 --no-ocr    # only rewrite hotspots.js
     OCR_GPU=1 public/extractors/ocr_tool/venv-gpu/bin/python tools/pipeline/hotspots.py tools/pipeline/wbs_timeline.db 2026
+    python3 tools/pipeline/hotspots.py tools/pipeline/wbs_timeline.db --site     # root mode
+    python3 tools/pipeline/hotspots.py tools/pipeline/wbs_timeline.db --check    # exit 1 on drift
 
 Tutorial:
     1. Run make_mentions.py first (run_all.sh does): it decides which pages name a module.
@@ -46,18 +50,26 @@ import tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from make_mentions import CODE, canon
 
+SITE = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'WBSps.ca'))   # the site root
 IMG = ('.jpg', '.jpeg', '.png', '.gif', '.tif', '.tiff', '.bmp', '.webp')
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('db', help='the timeline database (tools/pipeline/wbs_timeline.db)')
-    ap.add_argument('root', help='the archive working tree the files are filed in (WBSps.ca/2026)')
+    ap.add_argument('root', nargs='?', default=os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '2026')),
+                    help='the archive working tree the files are filed in (default WBSps.ca/2026)')
+    ap.add_argument('--site', nargs='?', const=SITE, default=None,
+                    help=f'root mode: read no pages; write _catalog/hotspots.js at this site root through the publishing gate (default {SITE})')
+    ap.add_argument('--check', action='store_true', help='root mode: write nothing; exit 1 when hotspots.js differs')
     ap.add_argument('--no-ocr', action='store_true', help='read no pages, only write hotspots.js (as HOTSPOTS_NO_OCR=1)')
     ap.add_argument('--dry-run', action='store_true', help='count the pages still to read, write nothing')
     a = ap.parse_args()
     ROOT = os.path.abspath(a.root)
-    if a.dry_run:
+    if a.check:
+        a.site = a.site or SITE
+    site, quiet, check = a.site, a.check or a.dry_run, a.check   # (a is reused below for the code's share of a box)
+    if a.dry_run or a.site:
         con = sqlite3.connect(f'file:{a.db}?mode=ro', uri=True)
         if not con.execute("SELECT 1 FROM sqlite_master WHERE name='hot_boxes'").fetchone():
             con.execute('CREATE TEMP TABLE hot_boxes (sha256 TEXT, page INTEGER, w INTEGER, h INTEGER, data TEXT)')
@@ -71,10 +83,10 @@ def main():
     done = {(h, p) for h, p in con.execute('SELECT sha256, page FROM hot_boxes')}
     todo = [(h, p) for h, p in con.execute('SELECT DISTINCT sha256, page FROM mentions ORDER BY sha256, page')
             if (h, p) not in done and h in dests and dests[h][0].lower().endswith(IMG + ('.pdf',))]
-    print(f'{len(todo)} pages to read for word positions', flush=True)
-    if a.dry_run:
+    print(f'{len(todo)} pages to read for word positions' + (' (root mode: not read)' if a.site else ''), flush=True)
+    if a.dry_run and not a.site:
         return
-    if todo and not a.no_ocr and os.environ.get('HOTSPOTS_NO_OCR') != '1':
+    if todo and not a.site and not a.no_ocr and os.environ.get('HOTSPOTS_NO_OCR') != '1':
         import easyocr
         from PIL import Image
         Image.MAX_IMAGE_PIXELS = None
@@ -134,10 +146,25 @@ def main():
         for d in dests.get(h, []):
             if not any(s[0] == page and s[5] == c for s in spots.get(d, [])):
                 spots.setdefault(d, []).append([page, None, None, None, None, c])
+    placed = sum(1 for v in spots.values() for s in v if s[1] is not None)
+    if site:   # the files under their paths now too (the viewer opens repo paths since the wiki's root mode)
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+        import where_now, make_site
+        for d in list(spots):
+            q = where_now.where(d)
+            if q and q not in spots:
+                spots[q] = spots[d]
+        make_site.configure(ROOT, site)
+        st = make_site.publish('_catalog/hotspots.js', 'window.HOTSPOTS = ' + json.dumps(spots, separators=(',', ':')) + ';\n',
+                               out=site, dry_run=quiet)
+        print(f'hotspots: {placed} placed on the page, in {len(spots)} paths -> {site}/_catalog/hotspots.js ({st or "not published"})'
+              + ('; nothing written' if quiet else ''))
+        if check:
+            sys.exit(0 if st == 'same' else 1)
+        return
     os.makedirs(os.path.join(ROOT, '_catalog'), exist_ok=True)
     with open(os.path.join(ROOT, '_catalog', 'hotspots.js'), 'w', encoding='utf-8') as f:
         f.write('window.HOTSPOTS = ' + json.dumps(spots, separators=(',', ':')) + ';\n')
-    placed = sum(1 for v in spots.values() for s in v if s[1] is not None)
     print(f'hotspots: {placed} placed on the page, {sum(map(len, spots.values())) - placed} by page only, in {len(spots)} files')
 
 

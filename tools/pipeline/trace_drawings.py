@@ -20,6 +20,9 @@ Reads:   wbs_timeline.db (files, traces, trace_pages); 2026/extractors/training/
 Writes:  2026/_traces/<sha16>[-p<N>].svg; "<name> (traced).dxf" beside each drawing in 2026/; wbs_timeline.db tables
          traces and trace_pages; 2026/_catalog/traces/xx.json (256 slices, rewritten whole) read by trace_overlay.js;
          copies of trace_overlay.js, trace_cad.js and pdf.js into 2026/_catalog/
+         Root mode (--site, --check): traces nothing; SITE/_catalog/traces/xx.json from the traces tables (read only),
+         merged into the live slices, each drawing also under its path now (tools/where_now.py), and trace_overlay.js,
+         trace_cad.js, through make_site.publish
 Status:  active (run_all.sh, with the OCR venv python)
 Rerun:   safe: incremental (traced drawings are skipped); the _catalog/traces slices and the DXFs are rewritten.
 Needs:   the OCR venv (numpy, Pillow, scikit-image, scipy); node; pdftoppm (poppler);
@@ -31,6 +34,8 @@ Usage:
     2026/extractors/ocr_tool/venv-gpu/bin/python tools/pipeline/trace_drawings.py tools/pipeline/wbs_timeline.db
     ... --limit 20 --only "M463"      # a few drawings whose path contains M463, to try a change
     ... --no-pdf                      # pictures only
+    python3 tools/pipeline/trace_drawings.py tools/pipeline/wbs_timeline.db --site     # root mode
+    python3 tools/pipeline/trace_drawings.py tools/pipeline/wbs_timeline.db --check    # exit 1 on drift
 
 Tutorial:
     1. make_training.py --detect first (run_all.sh does), so drawings.json / pages.json list the new drawings.
@@ -50,6 +55,7 @@ import re
 import shutil
 import sqlite3
 import subprocess
+import sys
 import tempfile
 from multiprocessing import Pool
 
@@ -302,6 +308,56 @@ def shard_of(key):
     return f'{h & 0xFF:02x}'
 
 
+SITE = os.path.abspath(os.path.join(HERE, '..', '..', 'WBSps.ca'))   # the site root (root mode)
+
+
+def site_main(a):
+    """Root mode: nothing is traced. _catalog/traces/xx.json at the site root from the traces / trace_pages tables (read
+    only), merged into the live slices (the tables' paths win), each drawing also named by its path now in the repos
+    (tools/where_now.py); trace_overlay.js and trace_cad.js beside them. All through the publishing gate."""
+    from collections import Counter
+    sys.path.insert(0, os.path.join(HERE, '..'))
+    import where_now, make_site
+    con = sqlite3.connect(f'file:{a.db}?mode=ro', uri=True)
+    made = dict(con.execute('SELECT sha256, made FROM traces WHERE made != ""'))
+    made_p = {}
+    for h, p, m in con.execute('SELECT sha256, page, made FROM trace_pages WHERE made != ""'):
+        made_p.setdefault(h, {})[p] = m
+    pages = json.load(open(PAGES, encoding='utf-8')) if os.path.exists(PAGES) else []
+    files = list(con.execute('SELECT dest, sha256 FROM files ORDER BY dest'))
+    sha_of = dict(files)
+    npages = {sha_of[r['path']]: r['pages'] for r in pages if r['path'] in sha_of}
+    shown = {}
+    for d, h in files:
+        names = [d] + [q for q in [where_now.where(d)] if q and q != d] if (h in made or h in made_p) else []
+        for n in names:
+            if h in made:
+                shown[n] = [h[:16], made[h]]
+            if h in made_p and d.lower().endswith('.pdf'):
+                for p, m in made_p[h].items():
+                    shown[f'{n}#p{p}'] = [f'{h[:16]}-p{p}', m]
+                shown[f'{n}#pages'] = [npages.get(h) or max(made_p[h]), sorted(made_p[h])]
+    shards = {}
+    sd = os.path.join(a.site, '_catalog', 'traces')
+    for f in sorted(os.listdir(sd)) if os.path.isdir(sd) else []:
+        try:
+            shards.setdefault(f[:-5], {}).update(json.load(open(os.path.join(sd, f), encoding='utf-8')))
+        except (OSError, ValueError):
+            pass
+    for d, v in shown.items():
+        shards.setdefault(shard_of(d), {})[d] = v
+    want = {f'_catalog/traces/{k}.json': json.dumps(m, ensure_ascii=False, separators=(',', ':')) for k, m in shards.items()}
+    for js in ('trace_overlay.js', 'trace_cad.js'):
+        want['_catalog/' + js] = open(os.path.join(HERE, js), encoding='utf-8').read()
+    make_site.configure(ROOT, a.site)
+    quiet = a.check or a.dry_run
+    states = Counter(make_site.publish(rel, text, out=a.site, dry_run=quiet) or 'not published' for rel, text in sorted(want.items()))
+    print(f'{len(shown)} traced paths in {len(shards)} slices + trace_overlay.js, trace_cad.js at {a.site}: '
+          + ', '.join(f'{v} {k}' for k, v in sorted(states.items())) + ('; nothing written' if quiet else ''))
+    if a.check:
+        sys.exit(0 if set(states) <= {'same', 'not published'} else 1)
+
+
 def main():
     global DB
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
@@ -311,9 +367,15 @@ def main():
     ap.add_argument('--only', metavar='PATH-SUBSTRING', help='only drawings whose path contains this')
     ap.add_argument('--no-pdf', action='store_true', help='pictures only, no PDF pages')
     ap.add_argument('--dry-run', action='store_true', help='count what would be traced; write nothing')
+    ap.add_argument('--site', nargs='?', const=SITE, default=None,
+                    help=f'root mode: trace nothing; write the trace slices at this site root from the database (default {SITE})')
+    ap.add_argument('--check', action='store_true', help='root mode: write nothing; exit 1 when a slice differs')
     a = ap.parse_args()
     DB = a.db
     _paths(os.path.abspath(a.root))
+    if a.site or a.check:
+        a.site = a.site or SITE
+        return site_main(a)
     con = sqlite3.connect(f'file:{DB}?mode=ro', uri=True, timeout=120) if a.dry_run else sqlite3.connect(DB, timeout=120)
     have = {r[0] for r in con.execute("SELECT name FROM sqlite_master WHERE type = 'table'")}
     if not a.dry_run:

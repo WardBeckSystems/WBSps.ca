@@ -21,5 +21,12 @@ title: "UNSORTED"
 | [M424](../Github.WardBeckSystems/MODULES/UNSORTED/MODULES.UNSORTED.M424-Jackfield/) |  | [1969\|2](Year-1969.md) | high | 2 |
 | [M424S](../Github.WardBeckSystems/MODULES/UNSORTED/MODULES.UNSORTED.M424S-Patch-Bay/) |  | [1969\|2](Year-1969.md) | family | 12 |
 | [M530](../Github.WardBeckSystems/MODULES/UNSORTED/MODULES.UNSORTED.M530-Mono-VCA-Module/) |  | [1985\|18](Year-1985.md) | estimate | 1 |
+| [M923A](../Github.WardBeckSystems/MODULES/RENAISSANCE/MODULES.RENAISSANCE.M923/) |  | [1994\|27](Year-1994.md) | family | 1 |
+| [M923B](../Github.WardBeckSystems/MODULES/RENAISSANCE/MODULES.RENAISSANCE.M923/) |  | [1994\|27](Year-1994.md) | family | 1 |
+| [M923C](../Github.WardBeckSystems/MODULES/RENAISSANCE/MODULES.RENAISSANCE.M923/) |  | [1994\|27](Year-1994.md) | family | 1 |
+| [M923D](../Github.WardBeckSystems/MODULES/RENAISSANCE/MODULES.RENAISSANCE.M923/) |  | [1994\|27](Year-1994.md) | family | 1 |
+| [M923E](../Github.WardBeckSystems/MODULES/RENAISSANCE/MODULES.RENAISSANCE.M923/) |  | [1994\|27](Year-1994.md) | family | 1 |
+| [M923F](../Github.WardBeckSystems/MODULES/RENAISSANCE/MODULES.RENAISSANCE.M923/) |  | [1994\|27](Year-1994.md) | family | 1 |
+| [M923H](../Github.WardBeckSystems/MODULES/RENAISSANCE/MODULES.RENAISSANCE.M923/) |  | [1994\|27](Year-1994.md) | family | 1 |
 | [RM424S](../Github.WardBeckSystems/MODULES/UNSORTED/MODULES.UNSORTED.RM424S-Shielded-Prewired-Jackfield/) | Shielded -Prewired Jackfield | [1975\|8](Year-1975.md) | medium | 40 |
 | [RM650](../Github.WardBeckSystems/MODULES/UNSORTED/MODULES.UNSORTED.RM650-Rack-Mount/) |  | [1974\|7](Year-1974.md) | estimate | 1 |

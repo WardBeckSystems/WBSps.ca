@@ -29,11 +29,11 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 .sheet p canvas { max-width:100%; max-height:320px; border:1px solid var(--rule); background:#fff; margin:4px 8px 4px 0 }
 .thumbs img { width:100%; height:110px; object-fit:contain; background:#fff; border:1px solid var(--rule); display:block; margin-bottom:4px }
 .sheet details.json pre { max-height:420px; overflow:auto; font-size:12px; background:#f1ede0; padding:8px; white-space:pre }
-.sheet details.json pre { max-height:420px; overflow:auto; font-size:12px; background:#f1ede0; padding:8px; white-space:pre }
 .wbs-conn { display:flex; gap:16px; align-items:flex-start } .wbs-conn .wbs-panel { flex:none; width:96px; height:auto; margin-top:6px }
-.wbs-face { flex:none; display:flex; flex-direction:column; gap:8px; align-items:center } .wbs-face .wbs-live:not(:empty) + .wbs-panel { display:none }
+.wbs-face { flex:none; display:flex; flex-direction:column; gap:8px; align-items:center } .wbs-face .wbs-live:not(:empty) + svg.wbs-panel { display:none }
 .wbs-face .flip { font-size:12px; cursor:pointer; color:var(--link); text-decoration:underline; background:none; border:0; font-family:inherit }
-.wbs-conn .wbs-main { flex:1; min-width:0 } svg.wbs-panel.solo { width:110px; height:auto; display:block; margin:6px 0 12px }
+.wbs-conn .wbs-main { flex:1; min-width:0 } .wbs-panel.solo { width:110px; height:auto; display:block; margin:6px 0 12px }
+img.wbs-panel { background:#fff; border:1px solid var(--rule) } .wbs-panel-a:hover { background:none }
 @media (max-width:600px) { .wbs-conn .wbs-panel { width:58px } .wbs-conn { gap:8px } }
 .foot { margin-top:36px; text-align:center; color:var(--faint) }
 .sheet details { border-left:3px solid var(--rule); padding:2px 0 2px 12px; margin:8px 0 2px } .sheet details summary { cursor:pointer; font-weight:700 }
@@ -41,7 +41,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 .sheet p img { max-width:100%; height:auto; max-height:320px; border:1px solid var(--rule); background:#fff; margin:4px 8px 4px 0;
   vertical-align:top; box-shadow:0 2px 6px rgba(0,0,0,.12) }
 @media (max-width:600px) { .sheet::before { display:none } table { font-size:12.5px } }
-</style><link rel="stylesheet" href="../_catalog/wbs_skin.css?v=a167fc3f" data-wbs-skin></head><body><article class="sheet"><div class="top"><a href="../index.html">Index</a><a href="../Home.html">Wiki home</a><a href="Timeline.html">Timeline</a><a href="../search.html">Search</a><a href="../status.html">Status</a></div><h1>GP</h1>
+</style><link rel="stylesheet" href="../_catalog/wbs_skin.css?v=09f4b891" data-wbs-skin></head><body><article class="sheet"><div class="top"><a href="../index.html">Index</a><a href="../Home.html">Wiki home</a><a href="Timeline.html">Timeline</a><a href="../search.html">Search</a><a href="../status.html">Status</a></div><h1>GP</h1>
 <p><a href="People.html">← People</a></p>
 <table>
 <thead>
@@ -57,7 +57,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 </tr>
 <tr>
 <td>Name</td>
-<td>unknown — add to timelines/people.json</td>
+<td>unknown — add to tools/pipeline/people.json</td>
 </tr>
 <tr>
 <td>Note</td>
@@ -77,7 +77,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 </tr>
 <tr>
 <td>Projects</td>
-<td><a href="Job-1021.html">1021</a>, <a href="Job-441.html">441</a></td>
+<td>1021, 441</td>
 </tr>
 </tbody>
 </table>
@@ -102,7 +102,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-GP.html">GP</a></td>
 <td><a href="Person-AL.html">AL</a></td>
 <td>2</td>
-<td><a href="../viewer.html?f=../PHOTOS/Drawings/1970%20-%201021-02-001%20-%20POWER%20SUPPLY%20DISTRIBUTION%20SCHEMATIC%20-%20DRN%20GP%20-%20ISS%202.jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/PHOTOS/Drawings/1970%20-%201021-02-001%20-%20POWER%20SUPPLY%20DISTRIBUTION%20SCHEMATIC%20-%20DRN%20GP%20-%20ISS%202.jpg">file</a></td>
 </tr>
 <tr>
 <td>—</td>
@@ -111,7 +111,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-GP.html">GP</a></td>
 <td></td>
 <td></td>
-<td><a href="../viewer.html?f=../Products/Modules/POWER/M648/1971%20-%20M648%20-%20T.C.%20REGULATOR%20CARD%20COMPONENT%20LAYOUT%20-%20DRN%20GP.jpg">file</a></td>
+<td>file</td>
 </tr>
 <tr>
 <td>416-06-001</td>
@@ -129,7 +129,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-GP.html">GP</a></td>
 <td></td>
 <td>8</td>
-<td><a href="../viewer.html?f=../Products/Modules/UNSORTED/M136/1971%20-%20136-02-001%20-%20REGULATOR%20CARD%20SCHEMATIC%20-%20DRN%20GP%20-%20ISS%208.jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/MODULES/POWER/MODULES.POWER.M136-Regulator-Card/SCHEMATICS/1971%20-%20136-02-001%20-%20REGULATOR%20CARD%20SCHEMATIC%20-%20DRN%20GP%20-%20ISS%208%20%282%29.jpg">file</a></td>
 </tr>
 <tr>
 <td>B 136-02-001</td>
@@ -138,7 +138,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-GP.html">GP</a></td>
 <td></td>
 <td>8</td>
-<td><a href="../viewer.html?f=../Products/Modules/UNSORTED/M136/1971%20-%20136-02-001%20-%20REGULATOR%20CARD%20SCHEMATIC%20-%20DRN%20GP%20-%20ISS%208%20(2).jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/MODULES/POWER/MODULES.POWER.M136-Regulator-Card/SCHEMATICS/1971%20-%20136-02-001%20-%20REGULATOR%20CARD%20SCHEMATIC%20-%20DRN%20GP%20-%20ISS%208%20%282%29.jpg">file</a></td>
 </tr>
 <tr>
 <td>B 136-06-001</td>
@@ -147,7 +147,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-GP.html">GP</a></td>
 <td></td>
 <td>5</td>
-<td><a href="../viewer.html?f=../Products/Modules/UNSORTED/M136/1971%20-%20136-06-001%20-%20T.C.%20REGULATOR%20CARD%20COMPONENT%20LAYOUT%20-%20DRN%20GP%20-%20ISS%205.gif">file</a></td>
+<td>file</td>
 </tr>
 <tr>
 <td>B 406-02-?5</td>
@@ -264,7 +264,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-GP.html">GP</a></td>
 <td></td>
 <td>6</td>
-<td><a href="../viewer.html?f=../Products/Modules/UNSORTED/M101/1972%20-%20101-03-014%20-%20TRAY%20&%20COVER%20MTG%20BRACKET%20MF6%20&%20MF6A%20-%20DRN%20GP%20-%20ISS%206.jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/MODULES/UNSORTED/MODULES.UNSORTED.M101-Modular-Frame-Hardware/MECHANICAL/1972%20-%20101-03-014%20-%20TRAY%20%26%20COVER%20MTG%20BRACKET%20MF6%20%26%20MF6A%20-%20DRN%20GP%20-%20ISS%206.jpg">file</a></td>
 </tr>
 <tr>
 <td>B 807-02-001</td>
@@ -291,7 +291,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-GP.html">GP</a></td>
 <td><a href="Person-RB.html">RB (Rodger Beck)</a></td>
 <td></td>
-<td><a href="../viewer.html?f=../PHOTOS/Drawings/1972%20-%20B%20845-02-00%20-%20M845%28B%29%205%20VOLT%20REGULATOR%20SCHEMATIC%20-%20DRN%20GP.png">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/PHOTOS/Drawings/1972%20-%20B%20845-02-00%20-%20M845%28B%29%205%20VOLT%20REGULATOR%20SCHEMATIC%20-%20DRN%20GP.png">file</a></td>
 </tr>
 <tr>
 <td>B 845-03-001</td>
@@ -318,7 +318,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-GP.html">GP</a></td>
 <td></td>
 <td></td>
-<td><a href="../viewer.html?f=../Products/Modules/INPUT-PRE-AMPS/M441/1973%20-%20441-02-013%20-%20DRN%20GP.jpg">file</a></td>
+<td>file</td>
 </tr>
 <tr>
 <td>441-03-010</td>
@@ -372,7 +372,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-GP.html">GP</a></td>
 <td></td>
 <td></td>
-<td><a href="../viewer.html?f=../Products/Modules/INPUT-PRE-AMPS/M441M/1973%20-%20M441M%20-%20Channel%20Amplifier%20(2).pdf">file</a> p.13</td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/MODULES/INPUT-PRE-AMPS/MODULES.INPUT-PRE-AMPS.M441M-Channel-Amplifier/MANUALS/1973%20-%20M441M%20-%20Channel%20Amplifier%20%282%29.pdf">file</a> p.13</td>
 </tr>
 <tr>
 <td>—</td>
@@ -390,7 +390,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-GP.html">GP</a></td>
 <td><a href="Person-BO.html">BO</a></td>
 <td></td>
-<td><a href="../viewer.html?f=../Products/Modules/INPUT-PRE-AMPS/M441M/1973%20-%20M441M%20-%20Channel%20Amplifier%20(2).pdf">file</a> p.12</td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/MODULES/INPUT-PRE-AMPS/MODULES.INPUT-PRE-AMPS.M441M-Channel-Amplifier/MANUALS/1973%20-%20M441M%20-%20Channel%20Amplifier%20%282%29.pdf">file</a> p.12</td>
 </tr>
 <tr>
 <td>—</td>

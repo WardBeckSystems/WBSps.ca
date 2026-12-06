@@ -14,7 +14,7 @@ tags: ["project", "1980s"]
 | Years | 1985 (from the dated files in this project) |
 | Files | 129 |
 | Job number | none found yet |
-| Folder | [Consoles/1980-1989/Red Deer WBS](../Github.WardBeckSystems/CONSOLE/Console/Red%20Deer%20WBS/) |
+| Folder | [CONSOLE.Red-Deer-WBS](https://github.com/WardBeckSystems/CONSOLE.Red-Deer-WBS) |
 
 ## Files (129)
 

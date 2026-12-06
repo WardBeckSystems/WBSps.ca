@@ -11,6 +11,8 @@ tags: ["module", "ravenna-aes67", "2020s"]
 
 **▶ [Open the PREmo AES67 mic preamp (RD88) simulation](../siumulation.html?plugin=premo)** — front panel, operator tutorial, one second in slow motion, block diagram, schematics and how each control drives the firmware
 
+**▶ [preMO remote (web control panel)](../Github.WardBeckSystems/Premote.WBSps.ca/2026/web/index.html) · [PreMO manual (draft, PDF)](https://github.com/WardBeckSystems/Premote.WBSps.ca/blob/main/preMO%20remote-20261119T130500Z-1-001/preMO%20remote/PreMO%20manual%20draft.pdf)**
+
 |  |  |
 |---|---|
 | Type | module |
@@ -20,7 +22,6 @@ tags: ["module", "ravenna-aes67", "2020s"]
 | Evidence | in "2021 Information sheets" |
 | Confidence | low (named by) |
 | All years found | [2021\|54](Year-2021.md) |
-| Folder | [Products/RAVENNA AES67/preMO-222](../Products/RAVENNA%20AES67/preMO-222/) |
 
 ## Front panel
 
@@ -30,7 +31,7 @@ tags: ["module", "ravenna-aes67", "2020s"]
 
 | Year | File |  |
 |---|---|---|
-| ? | [19xx - preMO-222 - Information Sheet.jpg](../Products/RAVENNA%20AES67/preMO-222/19xx%20-%20preMO-222%20-%20Information%20Sheet.jpg) | [note](../Products/RAVENNA%20AES67/preMO-222/19xx%20-%20preMO-222%20-%20Information%20Sheet.jpg.md) |
+| ? | [19xx - preMO-222 - Information Sheet.jpg](../Github.WardBeckSystems/Premote.WBSps.ca/preMO-222/19xx%20-%20preMO-222%20-%20Information%20Sheet.jpg) | [note](../Github.WardBeckSystems/Premote.WBSps.ca/preMO-222/19xx%20-%20preMO-222%20-%20Information%20Sheet.jpg.md) |
 
 ## Footnotes
 

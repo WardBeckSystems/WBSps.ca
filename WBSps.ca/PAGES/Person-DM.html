@@ -29,11 +29,11 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 .sheet p canvas { max-width:100%; max-height:320px; border:1px solid var(--rule); background:#fff; margin:4px 8px 4px 0 }
 .thumbs img { width:100%; height:110px; object-fit:contain; background:#fff; border:1px solid var(--rule); display:block; margin-bottom:4px }
 .sheet details.json pre { max-height:420px; overflow:auto; font-size:12px; background:#f1ede0; padding:8px; white-space:pre }
-.sheet details.json pre { max-height:420px; overflow:auto; font-size:12px; background:#f1ede0; padding:8px; white-space:pre }
 .wbs-conn { display:flex; gap:16px; align-items:flex-start } .wbs-conn .wbs-panel { flex:none; width:96px; height:auto; margin-top:6px }
-.wbs-face { flex:none; display:flex; flex-direction:column; gap:8px; align-items:center } .wbs-face .wbs-live:not(:empty) + .wbs-panel { display:none }
+.wbs-face { flex:none; display:flex; flex-direction:column; gap:8px; align-items:center } .wbs-face .wbs-live:not(:empty) + svg.wbs-panel { display:none }
 .wbs-face .flip { font-size:12px; cursor:pointer; color:var(--link); text-decoration:underline; background:none; border:0; font-family:inherit }
-.wbs-conn .wbs-main { flex:1; min-width:0 } svg.wbs-panel.solo { width:110px; height:auto; display:block; margin:6px 0 12px }
+.wbs-conn .wbs-main { flex:1; min-width:0 } .wbs-panel.solo { width:110px; height:auto; display:block; margin:6px 0 12px }
+img.wbs-panel { background:#fff; border:1px solid var(--rule) } .wbs-panel-a:hover { background:none }
 @media (max-width:600px) { .wbs-conn .wbs-panel { width:58px } .wbs-conn { gap:8px } }
 .foot { margin-top:36px; text-align:center; color:var(--faint) }
 .sheet details { border-left:3px solid var(--rule); padding:2px 0 2px 12px; margin:8px 0 2px } .sheet details summary { cursor:pointer; font-weight:700 }
@@ -41,7 +41,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 .sheet p img { max-width:100%; height:auto; max-height:320px; border:1px solid var(--rule); background:#fff; margin:4px 8px 4px 0;
   vertical-align:top; box-shadow:0 2px 6px rgba(0,0,0,.12) }
 @media (max-width:600px) { .sheet::before { display:none } table { font-size:12.5px } }
-</style><link rel="stylesheet" href="../_catalog/wbs_skin.css?v=a167fc3f" data-wbs-skin></head><body><article class="sheet"><div class="top"><a href="../index.html">Index</a><a href="../Home.html">Wiki home</a><a href="Timeline.html">Timeline</a><a href="../search.html">Search</a><a href="../status.html">Status</a></div><h1>DM</h1>
+</style><link rel="stylesheet" href="../_catalog/wbs_skin.css?v=09f4b891" data-wbs-skin></head><body><article class="sheet"><div class="top"><a href="../index.html">Index</a><a href="../Home.html">Wiki home</a><a href="Timeline.html">Timeline</a><a href="../search.html">Search</a><a href="../status.html">Status</a></div><h1>DM</h1>
 <p><a href="People.html">← People</a></p>
 <table>
 <thead>
@@ -57,7 +57,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 </tr>
 <tr>
 <td>Name</td>
-<td>unknown — add to timelines/people.json</td>
+<td>unknown — add to tools/pipeline/people.json</td>
 </tr>
 <tr>
 <td>Note</td>
@@ -77,7 +77,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 </tr>
 <tr>
 <td>Projects</td>
-<td><a href="Job-457.html">457</a>, <a href="Job-600.html">600</a>, <a href="Job-76045.html">76045</a></td>
+<td>457, 600, <a href="Job-76045.html">76045</a></td>
 </tr>
 </tbody>
 </table>
@@ -327,7 +327,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DM.html">DM</a></td>
 <td>RRJ</td>
 <td></td>
-<td><a href="../viewer.html?f=../Products/Consoles/1970-1979/76045%20-%20CFTO/1976%20-%2076045%20-%20455-04-001%20-%20AUXILIARY%20MODULE%20(2).jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/CONSOLE/Console/760045%20-%20CFTO/1976%20-%2076045%20-%20455-04-001%20-%20AUXILIARY%20MODULE%20%282%29.jpg">file</a></td>
 </tr>
 <tr>
 <td>455-04-001</td>
@@ -345,7 +345,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DM.html">DM</a></td>
 <td></td>
 <td>3</td>
-<td><a href="../viewer.html?f=../Products/Consoles/1970-1979/76045%20-%20CFTO/1976%20-%2076045%20-%20455-04-001%20-%20AUXILIARY%20MODULE%20(2).jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/CONSOLE/Console/760045%20-%20CFTO/1976%20-%2076045%20-%20455-04-001%20-%20AUXILIARY%20MODULE%20%282%29.jpg">file</a></td>
 </tr>
 <tr>
 <td>462-02-003</td>
@@ -363,7 +363,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DM.html">DM</a></td>
 <td><a href="Person-RH.html">RH</a></td>
 <td></td>
-<td><a href="../viewer.html?f=../PHOTOS/Drawings/1974%20-%204-110-02-001%20-%204-110%20PRE-AMP%20HP%20FILTER%20SCHEMATIC%20-%20DRN%20DM.jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/PHOTOS/Drawings/1974%20-%204-110-02-001%20-%204-110%20PRE-AMP%20HP%20FILTER%20SCHEMATIC%20-%20DRN%20DM.jpg">file</a></td>
 </tr>
 <tr>
 <td>B 4-110-02-001</td>
@@ -390,7 +390,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DM.html">DM</a></td>
 <td></td>
 <td>8</td>
-<td><a href="../viewer.html?f=../PHOTOS/Drawings/1974%20-%204-110-02-001%20-%204-110%20PRE-AMP%20HP%20FILTER%20SCHEMATIC%20-%20DRN%20DM%20-%20ISS%208.png">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/PHOTOS/Drawings/1974%20-%204-110-02-001%20-%204-110%20PRE-AMP%20HP%20FILTER%20SCHEMATIC%20-%20DRN%20DM%20-%20ISS%208.png">file</a></td>
 </tr>
 <tr>
 <td>B 4-110-06-001</td>
@@ -408,7 +408,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DM.html">DM</a></td>
 <td><a href="Person-RB.html">RB (Rodger Beck)</a></td>
 <td>2</td>
-<td><a href="../viewer.html?f=../PHOTOS/Drawings/1974%20-%204-126-06-001%20-%204-126%20EQUALIZER%20FILTER%20COMPONENT%20ASSEMBLY%20-%20DRN%20DM%20-%20ISS%202.jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/PHOTOS/Drawings/1974%20-%204-126-06-001%20-%204-126%20EQUALIZER%20FILTER%20COMPONENT%20ASSEMBLY%20-%20DRN%20DM%20-%20ISS%202.jpg">file</a></td>
 </tr>
 <tr>
 <td>B 4-126-06-001</td>
@@ -426,7 +426,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DM.html">DM</a></td>
 <td><a href="Person-RB.html">RB (Rodger Beck)</a></td>
 <td>6</td>
-<td><a href="../viewer.html?f=../PHOTOS/Drawings/1974%20-%204-141-02-001%20-%204-141%20SUMMING%20AMPLIFIER%20SCHEMATIC%20-%20DRN%20DM%20-%20ISS%206.jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/PHOTOS/Drawings/1974%20-%204-141-02-001%20-%204-141%20SUMMING%20AMPLIFIER%20SCHEMATIC%20-%20DRN%20DM%20-%20ISS%206.jpg">file</a></td>
 </tr>
 <tr>
 <td>B 4-141-02-001</td>
@@ -453,7 +453,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DM.html">DM</a></td>
 <td></td>
 <td>9</td>
-<td><a href="../viewer.html?f=../PHOTOS/Drawings/1974%20-%204-141-02-001%20-%204-141%20SUMMING%20AMPLIFIER%20SCHEMATIC%20-%20DRN%20DM%20-%20ISS%209.png">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/PHOTOS/Drawings/1974%20-%204-141-02-001%20-%204-141%20SUMMING%20AMPLIFIER%20SCHEMATIC%20-%20DRN%20DM%20-%20ISS%209.png">file</a></td>
 </tr>
 <tr>
 <td>B 455-02-001</td>
@@ -462,7 +462,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DM.html">DM</a></td>
 <td></td>
 <td>6</td>
-<td><a href="../viewer.html?f=../Products/Modules/ROUTING/M455/1974%20-%20455-02-001%20-%20AUXILIARY%20MODULE%20SCHEMATIC%20-%20DRN%20DM%20-%20ISS%206.png">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/MODULES/ROUTING/MODULES.ROUTING.M455-Auxiliary-Module/SCHEMATICS/19xx%20-%20M455%20-%20DOC%20-%20455-02-001%20-%20COM%20REG.png">file</a></td>
 </tr>
 <tr>
 <td>B 455-04-001</td>
@@ -480,7 +480,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DM.html">DM</a></td>
 <td></td>
 <td>1</td>
-<td><a href="../viewer.html?f=../PHOTOS/Drawings/1974%20-%20B%20461-%28cut%20off%29%20-%20%28BRACKET%20MO...%20BKT.%20No%2001-0001...%29%20SCHADOW%20...%20%28PCB%20-%20DRN%20DM%20-%20ISS%201.jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/PHOTOS/Drawings/1974%20-%20B%20461-%28cut%20off%29%20-%20%28BRACKET%20MO...%20BKT.%20No%2001-0001...%29%20SCHADOW%20...%20%28PCB%20-%20DRN%20DM%20-%20ISS%201.jpg">file</a></td>
 </tr>
 <tr>
 <td>B 461-03-003</td>
@@ -498,7 +498,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DM.html">DM</a></td>
 <td></td>
 <td>3</td>
-<td><a href="../viewer.html?f=../Products/Modules/INPUT-PRE-AMPS/M461/1974%20-%20461-03-031%20-%20SCHADOW%20SERIES%20'G'%20MTG.%20(PCB%20V.S.%20BKT%20MTG)%20-%20DRN%20DM%20-%20ISS%203.jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/MODULES/INPUT-PRE-AMPS/MODULES.INPUT-PRE-AMPS.M461-Input-Module/MECHANICAL/1974%20-%20461-03-031%20-%20SCHADOW%20SERIES%20%27G%27%20MTG.%20%28PCB%20V.S.%20BKT%20MTG%29%20-%20DRN%20DM%20-%20ISS%203.jpg">file</a></td>
 </tr>
 <tr>
 <td>B 461-03-031</td>
@@ -507,7 +507,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DM.html">DM</a></td>
 <td></td>
 <td>3</td>
-<td><a href="../viewer.html?f=../Products/Modules/INPUT-PRE-AMPS/M461/1974%20-%20461-03-031%20-%20SCHADOW%20SERIES%20'G'%20MTG.%20(PCB%20V.S.%20BKT%20MTG)%20-%20DRN%20DM%20-%20ISS%203.png">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/MODULES/INPUT-PRE-AMPS/MODULES.INPUT-PRE-AMPS.M461-Input-Module/MECHANICAL/1974%20-%20461-03-031%20-%20SCHADOW%20SERIES%20%27G%27%20MTG.%20%28PCB%20V.S.%20BKT%20MTG%29%20-%20DRN%20DM%20-%20ISS%203.png">file</a></td>
 </tr>
 <tr>
 <td>B 468-02-021</td>
@@ -525,7 +525,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DM.html">DM</a></td>
 <td></td>
 <td>9</td>
-<td><a href="../viewer.html?f=../Products/Modules/DYNAMICS/M465/1974%20-%20465-03-001%20-%20M455%20&%20M465%20EXTRUSION%20-%20DRN%20DM%20-%20ISS%209.jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/MODULES/DYNAMICS/MODULES.DYNAMICS.M465-Reverb-Module/MECHANICAL/1974%20-%20465-03-001%20-%20M455%20%26%20M465%20EXTRUSION%20-%20DRN%20DM%20-%20ISS%209.jpg">file</a></td>
 </tr>
 <tr>
 <td>D 450-02-001</td>
@@ -570,7 +570,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DM.html">DM</a></td>
 <td></td>
 <td></td>
-<td><a href="../viewer.html?f=../Products/Modules/MONITORING/M495/1975%20-%20M495%20-%20Stereo%20Monitor%20Module%20(2).pdf">file</a> p.25</td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/MODULES/MONITORING/MODULES.MONITORING.M495-Stereo-Monitor-Module/MANUALS/1975%20-%20M495%20-%20Stereo%20Monitor%20Module%20%282%29.pdf">file</a> p.25</td>
 </tr>
 <tr>
 <td>—</td>
@@ -579,7 +579,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DM.html">DM</a></td>
 <td></td>
 <td></td>
-<td><a href="../viewer.html?f=../Products/Modules/MONITORING/M495/1975%20-%20M495%20-%20Stereo%20Monitor%20Module%20(2).pdf">file</a> p.26</td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/MODULES/MONITORING/MODULES.MONITORING.M495-Stereo-Monitor-Module/MANUALS/1975%20-%20M495%20-%20Stereo%20Monitor%20Module%20%282%29.pdf">file</a> p.26</td>
 </tr>
 <tr>
 <td>—</td>
@@ -597,7 +597,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DM.html">DM</a></td>
 <td></td>
 <td></td>
-<td><a href="../viewer.html?f=../PHOTOS/Drawings/1975%20-%20SCHADOW%20SERIES%20%27F%27%20PCB%20MTG.%20%28ILLUMINATED%20&%20NORMAL%20MTG.%29%20-%20DRN%20DM.jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/PHOTOS/Drawings/1975%20-%20SCHADOW%20SERIES%20%27F%27%20PCB%20MTG.%20%28ILLUMINATED%20%26%20NORMAL%20MTG.%29%20-%20DRN%20DM.jpg">file</a></td>
 </tr>
 <tr>
 <td>—</td>
@@ -606,7 +606,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DM.html">DM</a></td>
 <td></td>
 <td></td>
-<td><a href="../viewer.html?f=../PHOTOS/Drawings/1975%20-%20SCHADOW%20SERIES%20%27F%27%20PCB%20MTG.%20%28ILLUMINATED%20&%20NORMAL%20MTG.%29%20-%20DRN%20DM%20%282%29.jpg">file</a></td>
+<td>file</td>
 </tr>
 <tr>
 <td>405-02-005</td>
@@ -642,7 +642,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DM.html">DM</a></td>
 <td></td>
 <td></td>
-<td><a href="../viewer.html?f=../Products/Modules/ROUTING/M457/1975%20-%20M457%20-%20457-02-001%20-%20MOD%20ICKD%20USED%20(2).jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/MODULES/ROUTING/MODULES.ROUTING.M457-Pre-Mixer-Module/SCHEMATICS/1975%20-%20M457%20-%20457-02-001%20-%20MOD%20ICKD%20USED%20%282%29.jpg">file</a></td>
 </tr>
 <tr>
 <td>457-02-002</td>
@@ -804,7 +804,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DM.html">DM</a></td>
 <td></td>
 <td></td>
-<td><a href="../viewer.html?f=../Products/Modules/MONITORING/M495/1975%20-%20M495%20-%20Stereo%20Monitor%20Module%20(2).pdf">file</a> p.30</td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/MODULES/MONITORING/MODULES.MONITORING.M495-Stereo-Monitor-Module/MANUALS/1975%20-%20M495%20-%20Stereo%20Monitor%20Module%20%282%29.pdf">file</a> p.30</td>
 </tr>
 <tr>
 <td>5-101-02-003</td>
@@ -831,7 +831,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DM.html">DM</a></td>
 <td></td>
 <td></td>
-<td><a href="../viewer.html?f=../Products/Modules/ROUTING/M456B/1975%20-%20M456B%20-%20Dual%20Mixdown%20Module%20(2).pdf">file</a> p.30</td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/MODULES/ROUTING/MODULES.ROUTING.M456B-Dual-Mixdown-Module/MANUALS/1975%20-%20M456B%20-%20Dual%20Mixdown%20Module%20%282%29.pdf">file</a> p.30</td>
 </tr>
 <tr>
 <td>5-101-06-003</td>
@@ -885,7 +885,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DM.html">DM</a></td>
 <td></td>
 <td></td>
-<td><a href="../viewer.html?f=../Products/Modules/ROUTING/M457/1975%20-%20457-02-003%20-%20M457A%20SCHEMATIC%20MODIFIED%20FOR%20I%20C%20INPUT%20(FOR%20PROJ.%20No%2074030%20-%20STUDIO%204%20-%20DRN%20DM.jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/MODULES/ROUTING/MODULES.ROUTING.M457-Pre-Mixer-Module/SCHEMATICS/1975%20-%20457-02-003%20-%20M457A%20SCHEMATIC%20MODIFIED%20FOR%20I%20C%20INPUT%20%28FOR%20PROJ.%20No%2074030%20-%20STUDIO%204%20-%20DRN%20DM.jpg">file</a></td>
 </tr>
 <tr>
 <td>B 459-04-001</td>
@@ -894,7 +894,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DM.html">DM</a></td>
 <td></td>
 <td></td>
-<td><a href="../viewer.html?f=../Products/Modules/ROUTING/M459/1975%20-%20459-04-001%20-%20ASSEMBLY%20-%20DRN%20DM.jpg">file</a></td>
+<td>file</td>
 </tr>
 <tr>
 <td>B 459-04-001</td>
@@ -903,7 +903,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DM.html">DM</a></td>
 <td><a href="Person-RNL.html">RNL</a></td>
 <td></td>
-<td><a href="../viewer.html?f=../Products/Modules/ROUTING/M459/1975%20-%20459-04-001%20-%20ASSEMBLY%20-%20DRN%20DM%20(2).jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/MODULES/ROUTING/MODULES.ROUTING.M459-Effects-Switcher-Module/MECHANICAL/1975%20-%20459-04-001%20-%20ASSEMBLY%20-%20DRN%20DM%20%282%29.jpg">file</a></td>
 </tr>
 <tr>
 <td>B 459-04-001</td>
@@ -921,7 +921,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DM.html">DM</a></td>
 <td></td>
 <td>1</td>
-<td><a href="../viewer.html?f=../Products/Modules/INPUT-PRE-AMPS/M461/1975%20-%20461-03-033%20-%20SCHADOW%20SERIES%20'F'%20PCB%20MTG.%20(ILLUMINATED%20&%20NORMAL%20MTG.)%20-%20DRN%20DM%20-%20ISS%201.jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/MODULES/INPUT-PRE-AMPS/MODULES.INPUT-PRE-AMPS.M461-Input-Module/MECHANICAL/1975%20-%20461-03-033%20-%20SCHADOW%20SERIES%20%27F%27%20PCB%20MTG.%20%28ILLUMINATED%20%26%20NORMAL%20MTG.%29%20-%20DRN%20DM%20-%20ISS%201.jpg">file</a></td>
 </tr>
 <tr>
 <td>B 461-03-033</td>
@@ -930,7 +930,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DM.html">DM</a></td>
 <td></td>
 <td>1</td>
-<td><a href="../viewer.html?f=../Products/Modules/INPUT-PRE-AMPS/M461/1975%20-%20461-03-033%20-%20SCHADOW%20SERIES%20'F'%20PCB%20MTG.%20(ILLUMINATED%20&%20NORMAL%20MTG.)%20-%20DRN%20DM%20-%20ISS%201%20(2).jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/MODULES/INPUT-PRE-AMPS/MODULES.INPUT-PRE-AMPS.M461-Input-Module/MECHANICAL/1975%20-%20461-03-033%20-%20SCHADOW%20SERIES%20%27F%27%20PCB%20MTG.%20%28ILLUMINATED%20%26%20NORMAL%20MTG.%29%20-%20DRN%20DM%20-%20ISS%201%20%282%29.jpg">file</a></td>
 </tr>
 <tr>
 <td>B 481-02-001</td>
@@ -948,7 +948,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DM.html">DM</a></td>
 <td></td>
 <td>2</td>
-<td><a href="../viewer.html?f=../PHOTOS/Drawings/1975%20-%205-126-02-001%20-%20SYNC%20DECODER%20AND%20SYNC%20GENERATOR%20-%20DRN%20DM%20-%20ISS%202.jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/PHOTOS/Drawings/1975%20-%205-126-02-001%20-%20SYNC%20DECODER%20AND%20SYNC%20GENERATOR%20-%20DRN%20DM%20-%20ISS%202.jpg">file</a></td>
 </tr>
 <tr>
 <td>B 5-129-02-001</td>
@@ -957,7 +957,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DM.html">DM</a></td>
 <td></td>
 <td>1</td>
-<td><a href="../viewer.html?f=../PHOTOS/Drawings/1975%20-%205-129-02-001%20-%20TALLY%20&%20BUSS%20Z%20CONTROL%20INTERFACE%20SCHEMATIC%20-%20DRN%20DM%20-%20ISS%201.jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/PHOTOS/Drawings/1975%20-%205-129-02-001%20-%20TALLY%20%26%20BUSS%20Z%20CONTROL%20INTERFACE%20SCHEMATIC%20-%20DRN%20DM%20-%20ISS%201.jpg">file</a></td>
 </tr>
 <tr>
 <td>B 5-135-02-001</td>
@@ -966,7 +966,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DM.html">DM</a></td>
 <td></td>
 <td>1</td>
-<td><a href="../viewer.html?f=../PHOTOS/Drawings/1975%20-%205-135-02-001%20-%20PUSHBUTTON%20ENCODER%20%28MAIN%20AND%20DOWN%20STREAM%29%20-%20DRN%20DM%20-%20ISS%201.jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/PHOTOS/Drawings/1975%20-%205-135-02-001%20-%20PUSHBUTTON%20ENCODER%20%28MAIN%20AND%20DOWN%20STREAM%29%20-%20DRN%20DM%20-%20ISS%201.jpg">file</a></td>
 </tr>
 <tr>
 <td>B 600-02-001</td>
@@ -1002,7 +1002,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DM.html">DM</a></td>
 <td><a href="Person-RPJ.html">RPJ</a></td>
 <td>1</td>
-<td><a href="../viewer.html?f=../Products/Modules/ROUTING/M459/1975%20-%205-116-06-001%20-%20PCB%20LAYOUT%20-%20DRN%20DM%20-%20ISS%201%20(2).jpg">file</a></td>
+<td>file</td>
 </tr>
 <tr>
 <td>D 480-02-001</td>
@@ -1038,7 +1038,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DM.html">DM</a></td>
 <td></td>
 <td>2</td>
-<td><a href="../viewer.html?f=../PHOTOS/Drawings/1976%20-%205-130-02-001%20-%20AUTOMATION%20SWITCHER%20BUSS%20CONTROL%20SCHEMATIC%20-%20DRN%20DM%20-%20ISS%202.jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/PHOTOS/Drawings/1976%20-%205-130-02-001%20-%20AUTOMATION%20SWITCHER%20BUSS%20CONTROL%20SCHEMATIC%20-%20DRN%20DM%20-%20ISS%202.jpg">file</a></td>
 </tr>
 <tr>
 <td>B 5-133-02-001</td>
@@ -1047,7 +1047,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DM.html">DM</a></td>
 <td></td>
 <td>2</td>
-<td><a href="../viewer.html?f=../PHOTOS/Drawings/1976%20-%205-133-02-001%20-%20PUSHBUTTON%20LAMP%20TALLY%20READ%20CTL,%20PUSHBUTTON%20TAKE%20SEND%20AUTOMATION%20TALLY%20-%20DRN%20DM%20-%20ISS%202.jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/PHOTOS/Drawings/1976%20-%205-133-02-001%20-%20PUSHBUTTON%20LAMP%20TALLY%20READ%20CTL%2C%20PUSHBUTTON%20TAKE%20SEND%20AUTOMATION%20TALLY%20-%20DRN%20DM%20-%20ISS%202.jpg">file</a></td>
 </tr>
 <tr>
 <td>B 5-134-02-001</td>
@@ -1056,7 +1056,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DM.html">DM</a></td>
 <td></td>
 <td>3</td>
-<td><a href="../viewer.html?f=../PHOTOS/Drawings/1976%20-%205-134-02-001%20-%20AUX%20BUSS%20DESTINATION%20ENCODER%20AND%20TALLY%20READ%20CONTROL%20AUTOMATION%20TALLY%20D%20-%20DRN%20DM%20-%20ISS%203.jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/PHOTOS/Drawings/1976%20-%205-134-02-001%20-%20AUX%20BUSS%20DESTINATION%20ENCODER%20AND%20TALLY%20READ%20CONTROL%20AUTOMATION%20TALLY%20D%20-%20DRN%20DM%20-%20ISS%203.jpg">file</a></td>
 </tr>
 <tr>
 <td>B 5-137-02-001</td>
@@ -1065,7 +1065,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DM.html">DM</a></td>
 <td></td>
 <td>2</td>
-<td><a href="../viewer.html?f=../PHOTOS/Drawings/1976%20-%205-137-02-001%20-%20KEYBOARD%20&%20PUSHBUTTON%20ENCODER%20SCHEMATIC%20-%20DRN%20DM%20-%20ISS%202.jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/PHOTOS/Drawings/1976%20-%205-137-02-001%20-%20KEYBOARD%20%26%20PUSHBUTTON%20ENCODER%20SCHEMATIC%20-%20DRN%20DM%20-%20ISS%202.jpg">file</a></td>
 </tr>
 <tr>
 <td>B 5-140-02-001</td>
@@ -1074,7 +1074,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DM.html">DM</a></td>
 <td></td>
 <td>1</td>
-<td><a href="../viewer.html?f=../PHOTOS/Drawings/1976%20-%205-140-02-001%20-%20REMOTE%20TURRET%20MUX%20SCHEMATIC%20-%20DRN%20DM%20-%20ISS%201.jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/PHOTOS/Drawings/1976%20-%205-140-02-001%20-%20REMOTE%20TURRET%20MUX%20SCHEMATIC%20-%20DRN%20DM%20-%20ISS%201.jpg">file</a></td>
 </tr>
 <tr>
 <td>B 4-132-06-001</td>
@@ -1101,7 +1101,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DM.html">DM</a></td>
 <td></td>
 <td></td>
-<td><a href="../viewer.html?f=../Products/Modules/ROUTING/M459/1976%20-%20M459%20-%205-116-06-001%20-%20WAAD-BECK%20SYSTEMB.jpg">file</a></td>
+<td>file</td>
 </tr>
 <tr>
 <td>—</td>
@@ -1137,7 +1137,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DM.html">DM</a></td>
 <td><a href="Person-RM.html">RM</a></td>
 <td>8</td>
-<td><a href="../viewer.html?f=../Products/Modules/INPUT-PRE-AMPS/M460M/1974%20-%20M460M%20-%204-110-06-001%20-%20FOR%20SCHEMATIC%20SEE%20(2).jpg">file</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/MODULES/INPUT-PRE-AMPS/MODULES.INPUT-PRE-AMPS.M460M-Input-Module/SCHEMATICS/1974%20-%20M460M%20-%204-110-06-001%20-%20FOR%20SCHEMATIC%20SEE%20%282%29.jpg">file</a></td>
 </tr>
 <tr>
 <td>4-110-06-001</td>
@@ -1164,7 +1164,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DM.html">DM</a></td>
 <td></td>
 <td></td>
-<td><a href="../viewer.html?f=../Products/Modules/INPUT-PRE-AMPS/M460B/1976%20-%20M460B%20-%20Input%20Module%20(2).pdf">file</a> p.44</td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/MODULES/INPUT-PRE-AMPS/MODULES.INPUT-PRE-AMPS.M460B-Input-Module/MANUALS/1976%20-%20M460B%20-%20Input%20Module%20%282%29.pdf">file</a> p.44</td>
 </tr>
 <tr>
 <td>4-126-06-001</td>
@@ -1191,7 +1191,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td><a href="Person-DM.html">DM</a></td>
 <td><a href="Person-ROL.html">ROL</a></td>
 <td></td>
-<td><a href="../viewer.html?f=../Products/Modules/DYNAMICS/M465/1974%20-%20M465%20-%204-132-06-001%20-%20MOD%20ICKD%20USED.jpg">file</a></td>
+<td>file</td>
 </tr>
 <tr>
 <td>4-136-06-003</td>

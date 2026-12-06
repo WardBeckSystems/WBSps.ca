@@ -11,16 +11,18 @@ tags: ["module", "ravenna-aes67", "2020s"]
 
 **▶ [Open the PREmo AES67 mic preamp (RD88) simulation](../siumulation.html?plugin=premo)** — front panel, operator tutorial, one second in slow motion, block diagram, schematics and how each control drives the firmware
 
+**▶ [preMO remote (web control panel)](../Github.WardBeckSystems/Premote.WBSps.ca/2026/web/index.html) · [PreMO manual (draft, PDF)](https://github.com/WardBeckSystems/Premote.WBSps.ca/blob/main/preMO%20remote-20261119T130500Z-1-001/preMO%20remote/PreMO%20manual%20draft.pdf)**
+
 |  |  |
 |---|---|
 | Type | module |
 | Category | [RAVENNA AES67](Category-RAVENNA-AES67.md) |
-| Try it | [full simulation: PREmo AES67 mic preamp (RD88)](../siumulation.html?plugin=premo) · [KiCad symbol generator](../kicad.html?m=preMO-221) |
+| Try it | [full simulation: PREmo AES67 mic preamp (RD88)](../siumulation.html?plugin=premo) · [KiCad symbol generator](../kicad.html?m=preMO-221) · [download package (zip)](https://github.com/WardBeckSystems/Premote.WBSps.ca/archive/refs/heads/main.zip) |
 | Earliest dated evidence | [2021\|54](Year-2021.md) — dated folder |
 | Evidence | in "2021 Information sheets" |
 | Confidence | low (named by) |
 | All years found | [2021\|54](Year-2021.md) |
-| Folder | [Products/RAVENNA AES67/preMO-221](../Products/RAVENNA%20AES67/preMO-221/) |
+| Folder | [Premote.WBSps.ca/preMO-221](../Github.WardBeckSystems/Premote.WBSps.ca/preMO-221/) |
 
 ## Front panel
 
@@ -30,8 +32,8 @@ tags: ["module", "ravenna-aes67", "2020s"]
 
 | Year | File |  |
 |---|---|---|
-| ? | [19xx - preMO-221 - +GPIO option for PreMo-221 and PreMo-222.jpg](../Products/RAVENNA%20AES67/preMO-221/19xx%20-%20preMO-221%20-%20%2BGPIO%20option%20for%20PreMo-221%20and%20PreMo-222.jpg) | [note](../Products/RAVENNA%20AES67/preMO-221/19xx%20-%20preMO-221%20-%20%2BGPIO%20option%20for%20PreMo-221%20and%20PreMo-222.jpg.md) |
-| ? | [19xx - preMO-221 - Information Sheet.jpg](../Products/RAVENNA%20AES67/preMO-221/19xx%20-%20preMO-221%20-%20Information%20Sheet.jpg) | [note](../Products/RAVENNA%20AES67/preMO-221/19xx%20-%20preMO-221%20-%20Information%20Sheet.jpg.md) |
+| ? | [19xx - preMO-221 - +GPIO option for PreMo-221 and PreMo-222.jpg](../Github.WardBeckSystems/Premote.WBSps.ca/preMO-221/19xx%20-%20preMO-221%20-%20%2BGPIO%20option%20for%20PreMo-221%20and%20PreMo-222.jpg) | [note](../Github.WardBeckSystems/Premote.WBSps.ca/preMO-221/19xx%20-%20preMO-221%20-%20%2BGPIO%20option%20for%20PreMo-221%20and%20PreMo-222.jpg.md) |
+| ? | [19xx - preMO-221 - Information Sheet.jpg](../Github.WardBeckSystems/Premote.WBSps.ca/preMO-221/19xx%20-%20preMO-221%20-%20Information%20Sheet.jpg) | [note](../Github.WardBeckSystems/Premote.WBSps.ca/preMO-221/19xx%20-%20preMO-221%20-%20Information%20Sheet.jpg.md) |
 
 ## Footnotes
 

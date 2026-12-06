@@ -230,6 +230,7 @@ def wanted(rel):
         return rel in ('_catalog/catalog.js', '_catalog/everything.js', '_catalog/hotspots.js', '_catalog/drive_lookup.js', '_catalog/rotation.js',
                        '_catalog/trace_overlay.js', '_catalog/trace_cad.js', '_catalog/pdfjs/pdf.min.mjs', '_catalog/pdfjs/pdf.worker.min.mjs', '_catalog/wbs_reels.js', '_catalog/wbs_drawings.js', '_catalog/wbs_pinout.js', '_catalog/wbs_scan.js', '_catalog/wbs_skin.css', '_catalog/wbs_panel.js', '_catalog/cam.js') \
             or (rel.startswith('_catalog/drive/') and rel.endswith('.json')) \
+            or (rel.startswith('_catalog/traces/') and rel.endswith('.json')) \
             or (rel.startswith('_catalog/text/') and ext == '.js') \
             or (rel.startswith('_catalog/folders/') and ext == '.js') \
             or rel == '_catalog/wbs_live_panel.js' \

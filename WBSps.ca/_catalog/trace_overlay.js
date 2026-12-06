@@ -1,17 +1,34 @@
 /**
- * trace_overlay.js — the drawing tracer's vectors laid over the drawing (trace_drawings.py makes them).
+ * Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
  *
- *   traceLookup(path)        → Promise<[sha16, "svg dxf kicad_sch …"] | null>   (_catalog/traces/xx.json, 1-in-256 slices)
- *   traceOverlay(pg, path, bar)   puts the traced SVG over the picture inside `pg` (position:relative, the picture upright)
- *                                 and its controls in `bar`: show / hide, how strongly, which layers, the CAD downloads.
- *                                 Called again (the next page) it replaces the last one, keeping the fader and layers.
- * A PDF is traced page by page: path "<file>.pdf#p3" is its page 3, drawn into a canvas in `pg` (the viewer, with pdf.js):
- *   tracePages(path)         → Promise<[pages, [traced page numbers]] | null>   ("<file>.pdf#pages")
- *   tracePdfJs()             → Promise<pdfjsLib>   pdf.js, from _catalog/pdfjs/ (copied there by trace_drawings.py)
- * A fader runs from the scan as it is to the vector drawing: the traced ink comes in, then the old lettering is covered
- * and the words read on it are typed in its place.
- * The website keeps the traces gzipped (name.gz); they are unpacked here, in the browser. The CAD files are made here
- * too, from the SVG, by trace_cad.js (extractors/src/traceCad.ts), loaded the first time one is asked for.
+ * trace_overlay.js: the drawing tracer's vectors laid over the drawing in the browser, so a scan can be read as a drawing.
+ *
+ * traceLookup(path) finds a file's trace in _catalog/traces/xx.json (1-in-256 slices, FNV-1a of the path, as
+ * make_drive_links.py): [sha16, "svg dxf kicad_sch ..."] or null. traceOverlay(pg, path, bar) puts the traced SVG
+ * over the picture inside `pg` (position:relative, the picture upright) and its controls in `bar`: show / hide, how
+ * strongly, which layers, the CAD downloads; called again (the next page) it replaces the last one, keeping the fader
+ * and layers. A PDF is traced page by page: "<file>.pdf#p3" is its page 3, drawn into a canvas with pdf.js;
+ * tracePages(path) gives [pages, [traced page numbers]], tracePdfJs() loads pdf.js from _catalog/pdfjs/. The fader
+ * runs from the scan as it is to the vector drawing: the traced ink comes in, then the old lettering is covered and
+ * the words read on it are typed in its place. The website keeps the traces gzipped (name.gz); they are unpacked
+ * here. The CAD files are made here too, from the SVG, by trace_cad.js, loaded the first time one is asked for.
+ *
+ * Reads:   _catalog/traces/xx.json, _traces/<sha16>.svg(.gz), _catalog/pdfjs/, _catalog/trace_cad.js (by URL, beside it)
+ * Writes:  nothing on the server; the page's DOM, and CAD downloads the visitor asks for
+ * Status:  runtime (served on the site as _catalog/trace_overlay.js; copied there by trace_drawings.py and make_site.py)
+ * Rerun:   n/a (a browser script); edit here, then trace_drawings.py copies it into _catalog/
+ * Needs:   a browser with fetch, DecompressionStream and ES modules (pdf.js)
+ *
+ * Usage:
+ *     <script src="../_catalog/trace_overlay.js"></script>
+ *     traceOverlay(document.querySelector('.pg'), 'Modules/AUDIO/M463/M463 schematic.jpg', bar)
+ *
+ * Tutorial:
+ *     1. Edit this file (tools/pipeline/trace_overlay.js), never the copy in _catalog/.
+ *     2. node --check tools/pipeline/trace_overlay.js, then run trace_drawings.py (or copy it by hand) to publish it.
+ *     3. Check in the viewer: open a traced drawing, move the fader, toggle layers, save a DXF.
+ *
+ * Related: tools/pipeline/trace_drawings.py, tools/pipeline/trace_cad.js, tools/pipeline/wbs_drawings.js, tools/pipeline/make_viewer.py
  */
 (() => {
   const here = document.currentScript ? document.currentScript.src : '';

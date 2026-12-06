@@ -14,7 +14,7 @@ tags: ["project", "1980s"]
 | Years | 1984 (from the dated files in this project) |
 | Files | 11 |
 | Job number | none found yet |
-| Folder | [Consoles/1980-1989/ST console mono and st schematics for back planes](../Github.WardBeckSystems/CONSOLE/Console/ST%20console%20mono%20and%20st%20schematics%20for%20back%20planes/) |
+| Folder | [CONSOLE.ST-console-mono-and-st-schematics-for-back-planes](https://github.com/WardBeckSystems/CONSOLE.ST-console-mono-and-st-schematics-for-back-planes) |
 
 ## Drawings (11)
 

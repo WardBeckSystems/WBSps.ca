@@ -7,18 +7,18 @@ title: "Modules"
 
 Plug-in modules (M4xx–M6xx and friends), grouped by the categories used in `PUBLIC/RAW Photos`.
 
-- [AMPLIFIERS](Category-AMPLIFIERS.md) — 63
-- [COMMUNICATION](Category-COMMUNICATION.md) — 60
-- [COMPUTERS](Category-COMPUTERS.md) — 5
-- [DYNAMICS](Category-DYNAMICS.md) — 16
-- [FILTERS](Category-FILTERS.md) — 18
-- [INPUT-PRE-AMPS](Category-INPUT-PRE-AMPS.md) — 54
-- [LOGIC](Category-LOGIC.md) — 2
-- [METER](Category-METER.md) — 15
-- [MONITORING](Category-MONITORING.md) — 12
-- [POWER](Category-POWER.md) — 15
+- [AMPLIFIERS](Category-AMPLIFIERS.md) — 63 (63 dated)
+- [COMMUNICATION](Category-COMMUNICATION.md) — 60 (60 dated)
+- [COMPUTERS](Category-COMPUTERS.md) — 5 (5 dated)
+- [DYNAMICS](Category-DYNAMICS.md) — 16 (16 dated)
+- [FILTERS](Category-FILTERS.md) — 18 (18 dated)
+- [INPUT-PRE-AMPS](Category-INPUT-PRE-AMPS.md) — 54 (54 dated)
+- [LOGIC](Category-LOGIC.md) — 2 (2 dated)
+- [METER](Category-METER.md) — 15 (15 dated)
+- [MONITORING](Category-MONITORING.md) — 12 (12 dated)
+- [POWER](Category-POWER.md) — 15 (15 dated)
 - [RAVENNA AES67](Category-RAVENNA-AES67.md) — 8 (8 dated)
-- [RENAISSANCE](Category-RENAISSANCE.md) — 23
-- [ROUTING](Category-ROUTING.md) — 27
-- [SUMMING](Category-SUMMING.md) — 25
-- [UNSORTED](Category-UNSORTED.md) — 14
+- [RENAISSANCE](Category-RENAISSANCE.md) — 23 (23 dated)
+- [ROUTING](Category-ROUTING.md) — 27 (27 dated)
+- [SUMMING](Category-SUMMING.md) — 25 (25 dated)
+- [UNSORTED](Category-UNSORTED.md) — 21 (21 dated)

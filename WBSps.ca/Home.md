@@ -34,10 +34,11 @@ A wiki of the Ward-Beck Systems archive: **521** modules, products and console m
 
 | Folder | Contents |
 |---|---|
-| `Modules/<CATEGORY>/<code>/` | module files, named `YEAR - CODE - title`, each with a `.md` note |
-| `Products/<SERIES>/<model>/` | later product lines |
-| `Consoles/<decade>/<job> - <project>/` | console and project files by job number; `Consoles/Models/` for M-numbered console models |
-| `ADVERTISEMENTS/` | ads, brochures, press, NAB photos |
-| `PARTS/`, `PARTS.md` | inventory and parts |
+| `Github.WardBeckSystems/MODULES/<CATEGORY>/MODULES.<CATEGORY>.<code>-<function>/` | each module its own repo: files named `YEAR - CODE - title` in kind folders (`SCHEMATICS/`, `MANUALS/`, `PHOTOS/` …); each `.md` note in `OCR/` |
+| `Github.WardBeckSystems/PRODUCTS/PRODUCTS.<SERIES>/<model>/` | later product lines, a repo per series |
+| `Github.WardBeckSystems/CONSOLE/Console/<job> - <project>/` | each console project its own repo (CONSOLE.\*), inside the Console index; console models in CONSOLE.MODEL.\* |
+| `Github.WardBeckSystems/INTERCOM/Intercom/<job> - <project>/` | each intercom project its own repo (INTERCOM.\*) |
+| `Github.WardBeckSystems/ADVERTISEMENTS/`, `PHOTOS/` | ads, brochures, press, NAB photos; photographs and drawings |
+| `PARTS.md` | inventory and parts |
 | `PAGES/` | the wiki pages |
-| `timelines/` | database, data exports, scripts, visual timeline |
+| `Github.WardBeckSystems/timelines/` | the visual timeline and its data exports |

@@ -14,7 +14,7 @@ tags: ["project", "1970s"]
 | Years | 1977 (from the dated files in this project) |
 | Files | 14 |
 | Job number | none found yet |
-| Folder | [Consoles/Models/M1002](../Github.WardBeckSystems/CONSOLE/Console/M1002%20%28model%29/) |
+| Folder | [CONSOLE.MODEL.M1002](https://github.com/WardBeckSystems/CONSOLE.MODEL.M1002) |
 
 ## Modules
 

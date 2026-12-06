@@ -15,7 +15,9 @@ Reads:   tools/pipeline/data/drive_listing.csv; every file under ARCHIVE_DIR (ha
 Writes:  DB tables file_md5 (cache, added to) and drive_links (dropped and made again); ROOT/_catalog/drive.js
          (window.DRIVE = {...}), ROOT/_catalog/drive/xx.json (the 256 slices, the folder emptied first) and
          ROOT/_catalog/drive_lookup.js (a copy of tools/pipeline/drive_lookup.js)
-Status:  active (run_all.sh, when data/drive_listing.csv exists)
+         Root mode (--site, --check): no hashing; SITE/_catalog/drive/xx.json (merged into the live slices, each file
+         also under its path now: tools/where_now.py) and SITE/_catalog/drive_lookup.js, through make_site.publish
+Status:  active (run_all.sh, when data/drive_listing.csv exists; root mode after it)
 Rerun:   safe: the table and the files are rebuilt; only new or changed archive files are hashed again
 Needs:   standard library only; a fresh drive_listing.csv downloaded by hand from the Apps Script sheet
 
@@ -29,6 +31,8 @@ Usage:
     python3 tools/pipeline/make_drive_links.py --help
     python3 tools/pipeline/make_drive_links.py tools/pipeline/wbs_timeline.db WBSps.env             # ROOT: 2026
     python3 tools/pipeline/make_drive_links.py tools/pipeline/wbs_timeline.db WBSps.env --root 2026
+    python3 tools/pipeline/make_drive_links.py tools/pipeline/wbs_timeline.db --site     # root mode: the site's slices
+    python3 tools/pipeline/make_drive_links.py tools/pipeline/wbs_timeline.db --check    # exit 1 on drift
 
 Tutorial:
     1. In Google Apps Script run drive/drive_listing.gs over the archive's Drive folder; download its "files" tab
@@ -53,6 +57,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 LISTING = os.path.join(HERE, 'data', 'drive_listing.csv')
 ROOT_2026 = os.path.normpath(os.path.join(HERE, '..', '..', '2026'))   # the archive working tree (as run_all.sh)
 OUT_JS = os.path.join(ROOT_2026, '_catalog', 'drive.js')   # main() follows --root
+SITE = os.path.normpath(os.path.join(HERE, '..', '..', 'WBSps.ca'))   # the site root (root mode)
 SKIP = ('.json', 'Thumbs.db')   # sidecars are not on the Drive
 
 
@@ -90,13 +95,77 @@ def md5(path):
     return h.hexdigest()
 
 
+def site_lookup(db):
+    """The Drive map as the site serves it, from the drive_links table (no hashing): {path: [id, key(, 1 = public)]}
+    under every name a page may ask by: its 2026 path, its archive path (../WBSps.env/...) and its path now in the repos
+    (tools/where_now.py: what the wiki's data-f holds since the root mode)."""
+    sys.path.insert(0, os.path.join(HERE, '..'))
+    import where_now
+    con = sqlite3.connect(f'file:{db}?mode=ro', uri=True)
+    js = {}
+    for src, d, i, key, pub in con.execute('SELECT source, dest, id, resource_key, public FROM drive_links ORDER BY source, dest'):
+        v = [i, key, 1] if pub else [i, key]
+        if d:
+            js[d] = v
+            q = where_now.where(d)
+            if q:
+                js.setdefault(q, v)
+        js['../WBSps.env/' + src] = v
+    return js
+
+
+def site_main(a):
+    """Root mode: _catalog/drive/xx.json and _catalog/drive_lookup.js at the site root, through the publishing gate
+    (no Drive IDs of private or banned files). The slices there are merged into (paths older pages ask by stay; the
+    database's paths win); a file that is not a slice is removed. --check: exit 1 on drift."""
+    from collections import Counter
+    import make_site
+    make_site.configure(ROOT_2026, a.site)
+    js = site_lookup(a.db)
+    shards = defaultdict(dict)
+    d = os.path.join(a.site, '_catalog', 'drive')
+    for f in sorted(os.listdir(d)) if os.path.isdir(d) else []:   # merged: paths older pages still ask by are kept
+        try:
+            with open(os.path.join(d, f), encoding='utf-8') as fh:
+                shards[f[:-5]].update(json.load(fh))
+        except (OSError, ValueError):
+            pass
+    for k, v in js.items():
+        shards[shard_of(k)][k] = v
+    want = {f'_catalog/drive/{sh}.json': json.dumps(m, separators=(',', ':')) for sh, m in shards.items()}
+    with open(os.path.join(HERE, 'drive_lookup.js'), encoding='utf-8') as f:
+        want['_catalog/drive_lookup.js'] = f.read()
+    quiet = a.check or a.dry_run
+    states = Counter()
+    for rel, text in sorted(want.items()):
+        states[make_site.publish(rel, text, out=a.site, dry_run=quiet) or 'not published'] += 1
+    stale = [f for f in (os.listdir(d) if os.path.isdir(d) else []) if f'_catalog/drive/{f}' not in want]
+    if stale and not quiet:
+        for f in stale:
+            os.remove(os.path.join(d, f))   # a generated slice, not archive material
+    print(f'{len(js)} Drive paths in {len(shards)} slices + drive_lookup.js at {a.site}: '
+          + ', '.join(f'{v} {k}' for k, v in sorted(states.items())) + (f', {len(stale)} stale slices' if stale else '')
+          + ('; nothing written' if quiet else ''))
+    if a.check:
+        sys.exit(0 if set(states) <= {'same', 'not published'} and not stale else 1)
+
+
 def main():
     global OUT_JS
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('db', help='the timeline database (tools/pipeline/wbs_timeline.db)')
-    ap.add_argument('archive', help='the archive drop folder (WBSps.ca/WBSps.env, laid out by archive_store.py view)')
+    ap.add_argument('archive', nargs='?', help='the archive drop folder (WBSps.ca/WBSps.env, laid out by archive_store.py view)')
     ap.add_argument('--root', default=ROOT_2026, help=f'the tree whose _catalog/ gets drive.js (default {ROOT_2026})')
+    ap.add_argument('--site', nargs='?', const=SITE, default=None,
+                    help=f'root mode: write the Drive slices at this site root from the drive_links table (default {SITE})')
+    ap.add_argument('--check', action='store_true', help='root mode: write nothing; exit 1 when a slice differs')
+    ap.add_argument('--dry-run', action='store_true', help='root mode: say what would change; write nothing')
     a = ap.parse_args()
+    if a.site or a.check or a.dry_run:
+        a.site = a.site or SITE
+        return site_main(a)
+    if not a.archive:
+        ap.error('the archive folder is needed (or --site for the root mode)')
     DB, ARCHIVE = a.db, os.path.abspath(a.archive)
     OUT_JS = os.path.join(os.path.abspath(a.root), '_catalog', 'drive.js')
     if not os.path.exists(LISTING):

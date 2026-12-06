@@ -29,11 +29,11 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 .sheet p canvas { max-width:100%; max-height:320px; border:1px solid var(--rule); background:#fff; margin:4px 8px 4px 0 }
 .thumbs img { width:100%; height:110px; object-fit:contain; background:#fff; border:1px solid var(--rule); display:block; margin-bottom:4px }
 .sheet details.json pre { max-height:420px; overflow:auto; font-size:12px; background:#f1ede0; padding:8px; white-space:pre }
-.sheet details.json pre { max-height:420px; overflow:auto; font-size:12px; background:#f1ede0; padding:8px; white-space:pre }
 .wbs-conn { display:flex; gap:16px; align-items:flex-start } .wbs-conn .wbs-panel { flex:none; width:96px; height:auto; margin-top:6px }
-.wbs-face { flex:none; display:flex; flex-direction:column; gap:8px; align-items:center } .wbs-face .wbs-live:not(:empty) + .wbs-panel { display:none }
+.wbs-face { flex:none; display:flex; flex-direction:column; gap:8px; align-items:center } .wbs-face .wbs-live:not(:empty) + svg.wbs-panel { display:none }
 .wbs-face .flip { font-size:12px; cursor:pointer; color:var(--link); text-decoration:underline; background:none; border:0; font-family:inherit }
-.wbs-conn .wbs-main { flex:1; min-width:0 } svg.wbs-panel.solo { width:110px; height:auto; display:block; margin:6px 0 12px }
+.wbs-conn .wbs-main { flex:1; min-width:0 } .wbs-panel.solo { width:110px; height:auto; display:block; margin:6px 0 12px }
+img.wbs-panel { background:#fff; border:1px solid var(--rule) } .wbs-panel-a:hover { background:none }
 @media (max-width:600px) { .wbs-conn .wbs-panel { width:58px } .wbs-conn { gap:8px } }
 .foot { margin-top:36px; text-align:center; color:var(--faint) }
 .sheet details { border-left:3px solid var(--rule); padding:2px 0 2px 12px; margin:8px 0 2px } .sheet details summary { cursor:pointer; font-weight:700 }
@@ -41,9 +41,9 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 .sheet p img { max-width:100%; height:auto; max-height:320px; border:1px solid var(--rule); background:#fff; margin:4px 8px 4px 0;
   vertical-align:top; box-shadow:0 2px 6px rgba(0,0,0,.12) }
 @media (max-width:600px) { .sheet::before { display:none } table { font-size:12.5px } }
-</style><link rel="stylesheet" href="../_catalog/wbs_skin.css?v=a167fc3f" data-wbs-skin></head><body><article class="sheet"><div class="top"><a href="../index.html">Index</a><a href="../Home.html">Wiki home</a><a href="Timeline.html">Timeline</a><a href="../search.html">Search</a><a href="../status.html">Status</a></div><h1>preMO-A1</h1>
-<p><strong>▶ <a href="https://github.com/WardBeckSystems/Premote.WBSps.ca/blob/main/2026/web/index.html">preMO remote (web control panel)</a> · <a href="https://github.com/WardBeckSystems/Premote.WBSps.ca/blob/main/preMO%20remote-20261119T130500Z-1-001/preMO%20remote/PreMO%20manual%20draft.pdf">PreMO manual (draft, PDF)</a></strong></p>
+</style><link rel="stylesheet" href="../_catalog/wbs_skin.css?v=09f4b891" data-wbs-skin></head><body><article class="sheet"><div class="top"><a href="../index.html">Index</a><a href="../Home.html">Wiki home</a><a href="Timeline.html">Timeline</a><a href="../search.html">Search</a><a href="../status.html">Status</a></div><h1>preMO-A1</h1>
 <p><strong>▶ <a href="../siumulation.html?plugin=premo">Open the PREmo AES67 mic preamp (RD88) simulation</a></strong> — front panel, operator tutorial, one second in slow motion, block diagram, schematics and how each control drives the firmware</p>
+<p><strong>▶ <a href="../Github.WardBeckSystems/Premote.WBSps.ca/2026/web/index.html">preMO remote (web control panel)</a> · <a href="https://github.com/WardBeckSystems/Premote.WBSps.ca/blob/main/preMO%20remote-20261119T130500Z-1-001/preMO%20remote/PreMO%20manual%20draft.pdf">PreMO manual (draft, PDF)</a></strong></p>
 <table>
 <thead>
 <tr>
@@ -62,7 +62,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 </tr>
 <tr>
 <td>Try it</td>
-<td><a href="../siumulation.html?plugin=premo">full simulation: PREmo AES67 mic preamp (RD88)</a> · <a href="../kicad.html?m=preMO-A1">KiCad symbol generator</a></td>
+<td><a href="../siumulation.html?plugin=premo">full simulation: PREmo AES67 mic preamp (RD88)</a> · <a href="../kicad.html?m=preMO-A1">KiCad symbol generator</a> · <a href="https://github.com/WardBeckSystems/Premote.WBSps.ca/archive/refs/heads/main.zip">download package (zip)</a></td>
 </tr>
 <tr>
 <td>Earliest dated evidence</td>
@@ -82,10 +82,10 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 </tr>
 <tr>
 <td>Folder</td>
-<td>Products/RAVENNA AES67/preMO-A1</td>
+<td><a href="../Github.WardBeckSystems/Premote.WBSps.ca/preMO-A1/index.html">Premote.WBSps.ca/preMO-A1</a></td>
 </tr>
 </tbody>
-</table><h2>Pictures</h2><div class="thumbs"><a href="../viewer.html?f=../Products/RAVENNA%20AES67/preMO-A1/19xx%20-%20preMO-A1%20-%20Information%20Sheet.jpg"><img loading="lazy" src="https://raw.githubusercontent.com/WardBeckSystems/Premote.WBSps.ca/main/preMO-A1/19xx%20-%20preMO-A1%20-%20Information%20Sheet.jpg" alt="" data-f="Products/RAVENNA AES67/preMO-A1/19xx - preMO-A1 - Information Sheet.jpg" data-size="320" onerror="wbsOff(this)">19xx - preMO-A1 - Information Sheet.jpg</a><a href="../viewer.html?f=../Products/RAVENNA%20AES67/preMO-A1/19xx%20-%20preMO-A1%20-%20Issue%201%20Three%20Quarter%20View.jpg"><img loading="lazy" src="https://raw.githubusercontent.com/WardBeckSystems/Premote.WBSps.ca/main/preMO-A1/19xx%20-%20preMO-A1%20-%20Issue%201%20Three%20Quarter%20View.jpg" alt="" data-f="Products/RAVENNA AES67/preMO-A1/19xx - preMO-A1 - Issue 1 Three Quarter View.jpg" data-size="320" onerror="wbsOff(this)">19xx - preMO-A1 - Issue 1 Three Quarter View.jpg</a></div>
+</table><h2>Pictures</h2><div class="thumbs"><a href="../viewer.html?f=Github.WardBeckSystems/Premote.WBSps.ca/preMO-A1/19xx%20-%20preMO-A1%20-%20Information%20Sheet.jpg"><img loading="lazy" src="../Github.WardBeckSystems/Premote.WBSps.ca/preMO-A1/19xx%20-%20preMO-A1%20-%20Information%20Sheet.jpg" alt="" data-f="Github.WardBeckSystems/Premote.WBSps.ca/preMO-A1/19xx - preMO-A1 - Information Sheet.jpg" data-size="320" onerror="wbsOff(this)">19xx - preMO-A1 - Information Sheet.jpg</a><a href="../viewer.html?f=Github.WardBeckSystems/Premote.WBSps.ca/preMO-A1/19xx%20-%20preMO-A1%20-%20Issue%201%20Three%20Quarter%20View.jpg"><img loading="lazy" src="../Github.WardBeckSystems/Premote.WBSps.ca/preMO-A1/19xx%20-%20preMO-A1%20-%20Issue%201%20Three%20Quarter%20View.jpg" alt="" data-f="Github.WardBeckSystems/Premote.WBSps.ca/preMO-A1/19xx - preMO-A1 - Issue 1 Three Quarter View.jpg" data-size="320" onerror="wbsOff(this)">19xx - preMO-A1 - Issue 1 Three Quarter View.jpg</a></div>
 <h2>Front panel</h2>
 <p><svg class="wbs-panel solo" data-m="preMO-A1" data-n="" data-cat="RAVENNA AES67" role="img" aria-label="preMO-A1 front panel"></svg></p>
 <h2>Photos &amp; scans (2)</h2>
@@ -100,13 +100,13 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <tbody>
 <tr>
 <td>?</td>
-<td><a href="../viewer.html?f=../Products/RAVENNA%20AES67/preMO-A1/19xx%20-%20preMO-A1%20-%20Information%20Sheet.jpg">19xx - preMO-A1 - Information Sheet.jpg</a></td>
-<td><a href="../viewer.html?f=../Products/RAVENNA%20AES67/preMO-A1/19xx%20-%20preMO-A1%20-%20Information%20Sheet.jpg.md">note</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/Premote.WBSps.ca/preMO-A1/19xx%20-%20preMO-A1%20-%20Information%20Sheet.jpg">19xx - preMO-A1 - Information Sheet.jpg</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/Premote.WBSps.ca/preMO-A1/19xx%20-%20preMO-A1%20-%20Information%20Sheet.jpg.md">note</a></td>
 </tr>
 <tr>
 <td>?</td>
-<td><a href="../viewer.html?f=../Products/RAVENNA%20AES67/preMO-A1/19xx%20-%20preMO-A1%20-%20Issue%201%20Three%20Quarter%20View.jpg">19xx - preMO-A1 - Issue 1 Three Quarter View.jpg</a></td>
-<td><a href="../viewer.html?f=../Products/RAVENNA%20AES67/preMO-A1/19xx%20-%20preMO-A1%20-%20Issue%201%20Three%20Quarter%20View.jpg.md">note</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/Premote.WBSps.ca/preMO-A1/19xx%20-%20preMO-A1%20-%20Issue%201%20Three%20Quarter%20View.jpg">19xx - preMO-A1 - Issue 1 Three Quarter View.jpg</a></td>
+<td><a href="../viewer.html?f=Github.WardBeckSystems/Premote.WBSps.ca/preMO-A1/19xx%20-%20preMO-A1%20-%20Issue%201%20Three%20Quarter%20View.jpg.md">note</a></td>
 </tr>
 </tbody>
 </table>

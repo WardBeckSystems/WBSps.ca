@@ -102,7 +102,7 @@ Added by the user, 2026-11-27 (evening):
 4. Products series -> PRODUCTS.* submodules; product pages into them.
 5. PHOTOS / DOCUMENTS / ADVERTISEMENTS / Engineering: sidecars into the repos beside their pictures.
 6. Pipeline: make_site.py no longer copies 2026 -> root; generators write in place; state to WBSps.env/.
-   **Partly done 2026-12-06** (user: "make index tool can be worked backwards to make the page now ... roll out set";
+   **Done 2026-12-06, but for the state move** (user: "make index tool can be worked backwards to make the page now ... roll out set";
    "the physical disk to represent the git — no shuffling at commit"). Done:
    - `make_site.py` is the publishing gate only (`configure`, `is_banned`, `PRIVATE_SRC`, `scrub`, `strip_hidden`,
      `public_text`, `publish`); its copy/build main is retired (tools/RETIRED.tsv) and `site/` (the old build copy,
@@ -113,22 +113,19 @@ Added by the user, 2026-11-27 (evening):
      only when WBSps.env is laid out), `folder_index.py . --tree PAGES` (PAGES/index.html).
 
    Left, and why:
-   - **The wiki** (`make_wiki.py` + `make_html.py`: PAGES/*.md|html, Home.*) still writes 2026/. A fresh run against
-     the live root (2026-12-06): of 1,428 live .md pages it makes 1,276; 355 live pages are redirects to the module
-     repos, 152 it no longer makes come from other tools or older runs (sim_pages.py, internal_parts.py,
-     make_console_series_pages.py, the Parts / Engineering / Year sheets); of the pages both have, 141 are identical and 780 differ: 9,320 lines only in their
-     links (relink passes moved them into the clones; 8,158 link pairs, 1,235 path rules) and 930 lines of real
-     text in 334 pages (the database still has the old module categories, drawing names before [DWG …], console
-     folders before their repos). The live .html were relinked apart from their .md (rendering the live .md matches
-     5 of 1,073 live .html). Next: (a) the data first — module category from its repo name, file paths from
-     _catalog/moved and tools/project_repos.json (a "where does this 2026 path live now" resolver used by flink());
-     (b) leave every page another tool or a redirect owns; (c) render .html from the fixed .md; then compare again
-     with `make_wiki.py --out` and qc_links.py before any root run.
-   - **The timeline** (`make_timeline.py`): the site's timelines/ is moving into its own repo (timelines, another
-     session, 2026-12-06); root mode once that home is settled.
-   - **The catalogues** pages load (_catalog/drive/, hotspots.js, rotation.js, traces/ + _traces/): their makers
-     (make_drive_links.py, hotspots.py, make_rotation.py, trace_drawings.py) still write 2026/_catalog; each needs a
-     root mode through `make_site.publish` (the old copy applied strip_hidden / the Drive-ID filter to them).
+   - **The wiki** (done 2026-12-06|59): `make_wiki.py` writes SITE/PAGES/*.md|html and Home.* in place through the gate
+     (each .html rendered by `make_html.site_page`; `make_html.py --site` re-renders). Links go through the new
+     resolver `tools/where_now.py` (a 2026 path -> where it lives now: _catalog/moved, index_home_moves.tsv,
+     project_repos.json, the dispersed maps, module repos by code, product / console clones, unique names; site path ->
+     repo and GitHub URL); module categories come from the repo names; files the site does not serve link to GitHub.
+     Left alone: redirect pages, other tools' pages, pages with uncommitted changes; other tools' sections in its
+     pages are carried over. qc_links on the 1,356 pages it changed: 7,073 failures before, 0 after. 845 links (388
+     files) stay plain names: pictures dropped by the dedupe pass, RTO-144 files in the private Engineering repo.
+   - **The timeline** (done): `make_timeline.py --root` writes the timelines repo clone (data/ + timeline.html), links
+     out absolute to the site; commit + push it, then its gitlink.
+   - **The catalogues** (done): `make_drive_links.py --site`, `hotspots.py --site`, `make_rotation.py --site`,
+     `trace_drawings.py --site` write SITE/_catalog (drive/, hotspots.js, rotation.js, traces/) from the database
+     through the gate, merged into the live maps and keyed by the repo paths too. _traces/*.svg are not rewritten.
    - **search.html** (`tools/engineering/make_catalog.py`) already defaults to the root; another session is changing
      it (2026-12-06).
    - State to WBSps.env/: not started.

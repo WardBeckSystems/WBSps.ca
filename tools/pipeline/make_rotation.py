@@ -10,6 +10,8 @@ and the thumbnails turn the picture when they show it.
 Reads:   DB tables rotation_audit (if present) and files; tools/pipeline/data/rotation_overrides.json (2026/timelines/data)
 Writes:  DB table rotation(dest, rotate, how), dropped and rebuilt; ROOT_2026/_catalog/rotation.js
          (window.ROTATE = {"<2026 path>": degrees counter-clockwise}); ROOT_2026 is WBSps.ca/2026 by default
+         Root mode (--site, --check): SITE/_catalog/rotation.js from the rotation table (read only), merged into the live
+         map, each file also under its path now (tools/where_now.py), through make_site.publish
 Status:  active (run_all.sh, after audit_rotation.py)
 Rerun:   safe; the table and rotation.js are written fresh each time
 Needs:   standard library only
@@ -18,6 +20,8 @@ Usage:
     python3 tools/pipeline/make_rotation.py --help
     python3 tools/pipeline/make_rotation.py --dry-run          # how many copies would be shown turned, nothing written
     python3 tools/pipeline/make_rotation.py [DB_PATH] [--root ROOT_2026]
+    python3 tools/pipeline/make_rotation.py --site     # root mode (after a normal run has filled the rotation table)
+    python3 tools/pipeline/make_rotation.py --check    # exit 1 on drift
 
 Tutorial:
     1. A drawing shows sideways on the site? Add its 2026 path to data/rotation_overrides.json with the degrees
@@ -27,11 +31,40 @@ Tutorial:
 
 Related: tools/pipeline/audit_rotation.py, tools/pipeline/make_html.py, tools/pipeline/make_training.py
 """
-import argparse, json, os, sqlite3
+import argparse, json, os, re, sqlite3, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TOP = os.path.dirname(os.path.dirname(HERE))   # the WBSps.ca repo
 OVERRIDES = os.path.join(HERE, 'data', 'rotation_overrides.json')
+SITE = os.path.join(TOP, 'WBSps.ca')   # the site root (root mode)
+
+
+def site_main(args):
+    """Root mode: _catalog/rotation.js at the site root from the rotation table (read only), through the publishing
+    gate. The live map is merged into (paths older pages ask by stay; the table's paths win) and every file is also
+    named by its path now in the repos (tools/where_now.py), as the wiki's pages and thumbnails ask since the root mode."""
+    sys.path.insert(0, os.path.dirname(HERE))
+    import where_now, make_site
+    con = sqlite3.connect(f'file:{args.db}?mode=ro', uri=True)
+    shown = {}
+    live = os.path.join(args.site, '_catalog', 'rotation.js')
+    if os.path.exists(live):
+        m = re.match(r'window\.ROTATE = (.*);\s*$', open(live, encoding='utf-8').read(), re.S)
+        shown.update(json.loads(m.group(1)) if m else {})
+    for d, r in con.execute('SELECT dest, rotate FROM rotation ORDER BY dest'):
+        if r:
+            shown[d] = r
+            q = where_now.where(d)
+            if q:
+                shown[q] = r
+        else:
+            shown.pop(d, None)
+    make_site.configure(os.path.join(TOP, '2026'), args.site)
+    st = make_site.publish('_catalog/rotation.js', 'window.ROTATE = ' + json.dumps(shown, separators=(',', ':')) + ';\n',
+                           out=args.site, dry_run=args.check or args.dry_run)
+    print(f'{len(shown)} paths shown turned -> {live} ({st or "not published"})' + ('; nothing written' if args.check or args.dry_run else ''))
+    if args.check:
+        sys.exit(0 if st in ('same', None) else 1)
 
 
 def _load(path):
@@ -44,7 +77,13 @@ def main():
     ap.add_argument('db', nargs='?', default=os.path.join(HERE, 'wbs_timeline.db'), help='the timeline database')
     ap.add_argument('--root', default=os.path.join(TOP, '2026'), help='the archive working tree (default: WBSps.ca/2026)')
     ap.add_argument('--dry-run', action='store_true', help='count, write nothing')
+    ap.add_argument('--site', nargs='?', const=SITE, default=None,
+                    help=f'root mode: write _catalog/rotation.js at this site root from the rotation table (default {SITE})')
+    ap.add_argument('--check', action='store_true', help='root mode: write nothing; exit 1 when rotation.js differs')
     args = ap.parse_args()
+    if args.site or args.check:
+        args.site = args.site or SITE
+        return site_main(args)
     # was dirname(HERE)/_catalog when this lived in 2026/timelines; after the move to tools/pipeline it must name 2026
     out = os.path.join(os.path.abspath(args.root), '_catalog', 'rotation.js')
     con = sqlite3.connect(f'file:{args.db}?mode=ro', uri=True) if args.dry_run else sqlite3.connect(args.db, timeout=120)

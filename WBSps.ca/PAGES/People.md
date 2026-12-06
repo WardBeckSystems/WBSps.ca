@@ -8,7 +8,7 @@ title: "People"
 <a id="drawing-staff"></a>
 ## Drawing staff
 
-Initials from the drawing title blocks (DRN = drawn, CKD = checked, APP = approved, ENG = engineer). Names come from `timelines/people.json`; add a name there and re-run to fill in more.
+Initials from the drawing title blocks (DRN = drawn, CKD = checked, APP = approved, ENG = engineer). Names come from `tools/pipeline/people.json`; add a name there and re-run to fill in more.
 
 | Initials | Name | Drawings | Roles | Active |
 |---|---|---|---|---|

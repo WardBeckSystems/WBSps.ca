@@ -24,8 +24,8 @@ _It carries on each time it is re-homed._
 
 ## Photos & documents (1)
 
-<div class="thumbs"><a href="../viewer.html?f=../../WBSps.env/PUBLIC/Members/Peter/ward_bc2.jpg"><img loading="lazy" alt="" src="../../WBSps.env/PUBLIC/Members/Peter/ward_bc2.jpg"></a></div>
+<div class="thumbs"><a href="../viewer.html?f=Github.WardBeckSystems/preservation-society/Members/Peter/ward_bc2.jpg"><img loading="lazy" alt="" src="https://raw.githubusercontent.com/WardBeckSystems/preservation-society/main/Members/Peter/ward_bc2.jpg"></a></div>
 
 | File | Filed in 2026 |
 |---|---|
-| [ward_bc2.jpg](../../WBSps.env/PUBLIC/Members/Peter/ward_bc2.jpg) | — |
+| [ward_bc2.jpg](https://github.com/WardBeckSystems/preservation-society/blob/main/Members/Peter/ward_bc2.jpg) | — |

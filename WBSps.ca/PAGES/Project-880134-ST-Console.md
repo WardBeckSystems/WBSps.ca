@@ -14,7 +14,7 @@ tags: ["project", "1980s"]
 | Years | 1988 (from the dated files in this project) |
 | Files | 7 |
 | Job number | none found yet |
-| Folder | [Consoles/1980-1989/WBS880134 - ST Console](../Github.WardBeckSystems/CONSOLE/Console/880134%20-%20CFTO%20ST/WBS880134%20-%20ST%20Console/) |
+| Folder | [CONSOLE.880134-CFTO-ST](https://github.com/WardBeckSystems/CONSOLE.880134-CFTO-ST) |
 
 ## Files (7)
 

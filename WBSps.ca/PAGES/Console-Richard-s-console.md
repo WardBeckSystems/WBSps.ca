@@ -25,10 +25,10 @@ _It carries on each time it is re-homed._
 
 ## Photos & documents (3)
 
-<div class="thumbs"><a href="../viewer.html?f=../../WBSps.env/PUBLIC/Members/Richard/Room2bTankBack.jpg"><img loading="lazy" alt="" src="../../WBSps.env/PUBLIC/Members/Richard/Room2bTankBack.jpg"></a><a href="../viewer.html?f=../../WBSps.env/PUBLIC/Members/Richard/Room2bTankFront.jpg"><img loading="lazy" alt="" src="../../WBSps.env/PUBLIC/Members/Richard/Room2bTankFront.jpg"></a><a href="../viewer.html?f=../../WBSps.env/PUBLIC/Members/Richard/Room2bTankSide.jpg"><img loading="lazy" alt="" src="../../WBSps.env/PUBLIC/Members/Richard/Room2bTankSide.jpg"></a></div>
+<div class="thumbs"><a href="../viewer.html?f=Github.WardBeckSystems/preservation-society/Members/Richard/Room2bTankBack.jpg"><img loading="lazy" alt="" src="https://raw.githubusercontent.com/WardBeckSystems/preservation-society/main/Members/Richard/Room2bTankBack.jpg"></a><a href="../viewer.html?f=Github.WardBeckSystems/preservation-society/Members/Richard/Room2bTankFront.jpg"><img loading="lazy" alt="" src="https://raw.githubusercontent.com/WardBeckSystems/preservation-society/main/Members/Richard/Room2bTankFront.jpg"></a><a href="../viewer.html?f=Github.WardBeckSystems/preservation-society/Members/Richard/Room2bTankSide.jpg"><img loading="lazy" alt="" src="https://raw.githubusercontent.com/WardBeckSystems/preservation-society/main/Members/Richard/Room2bTankSide.jpg"></a></div>
 
 | File | Filed in 2026 |
 |---|---|
-| [Room2bTankBack.jpg](../../WBSps.env/PUBLIC/Members/Richard/Room2bTankBack.jpg) | — |
-| [Room2bTankFront.jpg](../../WBSps.env/PUBLIC/Members/Richard/Room2bTankFront.jpg) | — |
-| [Room2bTankSide.jpg](../../WBSps.env/PUBLIC/Members/Richard/Room2bTankSide.jpg) | — |
+| [Room2bTankBack.jpg](https://github.com/WardBeckSystems/preservation-society/blob/main/Members/Richard/Room2bTankBack.jpg) | — |
+| [Room2bTankFront.jpg](https://github.com/WardBeckSystems/preservation-society/blob/main/Members/Richard/Room2bTankFront.jpg) | — |
+| [Room2bTankSide.jpg](https://github.com/WardBeckSystems/preservation-society/blob/main/Members/Richard/Room2bTankSide.jpg) | — |

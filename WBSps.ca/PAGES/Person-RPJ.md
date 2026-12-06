@@ -12,7 +12,7 @@ tags: ["person"]
 |  |  |
 |---|---|
 | Initials | RPJ |
-| Name | unknown — add to timelines/people.json |
+| Name | unknown — add to tools/pipeline/people.json |
 | Note | — |
 | Drawings | 2 |
 | Roles | checked |
@@ -22,5 +22,5 @@ tags: ["person"]
 
 | Drawing | Title | Date | [Drawn by](People.md#drawing-staff) | [Checked by](People.md#drawing-staff) | Iss. | Source |
 |---|---|---|---|---|---|---|
-| C 5-116-06-001 | PCB LAYOUT | [1975\|8](Year-1975.md) | [DM](Person-DM.md) | [RPJ](Person-RPJ.md) | 1 | [file](../Modules/ROUTING/M459/1975%20-%205-116-06-001%20-%20PCB%20LAYOUT%20-%20DRN%20DM%20-%20ISS%201.jpg) |
-| C 5-116-06-001 | PCB LAYOUT | [1975\|8](Year-1975.md) | [DM](Person-DM.md) | [RPJ](Person-RPJ.md) | 1 | [file](../Modules/ROUTING/M459/1975%20-%205-116-06-001%20-%20PCB%20LAYOUT%20-%20DRN%20DM%20-%20ISS%201%20%282%29.jpg) |
+| C 5-116-06-001 | PCB LAYOUT | [1975\|8](Year-1975.md) | [DM](Person-DM.md) | [RPJ](Person-RPJ.md) | 1 | [file](../Github.WardBeckSystems/MODULES/ROUTING/MODULES.ROUTING.M459-Effects-Switcher-Module/SCHEMATICS/1975%20-%205-116-06-001%20-%20PCB%20LAYOUT%20-%20DRN%20DM%20-%20ISS%201.jpg) |
+| C 5-116-06-001 | PCB LAYOUT | [1975\|8](Year-1975.md) | [DM](Person-DM.md) | [RPJ](Person-RPJ.md) | 1 | file |

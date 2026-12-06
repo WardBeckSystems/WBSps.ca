@@ -24,9 +24,9 @@ _It carries on each time it is re-homed._
 
 ## Photos & documents (2)
 
-<div class="thumbs"><a href="../viewer.html?f=../../WBSps.env/PUBLIC/Members/Frank/Frank%20-%20Small.jpg"><img loading="lazy" alt="" src="../../WBSps.env/PUBLIC/Members/Frank/Frank%20-%20Small.jpg"></a><a href="../viewer.html?f=../../WBSps.env/PUBLIC/Members/Frank/Frank.jpg"><img loading="lazy" alt="" src="../../WBSps.env/PUBLIC/Members/Frank/Frank.jpg"></a></div>
+<div class="thumbs"><a href="../viewer.html?f=Github.WardBeckSystems/preservation-society/Members/Frank/Frank.jpg"><img loading="lazy" alt="" src="https://raw.githubusercontent.com/WardBeckSystems/preservation-society/main/Members/Frank/Frank.jpg"></a></div>
 
 | File | Filed in 2026 |
 |---|---|
-| [Frank - Small.jpg](../../WBSps.env/PUBLIC/Members/Frank/Frank%20-%20Small.jpg) | — |
-| [Frank.jpg](../../WBSps.env/PUBLIC/Members/Frank/Frank.jpg) | — |
+| Frank - Small.jpg | — |
+| [Frank.jpg](https://github.com/WardBeckSystems/preservation-society/blob/main/Members/Frank/Frank.jpg) | — |

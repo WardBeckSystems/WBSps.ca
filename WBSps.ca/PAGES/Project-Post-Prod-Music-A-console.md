@@ -14,7 +14,7 @@ tags: ["project", "1970s"]
 | Years | 1974 (from the dated files in this project) |
 | Files | 1 |
 | Job number | none found yet |
-| Folder | [Consoles/1970-1979/74097](../Github.WardBeckSystems/CONSOLE/Console/740097/) |
+| Folder | [CONSOLE.740097](https://github.com/WardBeckSystems/CONSOLE.740097) |
 
 ## Drawings (1)
 
