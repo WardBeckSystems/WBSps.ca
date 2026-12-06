@@ -14,8 +14,10 @@ Reads:   DB tables modules, jobs, job_modules, files, dates, documents, projects
          ROOT_2026/siumulation-plugins/plugins.js and the pages under ROOT_2026 (ROOT_2026 = WBSps.ca/2026)
 Writes:  OUT_DIR/data/modules.csv, jobs.csv, job_modules.csv, files.csv, dates.csv, timeline.json and
          OUT_DIR/timeline.html (all replaced). OUT_DIR is 2026/timelines: given tools/pipeline (as run_all.sh does), it
-         follows the data/ link there, so the page lands in 2026/timelines/timeline.html where make_site.py looks
-Status:  active (run_all.sh, after make_html.py)
+         follows the data/ link there, so the page lands in 2026/timelines/timeline.html
+Status:  active (run_all.sh, after make_html.py). NOT in root mode yet: the site's timelines/ is moving into its own
+         repo (timelines, 2026-12-06, another session); give it a root mode once that home is settled, writing through
+         make_site.publish (the CSVs lose their rows about private and banned files there)
 Rerun:   safe; everything is rewritten from the database
 Needs:   standard library only
 
@@ -27,7 +29,8 @@ Usage:
 Tutorial:
     1. Add a company event or a project without a job number to projects.json if needed.
     2. Run this; it prints items (dated), firmware releases and simulations.
-    3. Open 2026/timelines/timeline.html in a browser; make_site.py publishes it as timelines/timeline.html.
+    3. Open 2026/timelines/timeline.html in a browser. (The old site/ copy, make_site.py, published it as
+       timelines/timeline.html; it is retired, so the site's timeline is not refreshed by this yet.)
 
 Related: tools/pipeline/timeline_template.html, tools/pipeline/make_consoles.py, tools/pipeline/software_listings.py,
          tools/pipeline/make_site.py

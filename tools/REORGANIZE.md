@@ -102,5 +102,39 @@ Added by the user, 2026-11-27 (evening):
 4. Products series -> PRODUCTS.* submodules; product pages into them.
 5. PHOTOS / DOCUMENTS / ADVERTISEMENTS / Engineering: sidecars into the repos beside their pictures.
 6. Pipeline: make_site.py no longer copies 2026 -> root; generators write in place; state to WBSps.env/.
+   **Partly done 2026-12-06** (user: "make index tool can be worked backwards to make the page now ... roll out set";
+   "the physical disk to represent the git — no shuffling at commit"). Done:
+   - `make_site.py` is the publishing gate only (`configure`, `is_banned`, `PRIVATE_SRC`, `scrub`, `strip_hidden`,
+     `public_text`, `publish`); its copy/build main is retired (tools/RETIRED.tsv) and `site/` (the old build copy,
+     another history, nothing unique in it) is in the Trash (tools/trash_log.csv). run_all.sh has no copy step.
+   - Root mode, each with `--check` (exit 1 on drift), through the gate: `make_index.py` (index.html, earlier),
+     `make_sim.py` (simulator.html: identical), `make_viewer.py` (viewer.html: the live hand edits carried into
+     viewer_template.html; FILE-TYPES.md/.html; _catalog/folders/), `make_everything.py` (everything.html; its data
+     only when WBSps.env is laid out), `folder_index.py . --tree PAGES` (PAGES/index.html).
+
+   Left, and why:
+   - **The wiki** (`make_wiki.py` + `make_html.py`: PAGES/*.md|html, Home.*) still writes 2026/. A fresh run against
+     the live root (2026-12-06): of 1,428 live .md pages it makes 1,276; 355 live pages are redirects to the module
+     repos, 152 it no longer makes come from other tools or older runs (sim_pages.py, internal_parts.py,
+     make_console_series_pages.py, the Parts / Engineering / Year sheets); of the pages both have, 141 are identical and 780 differ: 9,320 lines only in their
+     links (relink passes moved them into the clones; 8,158 link pairs, 1,235 path rules) and 930 lines of real
+     text in 334 pages (the database still has the old module categories, drawing names before [DWG …], console
+     folders before their repos). The live .html were relinked apart from their .md (rendering the live .md matches
+     5 of 1,073 live .html). Next: (a) the data first — module category from its repo name, file paths from
+     _catalog/moved and tools/project_repos.json (a "where does this 2026 path live now" resolver used by flink());
+     (b) leave every page another tool or a redirect owns; (c) render .html from the fixed .md; then compare again
+     with `make_wiki.py --out` and qc_links.py before any root run.
+   - **The timeline** (`make_timeline.py`): the site's timelines/ is moving into its own repo (timelines, another
+     session, 2026-12-06); root mode once that home is settled.
+   - **The catalogues** pages load (_catalog/drive/, hotspots.js, rotation.js, traces/ + _traces/): their makers
+     (make_drive_links.py, hotspots.py, make_rotation.py, trace_drawings.py) still write 2026/_catalog; each needs a
+     root mode through `make_site.publish` (the old copy applied strip_hidden / the Drive-ID filter to them).
+   - **search.html** (`tools/engineering/make_catalog.py`) already defaults to the root; another session is changing
+     it (2026-12-06).
+   - State to WBSps.env/: not started.
+
+> **Added 2026-12-06:** Console and Intercom are index repos that home their projects: every CONSOLE.* /
+> CONSOLE.MODEL.* clone is checked out inside `CONSOLE/Console/<job folder>` and every INTERCOM.* inside
+> `INTERCOM/Intercom/<job folder>` (another session, commit f0a34ea5e; RULEBOOK 1.2). Step 1 above is superseded.
 7. hard drive recovery -> repos.
 8. `2026/` removed; verify_repos.py: nothing left only on this disk.

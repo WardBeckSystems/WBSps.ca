@@ -16,7 +16,8 @@ Reads:   ROOT_2026 (WBSps.ca/2026, the archive working tree: Home.md, PAGES/*.md
          tools/pipeline/wbs_timeline.db (files: SHA-256), data/banned.json, simulator_template.html and the page scripts here
 Writes:  <page>.html beside every wiki .md; index.html in each device / job folder; ROOT_2026/_catalog/wbs_reels.js,
          wbs_scan.js, wbs_live_panel.js, wbs_drawings.js, wbs_panel.js (all overwritten)
-Status:  active (run_all.sh, after make_contents.py); library (tools/internal_parts.py imports render())
+Status:  active (run_all.sh, after make_contents.py; writes 2026/, not the root: see make_wiki.py); library
+         (tools/internal_parts.py and make_viewer.py import render(); text= and write=False render a page at the root)
 Rerun:   safe; every page is written again from its Markdown
 Needs:   python markdown package (the user's install: run with python3, not python3 -I)
 

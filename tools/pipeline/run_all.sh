@@ -11,17 +11,24 @@
 # DOCUMENTS / PHOTOS trees are kept aside as _old_<name>_<stamp> and removed only after archive_store.py check passes.
 # Then: extract (docs, zips, office, CAD), dates, build.py sorts the tree, notes, previews, OCR re-reads (GPU venv),
 # parts lists, registers, rotation, title blocks, the tracer, module extras, wiki, packages, HTML, timeline, folder
-# indexes, page chrome, relinking, and make_site.py's public copy in site/.
+# indexes, page chrome and relinking. The pages the site serves are written in place at the WBSps.ca repo root (the
+# site: GitHub Pages serves main) by the generators in root mode, through the publishing gate (make_site.py, a
+# library now): simulator.html, viewer.html + FILE-TYPES + _catalog/folders, everything.html, index.html,
+# PAGES/index.html. There is no site/ copy any more (retired 2026-12-06, tools/REORGANIZE.md step 6). Still written
+# only into 2026/: the wiki (make_wiki.py, make_html.py), the timeline (make_timeline.py) and the catalogues the
+# viewer and pages load (drive, hotspots, rotation, traces): see tools/REORGANIZE.md for why.
 #
 # Reads:   WBSps.env (the drop folder) and 2026/ (the archive tree); tools/pipeline/wbs_timeline.db and data/ (links
 #          into 2026/timelines); the OCR venv 2026/extractors/ocr_tool/venv-gpu; 2026/extractors (npm build:cad)
 # Writes:  2026/ (re-sorted tree, notes, wiki PAGES/, HTML, _catalog/, _traces/, Engineering/IO, CAM, ORCAD ...),
-#          wbs_timeline.db, 2026/timelines/data/*.csv|json and timeline.html, site/ (make_site.py),
-#          tools/pipeline/trace_cad.js|cjs and cam.js (copied from the build:cad output in 2026/timelines/)
-# Status:  active, but built for the 2026/ tree: the published site is now the WBSps.ca repo root, which this does
-#          not write (except tools/relink_media.py). Run it only to rebuild 2026/ and site/.
+#          wbs_timeline.db, 2026/timelines/data/*.csv|json and timeline.html, tools/pipeline/trace_cad.js|cjs and
+#          cam.js (copied from the build:cad output in 2026/timelines/); at the WBSps.ca root, in place and only when
+#          changed: simulator.html, viewer.html, FILE-TYPES.md|html, _catalog/folders/, everything.html,
+#          _catalog/everything.js, index.html, PAGES/index.html, and the links relink_media.py fixes
+# Status:  active; root mode for the generators above since 2026-12-06 (the wiki and timeline still write 2026/)
 # Rerun:   yes, it is the rebuild; it moves the old sorted trees aside, rebuilds them and deletes the old ones at the
-#          end. Hours. make_index.py rewrites 2026/index.html, so hand edits made there since are lost.
+#          end. Hours. The root pages it writes are rebuilt from data: each generator's --check says first whether
+#          someone edited one by hand (carry that edit into its data or template before running this).
 # Needs:   python3 (with the user's markdown package for make_html.py), the OCR venv (easyocr, torch, numpy, Pillow,
 #          scikit-image, scipy), node + npm (2026/extractors), poppler (pdftoppm, pdftotext), unzip
 #
@@ -37,10 +44,12 @@
 #        and follow the log; stats_loop.sh keeps 2026/status.html fresh meanwhile.
 #     4. It stops at the first failing step (set -e); the OCR steps are allowed to fail (|| true). If it stops before
 #        the end, the _old_* trees are still in 2026/ and WBSps.env is still full: fix, then run it again.
-#     5. At the end it prints "done". Check 2026/index.html, a wiki page and the timeline; then commit only your paths.
+#     5. At the end it prints "done". `git status` shows the root pages it changed: look at them (qc_links.py
+#        --changed, a screenshot), then commit only those paths and push main. Check a 2026 wiki page and the timeline.
 #
 # Related: tools/pipeline/archive_store.py, tools/pipeline/build.py, tools/pipeline/make_wiki.py,
-#          tools/pipeline/page_chrome.py, tools/pipeline/make_site.py, tools/pipeline/stats_loop.sh
+#          tools/pipeline/page_chrome.py, tools/pipeline/make_site.py (the gate), tools/pipeline/stats_loop.sh,
+#          tools/REORGANIZE.md
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 ROOT="$(cd "$HERE/../../2026" && pwd)"   # the archive working tree (this script: tools/pipeline)
@@ -48,10 +57,11 @@ ARCHIVE="$(dirname "$ROOT")/WBSps.env"
 DB="$HERE/wbs_timeline.db"                # a link to 2026/timelines/wbs_timeline.db
 STATE="$ROOT/timelines"                   # the pipeline's state: data/, logs/, timeline.html (tools/pipeline links into it)
 TOOLS="$(cd "$HERE/.." && pwd)"           # tools/
+TOP="$(dirname "$TOOLS")"                 # the WBSps.ca repo root: the site, where the root-mode generators write
 OCR_PY="$ROOT/extractors/ocr_tool/venv-gpu/bin/python"   # the OCR venv (2026/extractors; public/extractors links to it)
 
 case "${1:-}" in
-  -h|--help) sed -n '2,43p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+  -h|--help) sed -n '2,52p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
   --dry-run)
     bad=0
     for p in "$ROOT" "$DB" "$STATE" "$HERE/data" "$OCR_PY" "$ROOT/extractors/package.json" "$TOOLS/module_extras.py" \
@@ -124,7 +134,7 @@ python3 -I "$HERE/ingest_json.py" "$DB" "$ARCHIVE" "$(dirname "$ROOT")"
 python3 -I "$HERE/refresh_notes.py" "$DB" "$ROOT"
 python3 -I "$HERE/make_previews.py" "$DB" "$ROOT"
 [ -f "$HERE/data/drive_listing.csv" ] && python3 -I "$HERE/make_drive_links.py" "$DB" "$ARCHIVE"   # Google Drive copies to embed (data/drive_listing.csv from drive/drive_listing.gs)
-python3 -I "$HERE/make_viewer.py" "$ROOT"
+python3 "$HERE/make_viewer.py" "$ROOT"   # reads 2026; writes viewer.html, FILE-TYPES, _catalog/folders at the root (markdown: no -I)
 OCR_GPU=1 "$OCR_PY" "$HERE/bom_ocr.py" "$DB" "$ROOT" || true   # re-read scanned parts lists with word positions
 python3 -I "$HERE/make_sections.py" "$DB"   # manual sections, shared boilerplate
 python3 -I "$HERE/make_mentions.py" "$DB"   # modules named in other drawings; consoles connected to the modules they show
@@ -153,20 +163,21 @@ python3 -I "$HERE/sim_pages.py" "$ROOT"   # a wiki device page for each simulati
 python3 -I "$HERE/sim_links.py" "$ROOT"   # device simulations (siumulation-plugins/) <-> wiki device pages
 python3 -I "$HERE/make_wiki.py" "$DB" "$ROOT" "$(dirname "$ROOT")"   # also stores modules.name
 python3 -I "$HERE/make_packages.py" "$DB" "$ROOT"   # _packages/<code>.zip
-python3 -I "$HERE/make_sim.py" "$DB" "$ROOT"        # simulator.html
+python3 -I "$HERE/make_sim.py" "$DB"               # simulator.html at the root
 python3 -I "$HERE/make_wiki.py" "$DB" "$ROOT" "$(dirname "$ROOT")"   # again, now that packages exist
 python3 -I "$HERE/make_contents.py" "$DB" "$ROOT"   # every note and device page: its contents in order, as JSON (with the line drawing)
 python3 "$HERE/make_html.py" "$ROOT"   # HTML wiki + index.html in every model / job folder (needs the user's markdown package, so no -I)
 python3 -I "$HERE/make_timeline.py" "$DB" "$STATE"   # data/*.json and timeline.html in 2026/timelines
 python3 -I "$HERE/make_ad_timeline.py" "$ROOT"   # ADVERTISEMENTS/index.html: the ads, brochures and press as a timeline of pictures (ad_dates.json)
-python3 -I "$HERE/make_everything.py" "$DB" "$ROOT"   # everything.html: every distinct archive file
-# landing page 2026/index.html (tools/engineering/make_index.py, was 2026/Engineering/_tools/): rewritten whole,
-# so hand edits made to 2026/index.html since the last run are lost
-python3 -I "$TOOLS/engineering/make_index.py" "$ROOT"
-python3 -I "$HERE/folder_index.py" "$ROOT"   # an index.html in every folder that has no page of its own
-python3 -I "$HERE/page_chrome.py" "$ROOT"   # every page: scanner bar, LIKE.AUDIO link, coffee cup (_catalog/wbs_scan.js)
+python3 -I "$HERE/make_everything.py" "$DB" "$ROOT"   # everything.html + _catalog/everything.js at the root: every distinct archive file
+# the landing page index.html at the root, from data (tools/engineering/make_index.py; tools/engineering/index_extra.json
+# holds what no other data does). Review `git diff index.html` before committing (Tutorial, step 5)
+python3 -I "$TOOLS/engineering/make_index.py"
+python3 -I "$HERE/folder_index.py" "$ROOT"   # the working tree: an index.html in every folder that has no page of its own
+python3 -I "$HERE/page_chrome.py" "$ROOT"   # the working tree's pages: scanner bar, LIKE.AUDIO link, coffee cup (_catalog/wbs_scan.js)
+python3 -I "$HERE/folder_index.py" "$TOP" --tree PAGES   # the root: PAGES/index.html (scoped: never a bare root run)
+python3 -I "$HERE/page_chrome.py" "$TOP" --only PAGES/index.html simulator.html viewer.html FILE-TYPES.html everything.html
 python3 "$TOOLS/relink_media.py"   # broken links -> where the file lives now (moved media: its WardBeckSystems repo)
-python3 -I "$HERE/make_site.py" "$ROOT" "$(dirname "$ROOT")/site"   # the public GitHub Pages copy: pages + meta links, no scans, nothing private
 # every file in the view and every new drop has its home in 2026 (stops here if one does not), and only then are the
 # previous trees removed and WBSps.env emptied
 python3 -I "$HERE/archive_store.py" settle "$ARCHIVE" "$ROOT" "$DB"

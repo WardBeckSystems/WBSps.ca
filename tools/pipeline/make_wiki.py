@@ -18,7 +18,13 @@ Reads:   DB (modules, jobs, job_modules, files, prices, title_blocks, dates, bom
          PROJECT_DIR/tools/pipeline/manual_inventory.json (PROJECT_DIR = the WBSps.ca repo)
 Writes:  ROOT_2026/Home.md, ROOT_2026/PAGES/*.md and PAGES/wbs_spice.js (overwritten); Engineering/IO pinout SVGs;
          DB column modules.name; tools/pipeline/data/software.json
-Status:  active (run_all.sh runs it twice: before and after make_packages.py)
+Status:  active (run_all.sh runs it twice: before and after make_packages.py). NOT in root mode: it still writes
+         2026/ (--out DIR writes Home.md and PAGES/ elsewhere, to compare). The live root wiki has moved on from what
+         it makes (2026-12-06): 355 module pages are redirects to the module repos; 152 pages come from other tools
+         (sim_pages.py, internal_parts.py, make_console_series_pages.py, the Parts / Engineering / Year sheets) or
+         older runs; the live links were moved into the clones by relink passes (9,320 link-only line changes, 1,235
+         path rules), and the database still has the old module categories, drawing names and console folders (930
+         lines of real text drift in 334 pages). A rerun at the root would drop all of that: see tools/REORGANIZE.md, step 6
 Rerun:   safe; every page is written again from the data. Never edit the .md pages by hand: fix the data, run it again
 Needs:   standard library; openpyxl / xlrd for the software listings (without them, as under python3 -I, the last
          data/software.json is used)
@@ -26,6 +32,7 @@ Needs:   standard library; openpyxl / xlrd for the software listings (without th
 Usage:
     python3 tools/pipeline/make_wiki.py --help
     python3 tools/pipeline/make_wiki.py [DB_PATH] [ROOT_2026] [PROJECT_DIR]   # defaults: wbs_timeline.db, WBSps.ca/2026, WBSps.ca
+    python3 tools/pipeline/make_wiki.py --out /tmp/wiki     # the same pages into /tmp/wiki (Home.md, PAGES/), to compare
     (no --dry-run: the pages are written as the data is gathered)
 
 Tutorial:
