@@ -25,13 +25,13 @@ _What runs on the MicroDemux: every programmable part and the version Ward-Beck 
 | DEMUX-4 FOR MicroDemux UNITS (DEMUX-4) | ATMEL firmware |  |  | **V020401** (in 02AV0401) | 2015-07-09 | DEMUX-4 |
 | DEMUX-4 FOR MicroDemux UNITS (DEMUX-4) | XILINX firmware |  |  | **V020100** (in 02AV0401) | 2015-07-09 | DEMUX-4 |
 
-**Also:** [DEMUX-4 FOR MicroDemux UNITS](../Github.WardBeckSystems/PRODUCTS/PRODUCTS.DEMUX4/DEMUX-4/README.md#software)
+**Also:** [DEMUX-4 FOR MicroDemux UNITS](DEMUX-4.md#software)
 
 ## Versions
 
 ### DEMUX-4 FOR MicroDemux UNITS
 
-_From the [DEMUX-4](../Github.WardBeckSystems/PRODUCTS/PRODUCTS.DEMUX4/DEMUX-4/README.md#software) sheet: the build used in the MicroDemux._
+_From the [DEMUX-4](DEMUX-4.md#software) sheet: the build used in the MicroDemux._
 
 | Year | Date | Revision | ATMEL | XILINX | Status | Tested / PCB |
 |---|---|---|---|---|---|---|

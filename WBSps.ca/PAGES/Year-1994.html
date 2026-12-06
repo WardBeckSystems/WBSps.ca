@@ -29,11 +29,11 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 .sheet p canvas { max-width:100%; max-height:320px; border:1px solid var(--rule); background:#fff; margin:4px 8px 4px 0 }
 .thumbs img { width:100%; height:110px; object-fit:contain; background:#fff; border:1px solid var(--rule); display:block; margin-bottom:4px }
 .sheet details.json pre { max-height:420px; overflow:auto; font-size:12px; background:#f1ede0; padding:8px; white-space:pre }
-.sheet details.json pre { max-height:420px; overflow:auto; font-size:12px; background:#f1ede0; padding:8px; white-space:pre }
 .wbs-conn { display:flex; gap:16px; align-items:flex-start } .wbs-conn .wbs-panel { flex:none; width:96px; height:auto; margin-top:6px }
-.wbs-face { flex:none; display:flex; flex-direction:column; gap:8px; align-items:center } .wbs-face .wbs-live:not(:empty) + .wbs-panel { display:none }
+.wbs-face { flex:none; display:flex; flex-direction:column; gap:8px; align-items:center } .wbs-face .wbs-live:not(:empty) + svg.wbs-panel { display:none }
 .wbs-face .flip { font-size:12px; cursor:pointer; color:var(--link); text-decoration:underline; background:none; border:0; font-family:inherit }
-.wbs-conn .wbs-main { flex:1; min-width:0 } svg.wbs-panel.solo { width:110px; height:auto; display:block; margin:6px 0 12px }
+.wbs-conn .wbs-main { flex:1; min-width:0 } .wbs-panel.solo { width:110px; height:auto; display:block; margin:6px 0 12px }
+img.wbs-panel { background:#fff; border:1px solid var(--rule) } .wbs-panel-a:hover { background:none }
 @media (max-width:600px) { .wbs-conn .wbs-panel { width:58px } .wbs-conn { gap:8px } }
 .foot { margin-top:36px; text-align:center; color:var(--faint) }
 .sheet details { border-left:3px solid var(--rule); padding:2px 0 2px 12px; margin:8px 0 2px } .sheet details summary { cursor:pointer; font-weight:700 }
@@ -41,7 +41,7 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 .sheet p img { max-width:100%; height:auto; max-height:320px; border:1px solid var(--rule); background:#fff; margin:4px 8px 4px 0;
   vertical-align:top; box-shadow:0 2px 6px rgba(0,0,0,.12) }
 @media (max-width:600px) { .sheet::before { display:none } table { font-size:12.5px } }
-</style><link rel="stylesheet" href="../_catalog/wbs_skin.css?v=a167fc3f" data-wbs-skin></head><body><article class="sheet"><div class="top"><a href="../index.html">Index</a><a href="../Home.html">Wiki home</a><a href="Timeline.html">Timeline</a><a href="../search.html">Search</a><a href="../status.html">Status</a></div><h1>1994|27</h1>
+</style><link rel="stylesheet" href="../_catalog/wbs_skin.css?v=09f4b891" data-wbs-skin></head><body><article class="sheet"><div class="top"><a href="../index.html">Index</a><a href="../Home.html">Wiki home</a><a href="Timeline.html">Timeline</a><a href="../search.html">Search</a><a href="../status.html">Status</a></div><h1>1994|27</h1>
 <p><a href="Year-1993.html">← 1993</a> · <a href="Timeline.html">Timeline</a> · <a href="Year-1995.html">1995 →</a></p>
 <h2>Jobs</h2>
 <ul>
@@ -94,41 +94,41 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <h2>Earliest dated evidence</h2>
 <p><em>Modules, products and console models whose earliest dated document is from this year.</em></p>
 <ul>
-<li><a href="../Github.WardBeckSystems/MODULES/METER/MODULES.METER.M435-VU-Meter/">M435</a> <em>(METER)</em> — manual issue date</li>
-<li><a href="../Github.WardBeckSystems/MODULES/COMMUNICATION/MODULES.COMMUNICATION.M719-Intercom-Module/">M719</a> <em>(COMMUNICATION)</em> — month &amp; year</li>
-<li><a href="../Github.WardBeckSystems/MODULES/AMPLIFIERS/MODULES.AMPLIFIERS.M808B-8x1-Stereo-Switcher/">M808B</a> <em>(AMPLIFIERS)</em> — estimate from a dated variant</li>
-<li><a href="../Github.WardBeckSystems/MODULES/AMPLIFIERS/MODULES.AMPLIFIERS.M808C-Relay-Switcher/">M808C</a> <em>(AMPLIFIERS)</em> — original file date</li>
-<li><a href="../Github.WardBeckSystems/MODULES/RENAISSANCE/MODULES.RENAISSANCE.M900-MK-Series-Hardware/">M900</a> <em>(UNSORTED)</em> — title block date</li>
-<li><a href="../Github.WardBeckSystems/MODULES/RENAISSANCE/MODULES.RENAISSANCE.M901-Input-Module/">M901</a> <em>(UNSORTED)</em> — used in a dated job</li>
-<li><a href="../Github.WardBeckSystems/MODULES/RENAISSANCE/MODULES.RENAISSANCE.M901A-Universal-Input-Module/">M901A</a> — Input Module <em>(UNSORTED)</em> — original file date</li>
-<li><a href="../Github.WardBeckSystems/MODULES/RENAISSANCE/MODULES.RENAISSANCE.M901B-Mic-Input-Module/">M901B</a> — Mic Input Module <em>(UNSORTED)</em> — original file date</li>
-<li><a href="../Github.WardBeckSystems/MODULES/RENAISSANCE/MODULES.RENAISSANCE.M901BY-Custom-Input-Module/">M901BY</a> — CONNECTOR DETAIL <em>(UNSORTED)</em> — used in a dated job</li>
-<li><a href="../Github.WardBeckSystems/MODULES/RENAISSANCE/MODULES.RENAISSANCE.M901C-Line-Input-Module/">M901C</a> — Stereo Line Input Module <em>(UNSORTED)</em> — original file date</li>
-<li><a href="../Github.WardBeckSystems/MODULES/RENAISSANCE/MODULES.RENAISSANCE.M901CY-Custom-Input-Module/">M901CY</a> <em>(UNSORTED)</em> — used in a dated job</li>
-<li><a href="../Github.WardBeckSystems/MODULES/RENAISSANCE/MODULES.RENAISSANCE.M901NW-Input-Module/">M901NW</a> <em>(UNSORTED)</em> — original file date</li>
-<li><a href="../Github.WardBeckSystems/MODULES/RENAISSANCE/MODULES.RENAISSANCE.M905A-Control-Room-Monitor-Module/">M905A</a> — Cr Monitcr Module <em>(UNSORTED)</em> — original file date</li>
-<li><a href="../Github.WardBeckSystems/MODULES/RENAISSANCE/MODULES.RENAISSANCE.M905B-Studio-Monitor-Module/">M905B</a> — Studio Monitor Module <em>(UNSORTED)</em> — original file date</li>
-<li><a href="../Github.WardBeckSystems/MODULES/RENAISSANCE/MODULES.RENAISSANCE.M907-Master-Module/">M907</a> — Summing/Output Module <em>(UNSORTED)</em> — manual issue date</li>
-<li><a href="../Github.WardBeckSystems/MODULES/RENAISSANCE/MODULES.RENAISSANCE.M908-Dual-Stereo-Line-Selector/">M908</a> — Dual Stereo Line Selector <em>(UNSORTED)</em> — original file date</li>
-<li><a href="../Github.WardBeckSystems/MODULES/RENAISSANCE/MODULES.RENAISSANCE.M909-Custom-Meter/">M909</a> — Custom Meter <em>(UNSORTED)</em> — original file date</li>
-<li><a href="../Github.WardBeckSystems/MODULES/RENAISSANCE/MODULES.RENAISSANCE.M920/">M920</a> <em>(UNSORTED)</em> — title-block date</li>
-<li><a href="../Github.WardBeckSystems/MODULES/RENAISSANCE/MODULES.RENAISSANCE.M922-Equalizer-Module/">M922</a> — Mono Equalizer <em>(FILTERS)</em> — month &amp; year</li>
-<li><a href="../Github.WardBeckSystems/MODULES/RENAISSANCE/MODULES.RENAISSANCE.M923/">M923</a> <em>(UNSORTED)</em> — month &amp; year</li>
-<li><a href="../Github.WardBeckSystems/MODULES/RENAISSANCE/MODULES.RENAISSANCE.M923/">M923A</a> <em>(UNSORTED)</em> — estimate from a dated variant</li>
-<li><a href="../Github.WardBeckSystems/MODULES/RENAISSANCE/MODULES.RENAISSANCE.M923/">M923B</a> <em>(UNSORTED)</em> — estimate from a dated variant</li>
-<li><a href="../Github.WardBeckSystems/MODULES/RENAISSANCE/MODULES.RENAISSANCE.M923/">M923C</a> <em>(UNSORTED)</em> — estimate from a dated variant</li>
-<li><a href="../Github.WardBeckSystems/MODULES/RENAISSANCE/MODULES.RENAISSANCE.M923/">M923D</a> <em>(UNSORTED)</em> — estimate from a dated variant</li>
-<li><a href="../Github.WardBeckSystems/MODULES/RENAISSANCE/MODULES.RENAISSANCE.M923/">M923E</a> <em>(UNSORTED)</em> — estimate from a dated variant</li>
-<li><a href="../Github.WardBeckSystems/MODULES/RENAISSANCE/MODULES.RENAISSANCE.M923/">M923F</a> <em>(UNSORTED)</em> — estimate from a dated variant</li>
-<li><a href="../Github.WardBeckSystems/MODULES/RENAISSANCE/MODULES.RENAISSANCE.M923/">M923H</a> <em>(UNSORTED)</em> — estimate from a dated variant</li>
-<li><a href="../Github.WardBeckSystems/MODULES/RENAISSANCE/MODULES.RENAISSANCE.M924-Power-Supply/">M924</a> — Kbs Power Supply <em>(UNSORTED)</em> — manual issue date</li>
-<li><a href="../Github.WardBeckSystems/MODULES/RENAISSANCE/MODULES.RENAISSANCE.M924A-Power-Supply/">M924A</a> — Power Supply <em>(UNSORTED)</em> — manual issue date</li>
-<li><a href="../Github.WardBeckSystems/MODULES/RENAISSANCE/MODULES.RENAISSANCE.M926/">M926</a> <em>(UNSORTED)</em> — month &amp; year</li>
-<li><a href="../Github.WardBeckSystems/MODULES/COMMUNICATION/MODULES.COMMUNICATION.M7880-Intercom-System/">M7880</a> <em>(COMMUNICATION)</em> — original file date</li>
-<li><a href="../Github.WardBeckSystems/MODULES/COMMUNICATION/MODULES.COMMUNICATION.M7880DA-Intercom-Distribution-Amplifier/">M7880DA</a> <em>(COMMUNICATION)</em> — estimate from a dated variant</li>
-<li><a href="../Github.WardBeckSystems/MODULES/COMMUNICATION/MODULES.COMMUNICATION.M7880H-Intercom-Module/">M7880H</a> <em>(COMMUNICATION)</em> — original file date</li>
-<li><a href="../Github.WardBeckSystems/MODULES/COMMUNICATION/MODULES.COMMUNICATION.M7885A-Intercom-Front-Panel/">M7885A</a> <em>(COMMUNICATION)</em> — original file date</li>
-<li><a href="../Github.WardBeckSystems/MODULES/AMPLIFIERS/MODULES.AMPLIFIERS.M8201-Announce-Channel-Control-Module/">M8201</a> <em>(AMPLIFIERS)</em> — used in a dated job</li>
+<li><a href="../Github.WardBeckSystems/MODULES/METER/MODULES.METER.M435-VU-Meter/index.html">M435</a> <em>(METER)</em> — manual issue date</li>
+<li><a href="../Github.WardBeckSystems/MODULES/COMMUNICATION/MODULES.COMMUNICATION.M719-Intercom-Module/index.html">M719</a> <em>(COMMUNICATION)</em> — month &amp; year</li>
+<li><a href="../Github.WardBeckSystems/MODULES/AMPLIFIERS/MODULES.AMPLIFIERS.M808B-8x1-Stereo-Switcher/index.html">M808B</a> <em>(AMPLIFIERS)</em> — estimate from a dated variant</li>
+<li><a href="../Github.WardBeckSystems/MODULES/AMPLIFIERS/MODULES.AMPLIFIERS.M808C-Relay-Switcher/index.html">M808C</a> <em>(AMPLIFIERS)</em> — original file date</li>
+<li><a href="../Github.WardBeckSystems/MODULES/RENAISSANCE/MODULES.RENAISSANCE.M900-MK-Series-Hardware/index.html">M900</a> <em>(RENAISSANCE)</em> — title block date</li>
+<li><a href="../Github.WardBeckSystems/MODULES/RENAISSANCE/MODULES.RENAISSANCE.M901-Input-Module/index.html">M901</a> <em>(RENAISSANCE)</em> — used in a dated job</li>
+<li><a href="../Github.WardBeckSystems/MODULES/RENAISSANCE/MODULES.RENAISSANCE.M901A-Universal-Input-Module/index.html">M901A</a> — Input Module <em>(RENAISSANCE)</em> — original file date</li>
+<li><a href="../Github.WardBeckSystems/MODULES/RENAISSANCE/MODULES.RENAISSANCE.M901B-Mic-Input-Module/index.html">M901B</a> — Mic Input Module <em>(RENAISSANCE)</em> — original file date</li>
+<li><a href="../Github.WardBeckSystems/MODULES/RENAISSANCE/MODULES.RENAISSANCE.M901BY-Custom-Input-Module/index.html">M901BY</a> — CONNECTOR DETAIL <em>(RENAISSANCE)</em> — used in a dated job</li>
+<li><a href="../Github.WardBeckSystems/MODULES/RENAISSANCE/MODULES.RENAISSANCE.M901C-Line-Input-Module/index.html">M901C</a> — Stereo Line Input Module <em>(RENAISSANCE)</em> — original file date</li>
+<li><a href="../Github.WardBeckSystems/MODULES/RENAISSANCE/MODULES.RENAISSANCE.M901CY-Custom-Input-Module/index.html">M901CY</a> <em>(RENAISSANCE)</em> — used in a dated job</li>
+<li><a href="../Github.WardBeckSystems/MODULES/RENAISSANCE/MODULES.RENAISSANCE.M901NW-Input-Module/index.html">M901NW</a> <em>(RENAISSANCE)</em> — original file date</li>
+<li><a href="../Github.WardBeckSystems/MODULES/RENAISSANCE/MODULES.RENAISSANCE.M905A-Control-Room-Monitor-Module/index.html">M905A</a> — Cr Monitcr Module <em>(RENAISSANCE)</em> — original file date</li>
+<li><a href="../Github.WardBeckSystems/MODULES/RENAISSANCE/MODULES.RENAISSANCE.M905B-Studio-Monitor-Module/index.html">M905B</a> — Studio Monitor Module <em>(RENAISSANCE)</em> — original file date</li>
+<li><a href="../Github.WardBeckSystems/MODULES/RENAISSANCE/MODULES.RENAISSANCE.M907-Master-Module/index.html">M907</a> — Summing/Output Module <em>(RENAISSANCE)</em> — manual issue date</li>
+<li><a href="../Github.WardBeckSystems/MODULES/RENAISSANCE/MODULES.RENAISSANCE.M908-Dual-Stereo-Line-Selector/index.html">M908</a> — Dual Stereo Line Selector <em>(RENAISSANCE)</em> — original file date</li>
+<li><a href="../Github.WardBeckSystems/MODULES/RENAISSANCE/MODULES.RENAISSANCE.M909-Custom-Meter/index.html">M909</a> — Custom Meter <em>(RENAISSANCE)</em> — original file date</li>
+<li><a href="../Github.WardBeckSystems/MODULES/RENAISSANCE/MODULES.RENAISSANCE.M920/index.html">M920</a> <em>(RENAISSANCE)</em> — title-block date</li>
+<li><a href="../Github.WardBeckSystems/MODULES/RENAISSANCE/MODULES.RENAISSANCE.M922-Equalizer-Module/index.html">M922</a> — Mono Equalizer <em>(RENAISSANCE)</em> — month &amp; year</li>
+<li><a href="../Github.WardBeckSystems/MODULES/RENAISSANCE/MODULES.RENAISSANCE.M923/index.html">M923</a> <em>(RENAISSANCE)</em> — month &amp; year</li>
+<li><a href="../Github.WardBeckSystems/MODULES/RENAISSANCE/MODULES.RENAISSANCE.M923/index.html">M923A</a> <em>(UNSORTED)</em> — estimate from a dated variant</li>
+<li><a href="../Github.WardBeckSystems/MODULES/RENAISSANCE/MODULES.RENAISSANCE.M923/index.html">M923B</a> <em>(UNSORTED)</em> — estimate from a dated variant</li>
+<li><a href="../Github.WardBeckSystems/MODULES/RENAISSANCE/MODULES.RENAISSANCE.M923/index.html">M923C</a> <em>(UNSORTED)</em> — estimate from a dated variant</li>
+<li><a href="../Github.WardBeckSystems/MODULES/RENAISSANCE/MODULES.RENAISSANCE.M923/index.html">M923D</a> <em>(UNSORTED)</em> — estimate from a dated variant</li>
+<li><a href="../Github.WardBeckSystems/MODULES/RENAISSANCE/MODULES.RENAISSANCE.M923/index.html">M923E</a> <em>(UNSORTED)</em> — estimate from a dated variant</li>
+<li><a href="../Github.WardBeckSystems/MODULES/RENAISSANCE/MODULES.RENAISSANCE.M923/index.html">M923F</a> <em>(UNSORTED)</em> — estimate from a dated variant</li>
+<li><a href="../Github.WardBeckSystems/MODULES/RENAISSANCE/MODULES.RENAISSANCE.M923/index.html">M923H</a> <em>(UNSORTED)</em> — estimate from a dated variant</li>
+<li><a href="../Github.WardBeckSystems/MODULES/RENAISSANCE/MODULES.RENAISSANCE.M924-Power-Supply/index.html">M924</a> — Kbs Power Supply <em>(RENAISSANCE)</em> — manual issue date</li>
+<li><a href="../Github.WardBeckSystems/MODULES/RENAISSANCE/MODULES.RENAISSANCE.M924A-Power-Supply/index.html">M924A</a> — Power Supply <em>(RENAISSANCE)</em> — manual issue date</li>
+<li><a href="../Github.WardBeckSystems/MODULES/RENAISSANCE/MODULES.RENAISSANCE.M926/index.html">M926</a> <em>(RENAISSANCE)</em> — month &amp; year</li>
+<li><a href="../Github.WardBeckSystems/MODULES/COMMUNICATION/MODULES.COMMUNICATION.M7880-Intercom-System/index.html">M7880</a> <em>(COMMUNICATION)</em> — original file date</li>
+<li><a href="../Github.WardBeckSystems/MODULES/COMMUNICATION/MODULES.COMMUNICATION.M7880DA-Intercom-Distribution-Amplifier/index.html">M7880DA</a> <em>(COMMUNICATION)</em> — estimate from a dated variant</li>
+<li><a href="../Github.WardBeckSystems/MODULES/COMMUNICATION/MODULES.COMMUNICATION.M7880H-Intercom-Module/index.html">M7880H</a> <em>(COMMUNICATION)</em> — original file date</li>
+<li><a href="../Github.WardBeckSystems/MODULES/COMMUNICATION/MODULES.COMMUNICATION.M7885A-Intercom-Front-Panel/index.html">M7885A</a> <em>(COMMUNICATION)</em> — original file date</li>
+<li><a href="../Github.WardBeckSystems/MODULES/AMPLIFIERS/MODULES.AMPLIFIERS.M8201-Announce-Channel-Control-Module/index.html">M8201</a> <em>(AMPLIFIERS)</em> — used in a dated job</li>
 <li><a href="../Github.WardBeckSystems/PRODUCTS/PRODUCTS.PODS/POD3/index.html">POD3</a> — Stereo Level VU Meter <em>(PODS)</em> — month &amp; year</li>
 <li><a href="../Github.WardBeckSystems/PRODUCTS/PRODUCTS.PODS/POD7/index.html">POD7</a> — Universal Interface <em>(PODS)</em> — month &amp; year</li>
 </ul><div class="foot">An archive by Anthony Peter Kuzub · <a href="https://wbsps.ca">WBSps.ca</a><br><small>generated from Year-1994.md</small></div></article><script src="../_catalog/wbs_scan.js?v=875e922b"></script></body></html>
