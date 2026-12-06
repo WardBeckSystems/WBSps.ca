@@ -1,5 +1,7 @@
 # 14-265 - AP93001
 
+Sub-assembly: [SA14-265](https://github.com/WardBeckSystems/SUBASSEMBLY.SA14-265)
+
 Converted to KiCad from `WBSps Engineering from H drive/Wbsps - MASTERS/AP93001/14-265.PCB` (tango).
 
 ![Top](14-265-top.svg)

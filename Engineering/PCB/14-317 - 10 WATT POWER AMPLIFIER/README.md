@@ -2,6 +2,8 @@
 
 **10 WATT POWER AMPLIFIER**
 
+Sub-assembly: [SA14-317 · 10 Watt Power Amplifier](https://github.com/WardBeckSystems/SUBASSEMBLY.SA14-317-10-Watt-Power-Amplifier)
+
 Converted to KiCad from `WBSps Engineering from H drive/WBSps - M7XX/M719/TANGO/14-317.PCB` (tango).
 
 ![Top](14-317-top.svg)

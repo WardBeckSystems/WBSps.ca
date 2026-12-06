@@ -2,6 +2,8 @@
 
 **IKR-10A INTERCOM KEY CONTROL & AUDIO FUNCTIONAL**
 
+Sub-assembly: [SA14-302 · IKR-10A Intercom Key Control & Audio](https://github.com/WardBeckSystems/SUBASSEMBLY.SA14-302-IKR-10A-Intercom-Key-Control-Audio)
+
 Converted to KiCad from `WBSps Engineering from H drive/WBSps - IKR/IKR10/14-302.PCB` (tango).
 
 ![Top](14-302-top.svg)

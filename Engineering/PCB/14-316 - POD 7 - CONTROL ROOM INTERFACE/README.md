@@ -2,6 +2,8 @@
 
 **POD 7 - CONTROL ROOM INTERFACE**
 
+Sub-assembly: [SA14-316 · Control Room Interface Unit](https://github.com/WardBeckSystems/SUBASSEMBLY.SA14-316-Control-Room-Interface-Unit)
+
 Converted to KiCad from `WBSps Engineering from H drive/WBSps - POD_OLD/POD7/ISS1/TANGO/14-316.PCB` (tango).
 
 ![Top](14-316-top.svg)

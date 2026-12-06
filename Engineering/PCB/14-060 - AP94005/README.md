@@ -1,5 +1,7 @@
 # 14-060 - AP94005
 
+Sub-assembly: [SA14-060 · Amplifier Assembly](https://github.com/WardBeckSystems/SUBASSEMBLY.SA14-060-Amplifier-Assembly)
+
 Converted to KiCad from `WBSps Engineering from H drive/Wbsps - MASTERS/AP94005/14-060.PCB` (tango).
 
 ![Top](14-060-top.svg)

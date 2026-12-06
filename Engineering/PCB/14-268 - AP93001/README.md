@@ -1,5 +1,7 @@
 # 14-268 - AP93001
 
+Sub-assembly: [SA14-268 · VU Meter Illumination Assembly](https://github.com/WardBeckSystems/SUBASSEMBLY.SA14-268-VU-Meter-Illumination-Assembly)
+
 Converted to KiCad from `WBSps Engineering from H drive/Wbsps - MASTERS/AP93001/14-268.PCB` (tango).
 
 ![Top](14-268-top.svg)

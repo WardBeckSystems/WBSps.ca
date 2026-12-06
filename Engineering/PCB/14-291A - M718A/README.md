@@ -1,5 +1,7 @@
 # 14-291A - M718A
 
+Sub-assembly: [SA14-291](https://github.com/WardBeckSystems/SUBASSEMBLY.SA14-291)
+
 Converted to KiCad from `WBSps Engineering from H drive/WBSps - M7XX/M718/M718A/14-291A.PCB` (tango).
 
 ![Top](14-291A-top.svg)

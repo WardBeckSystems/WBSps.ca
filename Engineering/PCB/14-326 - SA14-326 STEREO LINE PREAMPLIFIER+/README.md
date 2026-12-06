@@ -2,6 +2,8 @@
 
 **SA14-326 STEREO LINE PREAMPLIFIER**
 
+Sub-assembly: [SA14-326 · Stereo Line Preamplifier+](https://github.com/WardBeckSystems/SUBASSEMBLY.SA14-326-Stereo-Line-Preamplifier)
+
 Converted to KiCad from `WBSps Engineering from H drive/WBSps - SA14-XXX/SA14-325/TANGO/14-326.PCB` (tango).
 
 ![Top](14-326-top.svg)

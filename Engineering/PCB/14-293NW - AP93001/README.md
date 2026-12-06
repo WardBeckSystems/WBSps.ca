@@ -1,5 +1,7 @@
 # 14-293NW - AP93001
 
+Sub-assembly: [SA14-293](https://github.com/WardBeckSystems/SUBASSEMBLY.SA14-293)
+
 Converted to KiCad from `WBSps Engineering from H drive/Wbsps - MASTERS/AP93001/14-293NW.PCB` (tango).
 
 ![Top](14-293NW-top.svg)

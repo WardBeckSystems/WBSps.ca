@@ -350,7 +350,9 @@ def readme(n, e, name):
     if full:   # only the folders that hold something
         lines += ['| Folder | What is in it |', '|---|---|'] + [f'| [{k}/]({k}/) | {what[k]} |' for k in full] + ['']
     if e['boards']:
-        lines += ['## Boards', ''] + [f'- `{b}`' for b in e['boards']] + ['']
+        from urllib.parse import quote   # each board to its page on the site (tools/engineering/link_subassemblies.py)
+        lines += ['## Boards', ''] + [f'- [{b}]({SITE}Engineering/PCB/{quote(b)}/)'
+                                      if os.path.isdir(os.path.join(TOP, 'Engineering', 'PCB', b)) else f'- `{b}`' for b in e['boards']] + ['']
     if e['orcad']:
         lines += ['## OrCAD', ''] + [f'- `{o}`' for o in e['orcad']] + ['']
     if e.get('variants'):   # the drawings found in the repo clones, by variant (replaces the old site links)
@@ -362,7 +364,7 @@ def readme(n, e, name):
             lines.append(f'- [{name}]({h})')
         lines.append('')
     lines += ['---', '© Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca) · archive by Anthony Peter Kuzub · '
-              '[WBSps.ca](https://WBSps.ca)', '']
+              '[WBSps.ca](https://WBSps.ca) · [WBSps.Kuzub.com](https://WBSps.Kuzub.com)', '']
     return '\n'.join(lines)
 
 

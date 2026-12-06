@@ -1,5 +1,7 @@
 # 14-323
 
+Sub-assembly: [SA14-323](https://github.com/WardBeckSystems/SUBASSEMBLY.SA14-323)
+
 Converted to KiCad from `WBSps Engineering from H drive/WBSps - CONSOLES/REN TV Console/M926/OLD/14-323.PCB` (tango).
 
 ![Top](14-323-top.svg)

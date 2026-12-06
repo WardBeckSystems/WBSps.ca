@@ -1,5 +1,7 @@
 # 14-333
 
+Sub-assembly: [SA14-333](https://github.com/WardBeckSystems/SUBASSEMBLY.SA14-333)
+
 Converted to KiCad from `WBSps Engineering from H drive/WBSps - D2000 Digital rack/D2000/TANGO/14-333.PCB` (tango).
 
 ![Top](14-333-top.svg)

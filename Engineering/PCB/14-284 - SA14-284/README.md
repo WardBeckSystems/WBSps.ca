@@ -1,5 +1,7 @@
 # 14-284 - SA14-284
 
+Sub-assembly: [SA14-284](https://github.com/WardBeckSystems/SUBASSEMBLY.SA14-284)
+
 Converted to KiCad from `WBSps Engineering from H drive/WBSps - SA14-XXX/SA14-284/14-284.PCB` (tango).
 
 ![Top](14-284-top.svg)

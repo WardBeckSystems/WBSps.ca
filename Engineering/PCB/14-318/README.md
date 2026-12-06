@@ -1,5 +1,7 @@
 # 14-318
 
+Sub-assembly: [SA14-318](https://github.com/WardBeckSystems/SUBASSEMBLY.SA14-318)
+
 Converted to KiCad from `WBSps Engineering from H drive/WBSps - M7XX/M703D/TANGO/14-318.PCB` (tango).
 
 ![Top](14-318-top.svg)

@@ -2,6 +2,8 @@
 
 **SA14-321A BIPOLAR DC TO DC CONVERTOR**
 
+Sub-assembly: [SA14-321 · Bipolar DC to DC Convertor](https://github.com/WardBeckSystems/SUBASSEMBLY.SA14-321-Bipolar-DC-to-DC-Convertor)
+
 Converted to KiCad from `WBSps Engineering from H drive/WBSps - SA14-XXX/SA14-321/TANGO/14-321A.PCB` (tango).
 
 ![Top](14-321A-top.svg)

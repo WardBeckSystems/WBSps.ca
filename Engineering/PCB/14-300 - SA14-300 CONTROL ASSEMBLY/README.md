@@ -2,6 +2,8 @@
 
 **SA14-300 CONTROL ASSEMBLY**
 
+Sub-assembly: [SA14-300 · Control Assembly](https://github.com/WardBeckSystems/SUBASSEMBLY.SA14-300-Control-Assembly)
+
 Converted to KiCad from `WBSps Engineering from H drive/WBSps - RS8216 Remote Switcher/SA14-300/14-300.PCB` (tango).
 
 ![Top](14-300-top.svg)

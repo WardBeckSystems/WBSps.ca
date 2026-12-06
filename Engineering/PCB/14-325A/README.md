@@ -1,5 +1,7 @@
 # 14-325A
 
+Sub-assembly: [SA14-325](https://github.com/WardBeckSystems/SUBASSEMBLY.SA14-325)
+
 Converted to KiCad from `WBSps Engineering from H drive/WBSps - SA14-XXX/SA14-325/TANGO/14-325A.PCB` (tango).
 
 ![Top](14-325A-top.svg)

@@ -1,5 +1,7 @@
 # 14-301 - SA14-301
 
+Sub-assembly: [SA14-301](https://github.com/WardBeckSystems/SUBASSEMBLY.SA14-301)
+
 Converted to KiCad from `WBSps Engineering from H drive/WBSps - RS8216 Remote Switcher/SA14-301/14-301.PCB` (tango).
 
 ![Top](14-301-top.svg)

@@ -1,5 +1,7 @@
 # 14-265 - M8204
 
+Sub-assembly: [SA14-265](https://github.com/WardBeckSystems/SUBASSEMBLY.SA14-265)
+
 Converted to KiCad from `WBSps Engineering from H drive/WBSps - M82X_OLD/M8204/14-265.PCB` (tango).
 
 ![Top](14-265-top.svg)
