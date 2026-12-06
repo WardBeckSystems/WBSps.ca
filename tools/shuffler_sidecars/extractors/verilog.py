@@ -1,9 +1,32 @@
-"""Verilog / SystemVerilog extractor.
+#!/usr/bin/env python3
+# Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
+"""Sidecar text for Verilog and SystemVerilog: modules with ports and parameters, functions, tasks, blocks, instances.
+
+Verilog / SystemVerilog extractor.
 
 Breaks a Verilog-family file into modules (ports + parameters), functions,
 tasks, always/initial blocks and submodule instances. Recognises tool-generated
 files (Quartus MegaWizard wrappers, Synplify/Quartus VQM netlists, Xilinx
 sch2hdl .vf schematics, CORE Generator .veo templates) and summarises them.
+
+Reads:   the one file it is given, read-only and in memory (never executed, never extracted to disk)
+Writes:  nothing (run.py writes the sidecar from the dict extract() returns; see core.py for its keys)
+Status:  library (loaded by tools/shuffler_sidecars/run.py for the extensions in EXTS; used 2026-11-12 for the
+         WBS - DATA SHUFFLER sidecars)
+Rerun:   safe; no side effects
+Needs:   standard library only
+
+Usage:
+    cd tools/shuffler_sidecars && python3 -m extractors.verilog --help
+    cd tools/shuffler_sidecars && python3 -m extractors.verilog FILE.v          # print what it reads, as JSON
+    python3 tools/shuffler_sidecars/run.py test --ext v --limit 30           # sample sidecars into preview/
+
+Tutorial:
+    1. To improve how a file reads, run this module on it and look at the JSON (paragraphs, functions, outline).
+    2. Change the parser, run it again, then run.py test --ext <the extensions> on a sample and read preview/.
+    3. Keep it read-only and quick (run.py falls back to the generic reader after 120 s).
+
+Related: tools/shuffler_sidecars/core.py, tools/shuffler_sidecars/run.py
 """
 import os, re, bisect, collections
 
@@ -1313,3 +1336,8 @@ def _parse_func(src, fk, abspos, line_of, trailing, doc_before):
     if targets:
         fe['doc'] = (doc + ' ' if doc else '') + '→ ' + ', '.join(targets)
     return fe
+
+
+if __name__ == '__main__':
+    import core as _core   # run as: python3 -m extractors.verilog (from tools/shuffler_sidecars)
+    _core.cli(extract, __doc__)

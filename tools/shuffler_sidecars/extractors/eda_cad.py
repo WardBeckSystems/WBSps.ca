@@ -1,4 +1,8 @@
-"""PCB / EDA / mechanical-CAD extractor for the WBS - DATA SHUFFLER sidecars.
+#!/usr/bin/env python3
+# Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
+"""Sidecar text for PCB, schematic and mechanical-CAD files: the design's parts, nets, layers and labels, not raw dumps.
+
+PCB / EDA / mechanical-CAD extractor for the WBS - DATA SHUFFLER sidecars.
 
 Detects by content (extensions in this archive are ambiguous), then pulls the
 meaningful design content rather than raw dumps:
@@ -17,6 +21,25 @@ meaningful design content rather than raw dumps:
   Artwork           CorelDRAW .cdr (version + text objects)
   Misc look-alikes  ICCAVR .dp2 dependency lists, Xilinx .asy symbols and
                     XML schematics, Altera SignalTap .stp, XMOS .xn ...
+
+Reads:   the one file it is given, read-only and in memory (never executed, never extracted to disk)
+Writes:  nothing (run.py writes the sidecar from the dict extract() returns; see core.py for its keys)
+Status:  library (loaded by tools/shuffler_sidecars/run.py for the extensions in EXTS; used 2026-11-12 for the
+         WBS - DATA SHUFFLER sidecars)
+Rerun:   safe; no side effects
+Needs:   olefile for Altium and OrCAD OLE files (optional: without it those fall back to strings)
+
+Usage:
+    cd tools/shuffler_sidecars && python3 -m extractors.eda_cad --help
+    cd tools/shuffler_sidecars && python3 -m extractors.eda_cad FILE.schdoc          # print what it reads, as JSON
+    python3 tools/shuffler_sidecars/run.py test --ext schdoc --limit 30           # sample sidecars into preview/
+
+Tutorial:
+    1. To improve how a file reads, run this module on it and look at the JSON (paragraphs, functions, outline).
+    2. Change the parser, run it again, then run.py test --ext <the extensions> on a sample and read preview/.
+    3. Keep it read-only and quick (run.py falls back to the generic reader after 120 s).
+
+Related: tools/shuffler_sidecars/core.py, tools/shuffler_sidecars/run.py
 """
 import os, re, struct, zlib, collections, io, csv, configparser
 
@@ -2409,3 +2432,8 @@ def _extract(path):
            'annotation': 'Altium annotation file', 'ldp': 'Altium layer-pairs file', 'rul': 'Rules export',
            'net': 'Netlist (text)', 'bom': 'Bill of materials (text)', 'pnp': 'Pick-and-place (text)'}.get(ext, f'{ext.upper()} text file')
     return _generic_text(path, typ, data)
+
+
+if __name__ == '__main__':
+    import core as _core   # run as: python3 -m extractors.eda_cad (from tools/shuffler_sidecars)
+    _core.cli(extract, __doc__)

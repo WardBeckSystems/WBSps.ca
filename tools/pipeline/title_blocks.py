@@ -1,20 +1,50 @@
-"""Read Ward-Beck drawing title blocks: drawing number, title, date, drawn / checked / approved by, issue.
+#!/usr/bin/env python3
+# Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
+"""Read Ward-Beck drawing title blocks, so each drawing can be named and dated from what it says.
 
-Drawing numbers are  [size] <job or model>-<type>-<sheet>,  e.g. B 72032-02-001 (job 72032, schematic, sheet 1)
-or B463-04-024 (M463, layout). Types: 01 functional/block, 02 schematic, 04 layout/outline, 06 component layout.
+Drawing numbers are  [size] <job or model>-<type>-<sheet>,  e.g. B 72032-02-001 (job 72032, schematic, sheet 1) or
+B463-04-024 (M463, layout). Types: 01 functional/block, 02 schematic, 04 layout/outline, 06 component layout.
+Two modes. `ocr` reads the bottom-right corner (where the title block is) of every drawing image in the archive tree
+with EasyOCR, in a pool of workers, into table tb_ocr (keyed by SHA-256; images already read are skipped). `parse`
+reads tb_ocr and every OCR/PDF page that carries DRN/CKD labels, finds number, title, date, drawn / checked /
+approved / engineer initials and issue, and rebuilds tables title_blocks and people (people.json names the initials;
+data/wbs_photos_1_001_titleblocks.json readings by eye replace OCR rows). scan_one.py imports parse().
 
-  ocr    OCR the bottom-right corner (where the title block is) of every drawing image in 2026/ -> table tb_ocr
-  parse  parse tb_ocr + all page text into table title_blocks, and initials into table people
+Reads:   wbs_timeline.db (files, tb_ocr, pages, documents); the drawing images under ROOT (ocr); people.json;
+         data/wbs_photos_1_001_titleblocks.json
+Writes:  wbs_timeline.db tables tb_ocr (ocr; adds rows), title_blocks and people (parse; dropped and rebuilt);
+         logs/title_blocks_progress.log (ocr)
+Status:  active (run_all.sh runs parse; ocr_queue*.sh / final_queue*.sh ran ocr); library (scan_one.py imports parse)
+Rerun:   safe. ocr only reads images not yet in tb_ocr; parse rebuilds its two tables from scratch each time.
+Needs:   parse: standard library only. ocr: the OCR venv (easyocr, torch, Pillow); OCR_GPU=1 to use the GPU
 
-usage: <ocr venv python> title_blocks.py ocr DB ROOT_2026 [workers]
-       python3 title_blocks.py parse DB ROOT_2026
+Usage:
+    python3 tools/pipeline/title_blocks.py --help
+    python3 tools/pipeline/title_blocks.py parse tools/pipeline/wbs_timeline.db 2026      # rebuild title_blocks, people
+    OCR_GPU=1 2026/extractors/ocr_tool/venv-gpu/bin/python tools/pipeline/title_blocks.py ocr \
+        tools/pipeline/wbs_timeline.db 2026 3                                              # OCR new drawings, 3 workers
+
+Tutorial:
+    1. After new drawings are filed in 2026/ (build.py), run `ocr` with the OCR venv; it is long (hours for the
+       whole archive) and prints "title blocks i/n"; follow logs/title_blocks_progress.log.
+    2. Run `parse` (seconds). It prints how many title blocks it parsed and the 15 most frequent initials: check
+       the names look like people, not OCR noise; add real people to people.json.
+    3. Drawings on their side read as nonsense: reread_turned.py reads them again upright, then run `parse` again.
+    4. The next build.py names files from title_blocks.
+
+Related: tools/pipeline/reread_turned.py, tools/pipeline/build.py, tools/pipeline/scan_one.py, tools/pipeline/people.json
 """
-import json, os, re, sqlite3, sys, tempfile
+import argparse
+import json
+import os
+import re
+import sqlite3
+import tempfile
 from multiprocessing import Pool
 
-MODE, DB, ROOT = sys.argv[1:4]
-WORKERS = int(sys.argv[4]) if len(sys.argv) > 4 else 2
-HERE = os.path.dirname(os.path.abspath(sys.argv[0]))
+DB = ROOT = None   # set by main() (and in each OCR worker by _init)
+WORKERS = 2
+HERE = os.path.dirname(os.path.abspath(__file__))
 DRAWING_NAME = re.compile(r'\d{3,6}[-_ .]0[1-9][-_ .]\d{3}')
 IMAGES = ('.jpg', '.jpeg', '.png', '.tif', '.tiff')
 MONTHS = {m: i for i, m in enumerate(['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'], 1)}
@@ -30,6 +60,12 @@ NOISE = {'WBS', 'WARD', 'BECK', 'WARD-BECK', 'SYSTEMS', 'LTD', 'LTD.', 'LIMITED'
 
 # ------------------------------------------------------------------ OCR of title-block corners
 _reader = None
+
+
+def _init(root, workers):
+    """Pool initializer: the archive root and worker count in each OCR worker process."""
+    global ROOT, WORKERS
+    ROOT, WORKERS = root, workers
 
 
 def ocr_corner(job):
@@ -66,11 +102,13 @@ def ocr_corner(job):
         return rel, f'[failed: {e}]'
 
 
-def do_ocr():
-    con = sqlite3.connect(DB)
+def do_ocr(dry_run=False):
+    con = sqlite3.connect(f'file:{DB}?mode=ro', uri=True) if dry_run else sqlite3.connect(DB)
     # keyed by SHA-256 so renamed copies (a refined year in the file name) are not read twice
-    con.execute('CREATE TABLE IF NOT EXISTS tb_ocr (sha256 TEXT PRIMARY KEY, path TEXT, text TEXT)')
-    done = {h for (h,) in con.execute('SELECT sha256 FROM tb_ocr')}
+    if not dry_run:
+        con.execute('CREATE TABLE IF NOT EXISTS tb_ocr (sha256 TEXT PRIMARY KEY, path TEXT, text TEXT)')
+    have = {r[0] for r in con.execute("SELECT name FROM sqlite_master WHERE type = 'table'")}
+    done = {h for (h,) in con.execute('SELECT sha256 FROM tb_ocr')} if 'tb_ocr' in have else set()
     jobs, sha_of, queued = [], {}, set()
     for d, h in con.execute('SELECT dest, sha256 FROM files'):
         if not d.lower().endswith(IMAGES) or h in done or h in queued:
@@ -81,10 +119,12 @@ def do_ocr():
             jobs.append((d, False))          # scanned drawing: title block corner
         elif d.startswith('Consoles/'):
             jobs.append((d, True))           # project photos: whole image (drawings photographed on the bench)
+    print(f'{len(jobs)} drawing images queued', flush=True)
+    if dry_run:
+        return
     log = open(os.path.join(HERE, 'logs', 'title_blocks_progress.log'), 'a', buffering=1)
     log.write(f'{len(jobs)} drawing images queued\n')
-    print(f'{len(jobs)} drawing images queued', flush=True)
-    with Pool(WORKERS, maxtasksperchild=40) as pool:
+    with Pool(WORKERS, maxtasksperchild=40, initializer=_init, initargs=(ROOT, WORKERS)) as pool:
         for i, (rel, text) in enumerate(pool.imap_unordered(ocr_corner, jobs), 1):
             con.execute('INSERT OR REPLACE INTO tb_ocr VALUES (?,?,?)', (sha_of[rel], rel, text))
             con.commit()
@@ -233,5 +273,22 @@ def do_parse():
         print('  ', r)
 
 
+def main():
+    global DB, ROOT, WORKERS
+    ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    ap.add_argument('mode', choices=['ocr', 'parse'], help='ocr: read title-block corners into tb_ocr; '
+                    'parse: rebuild title_blocks and people')
+    ap.add_argument('db', help='the archive database (tools/pipeline/wbs_timeline.db)')
+    ap.add_argument('root', help='the archive tree the files table is relative to (2026)')
+    ap.add_argument('workers', nargs='?', type=int, default=2, help='ocr: worker processes (default 2)')
+    ap.add_argument('--dry-run', action='store_true', help='ocr only: count the images it would read, write nothing')
+    a = ap.parse_args()
+    DB, ROOT, WORKERS = a.db, os.path.abspath(a.root), a.workers
+    if a.mode == 'ocr':
+        do_ocr(a.dry_run)
+    else:
+        do_parse()
+
+
 if __name__ == '__main__':
-    do_ocr() if MODE == 'ocr' else do_parse()
+    main()

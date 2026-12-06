@@ -1,15 +1,36 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
 """Take web thumbnails ('<name>_small.jpg') off the wiki pages when the full-size '<name>' is on the same page.
 
-    python3 tools/drop_thumbnails.py [PAGES/M466.html ...]     # default: every PAGES/*.html and *.md
+The _small copies were the old website's thumbnails of the pictures beside them. For each page it lists the picture
+file names linked there, and drops every '<stem>_small.<ext>' whose '<stem>' (any extension) is linked on the same
+page. On .html pages it removes the gallery tile and the file-table row; on .md pages the table row. A thumbnail that
+is the only copy of its picture stays.
 
-The _small copies were the old website's thumbnails of the pictures beside them. A thumbnail that is the only copy
-of its picture stays. On .html pages it removes the gallery tile and the file-table row; on .md pages the table row.
+Reads:   PAGES/*.html and PAGES/*.md at the WBSps.ca root (or the pages named on the command line)
+Writes:  the same pages, rewritten in place without the thumbnail entries
+Status:  one-off (done 2026-11-27: 668 thumbnail entries removed from 146 wiki pages)
+Rerun:   yes; idempotent, a page with no thumbnail beside its picture is not touched
+Needs:   standard library only
+
+Usage:
+    python3 tools/drop_thumbnails.py --help
+    python3 tools/drop_thumbnails.py --dry-run                # count what it would remove, nothing written
+    python3 tools/drop_thumbnails.py                          # every PAGES/*.html and *.md
+    python3 tools/drop_thumbnails.py PAGES/M466.html ...      # only these pages
+
+Tutorial:
+    1. Run it after a page generator has put _small thumbnails back on the wiki pages.
+    2. Start with --dry-run: it prints how many entries would go from how many pages.
+    3. Run it, then look at a rewritten page in the browser: each gallery keeps its full-size picture.
+    4. Commit the changed pages with explicit paths (git commit -- PAGES/...).
+
+Related: tools/make_module_readmes.py (leaves the thumbnails out of the module READMEs), tools/audit_images.py
 """
+import argparse
 import glob
 import os
 import re
-import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EXT = r'\.(?:jpe?g|png|gif|webp|tiff?|bmp)'
@@ -51,16 +72,23 @@ def clean_md(s):
 
 
 def main():
-    files = sys.argv[1:] or sorted(glob.glob(os.path.join(ROOT, 'PAGES', '*.html')) + glob.glob(os.path.join(ROOT, 'PAGES', '*.md')))
+    ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    ap.add_argument('pages', nargs='*', help='pages to clean (default: every PAGES/*.html and *.md)')
+    ap.add_argument('--dry-run', action='store_true', help='count what would be removed; nothing written')
+    a = ap.parse_args()
+    files = a.pages or sorted(glob.glob(os.path.join(ROOT, 'PAGES', '*.html')) + glob.glob(os.path.join(ROOT, 'PAGES', '*.md')))
     pages = total = 0
     for f in files:
-        s = open(f, encoding='utf-8').read()
+        with open(f, encoding='utf-8') as fh:
+            s = fh.read()
         t, n = (clean_md if f.endswith('.md') else clean_html)(s)
         if n:
-            open(f, 'w', encoding='utf-8').write(t)
+            if not a.dry_run:
+                with open(f, 'w', encoding='utf-8') as fh:
+                    fh.write(t)
             pages += 1
             total += n
-    print(f'{total} thumbnail entries removed from {pages} pages')
+    print(f'{total} thumbnail entries {"to remove" if a.dry_run else "removed"} from {pages} pages')
 
 
 if __name__ == '__main__':

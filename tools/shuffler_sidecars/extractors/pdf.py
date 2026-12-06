@@ -1,9 +1,32 @@
-"""PDF extractor (PyMuPDF / fitz).
+#!/usr/bin/env python3
+# Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
+"""Sidecar text for PDFs: every page's text in reading order, running headers and footers dropped.
+
+PDF extractor (PyMuPDF / fitz).
 
 Per page: a {'heading': 'Page N'} followed by the page's text blocks in reading
 order, one paragraph per block.  Hyphenated line breaks are joined, ordinary
 wrapped lines become spaces, table-like blocks of short lines keep their line
 breaks.  Running headers/footers repeated on most pages are dropped.
+
+Reads:   the one file it is given, read-only and in memory (never executed, never extracted to disk)
+Writes:  nothing (run.py writes the sidecar from the dict extract() returns; see core.py for its keys)
+Status:  library (loaded by tools/shuffler_sidecars/run.py for the extensions in EXTS; used 2026-11-12 for the
+         WBS - DATA SHUFFLER sidecars)
+Rerun:   safe; no side effects
+Needs:   PyMuPDF (fitz)
+
+Usage:
+    cd tools/shuffler_sidecars && python3 -m extractors.pdf --help
+    cd tools/shuffler_sidecars && python3 -m extractors.pdf FILE.pdf          # print what it reads, as JSON
+    python3 tools/shuffler_sidecars/run.py test --ext pdf --limit 30           # sample sidecars into preview/
+
+Tutorial:
+    1. To improve how a file reads, run this module on it and look at the JSON (paragraphs, functions, outline).
+    2. Change the parser, run it again, then run.py test --ext <the extensions> on a sample and read preview/.
+    3. Keep it read-only and quick (run.py falls back to the generic reader after 120 s).
+
+Related: tools/shuffler_sidecars/core.py, tools/shuffler_sidecars/run.py
 """
 import re, time, collections
 
@@ -465,3 +488,8 @@ def _extract(fitz, doc, notes, meta):
         elif title:
             r['summary'] = title
     return r
+
+
+if __name__ == '__main__':
+    import core as _core   # run as: python3 -m extractors.pdf (from tools/shuffler_sidecars)
+    _core.cli(extract, __doc__)

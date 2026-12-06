@@ -1,22 +1,47 @@
 #!/usr/bin/env python3
 # Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
-"""Put every clone in WBSps.ca/Github.WardBeckSystems where tools/wbs_home.py says it belongs (names repeated ten or more
-times in a folder), and keep WBSps.ca's submodules, .gitignore and links in step.
+"""Re-file the clones in WBSps.ca/Github.WardBeckSystems where tools/wbs_home.py says they belong.
 
-    python3 tools/nest_home.py [--dry-run]        then commit what it lists (it writes tools/nest_moves.json)
+Names repeated ten or more times are kept in a folder (MODULES/<CAT>/, CONSOLE/, CONSOLE/MODEL/, INTERCOM/,
+SUBASSEMBLY/, PRODUCTS/). For each clone not where wbs_home.nest() puts it: the folder is moved; a registered
+submodule's gitlink is moved in the index (update-index, so it is the same commit) and its .gitmodules section
+renamed. .gitignore's block for the clones is written again: one `!` line per family folder and per registered
+top-level repo, and the unregistered (private) clones inside family folders named so they stay ignored. Links in
+WBSps.ca's own tracked text files that name a moved repo's old folder (Github.WardBeckSystems/<repo>/... and its
+%2F-encoded form) are pointed at the new one.
 
-For each clone not where it belongs: the folder is moved; a registered submodule's gitlink is moved in the index
-(update-index, the same commit) and its .gitmodules section renamed. .gitignore gets one `!` line per family folder and
-names the unregistered (private) clones inside them. Links in WBSps.ca's own tracked text files that name a moved repo's
-old folder (Github.WardBeckSystems/<repo>/… and its %2F-encoded form) are pointed at the new one.
+Reads:   every clone under WBSps.ca/Github.WardBeckSystems, WBSps.ca's index, .gitmodules, .gitignore, tracked text files
+Writes:  moves clone folders; the index (gitlinks), .gitmodules, .gitignore, the relinked text files, tools/nest_moves.json
+Status:  active (first run 2026-11-28; run again when a new family reaches ten repos)
+Rerun:   yes; with every clone in place it moves nothing (it still rewrites .gitignore's clone block, same content)
+Needs:   git; standard library only
+
+Usage:
+    python3 tools/nest_home.py --help
+    python3 tools/nest_home.py --dry-run      # how many clones would move, and the first twelve
+    python3 tools/nest_home.py                # move them, fix .gitmodules / .gitignore / links
+
+Tutorial:
+    1. Run --dry-run after cloning new repos. "0 clones to move" means nothing to do.
+    2. Make sure no other session is working inside a clone that will move, then run it.
+    3. Commit only what it lists: .gitmodules, .gitignore, the moved gitlinks and the relinked files
+       (git commit -- <paths>; tools/nest_moves.json has the list). The submodules themselves do not change.
+    4. Pages inside the submodules still name old places: run tools/public_links.py for those.
+
+Related: tools/wbs_home.py, tools/move_submodules_home.py, tools/public_links.py, tools/sim_home.py
 """
-import json, os, re, subprocess, sys
+import argparse
+import json
+import os
+import re
+import subprocess
+import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import wbs_home as w
 
 TOP = w.TOP
-HOME_REL = 'WBSps.ca/Github.WardBeckSystems'
+HOME_REL = os.path.relpath(w.HOME, TOP).replace(os.sep, '/')   # WBSps.ca/Github.WardBeckSystems
 TEXT = re.compile(r'\.(html?|md|js|json|txt|csv|tsv|py|css|xml|svg|yml|yaml)$', re.I)
 
 
@@ -28,7 +53,9 @@ def git(*a, inp=None):
 
 
 def main():
-    dry = '--dry-run' in sys.argv
+    ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    ap.add_argument('--dry-run', action='store_true', help='count the clones that would move, change nothing')
+    dry = ap.parse_args().dry_run
     clones = w.repos(refresh=True)
     names = list(clones)
     links = {}   # path -> sha of every gitlink under HOME
@@ -48,7 +75,8 @@ def main():
             print('  ', m[1][len(HOME_REL) + 1:], '->', m[2][len(HOME_REL) + 1:])
         return
     gm_path = os.path.join(TOP, '.gitmodules')
-    gm = open(gm_path).read()
+    with open(gm_path, encoding='utf-8') as fh:
+        gm = fh.read()
     idx_in = []
     for name, old, new in moves:
         os.makedirs(os.path.dirname(os.path.join(TOP, new)), exist_ok=True)
@@ -59,7 +87,8 @@ def main():
             gm = gm.replace(f'[submodule "{old}"]', f'[submodule "{new}"]').replace(f'\tpath = {old}\n', f'\tpath = {new}\n')
     if idx_in:
         git('update-index', '--index-info', inp='\n'.join(idx_in) + '\n')
-    open(gm_path, 'w').write(gm)
+    with open(gm_path, 'w', encoding='utf-8') as fh:
+        fh.write(gm)
 
     # .gitignore: the clones' folder is ignored; each family folder and each registered top-level repo is let through;
     # the unregistered (private) clones inside a family folder are named
@@ -74,11 +103,13 @@ def main():
              f'/{HOME_REL}/*'] + [f'!/{HOME_REL}/{f}/' for f in fams] + [f'!/{HOME_REL}/{n}' for n in top_reg] + \
             ['# private clones inside the family folders (never submodules: they break the Pages build)'] + [f'/{p}/' for p in private]
     gi_path = os.path.join(TOP, '.gitignore')
-    gi = open(gi_path).read().split('\n')
+    with open(gi_path, encoding='utf-8') as fh:
+        gi = fh.read().split('\n')
     start = next(i for i, l in enumerate(gi) if l.startswith('# local clones of every WardBeckSystems repo'))
     end = next(i for i in range(start, len(gi)) if not gi[i].strip())   # the block runs to the first blank line
     gi = gi[:start] + block + [''] + gi[end:]
-    open(gi_path, 'w').write('\n'.join(gi))
+    with open(gi_path, 'w', encoding='utf-8') as fh:
+        fh.write('\n'.join(gi))
 
     # links: every tracked text file of WBSps.ca itself (not inside the submodules) that names an old folder
     moved = {name: (old, new) for name, old, new in moves}
@@ -103,8 +134,12 @@ def main():
             continue
         t, n = pat.subn(sub, s)
         if n:
-            open(p, 'w', encoding='utf-8').write(t); changed.append(f); refs += n
-    json.dump({'moves': moves, 'relinked_files': changed}, open(os.path.join(TOP, 'tools', 'nest_moves.json'), 'w'), indent=1)
+            with open(p, 'w', encoding='utf-8') as fh:
+                fh.write(t)
+            changed.append(f)
+            refs += n
+    with open(os.path.join(TOP, 'tools', 'nest_moves.json'), 'w', encoding='utf-8') as fh:
+        json.dump({'moves': moves, 'relinked_files': changed}, fh, indent=1)
     print(f'moved {len(moves)}; .gitignore: {len(fams)} family folders, {len(top_reg)} top-level, {len(private)} private clones named; '
           f'{refs} links in {len(changed)} files')
 

@@ -1,9 +1,32 @@
-"""Text, markup, logs, reports and config files.
+#!/usr/bin/env python3
+# Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
+"""Sidecar text for plain text, markup, logs, reports and config files, typed by their content.
+
+Text, markup, logs, reports and config files.
 
 HTML (generic, Doxygen, Javadoc, Altium DRC, Xilinx/Altera generated pages),
 XML (typed by root element; Ant targets become functions), MD5 lists,
 INI-style config / properties, tool reports and build logs (tool, version,
 device, error/warning counts, status), plain text, Altium *Preview files.
+
+Reads:   the one file it is given, read-only and in memory (never executed, never extracted to disk)
+Writes:  nothing (run.py writes the sidecar from the dict extract() returns; see core.py for its keys)
+Status:  library (loaded by tools/shuffler_sidecars/run.py for the extensions in EXTS; used 2026-11-12 for the
+         WBS - DATA SHUFFLER sidecars)
+Rerun:   safe; no side effects
+Needs:   standard library only
+
+Usage:
+    cd tools/shuffler_sidecars && python3 -m extractors.textdocs --help
+    cd tools/shuffler_sidecars && python3 -m extractors.textdocs FILE.txt          # print what it reads, as JSON
+    python3 tools/shuffler_sidecars/run.py test --ext txt --limit 30           # sample sidecars into preview/
+
+Tutorial:
+    1. To improve how a file reads, run this module on it and look at the JSON (paragraphs, functions, outline).
+    2. Change the parser, run it again, then run.py test --ext <the extensions> on a sample and read preview/.
+    3. Keep it read-only and quick (run.py falls back to the generic reader after 120 s).
+
+Related: tools/shuffler_sidecars/core.py, tools/shuffler_sidecars/run.py
 """
 import os, re, json, collections, textwrap
 
@@ -1517,3 +1540,8 @@ def extract(path):
                     'notes': [f'textdocs extractor fell back to plain split ({type(e).__name__}: {str(e)[:120]}).']}
         except Exception:
             return {'kind': 'binary', 'notes': [f'Unreadable ({type(e).__name__}).']}
+
+
+if __name__ == '__main__':
+    import core as _core   # run as: python3 -m extractors.textdocs (from tools/shuffler_sidecars)
+    _core.cli(extract, __doc__)

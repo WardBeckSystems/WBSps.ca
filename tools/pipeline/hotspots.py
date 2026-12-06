@@ -1,23 +1,69 @@
+#!/usr/bin/env python3
+# Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
 """Hover links in the viewer: where a module number is printed on a drawing, scan or manual page, link it to its wiki page.
 
-Pages that name a module (mentions table, make_mentions.py) are re-read with EasyOCR word boxes (cached in hot_boxes:
-sha256, page, image width/height, boxes JSON). Every box whose text is a known module number becomes a hotspot.
-Output 2026/_catalog/hotspots.js: window.HOTSPOTS = {dest: [[page, x0, y0, x1, y1, code], …]} with coordinates as
-fractions of the page, so they fit the image at any size (PDF pages, which the browser draws itself, are listed by page).
+The pages that name a module (the mentions table, from make_mentions.py) are read again with EasyOCR for word boxes;
+the boxes are cached in the database (table hot_boxes: sha256, page, image width and height, boxes as JSON), so only
+new pages are read. A PDF page is rendered with pdftoppm at 150 dpi; a picture is shrunk to 2200 px (1400 px on a
+second try when the GPU runs out of memory). Every box whose text holds a known module number becomes a hotspot,
+narrowed to the number's share of the phrase. Mentions with no box (PDF pages, which the browser draws itself, and
+pages not read yet) are listed by page only.
 
-usage: <ocr venv python> hotspots.py DB_PATH ROOT_2026   (OCR_GPU=1 for the GPU; HOTSPOTS_NO_OCR=1 to only write the file)
+Reads:   DB tables modules, files, mentions, hot_boxes; the filed pictures and PDFs under ROOT
+Writes:  DB table hot_boxes (new pages added); ROOT/_catalog/hotspots.js:
+         window.HOTSPOTS = {dest: [[page, x0, y0, x1, y1, code], ...]} with coordinates as fractions of the page
+Status:  active (run_all.sh, with the OCR venv's python)
+Rerun:   incremental: pages already in hot_boxes are not read again; hotspots.js is rewritten every run
+Needs:   easyocr, Pillow, torch (the OCR venv: public/extractors/ocr_tool/venv-gpu); pdftoppm (poppler-utils);
+         a GPU when OCR_GPU=1. Only the standard library with --no-ocr.
+
+DB is the timeline database (tools/pipeline/wbs_timeline.db, a link into 2026/timelines/). ROOT is the archive
+working tree, WBSps.ca/2026 (run_all.sh: tools/pipeline/../../2026): the files table's dest paths are relative to it.
+
+Usage:
+    python3 tools/pipeline/hotspots.py --help
+    python3 tools/pipeline/hotspots.py tools/pipeline/wbs_timeline.db 2026 --dry-run   # pages still to read, nothing written
+    python3 tools/pipeline/hotspots.py tools/pipeline/wbs_timeline.db 2026 --no-ocr    # only rewrite hotspots.js
+    OCR_GPU=1 public/extractors/ocr_tool/venv-gpu/bin/python tools/pipeline/hotspots.py tools/pipeline/wbs_timeline.db 2026
+
+Tutorial:
+    1. Run make_mentions.py first (run_all.sh does): it decides which pages name a module.
+    2. --dry-run says how many pages still need word positions. Hundreds take a while on the CPU; use OCR_GPU=1.
+    3. Run it with the OCR venv's python. HOTSPOTS_NO_OCR=1 (or --no-ocr) skips the reading and only writes the file.
+    4. Open a drawing in viewer.html and hover a module number: it should link to the module's page.
+
+Related: tools/pipeline/make_mentions.py, tools/pipeline/make_contents.py (uses hot_boxes), tools/pipeline/run_all.sh
 """
-import json, os, re, sqlite3, subprocess, sys, tempfile
+import argparse
+import json
+import os
+import re
+import sqlite3
+import subprocess
+import sys
+import tempfile
+
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from make_mentions import CODE, canon
 
-DB, ROOT = sys.argv[1], os.path.abspath(sys.argv[2])
 IMG = ('.jpg', '.jpeg', '.png', '.gif', '.tif', '.tiff', '.bmp', '.webp')
 
 
 def main():
-    con = sqlite3.connect(DB, timeout=120)
-    con.execute('CREATE TABLE IF NOT EXISTS hot_boxes (sha256 TEXT, page INTEGER, w INTEGER, h INTEGER, data TEXT, PRIMARY KEY (sha256, page))')
+    ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    ap.add_argument('db', help='the timeline database (tools/pipeline/wbs_timeline.db)')
+    ap.add_argument('root', help='the archive working tree the files are filed in (WBSps.ca/2026)')
+    ap.add_argument('--no-ocr', action='store_true', help='read no pages, only write hotspots.js (as HOTSPOTS_NO_OCR=1)')
+    ap.add_argument('--dry-run', action='store_true', help='count the pages still to read, write nothing')
+    a = ap.parse_args()
+    ROOT = os.path.abspath(a.root)
+    if a.dry_run:
+        con = sqlite3.connect(f'file:{a.db}?mode=ro', uri=True)
+        if not con.execute("SELECT 1 FROM sqlite_master WHERE name='hot_boxes'").fetchone():
+            con.execute('CREATE TEMP TABLE hot_boxes (sha256 TEXT, page INTEGER, w INTEGER, h INTEGER, data TEXT)')
+    else:
+        con = sqlite3.connect(a.db, timeout=120)
+        con.execute('CREATE TABLE IF NOT EXISTS hot_boxes (sha256 TEXT, page INTEGER, w INTEGER, h INTEGER, data TEXT, PRIMARY KEY (sha256, page))')
     known = {c for (c,) in con.execute('SELECT code FROM modules')}
     dests = {}
     for d, h in con.execute('SELECT dest, sha256 FROM files'):
@@ -26,7 +72,9 @@ def main():
     todo = [(h, p) for h, p in con.execute('SELECT DISTINCT sha256, page FROM mentions ORDER BY sha256, page')
             if (h, p) not in done and h in dests and dests[h][0].lower().endswith(IMG + ('.pdf',))]
     print(f'{len(todo)} pages to read for word positions', flush=True)
-    if todo and os.environ.get('HOTSPOTS_NO_OCR') != '1':
+    if a.dry_run:
+        return
+    if todo and not a.no_ocr and os.environ.get('HOTSPOTS_NO_OCR') != '1':
         import easyocr
         from PIL import Image
         Image.MAX_IMAGE_PIXELS = None
@@ -56,7 +104,7 @@ def main():
                         im.save(img)
                         w, hh = im.size
                         res = reader.readtext(img)
-                except Exception as e:
+                except Exception as e:   # a bad scan or PDF page: skipped, read again next run
                     print('skip', dests[h][0], page, e, flush=True)
                     continue
             boxes = [[[round(float(min(x for x, _ in b))), round(float(min(y for _, y in b))),

@@ -1,21 +1,52 @@
 #!/usr/bin/env python3
 # Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
-"""Sort folders of the R&D drives (ENGINEERING.RD-H-Drive, ENGINEERING.RD-APK) into the repos they belong to.
+"""Sort folders of the R&D drive repos (ENGINEERING.RD-H-Drive, ENGINEERING.RD-APK) into the repos they belong to.
 
-    python3 tools/sort_rd_drive.py [--dry-run] [--rm] [NAME ...]     # NAME: a rule below (default: all)
+Each rule in RULES names a source folder (a repo and a path in it) and maps each file under it to a repo and a path
+there. Generated folder pages (index.html) are skipped; a file whose content (MD5) the target repo already tracks
+anywhere is not copied again; a name that is already there with other content is listed as a CLASH and not copied.
+The copies are committed in each target repo with explicit paths, then pulled (rebase) and pushed, unless the repo has
+no remote yet or holds earlier unpushed commits. --rm then git rms a source folder in its R&D repo (committed, not
+pushed) once every rule for it ran clean.
 
-Each rule: a source folder (in WBSps.ca/Github.WardBeckSystems) -> a repo and a folder in it. Generated folder pages
-(index.html) are not copied; a file whose content the target repo already has anywhere is not copied again; a name
-that is there with other content is listed and not copied. Copies are committed in each target repo (explicit
-paths). --rm: git rm the source folder in its R&D repo once every file in it is in its target (nothing listed).
+Reads:   the R&D drive clones and every target repo's tracked files (via tools/wbs_home.py)
+Writes:  copied files + a commit in each target repo (pushed when safe); with --rm, a removal commit in the R&D repo
+Status:  one-off (done 2026-11-27: REN TV Console -> M920/M921/M923/M926/M927 and the R-series model, M7XX -> M703D/M719,
+         M82X_OLD -> M8205, POD_OLD -> PRODUCTS.PODS, D2000 and D8212F -> their PRODUCTS repos, APK folders ->
+         EuroConsole, Engineering, ADVERTISEMENTS)
+Rerun:   safe; files already in the target (same content) are skipped, clashes are never overwritten
+Needs:   git; push rights to the target repos (as WardBeckSystems)
+
+Usage:
+    python3 tools/sort_rd_drive.py --help
+    python3 tools/sort_rd_drive.py --dry-run          # per rule: to copy / already there / clashes; nothing written
+    python3 tools/sort_rd_drive.py ren-m920 m719      # only these rules: copy, commit, push
+    python3 tools/sort_rd_drive.py --rm               # every rule, then remove the folders that are fully sorted
+
+Tutorial:
+    1. To sort another R&D folder, add a rule to RULES (source folder -> function(rel) giving (repo, path in repo), or
+       None to skip a file) and, if the source folder should go afterwards, its entry in RM.
+    2. Run --dry-run with the rule's name. Resolve every CLASH by hand (which copy is the real one?) before going on.
+    3. Run it without --dry-run; check each target repo's new commit. A repo with someone's unpushed commits is
+       committed, not pushed: push it once its owner agrees.
+    4. Run --rm with every rule of that folder named; push the R&D repo yourself.
+
+Related: tools/wbs_home.py, tools/create_repos.py, tools/distribute_to_repo.py
 """
-import hashlib, os, re, shutil, subprocess, sys
+import argparse
+import hashlib
+import os
+import re
+import shutil
+import subprocess
+import sys
 from collections import defaultdict
 
-import wbs_home
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import wbs_home  # noqa: E402  where each repo's clone is
 
 TOP = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-HOME = os.path.join(TOP, 'WBSps.ca', 'Github.WardBeckSystems')
+HOME = wbs_home.HOME
 H = 'ENGINEERING.RD-H-Drive'
 A = 'ENGINEERING.RD-APK/WBS Engineering - APK'
 REN = f'{H}/CONSOLES/REN TV Console'
@@ -103,8 +134,17 @@ def git(d, *a, check=True):
 
 
 def main():
-    dry, rm = '--dry-run' in sys.argv, '--rm' in sys.argv
-    names = [a for a in sys.argv[1:] if not a.startswith('--')] or list(RULES)
+    ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    ap.add_argument('names', nargs='*', metavar='NAME',
+                    help=f'rules to run (default: all): {", ".join(RULES)}')
+    ap.add_argument('--dry-run', action='store_true', help='count what would be copied, write nothing')
+    ap.add_argument('--rm', action='store_true', help='git rm each source folder whose rules all ran clean')
+    a = ap.parse_args()
+    unknown = [n for n in a.names if n not in RULES]
+    if unknown:
+        ap.error(f'unknown rule {", ".join(unknown)}')
+    dry, rm = a.dry_run, a.rm
+    names = a.names or list(RULES)
     hashes = {}
 
     def repo_hashes(repo):
@@ -131,11 +171,14 @@ def main():
                 repo, dest = hit
                 p = os.path.join(r, f)
                 if md5(p) in repo_hashes(repo):
-                    dup += 1; continue
+                    dup += 1
+                    continue
                 out = os.path.join(wbs_home.repo_dir(repo), dest)
                 if os.path.exists(out):
-                    clash.append(f'{repo}/{dest}'); continue
-                copies[repo].append((p, dest)); n += 1
+                    clash.append(f'{repo}/{dest}')
+                    continue
+                copies[repo].append((p, dest))
+                n += 1
         clean[name] = not clash
         print(f'{name}: {n} to copy, {dup} already there, {len(clash)} name clashes')
         for c in clash:
@@ -156,15 +199,18 @@ def main():
         git(d, 'add', '-f', '--', *paths)
         git(d, 'commit', '-qm', f'R&D drive: {len(items)} engineering files from ENGINEERING.RD-H-Drive / RD-APK sorted here (tools/sort_rd_drive.py){TRAILER}', '--', *paths)
         if not remote:
-            print(f'   {repo}: committed, not pushed (no GitHub repo yet: tools/create_repos.py pushes it)'); continue
+            print(f'   {repo}: committed, not pushed (no GitHub repo yet: tools/create_repos.py pushes it)')
+            continue
         if ahead:
-            print(f'   {repo}: committed, NOT pushed ({ahead} earlier unpushed commits there are not mine)'); continue
+            print(f'   {repo}: committed, NOT pushed ({ahead} earlier unpushed commits there are not mine)')
+            continue
         git(d, 'pull', '-q', '--rebase', 'origin', 'main')
         git(d, 'push', '-q', 'origin', 'HEAD:main')
     if rm and not dry:
         for folder, rules in RM.items():
             if not all(clean.get(x) for x in rules) or not all(x in names for x in rules):
-                print(f'not removing {folder}: not every rule ran clean'); continue
+                print(f'not removing {folder}: not every rule ran clean')
+                continue
             repo = folder.split('/')[0]
             rel = folder[len(repo) + 1:]
             git(wbs_home.repo_dir(repo), 'rm', '-r', '-q', '--', rel)

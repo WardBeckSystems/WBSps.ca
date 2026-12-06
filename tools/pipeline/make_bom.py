@@ -1,16 +1,45 @@
-"""Turn the parts lists (bills of materials) found in the archive's documents into a `bom` table and data/bom.csv.
+#!/usr/bin/env python3
+# Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
+"""Turn the parts lists (bills of materials) found in the archive's documents into one table of components.
 
-A parts list is any document whose text has a "Parts List" / "Reference Designator" header followed by rows like
+A parts list is any page whose text has a "Parts List" / "PARTS LIST" / "Reference Designator" header followed by at
+least three rows like
   C7   Capacitor   22/25   Phillips   03016229
-Each list is tied to its board number (SA14-325 -> 14-325) and, through the 2026 files carrying that board number
-(e.g. Modules/UNSORTED/M921/... 14-325.pcb), to the device it belongs to.
+(designator, part, value, maker, maker's number). Each list is tied to its board number (SA14-325 -> 14-325) and,
+through the filed files carrying that board number (e.g. Modules/UNSORTED/M921/... 14-325.pcb), to the device it
+belongs to; failing that, to a model number in the document's path. Copies of the same list keep each component once
+per board. The scanned lists read again with word positions (table bom_ocr, from bom_ocr.py) are merged in after,
+the text lists winning where both have a designator.
 
-usage: python3 make_bom.py DB_PATH OUT_DIR
+Reads:   DB tables pages, documents, files, bom_ocr
+Writes:  DB table bom (dropped and made again); OUT_DIR/data/bom.csv
+Status:  active (run_all.sh, after bom_ocr.py)
+Rerun:   safe: the table and the CSV are rebuilt from scratch
+Needs:   standard library only
+
+DB is the timeline database (tools/pipeline/wbs_timeline.db). OUT_DIR is the folder whose data/ gets bom.csv:
+run_all.sh passes tools/pipeline itself (data/ there is a link into 2026/timelines/data). The device match reads
+the files table's 2026 paths (Modules/, Products/, Consoles/).
+
+Usage:
+    python3 tools/pipeline/make_bom.py --help
+    python3 tools/pipeline/make_bom.py tools/pipeline/wbs_timeline.db tools/pipeline   # bom table + data/bom.csv
+
+Tutorial:
+    1. Run after OCR and bom_ocr.py (run_all.sh does).
+    2. Read the last line: lists, component rows, boards, devices. A sharp drop means the OCR text changed.
+    3. Open tools/pipeline/data/bom.csv, or a device's wiki page (make_wiki.py lists its parts).
+
+Related: tools/pipeline/bom_ocr.py, tools/pipeline/make_wiki.py, tools/pipeline/make_contents.py,
+         tools/pipeline/make_registers.py, tools/pipeline/run_all.sh
 """
-import csv, os, re, sqlite3, sys
+import argparse
+import csv
+import os
+import re
+import sqlite3
 from collections import Counter
 
-DB, OUT = sys.argv[1], sys.argv[2]
 REF = re.compile(r'^\s*((?:[A-Z]{1,3}\d{1,4}[A-Z]?)(?:\s*[-,&]\s*[A-Z]{0,3}\d{1,4}[A-Z]?)*)\s{2,}|\t')
 BOARD = re.compile(r'\b(?:SA)?(14|8|4|5|6|7)[- ]?(\d{3})([A-Z]?)\b')
 
@@ -40,7 +69,12 @@ def rows_of(text):
 
 
 def main():
-    con = sqlite3.connect(DB, timeout=60)
+    ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    ap.add_argument('db', help='the timeline database (tools/pipeline/wbs_timeline.db)')
+    ap.add_argument('out', help='the folder whose data/ gets bom.csv (run_all.sh: tools/pipeline)')
+    a = ap.parse_args()
+    OUT = a.out
+    con = sqlite3.connect(a.db, timeout=60)
     con.executescript('''DROP TABLE IF EXISTS bom;
         CREATE TABLE bom (board TEXT, device TEXT, source TEXT, ref TEXT, part TEXT, value TEXT, manufacturer TEXT, mpn TEXT, line TEXT);''')
     dests = [d for (d,) in con.execute('SELECT dest FROM files')]

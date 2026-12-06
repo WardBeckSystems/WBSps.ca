@@ -1,34 +1,73 @@
 #!/usr/bin/env python3
 # Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
-"""Sub-assemblies: every SA14-nnn board assembly its own folder (then its own repo SUBASSEMBLY.SA14-nnn-<Title>),
-in WBSps.ca/Github.WardBeckSystems beside the module repos.
+"""Sub-assemblies: every SA14-nnn board assembly its own repo, SUBASSEMBLY.SA14-nnn-<Title>, with a README.
 
-    python3 tools/make_subassemblies.py [--dry-run]          folders + README (safe to rerun: README rewritten)
-    python3 tools/make_subassemblies.py --populate [--dry-run]   move the boards in (see below)
+gather() puts together everything known of each SA14-nnn (issues A, B ... are the same board and go in one repo):
+    PAGES/Register-Circuit-boards-SA14-nnn.md   the drawings' title blocks: title, year, drawings, "Used in" modules
+    Engineering/PCB/14-nnn*/board.json          the Tango / Eagle boards converted to KiCad; the folder the original
+                                                file was found in names the module or product it was made for
+    Engineering/ORCAD/*SA14-nnn*                OrCAD schematics, netlists and BOMs (orcad.json title)
+(Engineering/ is the Engineering repo's clone.) scan_variants() walks every repo clone for drawings numbered
+14-nnn-tt-sss (in the name, or read off the drawing: tools/dwg_number_audit.tsv) or named SA14-nnnX: sss is the
+variant (001 = SA14-nnn, 002 = A, 003 = B ...). Each repo gets a README: title, years, Used in, the kind folders that
+hold something, Boards (each linked to its page on the site, tools/engineering/link_subassemblies.py), OrCAD sets,
+and the Variants table with every drawing linked on GitHub (RECOVERY.* named, not linked). A repo whose title got
+better since the last run is renamed (its clone folder moved). --copy-drawings also duplicates each sub-assembly's
+drawings (with their traced/EXTRACTED/OCR/KiCad companions), OrCAD sets and AutoCAD drawings into its repo from the
+repos they come from: one copy of each file per repo; the originals stay (the user asked for copies in two places).
 
-Where the list comes from (all of it, so the picture is complete):
-  PAGES/Register-Circuit-boards-SA14-nnn.md   the drawings' title blocks: title, year, the modules each board is used in
-  Engineering/PCB/14-nnn*/board.json          the Tango / Eagle boards converted to KiCad; the folder the original
-                                              file was found in names the module or product it was made for
-  Engineering/ORCAD/*SA14-nnn*                OrCAD schematics, netlists and BOMs
-One folder per base number: issues A, B ... (14-273A, 14-277B) are the same board and go inside it.
+Reads:   PAGES/Register-Circuit-boards-SA14-nnn.md; the Engineering clone (PCB/, ORCAD/); every repo clone
+         (tools/wbs_home.py); tools/dwg_number_audit.tsv; tools/module.gitignore
+Writes:  each SUBASSEMBLY.SA14-nnn-<Title> clone: README.md, .gitignore (when missing), the clone folder renamed when
+         the title changed; tools/subassemblies.json (repo -> sa, title, used, boards, orcad: read by
+         tools/engineering/link_subassemblies.py); with --copy-drawings the copied files and tools/subassembly_copies.tsv
+Status:  active (built 2026-11-27; boards linked to their pages 2026-12-06)
+Rerun:   rewrites every SA README whole, renames clone folders, rewrites tools/subassemblies.json. Do not run it
+         unasked: on 2026-12-06 a full rerun would have cut the "Used in" lists from 126 entries to 41 (45 repos
+         shorter), because the register's Used in links now point at the module clones instead of <M>.md pages and
+         gather() only took .md links. That parsing is fixed (every link on the line counts: a read-only gather()
+         now rebuilds tools/subassemblies.json exactly), but the READMEs' variant scan has not been rerun since:
+         run --dry-run and compare with tools/subassemblies.json first. The README footer it writes links WBSps.Kuzub.com.
+Needs:   standard library
 
-Each folder has the module kind folders (SCHEMATICS/ MECHANICAL/ KICAD/ OCR/ PHOTOS/ MANUALS/) and a README:
-title, used in (modules / products), the drawings with links to where they are now, the boards. --populate moves
-Engineering/PCB/14-nnn* into KICAD/<board>/ and Engineering/ORCAD SA14 sets into SCHEMATICS/ORCAD/<set>/ (the
-published copies are moved; their 2026/ duplicates go to the Trash, logged in tools/trash_log.csv).
+Usage:
+    python3 tools/make_subassemblies.py --help
+    python3 tools/make_subassemblies.py --dry-run                   # one line per SA (used, boards, orcad, drawings); nothing written
+    python3 tools/make_subassemblies.py                             # every SA repo's README, tools/subassemblies.json
+    python3 tools/make_subassemblies.py --copy-drawings --dry-run   # also list the drawings it would copy in
+    python3 tools/make_subassemblies.py --copy-drawings             # also copy the drawings into each SA repo
+
+Tutorial:
+    1. Run --dry-run and compare its "used" column with tools/subassemblies.json: a list that got shorter means a
+       source lost a link (the register, a board.json "source"); fix the source, not the README.
+    2. Run it, then tools/engineering/link_subassemblies.py (it reads subassemblies.json to link boards and repos).
+    3. Look at two or three SA READMEs (git -C <clone> diff), then commit inside each changed clone.
+    4. --copy-drawings walks every clone and hashes files: slow. Read the dry-run list before copying; RULEBOOK 1.7
+       allows these copies (sub-assembly drawings in two places), so never dedupe them afterwards.
+
+Related: tools/engineering/link_subassemblies.py, tools/audit_dwg_numbers.py, tools/apply_dwg_names.py,
+         tools/wbs_home.py, tools/make_transformers.py
 """
-import json, os, re, shutil, subprocess, sys
+import argparse
+import csv
+import json
+import os
+import re
+import shutil
+import sys
 from collections import defaultdict
-from datetime import date
+from urllib.parse import quote
 
-import wbs_home
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import wbs_home  # noqa: E402
 
 TOP = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-G = os.path.join(TOP, 'WBSps.ca', 'Github.WardBeckSystems')
+G = wbs_home.HOME   # the official local copy of every repo
 REG = os.path.join(TOP, 'PAGES', 'Register-Circuit-boards-SA14-nnn.md')
-PCB = os.path.join(TOP, 'Engineering', 'PCB')
-ORCAD = os.path.join(TOP, 'Engineering', 'ORCAD')
+ENG = wbs_home.repo_dir('Engineering')   # the Engineering repo clone (the site's Engineering/ is its published copy)
+PCB = os.path.join(ENG, 'PCB')
+ORCAD = os.path.join(ENG, 'ORCAD')
+SITE_PCB = os.path.join(TOP, 'Engineering', 'PCB')   # a board's page on the site
 KINDS = ['SCHEMATICS', 'MECHANICAL', 'KICAD', 'MANUALS', 'PHOTOS', 'OCR']
 SITE = 'https://wardbecksystems.github.io/WBSps.ca/'
 OWNER = 'WardBeckSystems'
@@ -55,8 +94,10 @@ def title_case(s):
 
 
 def gather():
+    """{nnn: {title, titles, used, drawings, boards, orcad, years}} from the register, Engineering/PCB and ORCAD."""
     sa = defaultdict(lambda: dict(titles=[], used=set(), drawings=[], boards=[], orcad=[], years=set()))
-    t = open(REG, encoding='utf-8').read()
+    with open(REG, encoding='utf-8') as fh:
+        t = fh.read()
     for blk in re.split(r'(?m)^<a id="[^"]+"></a>\s*$', t)[1:]:
         m = re.search(r'^### SA14-(\d+)[A-Z]* — (.*)$', blk, re.M)
         if not m:
@@ -65,7 +106,8 @@ def gather():
         e['titles'].append(clean(m.group(2)))
         u = re.search(r'^Used in: (.*)$', blk, re.M)
         if u:
-            e['used'] |= set(re.findall(r'\[([^\]]+)\]\([^)]+\.md\)', u.group(1)))
+            # every link on the line: the register links each module to its clone now, not to <M>.md
+            e['used'] |= set(re.findall(r'\[([^\]]+)\]\([^)]+\)', u.group(1)))
         y = re.search(r'\[(\d{4})\\?\|', blk)
         if y:
             e['years'].add(y.group(1))
@@ -121,11 +163,13 @@ AUDIT = os.path.join(TOP, 'tools', 'dwg_number_audit.tsv')
 
 
 def variant(sss):
+    """The variant letter of a drawing's sss: 001 -> '', 002 -> 'A', 003 -> 'B' ..."""
     k = int(sss) - 1
     return '' if k <= 0 else chr(ord('A') + k - 1) if k <= 26 else f'/{sss}'
 
 
 def repo_of(path):
+    """The clone (a folder holding .git) a path under Github.WardBeckSystems is in, or None."""
     p = os.path.dirname(path)
     while p.startswith(G) and p != G:
         if os.path.exists(os.path.join(p, '.git')):
@@ -139,8 +183,9 @@ def scan_variants():
     the file name, the number read off the drawing (tools/dwg_number_audit.tsv), or SA14-nnnX in the name."""
     inside = {}
     if os.path.exists(AUDIT):
-        import csv
-        for r in csv.DictReader(open(AUDIT, encoding='utf-8'), delimiter='\t'):
+        with open(AUDIT, encoding='utf-8') as fh:
+            rows = list(csv.DictReader(fh, delimiter='\t'))
+        for r in rows:
             nums = [n for n in r['numbers'].split() if n.startswith('14-')]
             if len(nums) == 1:
                 inside[os.path.join(G, r['path'])] = nums[0]
@@ -251,8 +296,9 @@ def copy_drawings(sa, names, dry):
                         log.append((os.path.relpath(p, G), os.path.join(name, k or kind)))
     inside = {}
     if os.path.exists(AUDIT):
-        import csv
-        for r in csv.DictReader(open(AUDIT, encoding='utf-8'), delimiter='\t'):
+        with open(AUDIT, encoding='utf-8') as fh:
+            rows = list(csv.DictReader(fh, delimiter='\t'))
+        for r in rows:
             nums = {n.split('-')[1] for n in r['numbers'].split() if n.startswith('14-')}
             if len(nums) == 1:
                 inside[os.path.join(G, r['path'])] = nums.pop()
@@ -291,14 +337,20 @@ def copy_drawings(sa, names, dry):
                     log.append((os.path.relpath(path, G), os.path.relpath(dest, G)))
                 else:
                     copy_in(path, dest, have, log)
-    import csv
-    with open(os.path.join(TOP, 'tools', 'subassembly_copies.tsv'), 'w', newline='') as fh:
-        w = csv.writer(fh, delimiter='\t'); w.writerow(['from', 'to']); w.writerows(log)
-    print(f'{len(log)} files {"would be " if dry else ""}duplicated into the sub-assembly repos (tools/subassembly_copies.tsv)')
+    if dry:   # the list on screen: tools/subassembly_copies.tsv keeps the record of the real copies
+        for src, dst in log:
+            print(f'  {src}  ->  {dst}')
+        print(f'{len(log)} files would be duplicated into the sub-assembly repos (dry run: nothing written)')
+        return
+    with open(os.path.join(TOP, 'tools', 'subassembly_copies.tsv'), 'w', newline='', encoding='utf-8') as fh:
+        w = csv.writer(fh, delimiter='\t')
+        w.writerow(['from', 'to'])
+        w.writerows(log)
+    print(f'{len(log)} files duplicated into the sub-assembly repos (tools/subassembly_copies.tsv)')
 
 
 def gh(repo, rel):
-    from urllib.parse import quote
+    """A file's page on GitHub."""
     return f'https://github.com/{OWNER}/{repo}/blob/HEAD/{quote(rel)}'
 
 
@@ -330,12 +382,13 @@ def variants_md(n, vs):
 
 
 def repo_name(n, e):
+    """SUBASSEMBLY.SA14-<n>-<Title-Words> (bare SUBASSEMBLY.SA14-<n> with no title)."""
     slug = re.sub(r'[^A-Za-z0-9]+', '-', e['title']).strip('-')
     return f'SUBASSEMBLY.SA14-{n}' + (f'-{slug}' if slug else '')
 
 
 def readme(n, e, name):
-    rel = os.path.relpath(TOP, wbs_home.repo_dir(name))
+    """The SA repo's README.md text."""
     lines = [f'# SA14-{n}' + (f' · {e["title"]}' if e['title'] else ''), '',
              f'Ward-Beck Systems sub-assembly SA14-{n}' + (f', {", ".join(sorted(e["years"]))}' if e['years'] else '') +
              '. A circuit-board assembly used inside modules and products; issues A, B … are kept here together.', '']
@@ -350,9 +403,9 @@ def readme(n, e, name):
     if full:   # only the folders that hold something
         lines += ['| Folder | What is in it |', '|---|---|'] + [f'| [{k}/]({k}/) | {what[k]} |' for k in full] + ['']
     if e['boards']:
-        from urllib.parse import quote   # each board to its page on the site (tools/engineering/link_subassemblies.py)
+        # each board to its page on the site (tools/engineering/link_subassemblies.py)
         lines += ['## Boards', ''] + [f'- [{b}]({SITE}Engineering/PCB/{quote(b)}/)'
-                                      if os.path.isdir(os.path.join(TOP, 'Engineering', 'PCB', b)) else f'- `{b}`' for b in e['boards']] + ['']
+                                      if os.path.isdir(os.path.join(SITE_PCB, b)) else f'- `{b}`' for b in e['boards']] + ['']
     if e['orcad']:
         lines += ['## OrCAD', ''] + [f'- `{o}`' for o in e['orcad']] + ['']
     if e.get('variants'):   # the drawings found in the repo clones, by variant (replaces the old site links)
@@ -369,12 +422,20 @@ def readme(n, e, name):
 
 
 def main():
-    dry = '--dry-run' in sys.argv
+    ap = argparse.ArgumentParser(description='Every SA14-nnn sub-assembly its own repo (README, subassemblies.json).')
+    ap.add_argument('--dry-run', action='store_true', help='print what it finds, write nothing')
+    ap.add_argument('--copy-drawings', action='store_true', help='also copy each SA\'s drawings into its repo (slow)')
+    a = ap.parse_args()
+    dry = a.dry_run
     sa = gather()
     vs = scan_variants()
     for n, e in sa.items():
         e['variants'] = vs.get(f'{int(n):03d}', {})
-    gi = open(os.path.join(TOP, 'tools', 'module.gitignore')).read() if os.path.exists(os.path.join(TOP, 'tools', 'module.gitignore')) else ''
+    gi_f = os.path.join(TOP, 'tools', 'module.gitignore')
+    gi = ''
+    if os.path.exists(gi_f):
+        with open(gi_f, encoding='utf-8') as fh:
+            gi = fh.read()
     index = {}
     for n, e in sa.items():
         name = repo_name(n, e)
@@ -385,17 +446,21 @@ def main():
         d = wbs_home.repo_dir(name)
         old = [x for x in wbs_home.repos() if x.startswith(f'SUBASSEMBLY.SA14-{n}') and x != name and
                re.match(rf'SUBASSEMBLY\.SA14-{n}(?:-|$)', x)]
-        for o in old:   # renamed since the last run (a better title)
-            os.rename(wbs_home.repo_dir(o), d) if not os.path.exists(d) else None
+        for o in old:   # renamed since the last run (a better title): move the clone folder
+            if not os.path.exists(d):
+                os.rename(wbs_home.repo_dir(o), d)
         os.makedirs(d, exist_ok=True)   # kind folders only when something goes in them (no empty folders)
-        open(os.path.join(d, 'README.md'), 'w', encoding='utf-8').write(readme(n, e, name))
+        with open(os.path.join(d, 'README.md'), 'w', encoding='utf-8') as fh:
+            fh.write(readme(n, e, name))
         if gi and not os.path.exists(os.path.join(d, '.gitignore')):
-            open(os.path.join(d, '.gitignore'), 'w').write(gi)
-    if '--copy-drawings' in sys.argv:
+            with open(os.path.join(d, '.gitignore'), 'w', encoding='utf-8') as fh:
+                fh.write(gi)
+    if a.copy_drawings:
         copy_drawings(sa, {f'{int(n):03d}': repo_name(n, e) for n, e in sa.items()}, dry)
     if not dry:
-        json.dump(index, open(os.path.join(TOP, 'tools', 'subassemblies.json'), 'w'), indent=1)
-    print(f'{len(sa)} sub-assemblies' + (' (dry run)' if dry else f' in {G}'))
+        with open(os.path.join(TOP, 'tools', 'subassemblies.json'), 'w', encoding='utf-8') as fh:
+            json.dump(index, fh, indent=1)
+    print(f'{len(sa)} sub-assemblies' + (' (dry run: nothing written)' if dry else f' in {G}'))
 
 
 if __name__ == '__main__':

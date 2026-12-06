@@ -1,22 +1,38 @@
+#!/usr/bin/env python3
+# Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
 """Spell-check every OCR page: a corrected copy beside the text as read, never in place of it.
 
-The dictionary is the archive's own clean text (PDF text layers, Word and Office documents: words seen at least 3 times)
-plus English and the archive's codes (modules, jobs). Fixed, in order, only when the result is a known word:
-  joins      a word the scanner split with spaces:      "s igna ]" -> "signal", "0 f" -> "of", "contro |" -> "control"
-  look-alikes characters OCR confuses:                    1/l/I, 0/o, ]/[/|/!/l, $/s, rn/m, vv/w
-  one slip   one letter wrong, missing or extra, in words of 5 letters or more, the most common candidate
-Numbers, codes (M460A, 460-04-023, +8dBm), short capitals and anything not confidently fixed are left as read.
+The dictionary is the archive's own clean text (PDF text layers, Word and Office documents: words seen at least 3
+times), the system word lists, and the archive's codes (modules, jobs). A word is changed, in this order, only when the
+result is a known word: joins (a word the scanner split: "s igna ]" -> "signal", "0 f" -> "of"), look-alikes (1/l/I,
+0/o, ]/[/|/!/l, $/s, rn/m, vv/w), and one slip (one letter wrong, missing or extra, in words of 5 letters or more, the
+most common candidate). Numbers, codes (M460A, 460-04-023, +8dBm), short capitals and anything not confidently fixed
+are left as read.
 
-Out: table pages_spell (doc_id, page, text, fixes) in the database; refresh_notes.py shows it beside the OCR.
+Reads:   DB tables pages (method 'ocr' to fix; 'text', 'docx', 'office' for the vocabulary), modules, jobs;
+         /usr/share/dict/american-english and british-english when installed
+Writes:  DB table pages_spell(doc_id, page, text, fixes) (created if missing; rows replaced); nothing with --sample
+Status:  active (by hand after an OCR pass; refresh_notes.py and make_io.py read pages_spell)
+Rerun:   safe; every OCR page's corrected copy is written again, the OCR text itself is never changed
+Needs:   standard library only (the wamerican / wbritish word lists help)
 
-usage: python3 ocr_spell.py DB_PATH [--sample N]   (--sample: print N corrected lines to check, write nothing)
+Usage:
+    python3 tools/pipeline/ocr_spell.py --help
+    python3 tools/pipeline/ocr_spell.py --sample 40    # print 40 corrected lines to check, nothing written
+    python3 tools/pipeline/ocr_spell.py [DB_PATH]      # write pages_spell for every OCR page
+
+Tutorial:
+    1. After an OCR pass (ocr_media.py), run it with --sample 40 and read the "before -> after" lines.
+    2. If the fixes look right, run it without --sample; it reports progress every 2,000 pages.
+    3. Then run refresh_notes.py (or run_all.sh) so the corrected text shows beside the OCR in each file's note.
+
+Related: tools/pipeline/ocr_media.py, tools/pipeline/refresh_notes.py, tools/pipeline/make_io.py
 """
-import re, sqlite3, sys
+import argparse, os, re, sqlite3
 from collections import Counter
 from itertools import product
 
-DB = sys.argv[1]
-SAMPLE = int(sys.argv[sys.argv.index('--sample') + 1]) if '--sample' in sys.argv else 0
+HERE = os.path.dirname(os.path.abspath(__file__))
 DICTS = ['/usr/share/dict/american-english', '/usr/share/dict/british-english']
 LOOK = {'1': 'li', '0': 'o', ']': 'l', '[': 'l', '|': 'l', '!': 'l', '$': 's', 'I': 'l', 'l': 'i'}
 TOKEN = re.compile(r'(\W*)(.*?)(\W*)$', re.S)
@@ -167,7 +183,13 @@ class Speller:
 
 
 def main():
-    con = sqlite3.connect(DB, timeout=60)
+    ap = argparse.ArgumentParser(description=__doc__.split('\n', 1)[0])
+    ap.add_argument('db', nargs='?', default=os.path.join(HERE, 'wbs_timeline.db'), help='the timeline database')
+    ap.add_argument('--sample', type=int, default=0, metavar='N', help='print N corrected lines to check, write nothing')
+    ap.add_argument('--dry-run', action='store_true', help='the same as --sample 40')
+    args = ap.parse_args()
+    SAMPLE = args.sample or (40 if args.dry_run else 0)
+    con = sqlite3.connect(f'file:{args.db}?mode=ro', uri=True) if SAMPLE else sqlite3.connect(args.db, timeout=60)
     vocab, freq, clean, english = vocabulary(con)
     sp = Speller(vocab, freq, clean, english)
     rows = con.execute("SELECT doc_id, page, text FROM pages WHERE method = 'ocr' AND text IS NOT NULL").fetchall()

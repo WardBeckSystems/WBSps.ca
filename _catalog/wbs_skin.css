@@ -94,9 +94,6 @@ html[data-skin="viewer"] body { font-family: var(--wbs-sans); }
 html[data-skin="drawing"] body { background: var(--wbs-rack) fixed, #101214; }
 html[data-skin="drawing"] .sheet { box-shadow: 0 0 0 11px #b9b5a6, 0 0 0 18px var(--wbs-bay), 0 22px 40px rgba(0, 0, 0, .7); }
 
-@media (max-width: 600px) {
-  html[data-skin="binder"] .page { background: var(--wbs-face); box-shadow: 0 0 0 1px #0b0c0e, 0 0 0 4px var(--wbs-bay); }
-}
 @media print {
   html[data-skin] body, html[data-skin] .sheet, html[data-skin] .page { background: #fff !important; color: #000 !important; box-shadow: none !important; }
 }

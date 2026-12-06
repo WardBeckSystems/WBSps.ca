@@ -1,21 +1,60 @@
-"""Date the models the build left undated (or dated only from a sibling) by tracing them through everything linked to them.
+#!/usr/bin/env python3
+# Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
+"""Give a year to the models, projects and console folders the build left undated, traced through everything linked.
 
-Evidence, strongest first; the first that applies gives the year, and every trace is kept in modules.all_years / year_detail:
+Models with no year, or a year only borrowed from a sibling ("family"), are dated from evidence; the strongest kind
+that applies wins, and every trace is kept in modules.all_years and year_detail:
+  archivist           console_lives.json "models": overrides everything                       (certain)
   title block date    a drawing filed with the model has a dated title block                 (high)
   price list          the model is on a dated price list: on sale by then                    (medium)
   used in job         a dated console / job lists it or names it in its drawings: in use by  (low (in use by))
-  named in document   a dated document names it                                              (low (named by))
-  similar models      look for similarities: the boards / sub-assemblies it shares with dated
-                      models, and its dated neighbours in the numbering (M750 … M752)        (estimate)
-Years are kept to 1966 … 2026: Ward-Beck opened in 1967(0); R. Beck's first transformer drawings are dated Dec 1966.
+  named in document   a dated document (its own year, not borrowed) names it                 (low (named by))
+  file dates          a dated folder, an Office file's creation date, a photo's EXIF year     (low (existed by))
+  similar models      the boards / sub-assemblies it shares with dated models, its dated neighbours in the numbering
+                      (M750 ... M752), the series its manual names, the working years of who drew it   (estimate)
+Dated evidence all says "it existed by then", so the earliest of it is taken; an estimate is never later than a
+known "existed by" year. Projects without a job number get a year from their name, a job number in it, their models
+or their own files. Console folders with no job number (Consoles/_undated/) get a year written to
+data/inferred_years.json, which build.py reads on the next run to file them by decade. Years are kept to 1966 ... 2026:
+Ward-Beck opened in 1967, and R. Beck's first transformer drawings are dated December 1966.
 
-usage: python3 make_dates_infer.py DB_PATH [ARCHIVE_DIR]
+Reads:   DB tables modules, files, title_blocks, prices, jobs, job_modules, mentions, documents, pages, projects,
+         people; tools/pipeline/console_lives.json; ARCHIVE_DIR's Office files and .exif.json sidecars
+Writes:  DB tables modules (year, year_source, year_detail, confidence, all_years) and projects (year_from, year_to,
+         years_from); tools/pipeline/data/inferred_years.json (console_folders, merged with earlier runs)
+Status:  active (run_all.sh, after make_registers.py)
+Rerun:   safe: it only fills years that are missing or borrowed; inferred_years.json keeps what earlier runs found
+Needs:   standard library only
+
+DB is the timeline database (tools/pipeline/wbs_timeline.db). ARCHIVE_DIR is optional and defaults to WBSps.ca/WBSps.env
+(three folders up from this file, then WBSps.env), the drop folder archive_store.py view lays out during run_all.sh;
+when it is empty the Office and EXIF dates simply are not found.
+
+Usage:
+    python3 tools/pipeline/make_dates_infer.py --help
+    python3 tools/pipeline/make_dates_infer.py tools/pipeline/wbs_timeline.db             # ARCHIVE_DIR: WBSps.env
+    python3 tools/pipeline/make_dates_infer.py tools/pipeline/wbs_timeline.db WBSps.env
+
+Tutorial:
+    1. Run it after the tables it reads are filled (run_all.sh order: after make_bom.py and make_registers.py).
+    2. Read its lines: models dated by each kind of evidence and how many are still undated, projects dated, console
+       folders dated.
+    3. A wrong year: give the archivist's answer in console_lives.json "models" ({code: {year, note}}) and run again.
+
+Related: tools/pipeline/build.py (reads inferred_years.json), tools/pipeline/console_lives.json,
+         tools/pipeline/make_consoles.py, tools/pipeline/make_timeline.py, tools/pipeline/run_all.sh
 """
-import json, os, re, sqlite3, statistics, sys, zipfile
+import argparse
+import json
+import os
+import re
+import sqlite3
+import statistics
+import zipfile
 from collections import defaultdict
 
-DB = sys.argv[1]
-ARCHIVE = sys.argv[2] if len(sys.argv) > 2 else os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'WBSps.env')
+# the archive drop folder: WBSps.ca/WBSps.env, three folders up from this file (main() may set another)
+ARCHIVE = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'WBSps.env')
 OK = lambda y: y is not None and 1966 <= int(y) <= 2026
 # a file's year counts only when it was read from the file itself, not borrowed from the module it is filed under
 OWN_YEAR = ("(f.year_source LIKE 'title block%' OR f.year_source LIKE 'found in this%' OR f.year_source LIKE 'job number%' "
@@ -77,7 +116,13 @@ def pick(evs):
 
 
 def main():
-    con = sqlite3.connect(DB, timeout=120)
+    global ARCHIVE
+    ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    ap.add_argument('db', help='the timeline database (tools/pipeline/wbs_timeline.db)')
+    ap.add_argument('archive', nargs='?', default=ARCHIVE, help=f'the archive drop folder (default {ARCHIVE})')
+    a = ap.parse_args()
+    ARCHIVE = a.archive
+    con = sqlite3.connect(a.db, timeout=120)
     have = {r[0] for r in con.execute("SELECT name FROM sqlite_master")}
     mods = {c: dict(year=y, src=s or '', conf=cf or '', cat=cat) for c, y, s, cf, cat in
             con.execute('SELECT code, year, year_source, confidence, category FROM modules')}
@@ -89,7 +134,10 @@ def main():
                 files_of[k].append((dest, h, year, ysrc))
     ev = defaultdict(list)   # code -> [(rank, year, source, detail)]
     # 0 what the archivist knows (console_lives.json "models"): overrides everything, even a dated model
-    facts = json.load(open(FACTS, encoding='utf-8')).get('models', {}) if os.path.exists(FACTS) else {}
+    facts = {}
+    if os.path.exists(FACTS):
+        with open(FACTS, encoding='utf-8') as f:
+            facts = json.load(f).get('models', {})
     for c, f in facts.items():
         if c in mods and f.get('year'):
             if c not in todo:
@@ -378,9 +426,13 @@ def date_console_folders(con, myear, jy):
             if sets:
                 out[key] = {'year': sets[0][0], 'how': f'same drawing set {p} as "{sets[0][1]}"'}
     path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'inferred_years.json')
-    old = json.load(open(path)) if os.path.exists(path) else {}
+    old = {}
+    if os.path.exists(path):
+        with open(path) as f:
+            old = json.load(f)
     old.setdefault('console_folders', {}).update(out)   # keep what earlier runs found for folders already moved
-    json.dump(old, open(path, 'w'), indent=1, sort_keys=True)
+    with open(path, 'w') as f:
+        json.dump(old, f, indent=1, sort_keys=True)
     print(f'console folders dated: {len(out)} of {len(folders)} still in Consoles/_undated '
           f'({len(folders) - len(out)} left); build.py files them by decade on the next run')
 

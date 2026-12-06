@@ -1,28 +1,51 @@
-"""Searchable catalog of the 2026 archive, plus 2026/search.html.
+#!/usr/bin/env python3
+# Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
+"""The site's search: a catalogue of every archive file, and search.html that searches it in the browser.
 
-Usage: python3 make_catalog.py <path to 2026> [--no-thumbs] [--jobs N]
+It walks the site folder and writes one record per file: path, name, kind, size, section, category, model, year,
+thumbnail, original path and search text. The text comes from the file's .md note (beside it, or in a module's OCR/
+folder, as tools/module_layout.py says), or from the file itself for .md / .yaml / .json / .txt / .cir / .csv. Notes and
+other sidecars are not catalogued themselves. Thumbnails (320 px JPEG) are made for images and PDF first pages, in a
+pool of worker processes, and only rebuilt when the source is newer. Model names come from the pipeline database.
 
-Writes 2026/_catalog/:
-  catalog.json   one record per file: path, name, kind, size, section, category, model, year,
-                 thumbnail, original path, and search text (from the file's .md note, or the
-                 file itself for .md / .yaml / .json / .txt)
-  catalog.js     the same records without their search text, as `window.WBS_CATALOG = ...`, so search.html works
-                 from disk and shows its cards at once
-  text/NN.js     the search text, in TEXT_SHARDS slices keyed by path (`window.WBS_TEXT_NN = {path: text}`); search.html
-                 loads them only once someone types, and a new or changed file rewrites only its own slice
-  thumbs/        320 px JPEG thumbnails of images and PDF first pages (only rebuilt when stale)
-and 2026/search.html. Reads only 2026/; never the timeline database.
+Reads:   every file under the site folder (default: the WBSps.ca root; skips _catalog, _previews, timelines,
+         node_modules, …, and at the top site/, 2026/ and tools/); _previews/manifest.json;
+         tools/pipeline/wbs_timeline.db (modules.name, read-only)
+Writes:  _catalog/catalog.json (every record with its text); _catalog/catalog.js (the records without text, as
+         window.WBS_CATALOG); _catalog/text/NN.js (the text in 32 slices, loaded once someone types);
+         _catalog/thumbs/*.jpg; search.html
+Status:  active (the root catalogue was last built 2026-10-23, from 2026/ as the site)
+Rerun:   safe. catalog.js and text/NN.js are only rewritten when they change; thumbnails only when stale. search.html
+         is rewritten: tools/pipeline/page_chrome.py adds its skin and page script, so run that after this.
+Needs:   pdftoppm (poppler-utils) and Pillow for thumbnails (not needed with --no-thumbs)
+
+Usage:
+    python3 tools/engineering/make_catalog.py --help
+    python3 tools/engineering/make_catalog.py --dry-run                  # walk and count the files, write nothing
+    python3 tools/engineering/make_catalog.py [SITE] [--no-thumbs] [--jobs N]   # write the catalogue and search.html
+
+Tutorial:
+    1. Run it after files are added to or moved in the site. It walks every clone under WBSps.ca/Github.WardBeckSystems
+       that sits inside the site folder, so a full run is long: try --dry-run first to see the count.
+    2. Use --no-thumbs for a quick text-only refresh; --jobs N sets the thumbnail workers (default 2).
+    3. Then run `python3 tools/pipeline/page_chrome.py . --only search.html --dry-run` (and without --dry-run) to give
+       search.html its skin and page script back.
+    4. Open search.html, type a model number (M124) and check the cards and thumbnails.
+
+Related: tools/module_layout.py, tools/pipeline/page_chrome.py, tools/pipeline/make_viewer.py (uses the thumbnails)
 """
-import hashlib, html, json, multiprocessing, os, re, subprocess, sys
+import argparse, datetime, hashlib, html, json, multiprocessing, os, re, subprocess, sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 from module_layout import module_dir_of, note_for   # module files: note in <M>/OCR/, files in kind folders; elsewhere beside the file
 
-ROOT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else '.')
-THUMBS = '--no-thumbs' not in sys.argv
-JOBS = int(sys.argv[sys.argv.index('--jobs') + 1]) if '--jobs' in sys.argv else 2
+SITE_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+DB = os.path.join(SITE_ROOT, 'tools', 'pipeline', 'wbs_timeline.db')
+ROOT = SITE_ROOT   # the folder being catalogued (set in main)
+THUMBS, JOBS = True, 2
 CAT = os.path.join(ROOT, '_catalog')
 TH = os.path.join(CAT, 'thumbs')
+TOP_SKIP = {'site', '2026', 'tools'}   # at the top of the site: the old copies (site/, 2026/) and the tools themselves
 SKIP_DIRS = {'_catalog', '_previews', 'timelines', '__pycache__', 'node_modules', 'extractors', '_sidecars', '_private'}   # extractors: the suite's code and OCR environments, not archive material
 IMAGE = {'.jpg', '.jpeg', '.png', '.gif', '.tif', '.tiff', '.bmp', '.webp'}
 KIND = {**{x: 'image' for x in IMAGE | {'.cr2', '.psd', '.pct', '.heic'}},
@@ -93,8 +116,9 @@ def thumb_job(args):
 def model_names():
     """{code: name} from the timeline database's modules.name (newer builds only)"""
     import sqlite3
+    db = os.path.join(ROOT, 'timelines', 'wbs_timeline.db')   # a 2026/-style folder keeps its own
     try:
-        con = sqlite3.connect(f'file:{os.path.join(ROOT, "timelines", "wbs_timeline.db")}?mode=ro', uri=True)
+        con = sqlite3.connect(f'file:{db if os.path.exists(db) else DB}?mode=ro', uri=True)
         if 'name' in [r[1] for r in con.execute('pragma table_info(modules)')]:
             return {c: n.strip() for c, n in con.execute('select code, name from modules') if n and n.strip().lower() != 'price list'}
     except sqlite3.Error:
@@ -114,7 +138,20 @@ def write_if_changed(path, text):
 
 
 def main():
-    os.makedirs(TH, exist_ok=True)
+    global ROOT, THUMBS, JOBS, CAT, TH
+    ap = argparse.ArgumentParser(description=__doc__.split('\n\n')[0],
+                                 formatter_class=argparse.RawDescriptionHelpFormatter, epilog=__doc__)
+    ap.add_argument('site', nargs='?', default=SITE_ROOT, help='the folder to catalogue (default: the WBSps.ca root)')
+    ap.add_argument('--no-thumbs', action='store_true', help='make no thumbnails')
+    ap.add_argument('--jobs', type=int, default=2, help='thumbnail worker processes (default 2)')
+    ap.add_argument('--dry-run', action='store_true', help='walk and count the files, write nothing')
+    args = ap.parse_args()
+    ROOT = os.path.abspath(args.site)
+    THUMBS, JOBS = not (args.no_thumbs or args.dry_run), args.jobs
+    CAT = os.path.join(ROOT, '_catalog')
+    TH = os.path.join(CAT, 'thumbs')
+    if not args.dry_run:
+        os.makedirs(TH, exist_ok=True)
     model_name = model_names()
     records, jobs = [], []
     # browser-viewable conversions made by the timeline session (docx->pdf, tif/psd->png, dxf->svg, pcb->svg/html)
@@ -123,7 +160,8 @@ def main():
     except (OSError, ValueError):
         previews = {}
     for r, ds, fs in os.walk(ROOT):
-        ds[:] = sorted(d for d in ds if d not in SKIP_DIRS and not d.startswith(('.', '_old_')))
+        ds[:] = sorted(d for d in ds if d not in SKIP_DIRS and not d.startswith(('.', '_old_'))
+                       and not (r == ROOT and ROOT == SITE_ROOT and d in TOP_SKIP))
         if os.path.relpath(r, ROOT).replace(os.sep, '/').startswith('Engineering/Scans'):
             ds[:] = []  # scan_ingest's working files; the scans enter the catalog once they are filed into 2026
             continue
@@ -174,7 +212,10 @@ def main():
             for (i, _), out in zip(jobs, pool.imap(thumb_job, [j for _, j in jobs], chunksize=16)):
                 if out:
                     records[i]['t'] = os.path.relpath(out, ROOT).replace(os.sep, '/')
-    payload = {'generated': __import__('datetime').date.today().isoformat(), 'count': len(records), 'files': records}
+    if args.dry_run:
+        print(f'{len(records)} files would be catalogued from {ROOT}; dry run, nothing written')
+        return
+    payload = {'generated': datetime.date.today().isoformat(), 'count': len(records), 'files': records}
     with open(os.path.join(CAT, 'catalog.json'), 'w') as f:
         json.dump(payload, f, ensure_ascii=False, separators=(',', ':'))
     shards = [{} for _ in range(TEXT_SHARDS)]
@@ -383,12 +424,18 @@ if ('IntersectionObserver' in window) {
 }
 let timer;
 $('q').addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(run, 150); });
-if (!data.length) $('status').textContent = 'No catalog found. Run Engineering/_tools/make_catalog.py first.';
-else { buildFilters(); run(); }
+if (!data.length) $('status').textContent = 'No catalog found. Run tools/engineering/make_catalog.py first.';
+else {
+  // search.html?q=… (404.html sends a lost address here, its name filled in)
+  const asked = new URLSearchParams(location.search).get('q');
+  if (asked) $('q').value = asked;
+  buildFilters(); run();
+}
 </script>
 </body>
 </html>
 '''
+
 
 if __name__ == '__main__':
     main()

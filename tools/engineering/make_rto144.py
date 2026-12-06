@@ -1,30 +1,49 @@
-"""RTO-144 connection sheets for every module in the jumper calculator.
+#!/usr/bin/env python3
+# Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
+"""RTO-144 connection sheets for every module in the RTO-144 jumper calculator workbook.
 
-Usage: python3 make_rto144.py <jumper calculator .xlsx> <output folder> [--pdf]
+It reads each module row of the workbook's Database tab (rear connector pins, audio ports with polarity and pads,
+bus sends and returns, power rails, jumpers, logic), drops exact duplicates, and replaces the rows that are known
+wrong with the pinouts read from the original drawings (rto144_verified.yaml). Rows holding only the calculator's
+44-contact P2 template are marked as placeholders. Each module gets a drawing sheet (rear connector, I/O diagram, pin
+tables), its data as JSON / YAML / Markdown and a KiCad symbol; an index lists them all.
 
-For each module row in the Database tab this writes <output>/<CODE>/:
-  <CODE> - RTO-144 Connections.html   drawing sheet: rear connector, I/O diagram, tables
-  <CODE> - RTO-144 Connections.pdf    the same, printed (with --pdf, needs google-chrome)
-  connector.svg, io.svg               the two drawings on their own
-  <CODE>.rto144.json / .yaml / .md    the data
-and <output>/index.html listing all modules.
+Reads:   the jumper calculator workbook (Database tab); tools/engineering/rto144_verified.yaml
+Writes:  <output>/<CODE>/: "<CODE> - RTO-144 Connections.html" (and .pdf with --pdf), connector.svg, io.svg,
+         <CODE>.rto144.json / .yaml / .md, <CODE>.kicad_sym; <output>/WBS_Modules.kicad_sym; <output>/index.html.
+         Default output: Engineering/RTO-144 at the site root.
+Status:  active (Engineering/RTO-144 was last generated 2026-10-22; the workbook is no longer in the site: its one
+         copy found is WBSps.ca/Github.WardBeckSystems/WBSps.ca/2026/Products/RTO/RTO-144/
+         "19xx - RTO-144 - Module RTO-144 Jumper calculator.xlsx")
+Rerun:   safe, rewrites every file above. index.html gets its skin and page script from tools/pipeline/page_chrome.py
+         afterwards (the 2026-12-06 version stamp is that tool's).
+Needs:   openpyxl, PyYAML; google-chrome for --pdf
+
+Usage:
+    python3 tools/engineering/make_rto144.py --help
+    python3 tools/engineering/make_rto144.py WORKBOOK.xlsx --dry-run      # read the workbook, count modules, write nothing
+    python3 tools/engineering/make_rto144.py WORKBOOK.xlsx [OUTPUT] [--pdf]   # write the sheets (PDFs with --pdf)
+
+Tutorial:
+    1. When a pinout is checked against a drawing, add it to tools/engineering/rto144_verified.yaml (its source too).
+    2. Run with --dry-run: check the module count and the placeholder count.
+    3. Run it (add --pdf for printable sheets; one headless Chrome per module, slow).
+    4. Run tools/engineering/build_kicad_libraries.py (it reads these .rto144.json files), then page_chrome.py on
+       Engineering/RTO-144, and open Engineering/RTO-144/index.html.
+
+Related: tools/engineering/rto144_verified.yaml, tools/engineering/build_kicad_libraries.py, tools/pipeline/page_chrome.py
 """
-import datetime, html, json, os, re, subprocess, sys
+import argparse, datetime, html, json, os, re, subprocess, sys
 
 from urllib.parse import quote
 
 import openpyxl
 import yaml
 
-XLSX, OUT = sys.argv[1], os.path.abspath(sys.argv[2])
-PDF = '--pdf' in sys.argv
+SITE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+XLSX, OUT, PDF = '', os.path.join(SITE, 'Engineering', 'RTO-144'), False   # set in main
 LETTERS = list('ABCDEFHJKLMNPRSTUVWXYZ')  # edge-connector letters: no G, I, O, Q
 e = html.escape
-
-# ---------------------------------------------------------------- read the sheet
-
-rows = list(openpyxl.load_workbook(XLSX, read_only=True, data_only=True)['Database'].iter_rows(values_only=True))
-BUS_NAMES = [rows[5][52 + 3 * k] for k in range(20)]
 
 
 def pin(v):
@@ -105,44 +124,8 @@ def attach_bare_pins(mod):
     if mod.get('chassis'):
         mod['chassis'] = fix(mod['chassis'])
 
-
-modules, seen = {}, set()
-for r in rows[6:]:
-    if not r[0] or not isinstance(r[0], str) or not re.match(r'^[A-Z]{1,3}\d', r[0].strip()):
-        continue  # blank, header or note rows
-    key = tuple(r)
-    if key in seen:  # exact duplicate rows
-        continue
-    seen.add(key)
-    code = r[0].strip()
-    while code in modules:
-        code += "'"
-    modules[code] = parse(r)
-
-# Pinouts read from the original drawings replace the calculator row (rto144_verified.yaml).
-VERIFIED = yaml.safe_load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'rto144_verified.yaml')))
-for code, v in VERIFIED.items():
-    pp = lambda x: pin(x) if x is not None else None
-    modules[code] = {
-        'code': code, 'series': (modules.get(code) or {}).get('series'), 'type': v['type'], 'row_count': v['row_count'],
-        'impedance': {}, 'note': None, 'connector': v.get('connector'), 'verified': v['source'],
-        'audio': [{'port': a['port'], 'signal': a['signal'], 'dir': a['dir'], 'pos': pp(a.get('pos')), 'neg': pp(a.get('neg')),
-                   'pad_pos': None, 'pad_neg': None, 'note': a.get('note')} for a in v.get('audio', [])],
-        'bus_out': [], 'bus_in': [],
-        'power': [{'rail': x['rail'], 'style': None, 'volts': x['volts'], 'max_a': None, 'supply': pp(x['supply']),
-                   'ground': pp(x.get('ground')), 'link': None} for x in v.get('power', [])],
-        'jumpers': [{'function': j['function'], 'designation': j['designation'], 'from': pp(j['from']), 'to': pp(j['to'])}
-                    for j in v.get('jumpers', [])],
-        'logic': [],
-        'other': [{'signal': o['signal'], 'role': o['role'], 'pins': [pin(x) for x in o['pins']]} for o in v.get('other', [])]}
-
 # Rows that only carry the calculator's 44-contact P2 power/jumper template (no audio) are placeholders.
 TEMPLATE = {'JMP.Z.W', 'JMP.X.18', 'JMP.Y.21', 'JMP.3', 'JMP.22.21', 'JMP.Z.Y', 'JMP.20.19', 'JMP.X.W'}
-for m in modules.values():
-    jset = {str(j['designation']).strip().replace('JMP.20.18', 'JMP.3') for j in m['jumpers']}  # the same 20-18 link
-    if not m.get('verified') and not m['audio'] and jset == TEMPLATE:
-        m['unverified'] = ('Placeholder data: this row of the jumper calculator holds only the 44-contact P2 power and '
-                           'jumper template, with no audio connections. Not checked against a drawing; do not wire from it.')
 
 # ---------------------------------------------------------------- pin roles
 
@@ -534,49 +517,105 @@ def kicad_symbol(m, roles, name):
 def kicad_lib(symbols):
     return '(kicad_symbol_lib (version 20231120) (generator "make_rto144") (generator_version "1.0")\n' + ''.join(symbols) + ')\n'
 
-# ---------------------------------------------------------------- write
 
-os.makedirs(OUT, exist_ok=True)
-index_rows = []
-all_symbols = []
-for code, m in modules.items():
-    roles = pin_roles(m)
-    safe = code.replace('/', '-')
-    d = os.path.join(OUT, safe)
-    os.makedirs(d, exist_ok=True)
-    conn, io = svg_connector(m, roles), svg_io(m)
-    for name, svg in (('connector.svg', conn), ('io.svg', io)):
-        with open(os.path.join(d, name), 'w') as f:
-            f.write(svg.replace('class="drawing">', f'class="drawing"><style>{SVG_STYLE}</style>', 1))
-    base = f'{safe} - RTO-144 Connections'
-    with open(os.path.join(d, base + '.html'), 'w') as f:
-        f.write(sheet_html(m, conn, io, safe))
-    data = plain(m)
-    with open(os.path.join(d, f'{safe}.rto144.json'), 'w') as f:
-        json.dump(data, f, indent=2, ensure_ascii=False)
-    with open(os.path.join(d, f'{safe}.rto144.yaml'), 'w') as f:
-        yaml.safe_dump(data, f, sort_keys=False, allow_unicode=True)
-    with open(os.path.join(d, f'{safe}.rto144.md'), 'w') as f:
-        f.write(md(m))
-    if PDF:
-        subprocess.run(['google-chrome', '--headless=new', '--disable-gpu', '--no-pdf-header-footer',
-                        '--virtual-time-budget=4000', f'--print-to-pdf={os.path.join(d, base + ".pdf")}',
-                        'file://' + os.path.join(d, base + '.html')], capture_output=True, timeout=120)
-    symbol = kicad_symbol(m, roles, safe.replace("'", '_alt'))
-    all_symbols.append(symbol)
-    with open(os.path.join(d, f'{safe}.kicad_sym'), 'w') as f:
-        f.write(kicad_lib([symbol]))
-    index_rows.append((code, safe, m, len(roles)))
+def main():
+    global XLSX, OUT, PDF, BUS_NAMES
+    ap = argparse.ArgumentParser(description=__doc__.split('\n\n')[0],
+                                 formatter_class=argparse.RawDescriptionHelpFormatter, epilog=__doc__)
+    ap.add_argument('workbook', help='the RTO-144 jumper calculator .xlsx')
+    ap.add_argument('output', nargs='?', default=OUT, help='where the sheets go (default: Engineering/RTO-144 at the site root)')
+    ap.add_argument('--pdf', action='store_true', help='also print each sheet to PDF (needs google-chrome)')
+    ap.add_argument('--dry-run', action='store_true', help='read the workbook and count the modules, write nothing')
+    args = ap.parse_args()
+    XLSX, OUT, PDF, DRY = args.workbook, os.path.abspath(args.output), args.pdf, args.dry_run
 
-with open(os.path.join(OUT, 'WBS_Modules.kicad_sym'), 'w') as f:
-    f.write(kicad_lib(all_symbols))
-items = ''.join(
-    f'<tr><td><a href="{quote(s)}/{quote(s + " - RTO-144 Connections.html")}">{e(c)}</a></td><td>{e(str(m["type"] or ""))}</td>'
-    f'<td>{len(m["audio"])}</td><td>{len(m["bus_out"]) + len(m["bus_in"])}</td><td>{len(m["power"])}</td><td>{n}</td>'
-    f'<td><a href="../../kicad.html?m={quote(s)}">Generator</a> · <a href="{quote(s)}/{quote(s)}.kicad_sym" download>.kicad_sym</a></td></tr>'
-    for c, s, m, n in sorted(index_rows))
-with open(os.path.join(OUT, 'index.html'), 'w') as f:
-    f.write(f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    # ---------------------------------------------------------------- read the sheet
+
+    rows = list(openpyxl.load_workbook(XLSX, read_only=True, data_only=True)['Database'].iter_rows(values_only=True))
+    BUS_NAMES = [rows[5][52 + 3 * k] for k in range(20)]
+
+    modules, seen = {}, set()
+    for r in rows[6:]:
+        if not r[0] or not isinstance(r[0], str) or not re.match(r'^[A-Z]{1,3}\d', r[0].strip()):
+            continue  # blank, header or note rows
+        key = tuple(r)
+        if key in seen:  # exact duplicate rows
+            continue
+        seen.add(key)
+        code = r[0].strip()
+        while code in modules:
+            code += "'"
+        modules[code] = parse(r)
+
+    # Pinouts read from the original drawings replace the calculator row (rto144_verified.yaml).
+    VERIFIED = yaml.safe_load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'rto144_verified.yaml')))
+    for code, v in VERIFIED.items():
+        pp = lambda x: pin(x) if x is not None else None
+        modules[code] = {
+            'code': code, 'series': (modules.get(code) or {}).get('series'), 'type': v['type'], 'row_count': v['row_count'],
+            'impedance': {}, 'note': None, 'connector': v.get('connector'), 'verified': v['source'],
+            'audio': [{'port': a['port'], 'signal': a['signal'], 'dir': a['dir'], 'pos': pp(a.get('pos')), 'neg': pp(a.get('neg')),
+                       'pad_pos': None, 'pad_neg': None, 'note': a.get('note')} for a in v.get('audio', [])],
+            'bus_out': [], 'bus_in': [],
+            'power': [{'rail': x['rail'], 'style': None, 'volts': x['volts'], 'max_a': None, 'supply': pp(x['supply']),
+                       'ground': pp(x.get('ground')), 'link': None} for x in v.get('power', [])],
+            'jumpers': [{'function': j['function'], 'designation': j['designation'], 'from': pp(j['from']), 'to': pp(j['to'])}
+                        for j in v.get('jumpers', [])],
+            'logic': [],
+            'other': [{'signal': o['signal'], 'role': o['role'], 'pins': [pin(x) for x in o['pins']]} for o in v.get('other', [])]}
+    for m in modules.values():
+        jset = {str(j['designation']).strip().replace('JMP.20.18', 'JMP.3') for j in m['jumpers']}  # the same 20-18 link
+        if not m.get('verified') and not m['audio'] and jset == TEMPLATE:
+            m['unverified'] = ('Placeholder data: this row of the jumper calculator holds only the 44-contact P2 power and '
+                               'jumper template, with no audio connections. Not checked against a drawing; do not wire from it.')
+
+    # ---------------------------------------------------------------- write
+
+    if DRY:
+        n_ph = sum(1 for m in modules.values() if m.get('unverified'))
+        print(f'{len(modules)} modules ({len(VERIFIED)} from drawings, {n_ph} placeholders) would be written to {OUT}; dry run')
+        return
+    os.makedirs(OUT, exist_ok=True)
+    index_rows = []
+    all_symbols = []
+    for code, m in modules.items():
+        roles = pin_roles(m)
+        safe = code.replace('/', '-')
+        d = os.path.join(OUT, safe)
+        os.makedirs(d, exist_ok=True)
+        conn, io = svg_connector(m, roles), svg_io(m)
+        for name, svg in (('connector.svg', conn), ('io.svg', io)):
+            with open(os.path.join(d, name), 'w') as f:
+                f.write(svg.replace('class="drawing">', f'class="drawing"><style>{SVG_STYLE}</style>', 1))
+        base = f'{safe} - RTO-144 Connections'
+        with open(os.path.join(d, base + '.html'), 'w') as f:
+            f.write(sheet_html(m, conn, io, safe))
+        data = plain(m)
+        with open(os.path.join(d, f'{safe}.rto144.json'), 'w') as f:
+            json.dump(data, f, indent=2, ensure_ascii=False)
+        with open(os.path.join(d, f'{safe}.rto144.yaml'), 'w') as f:
+            yaml.safe_dump(data, f, sort_keys=False, allow_unicode=True)
+        with open(os.path.join(d, f'{safe}.rto144.md'), 'w') as f:
+            f.write(md(m))
+        if PDF:
+            subprocess.run(['google-chrome', '--headless=new', '--disable-gpu', '--no-pdf-header-footer',
+                            '--virtual-time-budget=4000', f'--print-to-pdf={os.path.join(d, base + ".pdf")}',
+                            'file://' + os.path.join(d, base + '.html')], capture_output=True, timeout=120)
+        symbol = kicad_symbol(m, roles, safe.replace("'", '_alt'))
+        all_symbols.append(symbol)
+        with open(os.path.join(d, f'{safe}.kicad_sym'), 'w') as f:
+            f.write(kicad_lib([symbol]))
+        index_rows.append((code, safe, m, len(roles)))
+
+    with open(os.path.join(OUT, 'WBS_Modules.kicad_sym'), 'w') as f:
+        f.write(kicad_lib(all_symbols))
+    items = ''.join(
+        f'<tr><td><a href="{quote(s)}/{quote(s + " - RTO-144 Connections.html")}">{e(c)}</a></td><td>{e(str(m["type"] or ""))}</td>'
+        f'<td>{len(m["audio"])}</td><td>{len(m["bus_out"]) + len(m["bus_in"])}</td><td>{len(m["power"])}</td><td>{n}</td>'
+        f'<td><a href="../../kicad.html?m={quote(s)}">Generator</a> · <a href="{quote(s)}/{quote(s)}.kicad_sym" download>.kicad_sym</a></td></tr>'
+        for c, s, m, n in sorted(index_rows))
+    with open(os.path.join(OUT, 'index.html'), 'w') as f:
+        f.write(f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>RTO-144 Connections</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;700;800&family=Courier+Prime&display=swap">
 <style>{PAGE_CSS}</style></head><body><main class="sheet">
@@ -590,4 +629,8 @@ with open(os.path.join(OUT, 'index.html'), 'w') as f:
 <h2>Modules</h2><div class="tables" style="grid-template-columns:1fr"><div>
 <table><thead><tr><th>Module</th><th>Type</th><th>Audio ports</th><th>Buses</th><th>Rails</th><th>Pins used</th><th>KiCad Symbol</th></tr></thead><tbody>{items}</tbody></table>
 </div></div></main></body></html>''')
-print(f'{len(index_rows)} modules written to {OUT}' + (' (with PDFs)' if PDF else ''))
+    print(f'{len(index_rows)} modules written to {OUT}' + (' (with PDFs)' if PDF else ''))
+
+
+if __name__ == '__main__':
+    main()

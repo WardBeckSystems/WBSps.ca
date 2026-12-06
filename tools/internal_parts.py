@@ -1,16 +1,51 @@
 #!/usr/bin/env python3
-"""Internal parts: the Ward-Beck custom WBS 10-0XX potentiometers, the Elma knobs and knob caps, and the switch caps.
+# Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
+"""Publish Ward-Beck's own internal parts: the WBS 10-0XX potentiometers, the Elma knobs and caps, the switch caps.
 
-Data:   _catalog/internal_parts.json  (gathered from every parts list, schematic, standard-parts drawing, the 1995 item
-        master and the 2015 ERP / label / vintage-stock lists in the archive)
-Output: the "Internal parts" section of PARTS.md and PARTS.html, between <!-- internal-parts --> markers, with a line in
-        each page's contents list. Run it again after anything rebuilds PARTS.md / PARTS.html.
+The data, _catalog/internal_parts.json, was gathered from every parts list, schematic, standard-parts drawing, the
+1995 item master and the 2015 ERP, label and vintage-stock lists in the archive. From it this writes the "Internal
+parts" section of PARTS.md and PARTS.html (between <!-- internal-parts --> markers, plus a contents line); the
+potentiometers' own wiki sheet PAGES/Potentiometers.md, rendered to .html and to WBS-10SeriesPotentiometers.htm with
+the site's renderer (tools/pipeline/make_html.py) and the chrome copied from PAGES/Transformers.html; the register
+PAGES/Register-Potentiometers-10-0XX.md/.html and its line on PAGES/Registers; the Potentiometers repo clone (a folder
+per number with its README, the 10-014 and 10-015 drawings copied in); and the links that name the sheet on index.html,
+Home.md and Home.html. Elma numbers seen only in parts lists are spelled out from the number. Nothing is guessed: a
+blank taper means no source prints one. render_wiki() is also used by tools/split_parts.py.
 
-  python3 tools/internal_parts.py
+Reads:   _catalog/internal_parts.json; PARTS.md, PARTS.html; PAGES/Transformers.html (the chrome); index.html, Home.*,
+         PAGES/Registers.*; the repo list (wbs_home.repos()) for module links; the drawings in the PHOTOS and
+         MODULES.INPUT-PRE-AMPS.M470-Input-Module clones
+Writes:  PARTS.md, PARTS.html (the section); PAGES/Potentiometers.md/.html; WBS-10SeriesPotentiometers.htm;
+         PAGES/Register-Potentiometers-10-0XX.md/.html; PAGES/Registers.md/.html; index.html, Home.md, Home.html
+         (a link, once); the Potentiometers clone (wbs_home.repo_dir('Potentiometers')): README.md, <pn>/README.md,
+         drawings and their notes
+Status:  active (render_wiki is a library: imported by tools/split_parts.py)
+Rerun:   safe: every section and file is replaced between its markers or rewritten whole; links are added only once
+Needs:   standard library only (imports tools/pipeline/make_html.py, which needs its own packages)
+
+Usage:
+    python3 tools/internal_parts.py --help
+    python3 tools/internal_parts.py               # rewrite every page, sheet, register and the Potentiometers clone
+
+Tutorial:
+    1. Change the data, not the pages: edit _catalog/internal_parts.json (potentiometers, knobs, knob_caps,
+       switch_caps, pot_numbers_unused, pot_misreads), each fact from a source in the archive.
+    2. Run it again after anything rebuilds PARTS.md / PARTS.html (the pipeline), or the section is gone.
+    3. Look at PARTS.html#internal-parts, PAGES/Potentiometers.html and the register in a browser.
+    4. `git -C <Potentiometers clone> status`: commit and push the clone, then commit the WBSps.ca pages and the
+       gitlink with explicit paths.
+
+Related: tools/split_parts.py, tools/pipeline/make_parts.py, tools/pipeline/make_html.py, tools/wbs_home.py
 """
-import html, json, os, re, shutil, sys
+import argparse
+import html
+import json
+import os
+import re
+import shutil
+import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import wbs_home
+import wbs_home  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, '_catalog', 'internal_parts.json')
@@ -161,11 +196,16 @@ def place(text, block, before, toc_old, toc_new):
 
 POT_PAGE = 'WBS-10SeriesPotentiometers.htm'
 POT_REPO = 'Potentiometers'            # WardBeckSystems/Potentiometers: a folder per number, like Transformers
-# the WBS STANDARD PARTS drawings (≤1 MB copies), from the repos that hold them
-DRAWINGS = {'10-014': 'MODULES/INPUT-PRE-AMPS/MODULES.INPUT-PRE-AMPS.M470-Input-Module/PHOTOS/'
-                      '1988 - WBS 10-014 - WBS STANDARD PARTS POTENTIOMETER SINGLE 7K5 OHM RZ (B) TAPER - DRN GEB.jpg',
-            '10-015': 'PHOTOS/Drawings/1988 - WBS 10-015 - DRN GEB - ISS 4.jpg'}
-G = os.path.join(ROOT, 'WBSps.ca', 'Github.WardBeckSystems')
+# the WBS STANDARD PARTS drawings (≤1 MB copies): (the repo that holds it, its path in the repo)
+DRAWINGS = {'10-014': ('MODULES.INPUT-PRE-AMPS.M470-Input-Module',
+                       'PHOTOS/1988 - WBS 10-014 - WBS STANDARD PARTS POTENTIOMETER SINGLE 7K5 OHM RZ (B) TAPER - DRN GEB.jpg'),
+            '10-015': ('PHOTOS', 'Drawings/1988 - WBS 10-015 - DRN GEB - ISS 4.jpg')}
+
+
+def drawing_file(pn):
+    """The drawing of part pn in its repo clone (wbs_home finds the clone wherever it is nested)."""
+    repo, path = DRAWINGS[pn]
+    return os.path.join(wbs_home.repo_dir(repo), path)
 SITE = 'https://wardbecksystems.github.io/WBSps.ca/'
 
 
@@ -216,12 +256,12 @@ def pot_repo(data, links):
             L += [p['notes'], '']
         if uses:
             L += ['## Used in', '', ' · '.join(uses), '']
-        src = DRAWINGS.get(p['pn'])
-        if src:
+        if p['pn'] in DRAWINGS:
+            src = drawing_file(p['pn'])
             name = os.path.basename(src)
-            shutil.copy2(os.path.join(G, src), os.path.join(d, name))
-            if os.path.exists(os.path.join(G, src + '.md')):
-                shutil.copy2(os.path.join(G, src + '.md'), os.path.join(d, name + '.md'))
+            shutil.copy2(src, os.path.join(d, name))
+            if os.path.exists(src + '.md'):
+                shutil.copy2(src + '.md', os.path.join(d, name + '.md'))
             L += ['## Drawing', '', f'![{name}]({q(name)})  ', f'[{name}]({q(name)}) · [note]({q(name)}.md)', '']
         if p.get('evidence'):
             L += ['## Sources', ''] + [f'- {e}' for e in p['evidence']] + ['']
@@ -286,7 +326,7 @@ def wiki_md(data, links):
         if p.get('notes'):
             L += [p['notes'], '']
         if p['pn'] in DRAWINGS:
-            name = os.path.basename(DRAWINGS[p['pn']]).replace(' ', '%20').replace('(', '%28').replace(')', '%29')
+            name = os.path.basename(DRAWINGS[p['pn']][1]).replace(' ', '%20').replace('(', '%28').replace(')', '%29')
             raw = f'https://raw.githubusercontent.com/WardBeckSystems/{POT_REPO}/main/{p["pn"]}/{name}'
             L += [f'[![WBS {p["pn"]}]({raw})]({raw})', '']
     L += ['_Synthesized by `tools/internal_parts.py` from `_catalog/internal_parts.json`._', '']
@@ -317,7 +357,7 @@ def register_md(data, links):
         if uses:
             L += ['Used in: ' + ', '.join(uses), '']
         if p['pn'] in DRAWINGS:
-            name = os.path.basename(DRAWINGS[p['pn']])
+            name = os.path.basename(DRAWINGS[p['pn']][1])
             raw = f'https://raw.githubusercontent.com/WardBeckSystems/{POT_REPO}/main/{p["pn"]}/' + name.replace(' ', '%20').replace('(', '%28').replace(')', '%29')
             L += [f'[{name}]({raw})', '']
     L += ['_Synthesized by `tools/internal_parts.py` from `_catalog/internal_parts.json`._', '']
@@ -408,6 +448,8 @@ def pot_page(parts_html, section, data):
 
 
 def main():
+    argparse.ArgumentParser(description="Write the internal parts (WBS 10-0XX potentiometers, Elma knobs and caps, "
+                            "switch caps) into PARTS, their sheets, register and the Potentiometers repo.").parse_args()
     data = json.load(open(DATA, encoding='utf-8'))
     md, h = build(data)
     p = os.path.join(ROOT, 'PARTS.md')

@@ -1,20 +1,37 @@
-"""Ward-Beck part-number registers and where each item is used.
+#!/usr/bin/env python3
+# Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
+"""Build Ward-Beck's part-number registers and where each item is used, so the wiki can list a module's sub-items.
 
-Families found in drawing numbers, title blocks and file names:
-  60-n input transformers · 70-n output transformers · 80-n power transformers · A 9xxx mechanical parts
-  SA14-nnn / 14-nnn circuit boards · n-nnn sub-assemblies (4-126, 8-109 …)
-Where used (module ← item), strongest first:
-  board   the item is a module's parts-list board (bom table)
-  folder  the item's drawing sits in the module's folder
-  manual  the module's own documents mention the item (transformers only next to TRANS / XFMR / T<n>)
-Tables reg_items(item, family, title, year, drawn, files) and reg_used(item, code, evidence, weight).
+Finds part numbers of six families in file names and drawing title blocks: 60-n input, 70-n output and 80-n power
+transformers, A 9xxx mechanical parts, SA14-nnn / 14-nnn circuit boards and n-nnn sub-assemblies (4-126, 8-109 …).
+Each item gets a title (the most common clean title-block or file-name title), its earliest year, who drew it and
+its files. Where it is used (module <- item), strongest first: board (the item is a board in the module's parts
+list, bom table, weight 3), folder (its drawing is filed in the module's folder, 2), manual (the module's own
+documents name it; transformers only next to TRANS / XFMR / T<n> / TYPE, 1).
 
-usage: python3 make_registers.py DB_PATH
+Reads:   DB tables files, title_blocks, bom, pages, documents
+Writes:  DB tables reg_items(item, family, title, year, drawn, files) and reg_used(item, code, evidence, weight),
+         both dropped and rebuilt
+Status:  active (run_all.sh, after make_bom.py)
+Rerun:   safe; both tables are rebuilt from scratch
+Needs:   standard library only
+
+Usage:
+    python3 tools/pipeline/make_registers.py --help
+    python3 tools/pipeline/make_registers.py --dry-run     # count items per family, nothing written
+    python3 tools/pipeline/make_registers.py [DB_PATH]     # rebuild the registers
+
+Tutorial:
+    1. Run after make_bom.py (the board evidence comes from the bom table) and title_blocks.py parse.
+    2. Read the per-family lines: items found, and how many have a known parent module.
+    3. Then make_wiki.py writes the Register-* pages and each module's sub-items.
+
+Related: tools/pipeline/make_bom.py, tools/pipeline/title_blocks.py, tools/pipeline/make_wiki.py
 """
-import json, re, sqlite3, sys
+import argparse, json, os, re, sqlite3
 from collections import Counter, defaultdict
 
-DB = sys.argv[1]
+HERE = os.path.dirname(os.path.abspath(__file__))
 FAMILY = {'60': 'Input transformers (60-n)', '70': 'Output transformers (70-n)', '80': 'Power transformers (80-n)',
           'A': 'Mechanical parts (A 9xxx)', 'SA14': 'Circuit boards (SA14-nnn)', 'SUB': 'Sub-assemblies (n-nnn)'}
 XF = re.compile(r'(?<![\d-])(60|70|80)-(\d{1,2})(?![\d-])')
@@ -37,10 +54,11 @@ def items_in(text, transformer_context=False):
 
 
 def main():
-    con = sqlite3.connect(DB, timeout=60)
-    con.executescript('''DROP TABLE IF EXISTS reg_items; DROP TABLE IF EXISTS reg_used;
-        CREATE TABLE reg_items (item TEXT PRIMARY KEY, family TEXT, title TEXT, year INTEGER, drawn TEXT, files TEXT);
-        CREATE TABLE reg_used (item TEXT, code TEXT, evidence TEXT, weight INTEGER, PRIMARY KEY (item, code, evidence));''')
+    ap = argparse.ArgumentParser(description=__doc__.split('\n', 1)[0])
+    ap.add_argument('db', nargs='?', default=os.path.join(HERE, 'wbs_timeline.db'), help='the timeline database')
+    ap.add_argument('--dry-run', action='store_true', help='count the items per family, write nothing')
+    args = ap.parse_args()
+    con = sqlite3.connect(f'file:{args.db}?mode=ro', uri=True) if args.dry_run else sqlite3.connect(args.db, timeout=60)
     files = con.execute('SELECT dest, sha256 FROM files').fetchall()
     tb = defaultdict(list)
     for src, number, title, year, drawn in con.execute('SELECT source, number, title, year, drawn FROM title_blocks'):
@@ -93,6 +111,14 @@ def main():
             if item in known:
                 for o in owners:
                     used[item][o].add('manual')
+    if args.dry_run:
+        fams = Counter(r['family'] for r in reg.values() if r['family'])
+        print('dry run: ' + ', '.join(f'{FAMILY[f]} {n}' for f, n in sorted(fams.items())) +
+              f'; {len({c for u in used.values() for c in u})} modules with sub-items; nothing written')
+        return
+    con.executescript('''DROP TABLE IF EXISTS reg_items; DROP TABLE IF EXISTS reg_used;
+        CREATE TABLE reg_items (item TEXT PRIMARY KEY, family TEXT, title TEXT, year INTEGER, drawn TEXT, files TEXT);
+        CREATE TABLE reg_used (item TEXT, code TEXT, evidence TEXT, weight INTEGER, PRIMARY KEY (item, code, evidence));''')
     W = {'board': 3, 'folder': 2, 'manual': 1}
     for item, r in reg.items():
         if not r['family']:

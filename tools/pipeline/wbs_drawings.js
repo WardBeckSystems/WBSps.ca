@@ -1,12 +1,32 @@
 /**
- * wbs_drawings.js — a wiki page's Drawings gallery (.wbs-dw, make_wiki.py): each scan with its traced SVG laid over it.
+ * Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
  *
- * A card is <figure class="dw" data-f="<2026 path>" data-t="<sha16>" data-made="svg dxf kicad_sch" data-rot data-cl data-dxf>.
- * The trace is trace_overlay.js's (traceOverlay): each card keeps its control bar hidden and the gallery's own bar drives
- * them all: overlay on / off, the fader from the scan to the vector drawing, the centre lines. A scan that is not on the
- * website is fetched from the archive's Google Drive (wbsOff, drive_lookup.js); when it can't be, the trace stands alone.
- * Clicking a card opens it large with the full trace controls and the CAD saves; ◀ ▶ or the arrow keys go through them.
- * DXF: the "(traced).dxf" beside the drawing when it is there (the archive), else made here from the SVG (trace_cad.js).
+ * wbs_drawings.js: a wiki page's Drawings gallery, each scan with its traced SVG laid over it, so the drawings read as one set.
+ *
+ * A card is <figure class="dw" data-f="<2026 path>" data-t="<sha16>" data-made="svg dxf kicad_sch" data-rot data-cl
+ * data-dxf> inside .wbs-dw (make_wiki.py). The trace is trace_overlay.js's (traceOverlay): each card keeps its control
+ * bar hidden and the gallery's own bar drives them all: overlay on / off, the fader from the scan to the vector
+ * drawing, the centre lines. A scan that is not on the website is fetched from the archive's Google Drive (wbsOff,
+ * drive_lookup.js), or its repo copy in Github.WardBeckSystems; when it can't be, the trace stands alone. Clicking a
+ * card opens it large with the full trace controls and the CAD saves; the arrow keys go through them. DXF: the
+ * "(traced).dxf" beside the drawing when it is there (the archive), else made here from the SVG (trace_cad.js).
+ *
+ * Reads:   the page's .wbs-dw figures; the scans, traces and DXFs by URL; window.traceOverlay, window.wbsOff
+ * Writes:  nothing on the server; the page's DOM
+ * Status:  runtime (served on the site as _catalog/wbs_drawings.js; copied there by make_html.py)
+ * Rerun:   n/a (a browser script); edit here, then make_html.py copies it into _catalog/
+ * Needs:   a browser; trace_overlay.js and drive_lookup.js loaded before it
+ *
+ * Usage:
+ *     <script src="../_catalog/drive_lookup.js"></script><script src="../_catalog/trace_overlay.js"></script>
+ *     <script src="../_catalog/wbs_drawings.js"></script>      (make_html.py writes these on wiki pages with drawings)
+ *
+ * Tutorial:
+ *     1. Edit this file, never the copy in _catalog/; node --check it.
+ *     2. Run make_html.py (or copy it by hand into _catalog/) and open a device page with drawings.
+ *     3. Check the gallery bar (overlay, fader, centre lines), a card opened large, and the arrow keys.
+ *
+ * Related: tools/pipeline/trace_overlay.js, tools/pipeline/make_wiki.py, tools/pipeline/make_html.py, tools/pipeline/drive_lookup.js
  */
 (() => {
   const gals = [...document.querySelectorAll('.wbs-dw')];

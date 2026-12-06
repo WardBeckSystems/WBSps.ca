@@ -1,20 +1,44 @@
 #!/usr/bin/env python3
 # Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
-"""Put the drawing number in every drawing's file name as [DWG ##-###-##-###] — the sign that the file is a drawing.
+"""Put the drawing number in every drawing's file name as [DWG ##-###-##-###], the sign that the file is a drawing.
 
-    python3 tools/apply_dwg_names.py [--dry-run]
-
-Reads tools/dwg_number_audit.tsv (tools/audit_dwg_numbers.py). For each drawing with one ##-###-##-### number:
-  the number already in the name  -> replaced in place (with the size letter in front of it: "B 14-109-02-001",
+It reads the drawing-number audit (tools/audit_dwg_numbers.py). For each drawing with one ##-###-##-### number:
+  the number already in the name  -> replaced in place, with the size letter in front of it ("B 14-109-02-001",
                                      "B14-029-06-001" -> "[DWG 14-109-02-001]")
   the number only on the drawing  -> put in after the year and the model ("1985 - M462C - [DWG ...] - ...")
 What was made from the drawing follows it: the (traced) / (EXTRACTED) files, the OCR note, the KiCad sheet.
-Links and names in the repo's pages (.md .html .json .svg .kicad_sch) and in PAGES/ are rewritten.
-Left alone (listed in the plan): CAD sources (OrCAD .SCH/.DSN, Tango .PCB, AutoCAD .DWG — other files point at
-them by name), the raw Engineering/H drive copy, drawings showing two different numbers, OCR noise.
-Plan: tools/dwg_renames.tsv.
+Links and names in the repo's pages (.md .html .json .svg .kicad_sch .js .txt) and in PAGES/ are rewritten, captions
+included. Left alone (listed in the plan): CAD sources (OrCAD .SCH/.DSN, Tango .PCB, AutoCAD .DWG ... other files
+point at them by name), the raw Engineering/H drive copy and ENGINEERING.* repos, old site copies, derived files,
+drawings showing two different numbers, OCR noise, and any rename whose new name is taken. Repos are found in the
+family folders through tools/wbs_home.py.
+
+Reads:   tools/dwg_number_audit.tsv, the drawings in WBSps.ca/Github.WardBeckSystems, PAGES/
+Writes:  tools/dwg_renames.tsv (the plan, also on --dry-run); the renamed files in the clones; rewritten pages in the
+         clones and in PAGES/; tools/dwg_touched.txt (every file changed, for each repo's commit)
+Status:  active (first run 2026-11-27: 1,718 drawings renamed)
+Rerun:   yes; a drawing already named [DWG ...] is OK-bracketed in a fresh audit and not touched. Run the audit
+         again first: the plan is only as fresh as dwg_number_audit.tsv. It does not commit.
+Needs:   standard library only
+
+Usage:
+    python3 tools/apply_dwg_names.py --help
+    python3 tools/apply_dwg_names.py --dry-run          # write the plan (tools/dwg_renames.tsv) and the counts only
+    python3 tools/apply_dwg_names.py                    # rename, rewrite the links, list what changed
+
+Tutorial:
+    1. Run tools/audit_dwg_numbers.py to refresh tools/dwg_number_audit.tsv.
+    2. Run this with --dry-run and read tools/dwg_renames.tsv: every "rename" row, and why the others were left.
+    3. Make sure no other session is working in the clones it renames in, then run it.
+    4. Commit each repo with only its files from tools/dwg_touched.txt, and the PAGES/ changes in WBSps.ca with
+       `git commit -- <paths>`. Then look for links still pointing at the old names (tools/audit_site.py --only offline).
+
+Related: tools/audit_dwg_numbers.py, tools/wbs_home.py, tools/audit_site.py
 """
-import csv, os, re, sys
+import argparse
+import csv
+import os
+import re
 from collections import defaultdict
 from urllib.parse import quote
 
@@ -81,6 +105,8 @@ def companions(path, nfn):
         if x == fn + '.md':
             out.append((os.path.join(dp, x), os.path.join(dp, nfn + '.md')))
     repo = repo_of(path)
+    if repo is None:   # not inside a clone: no OCR / KICAD folders to follow
+        return out
     for kind, a, b in (('OCR', fn + '.md', nfn + '.md'), ('KICAD', stem + '.kicad_sch', nstem + '.kicad_sch')):
         q = os.path.join(repo, kind, a)
         if os.path.isfile(q):
@@ -89,7 +115,8 @@ def companions(path, nfn):
 
 
 def plan():
-    rows = list(csv.DictReader(open(AUDIT, encoding='utf-8'), delimiter='\t'))
+    with open(AUDIT, encoding='utf-8') as fh:
+        rows = list(csv.DictReader(fh, delimiter='\t'))
     moves, skipped = {}, []
     for r in rows:
         if r['status'] not in ('in-name-not-bracketed', 'found-inside-not-in-name'):
@@ -149,12 +176,14 @@ def rewrite(files, names):
     changed = 0
     for f in files:
         try:
-            t = open(f, encoding='utf-8').read()
+            with open(f, encoding='utf-8') as fh:
+                t = fh.read()
         except (OSError, UnicodeDecodeError):
             continue
         u = rx.sub(lambda x: m[x.group(1)], t)
         if u != t:
-            open(f, 'w', encoding='utf-8').write(u)
+            with open(f, 'w', encoding='utf-8') as fh:
+                fh.write(u)
             TOUCHED.append(f)
             changed += 1
     return changed
@@ -170,12 +199,14 @@ def captions(files, stems):
     changed = 0
     for f in files:
         try:
-            t = open(f, encoding='utf-8').read()
+            with open(f, encoding='utf-8') as fh:
+                t = fh.read()
         except (OSError, UnicodeDecodeError):
             continue
         u = rx.sub(lambda x: m[x.group(1)], t)
         if u != t:
-            open(f, 'w', encoding='utf-8').write(u)
+            with open(f, 'w', encoding='utf-8') as fh:
+                fh.write(u)
             TOUCHED.append(f)
             changed += 1
     return changed
@@ -190,7 +221,10 @@ def text_files(root, top_only=False):
 
 
 def main():
-    dry = '--dry-run' in sys.argv
+    ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    ap.add_argument('--dry-run', action='store_true',
+                    help='write the plan (tools/dwg_renames.tsv) and print the counts; nothing renamed')
+    dry = ap.parse_args().dry_run
     moves, skipped = plan()
     with open(PLAN, 'w', newline='', encoding='utf-8') as fh:
         w = csv.writer(fh, delimiter='\t')
@@ -221,7 +255,8 @@ def main():
     stems = {os.path.splitext(a)[0]: os.path.splitext(b)[0] for a, b in allnames.items() if '.' in a}
     n += captions([f for r in byrepo for f in text_files(r)] + list(text_files(os.path.join(TOP, 'PAGES'))), stems)
     print(f'  PAGES: {n} pages rewritten')
-    open(os.path.join(TOP, 'tools', 'dwg_touched.txt'), 'w', encoding='utf-8').write('\n'.join(sorted(set(TOUCHED))) + '\n')
+    with open(os.path.join(TOP, 'tools', 'dwg_touched.txt'), 'w', encoding='utf-8') as fh:
+        fh.write('\n'.join(sorted(set(TOUCHED))) + '\n')
 
 
 if __name__ == '__main__':

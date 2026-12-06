@@ -1,22 +1,46 @@
 #!/usr/bin/env python3
 # Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
-"""After a folder of the site moved (OLD -> NEW, paths from the WBSps.ca root), fix every link the move broke.
+"""After a folder of the site moved, fix every link the move broke.
 
-    python3 tools/move_relink.py OLD NEW [OLD NEW ...] [--map MAP.json] [--in DIR ...] [--dry-run]
+OLD NEW pairs (paths from the WBSps.ca root) are moves that happened: a page now under NEW was under OLD, and links to
+OLD/... now go to NEW/.... Every page (.html .md .js .json .css .svg) git knows (tracked or untracked, not ignored) is
+read; each relative link (href= / src= "...", markdown ](...), viewer.html?f=...) is resolved from where the page was
+before the move. If its target moved, or the page did, the link is written again relative to where the page is now.
+Absolute site URLs (wbsps.ca/..., wardbecksystems.github.io/WBSps.ca/...) are mapped too. A link into the old
+2026/Modules/<CAT>/<CODE>/... tree is found in the module's clone (by name, following [DWG ...] renames from
+tools/dwg_renames.tsv). A link whose new target does not exist is left as it was.
 
-OLD NEW pairs are moves that happened: a page now under NEW was under OLD, and links to OLD/... go to NEW/....
 --map MAP.json  {old: new} links only (nothing moved; e.g. a wiki page that now lives in its device's folder, or
                 "2026": "" for the published copy at the root); a new ending in "/" links the folder.
---skip DIR      leave the pages under DIR as they are
---in DIR        also read the pages inside DIR (a submodule or a folder of submodules: Products/Modules); their
-                changes are left for each repository to commit.
+--skip DIR      leave the pages under DIR as they are.
+--in DIR        also read the pages inside the submodules under DIR; their changes are left for each repo to commit.
 
-Every page (.html .md .js .json .css .svg) is read; each relative link (href= src= "...", markdown ](...),
-viewer.html?f=...) is resolved from where the page was before the move. If its target moved, or the page did,
-the link is written again relative to where the page is now. Absolute site URLs (wbsps.ca/…,
-wardbecksystems.github.io/WBSps.ca/…) are mapped too. A link whose new target does not exist is left as it was.
+Reads:   every page of WBSps.ca (git ls-files), MAP.json, tools/dwg_renames.tsv, the module clones (tools/modules_home.py)
+Writes:  the changed pages, in place (WBSps.ca's own, and with --in the pages inside submodules)
+Status:  active (used for every site move: 2026/ -> root, Products/Modules, Products/Consoles, 2026-11-27)
+Rerun:   yes; a link that already points at its file is left alone, so a second run changes nothing
+Needs:   git; standard library only
+
+Usage:
+    python3 tools/move_relink.py --help
+    python3 tools/move_relink.py OLD NEW [OLD NEW ...] --dry-run   # count the pages and links it would change
+    python3 tools/move_relink.py OLD NEW [OLD NEW ...] [--map MAP.json] [--skip DIR] [--in DIR]
+
+Tutorial:
+    1. Move the folder first (git mv, or the tool that moves it); this only rewrites links.
+    2. Run with --dry-run and read the counts: "N pages read, M changed, L links rewritten".
+    3. Run without --dry-run, then look at a few changed pages in git diff and open one in a browser.
+    4. If it says submodules have changed pages, commit those in each repository (cd into the clone).
+    5. Check what is still broken with tools/audit_site.py; fix the rest with tools/relink_media.py.
+
+Related: tools/relink_media.py, tools/audit_site.py, tools/fix_link_parens.py, tools/move_submodules_home.py
 """
-import json, os, re, subprocess, sys
+import argparse
+import json
+import os
+import re
+import subprocess
+import sys
 from urllib.parse import quote, unquote
 
 TOP = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -72,7 +96,7 @@ def module_file(target):
                         ren[os.path.basename(c[-2])] = os.path.basename(c[-1])
             _find['ren'] = ren
             _find['files'] = {}
-    except Exception:
+    except Exception:   # no module clones to search: leave the link to the other rules
         return None
     clone = _find['clone'].get(m.group(1))
     if not clone:
@@ -99,22 +123,25 @@ def tracked(args):
 
 
 def main():
-    argv = sys.argv[1:]
-    dry = '--dry-run' in argv
-    argv = [x for x in argv if x != '--dry-run']
-    mapfile, ins, pos, skips = None, [], [], []
-    i = 0
-    while i < len(argv):
-        if argv[i] == '--map':
-            mapfile = argv[i + 1]; i += 2
-        elif argv[i] == '--skip':
-            skips.append(norm(argv[i + 1])); i += 2
-        elif argv[i] == '--in':
-            ins.append(norm(argv[i + 1])); i += 2
-        else:
-            pos.append(argv[i]); i += 1
+    ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    ap.add_argument('pairs', nargs='*', metavar='OLD NEW', help='moves that happened, paths from the WBSps.ca root')
+    ap.add_argument('--map', metavar='MAP.json', help='{old: new} links only (nothing moved)')
+    ap.add_argument('--skip', action='append', default=[], metavar='DIR', help='leave the pages under DIR alone')
+    ap.add_argument('--in', dest='ins', action='append', default=[], metavar='DIR',
+                    help='also read the pages inside the submodules under DIR')
+    ap.add_argument('--dry-run', action='store_true', help='count what would change, write nothing')
+    a = ap.parse_intermixed_args()   # OLD NEW pairs may sit between the options
+    if len(a.pairs) % 2:
+        ap.error('OLD NEW come in pairs')
+    if not a.pairs and not a.map:
+        ap.error('give OLD NEW pairs and/or --map MAP.json')
+    dry, pos = a.dry_run, a.pairs
+    skips, ins = [norm(x) for x in a.skip], [norm(x) for x in a.ins]
     moves = [(norm(pos[i]), norm(pos[i + 1])) for i in range(0, len(pos), 2)]
-    extra = json.load(open(mapfile)) if mapfile else {}
+    extra = {}
+    if a.map:
+        with open(a.map, encoding='utf-8') as fh:
+            extra = json.load(fh)
     exact = {norm(k): v if v.endswith('/') else norm(v) for k, v in extra.items() if os.path.splitext(k)[1]}
     pairs = sorted(moves + [(norm(k), v) for k, v in extra.items() if not os.path.splitext(k)[1]],
                    key=lambda x: -len(x[0]))
@@ -122,7 +149,6 @@ def main():
     exists = lambda p: os.path.exists(os.path.join(TOP, p.rstrip('/')) or TOP)
 
     files = tracked(['ls-files', '-z', '--cached', '--others', '--exclude-standard'])
-    links_s = tracked(['ls-files', '-z', '-s'])
     gitlinks = {l.split('\t', 1)[1] for l in subprocess.run(['git', '-C', TOP, 'ls-files', '-s'], capture_output=True,
                 text=True).stdout.splitlines() if l.startswith('160000')}
     for d in ins:   # pages inside submodules

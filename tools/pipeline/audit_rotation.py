@@ -1,21 +1,41 @@
-"""Audit: which drawing scans are turned on their side or upside down. Reads only; rotates nothing.
+#!/usr/bin/env python3
+# Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
+"""Find the drawing scans that are turned on their side or upside down, so they can be shown upright. Rotates nothing.
 
-For every drawing image (a drawing number in its name, or filed in a module's SCHEMATICS / MECHANICAL / PINOUTS folder): EasyOCR finds the text and we measure how
-its lines run. Lines that run up and down mean the sheet is turned 90° one way or the other; across, it is upright or
-upside down. The largest pieces of text are then read under each possible turn and scored by how confidently they read
-and how many title-block words they give (WARD-BECK, DRN, SCALE, ISSUE …). The turn that reads best is the verdict.
+For every drawing image (a drawing number in its name, or filed in a module's SCHEMATICS / MECHANICAL / PINOUTS
+folder) EasyOCR finds the text and the script measures how its lines run: lines that run up and down mean the sheet is
+turned 90 degrees one way or the other. The largest pieces of text are then read under each turn (0, 90, 180, 270) and
+scored by how confidently they read and how many title-block words they give (WARD-BECK, DRN, SCALE, ISSUE ...). The
+turn that reads best is the verdict; a close call is "unsure". rotate = degrees counter-clockwise that make it upright.
+Only drawings not audited before are read, unless --redo. ROOT_2026 is the pipeline's working tree WBSps.ca/2026
+(untracked; not the site root); the files table's dest paths are relative to it.
 
-Out: table rotation_audit(sha256, dest, width, height, boxes, tall, verdict, rotate, scores, margin)
-       rotate = degrees counter-clockwise that make the sheet read upright (0, 90, 180, 270)
-     data/rotation_audit.csv, and 2026/rotation_audit.html: every suspect, shown turned as proposed, to check by eye.
+Reads:   DB table files (dest, sha256), the images under ROOT_2026 (2026/Modules/... are links into the module repos)
+Writes:  DB table rotation_audit (sha256, dest, width, height, boxes, tall, verdict, rotate, scores, margin, sample),
+         tools/pipeline/data/rotation_audit.csv, ROOT_2026/rotation_audit.html (every suspect shown turned, to check by eye)
+Status:  active (run_all.sh, new drawings only; scan_one.py imports SIDE and score())
+Rerun:   yes; audited drawings are skipped (--redo reads them all again); the CSV and the page are rewritten
+Needs:   the OCR venv: easyocr, torch, numpy, Pillow (2026/extractors/ocr_tool/venv-gpu); OCR_GPU=1 for the GPU
 
-usage: OCR_GPU=1 <ocr venv python> audit_rotation.py DB_PATH ROOT_2026 [--redo]
+Usage:
+    python3 tools/pipeline/audit_rotation.py --help
+    python3 tools/pipeline/audit_rotation.py DB ROOT_2026 --dry-run   # how many drawings would be read, nothing written
+    python3 tools/pipeline/audit_rotation.py DB ROOT_2026 --report    # the CSV and the page again from the table, no OCR
+    OCR_GPU=1 2026/extractors/ocr_tool/venv-gpu/bin/python tools/pipeline/audit_rotation.py tools/pipeline/wbs_timeline.db 2026
+
+Tutorial:
+    1. Run after build.py has filed the drawings (the files table); run_all.sh does it on every rebuild.
+    2. To try it on a few first: AUDIT_SAMPLE=50 (a spread across the archive) in the environment.
+    3. Open 2026/rotation_audit.html: each suspect is shown as it would look turned. A wrong one goes in
+       data/rotation_overrides.json; make_rotation.py then shows the rest upright on the site.
+
+Related: tools/pipeline/make_rotation.py, tools/pipeline/reread_turned.py, tools/pipeline/scan_one.py
 """
-import csv, html, json, os, re, sqlite3, sys
+import argparse, csv, html, json, os, re, sqlite3
 from urllib.parse import quote
 
-DB, ROOT = sys.argv[1], os.path.abspath(sys.argv[2])
-REDO = '--redo' in sys.argv
+HERE = os.path.dirname(os.path.abspath(__file__))
+DB = ROOT = ''   # set by main() from the command line
 DRAW = re.compile(r'\d{3,6}[-_ .]0[1-9][-_ .]\d{3}')
 KIND_DIR = re.compile(r'^Modules/[^/]+/[^/]+/(SCHEMATICS|MECHANICAL|PINOUTS)/[^/]+$')   # a module's drawing folders
 KEY = re.compile(r'WARD|BECK|SYSTEMS|\bWBS\b|DRN|DRAWN|CKD|CHECKED|SCALE|ISSUE|TITLE|TOLERANCE|MATERIAL|DATE|FINISH|REVISION|APP\b|ENG\b', re.I)
@@ -39,11 +59,16 @@ def score(reader, im, boxes, angle):
     return total + 6 * hits, ' | '.join(texts)[:200]   # the title block decides: its words count most
 
 
-def main():
-    con = sqlite3.connect(DB, timeout=120)
-    con.execute('''CREATE TABLE IF NOT EXISTS rotation_audit (sha256 TEXT PRIMARY KEY, dest TEXT, width INTEGER, height INTEGER,
-                   boxes INTEGER, tall REAL, verdict TEXT, rotate INTEGER, scores TEXT, margin REAL, sample TEXT)''')
-    done = set() if REDO else {h for (h,) in con.execute('SELECT sha256 FROM rotation_audit')}
+def audit(redo=False, dry_run=False):
+    if dry_run:
+        con = sqlite3.connect(f'file:{DB}?mode=ro', uri=True, timeout=120)
+        have = con.execute("SELECT name FROM sqlite_master WHERE name='rotation_audit'").fetchone()
+    else:
+        con = sqlite3.connect(DB, timeout=120)
+        con.execute('''CREATE TABLE IF NOT EXISTS rotation_audit (sha256 TEXT PRIMARY KEY, dest TEXT, width INTEGER, height INTEGER,
+                       boxes INTEGER, tall REAL, verdict TEXT, rotate INTEGER, scores TEXT, margin REAL, sample TEXT)''')
+        have = True
+    done = set() if redo or not have else {h for (h,) in con.execute('SELECT sha256 FROM rotation_audit')}
     todo, seen = [], set()
     for dest, h in con.execute('SELECT dest, sha256 FROM files ORDER BY dest'):
         if dest.lower().endswith(('.jpg', '.jpeg', '.png', '.tif', '.tiff', '.bmp')) and h not in seen and \
@@ -55,6 +80,8 @@ def main():
         step = max(1, len(todo) // int(os.environ['AUDIT_SAMPLE']))
         todo = todo[::step][:int(os.environ['AUDIT_SAMPLE'])]
     print(f'{len(todo)} drawing images to audit ({len(done)} done before)', flush=True)
+    if dry_run:
+        return
     import easyocr
     from PIL import Image, ImageOps
     Image.MAX_IMAGE_PIXELS = None
@@ -98,8 +125,8 @@ def main():
 
 def report(con):
     rows = con.execute('SELECT dest, width, height, boxes, tall, verdict, rotate, scores, margin, sample FROM rotation_audit ORDER BY verdict, dest').fetchall()
-    os.makedirs(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data'), exist_ok=True)
-    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'rotation_audit.csv'), 'w', newline='', encoding='utf-8') as f:
+    os.makedirs(os.path.join(HERE, 'data'), exist_ok=True)
+    with open(os.path.join(HERE, 'data', 'rotation_audit.csv'), 'w', newline='', encoding='utf-8') as f:
         w = csv.writer(f)
         w.writerow(['dest', 'width', 'height', 'boxes', 'tall', 'verdict', 'rotate', 'scores', 'margin', 'sample'])
         w.writerows(rows)
@@ -135,8 +162,21 @@ Nothing has been rotated yet.</p>
     print('audit:', ', '.join(f'{v} {n}' for v, n in sorted(counts.items())), f'→ {os.path.join(ROOT, "rotation_audit.html")}')
 
 
-if __name__ == '__main__':
-    if '--report' in sys.argv:
+def main():
+    global DB, ROOT
+    ap = argparse.ArgumentParser(description=__doc__.split('\n', 1)[0])
+    ap.add_argument('db', help='the timeline database, tools/pipeline/wbs_timeline.db')
+    ap.add_argument('root', help='the pipeline working tree, WBSps.ca/2026')
+    ap.add_argument('--redo', action='store_true', help='read every drawing again, not only new ones')
+    ap.add_argument('--report', action='store_true', help='only write the CSV and the page again from the table')
+    ap.add_argument('--dry-run', action='store_true', help='count the drawings it would read, write nothing')
+    a = ap.parse_args()
+    DB, ROOT = a.db, os.path.abspath(a.root)
+    if a.report:
         report(sqlite3.connect(DB))
     else:
-        main()
+        audit(redo=a.redo, dry_run=a.dry_run)
+
+
+if __name__ == '__main__':
+    main()

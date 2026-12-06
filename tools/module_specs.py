@@ -1,20 +1,37 @@
 #!/usr/bin/env python3
 # Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
-"""A module's TECHNICAL DATA and CIRCUIT DESCRIPTION, read from its own manuals, as data in its folder:
+"""A module's TECHNICAL DATA and CIRCUIT DESCRIPTION, read from its own manuals, as data in its repo.
 
-  <module>/Specifications.json       every line of the technical data sheet: name, the value as printed, the numbers
-                                     and units in it, sub-items (Line: / Mic: …), and the manual page it was read from
-  <module>/CircuitDescription.json   the circuit description: its paragraphs (under their sub-headings), and the pages
+For each module it finds the module's documents in the archive's OCR database (those filed in the module's folder,
+then those whose code is the module), reads every page's text (the spell-checked text where there is one), and parses
+the TECHNICAL DATA sheet (label: value lines, sub-items, numbers with units) and the CIRCUIT DESCRIPTION section
+(paragraphs under their sub-headings, over up to six pages). The sheet that names the module with the most good lines
+wins; the other manuals that carry one are listed under "also_in". OCR slips that are always the same (t0 -> to,
+d8m -> dBm, mpedance -> impedance, letters spaced apart) are put right; the rest is kept as read, with the page to
+check it against. A circuit description is kept only when it is 40+ words and 60 % of them are dictionary words.
 
-Both come from the archive's OCR (wbs_timeline.db pages; the spell-checked text where there is one), the manuals in
-the module's own folder first. The sheet with the most lines that names the module wins; the other manuals that carry
-one are listed under "also_in". OCR slips that are always the same (t0 → to, d8m → dBm, mpedance → impedance, letters
-spaced apart) are put right; the rest is kept as read, with the page to check it against.
-tools/make_module_readmes.py shows both in the README.
+Reads:   2026/timelines/wbs_timeline.db (files, documents, pages, pages_spell; read only); /usr/share/dict word lists;
+         the module list (tools/modules_home.py)
+Writes:  <module>/Specifications.json and <module>/CircuitDescription.json in each module clone (only where one is found)
+Status:  active (first run 2026-11-26; tools/make_module_readmes.py shows both in the module README)
+Rerun:   safe: both files are rewritten from the database each time (hand edits to them are lost: fix the OCR instead)
+Needs:   standard library; /usr/share/dict/american-english or british-english (wamerican / wbritish) for the word checks
 
-    python3 tools/module_specs.py [2026/Modules/CAT/M ...]
+Usage:
+    python3 tools/module_specs.py --help
+    python3 tools/module_specs.py --dry-run                      # what it finds per module; nothing written
+    python3 tools/module_specs.py                                # every module (codes R?M<digit>...)
+    python3 tools/module_specs.py 2026/Modules/AMPLIFIERS/M124   # one or more modules (their 2026/Modules link paths)
+
+Tutorial:
+    1. Run after the pipeline has OCR'd new manual pages (or improved the spell-checked text).
+    2. Try one module with --dry-run and compare its "spec" line with the manual page it names.
+    3. Run it, then tools/make_module_readmes.py to show the data in the READMEs; commit inside the module repos.
+    4. A wrong value is fixed at its source (the OCR text, or FIXES / KNOWN here), never in the JSON.
+
+Related: tools/make_module_readmes.py, tools/modules_home.py, tools/forum_quotes.py, tools/module_models.py
 """
-import glob
+import argparse
 import json
 import os
 import re
@@ -26,14 +43,22 @@ import modules_home  # noqa: E402  the module folders (2026/Modules/<CAT>/<M> ->
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 Y2026 = os.path.join(ROOT, '2026')
 DB = os.path.join(Y2026, 'timelines', 'wbs_timeline.db')
-WORDS = set()
-for p in ('/usr/share/dict/american-english', '/usr/share/dict/british-english'):
-    try:
-        WORDS |= {w.strip().lower() for w in open(p, encoding='utf-8', errors='ignore') if w.strip() and "'" not in w}
-    except OSError:
-        pass
-WORDS |= {'db', 'dbm', 'dbu', 'hz', 'khz', 'mhz', 'ma', 'vdc', 'vac', 'ohms', 'thd', 'ein', 'smpte', 'rms', 'pcb', 'vu',
+WORDS = set()   # the dictionary words, filled by load_words() (main() calls it)
+TECH_WORDS = {'db', 'dbm', 'dbu', 'hz', 'khz', 'mhz', 'ma', 'vdc', 'vac', 'ohms', 'thd', 'ein', 'smpte', 'rms', 'pcb', 'vu',
           'ppm', 'imd', 'cmrr', 'mic', 'eq', 'pk', 'kg', 'mm', 'va', 'dc', 'ac', 'max', 'min', 'nom', 'typ'}
+
+
+def load_words():
+    """Fill WORDS from the system word lists, plus the units and abbreviations the sheets use."""
+    if WORDS:
+        return
+    for p in ('/usr/share/dict/american-english', '/usr/share/dict/british-english'):
+        try:
+            with open(p, encoding='utf-8', errors='ignore') as fh:
+                WORDS.update(w.strip().lower() for w in fh if w.strip() and "'" not in w)
+        except OSError:
+            pass
+    WORDS.update(TECH_WORDS)
 
 TD = re.compile(r'^\W*(?:T\s*E\s*C\s*H\s*N\s*I\s*C\s*A\s*L\s*D\s*A\s*[T7I]\s*A|S\s*P\s*E\s*C\s*I\s*F\s*I\s*C\s*A\s*T\s*I\s*O\s*N\s*S)\b', re.I)
 CD = re.compile(r'^\W*(?:\d+(?:\.\d+)*\s*)?C\s*I\s*R\s*C\s*U\s*I\s*T\s+D\s*E\s*S\s*C\s*R\s*I\s*P\s*T\s*I\s*O\s*N\b', re.I)
@@ -323,9 +348,15 @@ def names_code(title, code):
 
 
 def main():
+    ap = argparse.ArgumentParser(description='Specifications.json and CircuitDescription.json for each module, from its manuals.')
+    ap.add_argument('modules', nargs='*', help='module folders as 2026/Modules/<CAT>/<M> (default: every module)')
+    ap.add_argument('--dry-run', action='store_true', help='print what is found per module, write nothing')
+    a = ap.parse_args()
+    load_words()
     con = sqlite3.connect(f'file:{DB}?mode=ro', uri=True)
-    spell = {}
-    dirs = [os.path.abspath(a) for a in sys.argv[1:]] or [p for p in modules_home.module_dirs() if re.match(r'R?M\d', os.path.basename(p))]
+    every = (sorted(os.path.join(modules_home.FARM, c, m) for c, m, _ in modules_home.modules()) if a.dry_run
+             else modules_home.module_dirs())
+    dirs = [os.path.abspath(x) for x in a.modules] or [p for p in every if re.match(r'R?M\d', os.path.basename(p))]
     n_spec = n_circ = 0
     for d in dirs:
         code = os.path.basename(d)
@@ -361,16 +392,25 @@ def main():
             also = [{'file': src(s[3]), 'page': s[4]} for s in sheets[1:] if s[0]]
             if also:
                 doc['also_in'] = also[:12]
-            open(spec_f, 'w', encoding='utf-8').write(json.dumps(doc, ensure_ascii=False, indent=1) + '\n')
+            if a.dry_run:
+                print(f'{code:8} spec    {len(best[6]):3} lines from {doc["source"]["file"]} p{best[4]}')
+            else:
+                with open(spec_f, 'w', encoding='utf-8') as fh:
+                    fh.write(json.dumps(doc, ensure_ascii=False, indent=1) + '\n')
             n_spec += 1
         if circuits:
             circuits.sort(key=lambda c: (c[0], c[1]), reverse=True)
             own, _, path, used, secs, q = circuits[0]
             doc = {'module': code, 'source': {'file': src(path), 'pages': used}, 'ocr_quality': round(q, 2),
                    'read': 'OCR of the manual\'s circuit description; check against the pages', 'sections': secs}
-            open(circ_f, 'w', encoding='utf-8').write(json.dumps(doc, ensure_ascii=False, indent=1) + '\n')
+            if a.dry_run:
+                print(f'{code:8} circuit {len(secs):3} sections from {doc["source"]["file"]} pp{used}')
+            else:
+                with open(circ_f, 'w', encoding='utf-8') as fh:
+                    fh.write(json.dumps(doc, ensure_ascii=False, indent=1) + '\n')
             n_circ += 1
-    print(f'{len(dirs)} modules: {n_spec} Specifications.json, {n_circ} CircuitDescription.json')
+    print(f'{len(dirs)} modules: {n_spec} Specifications.json, {n_circ} CircuitDescription.json'
+          + (' (dry run: nothing written)' if a.dry_run else ''))
 
 
 if __name__ == '__main__':

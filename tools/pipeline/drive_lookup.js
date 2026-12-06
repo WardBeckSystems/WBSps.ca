@@ -1,10 +1,32 @@
+// Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
 /**
- * drive_lookup.js — find a file's copy on the archive's Google Drive, lazily: only the 1-in-256 slice of the map that
- * holds this path is fetched (_catalog/drive/xx.json, made by make_drive_links.py), and only when it is needed.
+ * drive_lookup.js: find a file's copy on the archive's Google Drive lazily, so pages can show scans the site does not carry.
  *
- *   driveLookup(path) → Promise<[id, resourceKey, public?] | null>      path: a 2026 path, or ../WBSps.env/<archive path>
+ * Only the 1-in-256 slice of the Drive map that holds a path is fetched (_catalog/drive/xx.json, made by
+ * make_drive_links.py; the slice is FNV-1a over the path's UTF-8 bytes, low byte), and only when it is needed.
+ *   driveLookup(path) -> Promise<[id, resourceKey, public?] | null>      path: a 2026 path, or ../WBSps.env/<archive path>
+ *   driveThumb(d, size) a Drive thumbnail URL for a lookup result
+ *   wbsRepoRaw(src)   the raw GitHub URL of a file in a WardBeckSystems repo clone path, or null
  *   wbsOff(img)       an <img> that did not load (the scan is not on the website): its Drive copy, else its repo on GitHub, else a card
  *   wbsTurn(img)      an <img data-rot="90|180|270"> that loaded: redrawn upright (counter-clockwise) so it fits its box
+ *
+ * Reads:   _catalog/drive/<xx>.json beside this script (fetched), Google Drive thumbnails
+ * Writes:  nothing; changes the <img> elements it is given
+ * Status:  runtime (served on the site as _catalog/drive_lookup.js; make_drive_links.py copies it to 2026/_catalog)
+ * Rerun:   n/a
+ * Needs:   a browser
+ *
+ * Usage:
+ *     <script src="_catalog/drive_lookup.js"></script>
+ *     <img src="<path>" data-f="<2026 path>" data-size="320" onerror="wbsOff(this)">
+ *     <img src="<path>" data-rot="90" onload="wbsTurn(this)">
+ *
+ * Tutorial:
+ *     1. Edit it here, then copy it to the site's _catalog/drive_lookup.js (make_drive_links.py copies it into 2026/_catalog).
+ *     2. If shard_of() in make_drive_links.py changes, change shardOf here the same way, or every lookup misses.
+ *     3. Check a page with a scan that is not published: it should show the Drive thumbnail or the GitHub link.
+ *
+ * Related: tools/pipeline/make_drive_links.py, tools/engineering/make_catalog.py, tools/pipeline/wbs_drawings.js
  */
 (() => {
   const here = document.currentScript ? document.currentScript.src : '';

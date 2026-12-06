@@ -1,22 +1,52 @@
-"""Write 2026/ADVERTISEMENTS/index.html: the ads, brochures and press as a timeline of pictures, oldest first.
+#!/usr/bin/env python3
+# Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
+"""Show Ward-Beck's ads, brochures and press as one timeline of pictures, oldest first.
 
-Years come from the file name (build.py) or, for the 19xx files, from ad_dates.json, which also gives headlines and says why
-each estimate was made (addresses, phone numbers, events in the copy). A brochure or magazine is one entry with its pages.
-Pictures are 560 px copies in _previews/ADVERTISEMENTS/ (rebuilt only when stale); clicking one opens the page at full size
-with previous / next and a ribbon of every page on the timeline.
+Walks ROOT/ADVERTISEMENTS for pictures (.jpg .jpeg .png; folders starting with . or _ are skipped). A year comes from
+the file name ("1974 - ...", written by build.py) or, for the 19xx files, from ad_dates.json, which also gives
+headlines and the reason for each estimate (addresses, phone numbers, events in the copy). A loose ad is one entry;
+a brochure, a magazine issue (PRESS) or a folder of photos (NAB photos) is one entry with its pages. Each picture gets
+a 560 px JPEG preview (4 processes, made again only when older than its picture), its first quoted note line as text,
+and the page alternates entries left and right by year under decade headings, with kind filters. Clicking a picture
+opens it at full size with previous / next and a ribbon of every page. Years are shown as YYYY|n.
 
-usage: python3 -I make_ad_timeline.py ROOT_2026
+Reads:   ROOT/ADVERTISEMENTS/** pictures and their .md notes; tools/pipeline/ad_dates.json and ad_timeline_template.html
+Writes:  ROOT/ADVERTISEMENTS/index.html; ROOT/_previews/ADVERTISEMENTS/**.jpg (previews, only when stale)
+Status:  active (run_all.sh)
+Rerun:   safe: the page is rewritten, previews are kept unless their picture is newer
+Needs:   Pillow (for the previews; a failed preview is reported and skipped)
+
+ROOT is the archive working tree, WBSps.ca/2026 (run_all.sh: tools/pipeline/../../2026); the page links climb one
+level (../viewer.html, ../_previews/), so ADVERTISEMENTS/ must sit directly in ROOT. On the published site the ads
+have moved to the ADVERTISEMENTS repo (Github.WardBeckSystems/ADVERTISEMENTS, 2026-12-06) and the repo root has no
+ADVERTISEMENTS/ folder, so this page is built from 2026/ only.
+
+Usage:
+    python3 tools/pipeline/make_ad_timeline.py --help
+    python3 tools/pipeline/make_ad_timeline.py 2026 --dry-run   # entries and pictures counted, nothing written
+    python3 tools/pipeline/make_ad_timeline.py 2026             # previews + ADVERTISEMENTS/index.html
+
+Tutorial:
+    1. To date or retitle a 19xx picture, add or change its entry in tools/pipeline/ad_dates.json ("files": the end
+       of the file name, lower case; "groups": a folder) with year, est, title and why.
+    2. --dry-run shows the counts; run it for real and open 2026/ADVERTISEMENTS/index.html.
+    3. Check the new entry sits in the right year, dashed if estimated, with its reason under it.
+
+Related: tools/pipeline/ad_dates.json, tools/pipeline/ad_timeline_template.html, tools/pipeline/build.py,
+         tools/pipeline/folder_index.py (leaves this page alone), tools/pipeline/run_all.sh
 """
-import html, json, multiprocessing, os, re, sys
+import argparse
+import html
+import json
+import multiprocessing
+import os
+import re
 from urllib.parse import quote
 
-ROOT = os.path.abspath(sys.argv[1])
 HERE = os.path.dirname(os.path.abspath(__file__))
-ADS = os.path.join(ROOT, 'ADVERTISEMENTS')
-PREV = os.path.join(ROOT, '_previews', 'ADVERTISEMENTS')
+ROOT = ''      # set by main(): the archive working tree
+FILES = {}     # ad_dates.json "files", keys lower case; filled by main()
 IMG = ('.jpg', '.jpeg', '.png')
-CFG = json.load(open(os.path.join(HERE, 'ad_dates.json'), encoding='utf-8'))
-FILES = {k.lower(): v for k, v in CFG['files'].items()}
 KIND = {'PRESS': 'press', 'NAB photos': 'show', 'WBS ADS TO BE STICHED': 'pieces'}   # other folders are brochures
 KIND_NAME = {'ad': 'Advertisement', 'brochure': 'Brochure', 'press': 'Press', 'show': 'Trade show', 'pieces': 'Ads in pieces'}
 
@@ -41,7 +71,7 @@ def thumb(args):
             im = im.convert('RGB')
             im.thumbnail((560, 720))
             im.save(dst, 'JPEG', quality=78)
-    except Exception as e:
+    except Exception as e:   # an unreadable picture: no preview, the page still lists it
         print('thumbnail failed:', src, e)
 
 
@@ -68,6 +98,16 @@ def title_of(name):
 
 
 def main():
+    global ROOT
+    ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    ap.add_argument('root', help='the archive working tree holding ADVERTISEMENTS/ (WBSps.ca/2026)')
+    ap.add_argument('--dry-run', action='store_true', help='count entries and pictures, make no previews, write nothing')
+    a = ap.parse_args()
+    ROOT = os.path.abspath(a.root)
+    ADS = os.path.join(ROOT, 'ADVERTISEMENTS')
+    with open(os.path.join(HERE, 'ad_dates.json'), encoding='utf-8') as f:
+        CFG = json.load(f)
+    FILES.update({k.lower(): v for k, v in CFG['files'].items()})
     pages = []
     for d, dirs, fs in os.walk(ADS):
         dirs[:] = [x for x in dirs if not x.startswith(('.', '_'))]
@@ -81,8 +121,9 @@ def main():
                 pages.append({'rel': rel, 'folder': '' if folder == '.' else folder, 'name': f, 'year': y, 'est': bool(est),
                               'title': i.get('title') or title_of(f), 'why': i.get('why', ''), 'text': ocr(rel),
                               'thumb': '_previews/' + rel + '.jpg'})
-    with multiprocessing.Pool(4) as pool:
-        pool.map(thumb, [(os.path.join(ROOT, p['rel']), os.path.join(ROOT, p['thumb'])) for p in pages])
+    if not a.dry_run:
+        with multiprocessing.Pool(4) as pool:
+            pool.map(thumb, [(os.path.join(ROOT, p['rel']), os.path.join(ROOT, p['thumb'])) for p in pages])
 
     # entries: a loose ad is one entry; a brochure, a magazine issue or a folder of photos is one entry with its pages
     groups, entries = {}, []
@@ -152,7 +193,11 @@ def main():
     decs = [d for d in dict.fromkeys(('Undated' if e['year'] is None else f'{e["year"] // 10 * 10}s') for e in entries)]
     n_est = sum(1 for e in entries if e['est'])
     counts = {k: sum(1 for e in entries if e['kind'] == k) for k in KIND_NAME}
-    page = open(os.path.join(HERE, 'ad_timeline_template.html'), encoding='utf-8').read()
+    if a.dry_run:
+        print(f'ADVERTISEMENTS/index.html (dry run): {len(entries)} entries, {len(pages)} pictures ({n_est} estimated)')
+        return
+    with open(os.path.join(HERE, 'ad_timeline_template.html'), encoding='utf-8') as f:
+        page = f.read()
     page = (page.replace('{{DECADES}}', ''.join(f'<a href="#d-{d}">{d}</a>' for d in decs))
                 .replace('{{FILTERS}}', ''.join(f'<label><input type="checkbox" checked value="{k}"> {v} ({counts[k]})</label>' for k, v in KIND_NAME.items() if counts[k]))
                 .replace('{{LEDE}}', f'{len(entries)} entries, {len(pages)} pictures, from {wy(min(e["year"] for e in entries if e["year"]))} to '

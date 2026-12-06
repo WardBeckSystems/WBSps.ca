@@ -1,26 +1,58 @@
-"""Render the wiki (2026/Home.md, 2026/PAGES/*.md) to browsable HTML next to each .md, styled as typed binder sheets.
+#!/usr/bin/env python3
+# Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
+"""Render the Markdown wiki to HTML pages styled as typed binder sheets, so the archive reads in any browser.
 
-Inside the HTML pages, links to other wiki pages go to their .html, links to files open in viewer.html, and links to
-folders go to the matching model / job / project page instead of a raw file:// folder listing. Image files listed on a
-model page get thumbnails (from the original, or the _previews/ copy for non-web formats).
+Every PAGES/*.md (and Home.md, PARTS.md, STATUS.md, FILE-TYPES.md) becomes an .html beside it: typed paper with a
+letter 3-hole punch, never a dark skin. Links to other wiki pages go to their .html, links to files open in
+viewer.html, links to folders go to the matching model / job / project page. A module / product / model / job /
+project page gets a grid of thumbnails of the pictures it lists (each picture once, by SHA-256; non-web formats from
+_previews/), its module's own front panel SVG, pictures turned upright (make_rotation.py), and is also written as
+index.html into its own folder (only its own: M466's folder keeps M466's page) with the folder's kind folders listed.
+The page scripts (wbs_reels.js, wbs_scan.js, wbs_live_panel.js, wbs_drawings.js, wbs_panel.js with the simulator's
+panel layouts) are copied into _catalog/ first.
 
-usage: python3 make_html.py ROOT_2026
+Reads:   ROOT_2026 (WBSps.ca/2026, the archive working tree: Home.md, PAGES/*.md, the folders they link; Modules/<CAT>/<M>
+         are links to the module clones), ROOT_2026/_previews/manifest.json, ROOT_2026/_catalog/rotation.js,
+         tools/pipeline/wbs_timeline.db (files: SHA-256), data/banned.json, simulator_template.html and the page scripts here
+Writes:  <page>.html beside every wiki .md; index.html in each device / job folder; ROOT_2026/_catalog/wbs_reels.js,
+         wbs_scan.js, wbs_live_panel.js, wbs_drawings.js, wbs_panel.js (all overwritten)
+Status:  active (run_all.sh, after make_contents.py); library (tools/internal_parts.py imports render())
+Rerun:   safe; every page is written again from its Markdown
+Needs:   python markdown package (the user's install: run with python3, not python3 -I)
+
+Usage:
+    python3 tools/pipeline/make_html.py --help
+    python3 tools/pipeline/make_html.py --dry-run        # count the pages it would write, nothing written
+    python3 tools/pipeline/make_html.py [ROOT_2026]      # render every page (default ROOT_2026: WBSps.ca/2026)
+    from make_html import configure, render; configure(root); render(md_path, out_path)   # as a library
+
+Tutorial:
+    1. Run after make_wiki.py and make_contents.py have written the Markdown (run_all.sh does).
+    2. Read the line printed: pages written and folder index.html pages.
+    3. Open ROOT_2026/Home.html and a device page: typed paper, thumbnails, the front panel, links into viewer.html.
+    4. Change the look in CSS below (keep the paper sheet and the 1.25 / 5.5 / 9.75 in punch holes); never edit the
+       .html pages by hand, run this again.
+    5. Importers: call configure(root) before render(). Setting sys.argv[1] to the root before the import (what
+       tools/internal_parts.py does) still works: that path is remembered at import.
+
+Related: tools/pipeline/make_wiki.py, tools/pipeline/make_contents.py, tools/pipeline/make_rotation.py,
+         tools/pipeline/folder_index.py, tools/internal_parts.py
 """
-import html, json, os, re, sys
+import argparse, glob, html, json, os, re, shutil, sqlite3, sys
 from urllib.parse import quote, unquote
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'tools'))
-from module_layout import KINDS, module_dir_of   # module files: note in <M>/OCR/, files in kind folders; elsewhere beside the file
+HERE = os.path.dirname(os.path.abspath(__file__))
+TOP = os.path.dirname(os.path.dirname(HERE))   # the WBSps.ca repo
+sys.path.insert(0, os.path.join(TOP, 'tools'))
+from module_layout import KINDS, module_dir_of  # noqa: E402  module files: note in <M>/OCR/, files in kind folders
 
-import markdown
-
-ROOT = os.path.abspath(sys.argv[1])
-PAGES = os.path.join(ROOT, 'PAGES')
 WEB_IMG = ('.jpg', '.jpeg', '.png', '.gif', '.svg', '.webp')
-try:
-    PREVIEWS = json.load(open(os.path.join(ROOT, '_previews', 'manifest.json'), encoding='utf-8'))
-except (OSError, ValueError):
-    PREVIEWS = {}
+# The root and what is read from it are set by configure() (main() calls it; render() calls it with the remembered
+# command-line root, or WBSps.ca/2026, when an importer has not). Importers that set sys.argv[1] before the import
+# (tools/internal_parts.py) get that root: only the path is remembered here, nothing is read at import.
+_ARGV_ROOT = sys.argv[1] if len(sys.argv) > 1 else None
+ROOT = PAGES = None
+PREVIEWS, SHA, ROTATE, PANELS, BANNED = {}, {}, {}, {}, set()
 
 CSS = '''
 :root { --desk:#2b2a27; --paper:#fbfaf4; --ink:#1f1e1c; --faint:#6d6a63; --rule:#cfcabc; --link:#1f3f6b; --hl:#efe9d2; }
@@ -52,7 +84,6 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 .thumbs canvas { max-width:100%; max-height:110px; width:auto; height:auto; margin:0 auto; background:#fff; border:1px solid var(--rule); display:block }
 .sheet p canvas { max-width:100%; max-height:320px; border:1px solid var(--rule); background:#fff; margin:4px 8px 4px 0 }
 .thumbs img { width:100%; height:110px; object-fit:contain; background:#fff; border:1px solid var(--rule); display:block; margin-bottom:4px }
-.sheet details.json pre { max-height:420px; overflow:auto; font-size:12px; background:#f1ede0; padding:8px; white-space:pre }
 .sheet details.json pre { max-height:420px; overflow:auto; font-size:12px; background:#f1ede0; padding:8px; white-space:pre }
 .wbs-conn { display:flex; gap:16px; align-items:flex-start } .wbs-conn .wbs-panel { flex:none; width:96px; height:auto; margin-top:6px }
 .wbs-face { flex:none; display:flex; flex-direction:column; gap:8px; align-items:center } .wbs-face .wbs-live:not(:empty) + svg.wbs-panel { display:none }
@@ -106,15 +137,11 @@ def rewrite(href, src_dir, here_dir):
 
 def _shas():
     """2026 path → sha256 (wbs_timeline.db), so one scan filed twice shows once."""
-    import sqlite3
-    db = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'wbs_timeline.db')
+    db = os.path.join(HERE, 'wbs_timeline.db')
     try:
         return dict(sqlite3.connect(f'file:{db}?mode=ro', uri=True).execute('SELECT dest, sha256 FROM files'))
     except sqlite3.Error:
         return {}
-
-
-SHA = _shas()
 
 
 def thumbs_for(md_text, src_dir, here_dir):
@@ -147,17 +174,17 @@ def _rotations():
     """make_rotation.py: which pictures are shown turned, by how many degrees counter-clockwise."""
     p = os.path.join(ROOT, '_catalog', 'rotation.js')
     try:
-        return json.loads(open(p, encoding='utf-8').read().split('=', 1)[1].strip().rstrip(';'))
+        with open(p, encoding='utf-8') as f:
+            return json.loads(f.read().split('=', 1)[1].strip().rstrip(';'))
     except (OSError, ValueError, IndexError):
         return {}
 
 
-ROTATE = _rotations()
-
-# each module's front panel as vectors (tools/make_panels.py → <module>/MECHANICAL/<Mxxx> - front panel.svg): code → 2026 path
-PANELS = {os.path.basename(os.path.dirname(os.path.dirname(f))): os.path.relpath(f, ROOT).replace(os.sep, '/')
-          for f in __import__('glob').glob(os.path.join(ROOT, 'Modules', '*', '*', 'MECHANICAL', '* - front panel.svg'))
-          if os.path.basename(f) == os.path.basename(os.path.dirname(os.path.dirname(f))) + ' - front panel.svg'}
+def _panels():
+    """Each module's front panel as vectors (tools/make_panels.py → <module>/MECHANICAL/<Mxxx> - front panel.svg): code → 2026 path."""
+    return {os.path.basename(os.path.dirname(os.path.dirname(f))): os.path.relpath(f, ROOT).replace(os.sep, '/')
+            for f in glob.glob(os.path.join(ROOT, 'Modules', '*', '*', 'MECHANICAL', '* - front panel.svg'))
+            if os.path.basename(f) == os.path.basename(os.path.dirname(os.path.dirname(f))) + ' - front panel.svg'}
 
 
 def real_panel(cls, code, here, tag=''):
@@ -171,13 +198,30 @@ def real_panel(cls, code, here, tag=''):
 
 def _banned():   # data/banned.json, as folder_index.py: files the website never lists
     try:
-        b = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'banned.json'), encoding='utf-8')).get('files', [])
+        with open(os.path.join(HERE, 'data', 'banned.json'), encoding='utf-8') as f:
+            b = json.load(f).get('files', [])
     except (OSError, ValueError):
         return set()
     return {f.get('path') for f in b if f.get('path')}
 
 
-BANNED = _banned()
+def configure(root):
+    """Point the renderer at an archive tree: ROOT, PAGES and what it reads once (previews, SHA-256s, rotations,
+    front panels, the ban list)."""
+    global ROOT, PAGES, PREVIEWS, SHA, ROTATE, PANELS, BANNED
+    ROOT = os.path.abspath(root)
+    PAGES = os.path.join(ROOT, 'PAGES')
+    try:
+        with open(os.path.join(ROOT, '_previews', 'manifest.json'), encoding='utf-8') as f:
+            PREVIEWS = json.load(f)
+    except (OSError, ValueError):
+        PREVIEWS = {}
+    SHA, ROTATE, PANELS, BANNED = _shas(), _rotations(), _panels(), _banned()
+
+
+def _ensure():
+    if ROOT is None:
+        configure(_ARGV_ROOT if _ARGV_ROOT and os.path.isdir(_ARGV_ROOT) else os.path.join(TOP, '2026'))
 
 
 def kind_listing(d, here_dir):
@@ -201,19 +245,19 @@ def kind_listing(d, here_dir):
 
 def render(md_path, out_path=None, extra=''):
     """Write md_path as HTML to out_path (default: next to it, .html); `extra` (HTML) goes at the end of the page."""
+    import markdown   # the user's install (run_all.sh runs this without -I); imported here so --help works without it
+    _ensure()
     out_path = out_path or md_path[:-3] + '.html'
     src = os.path.dirname(md_path)
     here = os.path.dirname(out_path)
-    text = open(md_path, encoding='utf-8').read()
+    with open(md_path, encoding='utf-8') as f:
+        text = f.read()
     meta = {}
     if text.startswith('---\n'):
         head, _, text = text[4:].partition('\n---\n')
         for line in head.splitlines():
             k, _, v = line.partition(':')
             meta[k.strip()] = v.strip().strip('"')
-    # the Contents (JSON) block (make_contents.py): folded away, shown as it is
-    text = re.sub(r'## Contents \(JSON\)\n\n```json\n(.*?)\n```', lambda m: '<details class="json"><summary>Contents (JSON)</summary><pre>'
-                  + html.escape(m.group(1)) + '</pre></details>', text, flags=re.S)
     # the Contents (JSON) block (make_contents.py): folded away, shown as it is
     text = re.sub(r'## Contents \(JSON\)\n\n```json\n(.*?)\n```', lambda m: '<details class="json"><summary>Contents (JSON)</summary><pre>'
                   + html.escape(m.group(1)) + '</pre></details>', text, flags=re.S)
@@ -280,15 +324,27 @@ def render(md_path, out_path=None, extra=''):
 
 
 def main():
-    import shutil
-    here = os.path.dirname(os.path.abspath(__file__))
+    ap = argparse.ArgumentParser(description=__doc__.split('\n', 1)[0])
+    ap.add_argument('root', nargs='?', default=os.path.join(TOP, '2026'), help='the archive working tree (default: WBSps.ca/2026)')
+    ap.add_argument('--dry-run', action='store_true', help='count the pages, write nothing')
+    args = ap.parse_args()
+    configure(args.root)
+    here = HERE
+    if args.dry_run:
+        n = sum(os.path.exists(os.path.join(ROOT, f)) for f in ('Home.md', 'PARTS.md', 'STATUS.md', 'FILE-TYPES.md'))
+        n += sum(f.endswith('.md') for f in os.listdir(PAGES)) if os.path.isdir(PAGES) else 0
+        print(f'dry run: {n} wiki pages would be rendered under {ROOT} (and each device / job page into its folder); nothing written')
+        return
     for js in ('wbs_reels.js', 'wbs_scan.js', 'wbs_live_panel.js', 'wbs_drawings.js'):   # margin slide shows, the scanner bar, the live panel, the drawings gallery
         shutil.copy(os.path.join(here, js), os.path.join(ROOT, '_catalog', js))
     # the front-panel drawer, with the simulator's panel layouts copied in (one source for both)
-    sim = open(os.path.join(here, 'simulator_template.html'), encoding='utf-8').read()
+    with open(os.path.join(here, 'simulator_template.html'), encoding='utf-8') as f:
+        sim = f.read()
     tpl = sim[sim.index('const TPL ='):sim.index('function freqFromSlider')].strip()
-    open(os.path.join(ROOT, '_catalog', 'wbs_panel.js'), 'w', encoding='utf-8').write(
-        open(os.path.join(here, 'wbs_panel.js'), encoding='utf-8').read().replace('/*TPL*/', tpl))
+    with open(os.path.join(here, 'wbs_panel.js'), encoding='utf-8') as f:
+        panel = f.read().replace('/*TPL*/', tpl)
+    with open(os.path.join(ROOT, '_catalog', 'wbs_panel.js'), 'w', encoding='utf-8') as f:
+        f.write(panel)
     files = [os.path.join(ROOT, n) for n in ('Home.md', 'PARTS.md', 'STATUS.md', 'FILE-TYPES.md') if os.path.exists(os.path.join(ROOT, n))]
     files += sorted(os.path.join(PAGES, f) for f in os.listdir(PAGES) if f.endswith('.md'))
     folders, owned = 0, set()   # owned: folders a module's own page went into (a project page of the same name does not replace it)

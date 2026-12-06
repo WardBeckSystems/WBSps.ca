@@ -1,22 +1,61 @@
-"""Build the public website for GitHub Pages: the pages and their meta links, no archive scans, nothing private.
+#!/usr/bin/env python3
+# Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
+"""Build site/, the local public copy of the archive's pages: the pages and their meta links, no scans, nothing private.
 
-In:  the index binder, wiki (HTML + Markdown), timeline, search, Everything finder, viewer, simulator, folder index pages,
-     every file's .md note (its meta links), hover links (_catalog/hotspots.js), the PCB viewers, and the drawings this
-     pipeline makes itself: Engineering/ KiCad projects, symbols, SVG/PNG renders and the RTO-144 pinout PDFs.
-Out: archive scans, photos and PDFs (they stay in WBSps.env; the viewer says so), thumbnails, packages, the database,
-     scripts, Engineering/Scans, and anything from "wbsPS-NOT UPLOADED", e-mails (.eml/.msg) and the upload notes.
-Scrubbed from every text file: logins / passwords, and e-mail addresses of private people (company and archive addresses
-     stay). Writes .nojekyll so GitHub Pages serves _catalog/ and _previews/.
+Walks the archive working tree and copies what a website may show: the index binder, wiki (HTML + Markdown), timeline,
+search, Everything finder, viewer, simulator, folder index pages, every file's .md note (its meta links), hover links,
+the PCB viewers, the device simulations, and the drawings this pipeline makes itself (Engineering/ KiCad projects,
+symbols, SVG/PNG renders, the RTO-144 pinout PDFs; Gerbers, drill tapes and pen plots, drawn live by cam.js). Left
+out: archive scans, photos and PDFs, thumbnails, packages, the database, scripts, Engineering/Scans, _private/,
+_inbox/, _sidecars/, e-mails (.eml/.msg), the upload notes, files over 90 MB, and every file on the ban list
+(data/banned.json, by SHA-256: every filed copy) or filed from a private original. Every text file is scrubbed: no
+logins / passwords, no e-mail addresses at all (2026-10-22). Notes keep a pointer instead of their traced line
+drawing; traced drawings go once each to _traces/<tag>.svg.gz. YOU_TUBE pages are copied with their pictures shown
+from the Drive. A wiki page that is a redirect at the site root (PAGES/<module>) stays a redirect.
 
-usage: python3 make_site.py ROOT_2026 SITE_DIR
+site/ is a git checkout of the same GitHub remote as WBSps.ca with ANOTHER history: a local build mirror only.
+NEVER push site/. The published site is WBSps.ca main (GitHub Pages serves the repo root).
+
+Reads:   ROOT_2026 (WBSps.ca/2026, the archive working tree); tools/pipeline/wbs_timeline.db (files, originals);
+         data/banned.json; ROOT_2026/_catalog/drive/*.json; the YOU_TUBE repo (wbs_home.repo_dir) and the root PAGES/
+         (redirect stubs)
+Writes:  SITE_DIR (default WBSps.ca/site): everything in it except .git, CNAME and README.md is deleted first, then
+         written again; README.md (pointing to the hosted site) and .nojekyll are rewritten
+Status:  active (run_all.sh, after page_chrome.py and relink_media.py); library (tools/scrub_tracked.py and
+         tools/make_advertisements_repo.py import is_banned, PRIVATE_SRC, TEXT, scrub)
+Rerun:   safe; site/ is rebuilt from scratch each time (its .git is kept). Takes minutes
+Needs:   standard library only
+
+Usage:
+    python3 tools/pipeline/make_site.py --help
+    python3 tools/pipeline/make_site.py --dry-run                 # count what would be copied, site/ untouched
+    python3 tools/pipeline/make_site.py [ROOT_2026] [SITE_DIR]    # rebuild site/ (defaults: WBSps.ca/2026, WBSps.ca/site)
+
+Tutorial:
+    1. Ban a file from the website: add it to data/banned.json (path and sha256), then run this.
+    2. --dry-run first: it computes the ban list and counts the files and MB it would copy.
+    3. Run it; read the last line: files, MB, and how many files had private details removed.
+    4. Look through site/ locally. Do NOT push site/ (same remote, other history). To publish, commit the pages at the
+       WBSps.ca root and push WBSps.ca main.
+    5. Importers: call configure(root, site) first, or let is_banned() set itself up from the command line given
+       before the import (sys.argv[1:3]) or the defaults.
+
+Related: tools/scrub_tracked.py, tools/make_advertisements_repo.py, tools/pages_build.py, tools/pipeline/page_chrome.py
 """
-import html, json, os, re, shutil, sys
+import argparse, gzip, html, json, os, re, shutil, sqlite3, sys
 from urllib.parse import quote, unquote
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'tools'))
-from module_layout import KINDS, module_dir_of   # module files: note in <M>/OCR/, files in kind folders; elsewhere beside the file
+HERE = os.path.dirname(os.path.abspath(__file__))
+TOP = os.path.dirname(os.path.dirname(HERE))   # the WBSps.ca repo
+sys.path.insert(0, os.path.join(TOP, 'tools'))
+from module_layout import KINDS, module_dir_of  # noqa: E402  module files: note in <M>/OCR/, files in kind folders
 
-ROOT, SITE = os.path.abspath(sys.argv[1]), os.path.abspath(sys.argv[2])
+# ROOT, SITE and the ban list are set by configure() (main() calls it; is_banned() and the other helpers call it on
+# first use). Importers that set sys.argv before the import (scrub_tracked.py, make_advertisements_repo.py) get those
+# paths: only the arguments are remembered here, nothing is read at import.
+_ARGV = sys.argv[1:3]
+ROOT = SITE = None
+BANNED, PRIVATE_ORIGINALS, BANNED_IDS, BANNED_FORMS = set(), set(), set(), set()
 TEXT = {'.html', '.md', '.js', '.json', '.txt', '.csv', '.yaml', '.yml', '.svg', '.kicad_pcb', '.kicad_sch', '.kicad_sym',
         '.kicad_pro', '.kicad_prl', '.kicad_mod', '.css'}
 KEEP_EMAIL = set()   # no e-mail addresses on the site at all, not even the company's (Anthony, 2026-10-22)
@@ -32,10 +71,10 @@ SKIP_DIRS = {'YOU_TUBE', '_packages', '.git', '__pycache__', 'venv', 'Scans', '_
 
 def _banned():
     """data/banned.json: files never published (by SHA-256: every filed copy), as 2026 paths."""
-    import sqlite3
-    here = os.path.dirname(os.path.abspath(__file__))
+    here = HERE
     try:
-        b = json.load(open(os.path.join(here, 'data', 'banned.json'), encoding='utf-8')).get('files', [])
+        with open(os.path.join(here, 'data', 'banned.json'), encoding='utf-8') as f:
+            b = json.load(f).get('files', [])
     except (OSError, ValueError):
         return set()
     shas, paths = {f.get('sha256') for f in b if f.get('sha256')}, {f.get('path') for f in b if f.get('path')}
@@ -49,15 +88,11 @@ def _banned():
     return paths
 
 
-BANNED = _banned()
-
-
 def _private_dests():
     """Files filed from a private original (one archive_store.py homed in _private/, an e-mail, the upload notes), wherever
     in 2026 they landed, with the archive paths the Drive lookup knows them by."""
-    import sqlite3
     try:
-        con = sqlite3.connect(f'file:{os.path.join(os.path.dirname(os.path.abspath(__file__)), "wbs_timeline.db")}?mode=ro', uri=True)
+        con = sqlite3.connect(f'file:{os.path.join(HERE, "wbs_timeline.db")}?mode=ro', uri=True)
         private = {s for s, home in con.execute('SELECT src, home FROM originals') if home.startswith('_private/')} \
             if con.execute("SELECT name FROM sqlite_master WHERE name='originals'").fetchone() else set()
         PRIVATE_ORIGINALS.update(private)
@@ -95,31 +130,53 @@ def _private_notes():
     return out
 
 
-PRIVATE_ORIGINALS = set()   # archive paths of the originals homed in _private/ (filled by _private_dests)
-BANNED |= _private_dests()   # never published: treated as the ban list treats its files
-BANNED |= _private_notes()
-
-
 def _banned_ids():
     """The Drive copies of banned files: every archive path that points at one of them is dropped too."""
     ids, d = set(), os.path.join(ROOT, '_catalog', 'drive')
     for f in (os.listdir(d) if os.path.isdir(d) else []):
         try:
-            ids |= {v[0] for k, v in json.load(open(os.path.join(d, f), encoding='utf-8')).items() if k in BANNED and v}
+            with open(os.path.join(d, f), encoding='utf-8') as fh:
+                ids |= {v[0] for k, v in json.load(fh).items() if k in BANNED and v}
         except (OSError, ValueError):
             pass
     return ids
 
 
-BANNED_IDS = _banned_ids()
-is_banned = lambda key: key in BANNED or (key.endswith('.md') and any(t in BANNED for t in note_targets(key))) or \
-    (key.startswith('_previews/') and key[len('_previews/'):].rsplit('.', 1)[0] in BANNED)
+def configure(root, site):
+    """Point the builder at an archive tree and a site folder, and work out what is never published: the ban list,
+    files filed from private originals (PRIVATE_ORIGINALS: their archive paths), files whose note names one, and the
+    Drive IDs of all of them."""
+    global ROOT, SITE, BANNED, BANNED_IDS, BANNED_FORMS
+    ROOT, SITE = os.path.abspath(root), os.path.abspath(site)
+    PRIVATE_ORIGINALS.clear()
+    BANNED = _banned()
+    BANNED |= _private_dests()   # never published: treated as the ban list treats its files
+    BANNED |= _private_notes()
+    BANNED_IDS = _banned_ids()
+    BANNED_FORMS = {f for b in BANNED for f in (b, quote(b), html.escape(b))}   # as a page may write each banned path
+
+
+def _ensure():
+    if ROOT is None:
+        root, site = (_ARGV if len(_ARGV) == 2 and os.path.isdir(_ARGV[0]) else
+                      (os.path.join(TOP, '2026'), os.path.join(TOP, 'site')))
+        configure(root, site)
+
+
+def is_banned(key):
+    """A 2026 path (or its note, or its preview) that the website never shows."""
+    _ensure()
+    return key in BANNED or (key.endswith('.md') and any(t in BANNED for t in note_targets(key))) or \
+        (key.startswith('_previews/') and key[len('_previews/'):].rsplit('.', 1)[0] in BANNED)
+
+
 KEPT = ('data:image/svg+xml,' + quote('<svg xmlns="http://www.w3.org/2000/svg" width="320" height="220"><rect width="100%" height="100%" '
         'fill="#fbfaf4" stroke="#cfcabc" stroke-dasharray="6 4"/><text x="50%" y="52%" text-anchor="middle" font-family="Courier New" '
         'font-size="16" fill="#6d6a63">kept in the archive</text></svg>'))
 
 
 def _hidden(v):
+    _ensure()
     return isinstance(v, str) and (PRIVATE_SRC.search(v) or is_banned(v) or v.removeprefix('WBSps.env/') in BANNED)
 
 
@@ -134,13 +191,13 @@ def strip_hidden(o):
     return o
 
 
-BANNED_FORMS = {f for b in BANNED for f in (b, quote(b), html.escape(b))}   # as a page may write each banned path
 PREVIEW_END = re.compile(r'\.(?:jpg|png)')
 
 
 def unban(text):
     """A page that shows a banned file shows a 'kept in the archive' card instead (its preview is not published).
     Looks only at the page's own _previews/… links (33 000 banned paths, tried one by one, took half a second a page)."""
+    _ensure()
     if '_previews/' not in text:
         return text
     out, pos = [], 0
@@ -222,23 +279,6 @@ def scrub(text):
 
 def slim_contents(text):
     """A note's Contents (JSON) block without the drawing's outlines and centre lines (hundreds of kB each): the website
-    keeps that drawing once, in _traces/<sha16>.svg.gz, and the block points there."""
-    m = re.search(r'(## Contents \(JSON\)\n\n```json\n)(.*?)(\n```)', text, re.S)
-    if not m:
-        return text
-    try:
-        data = json.loads(m.group(2))
-    except ValueError:
-        return text
-    d = data.get('drawing') or {}
-    for k in ('outlines', 'centre_lines'):
-        if k in d:
-            d[k] = f'in {d.get("svg", "_traces")}.gz (the archive copy of this note holds it here)'
-    return text[:m.start(2)] + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + text[m.end(2):]
-
-
-def slim_contents(text):
-    """A note's Contents (JSON) block without the drawing's outlines and centre lines (hundreds of kB each): the website
     keeps that drawing once, in _traces/<sha16>.svg.gz, and the block points there; the archive's own note and the
     "(traced).dxf" beside the drawing hold it in full."""
     m = re.search(r'(## Contents \(JSON\)\n\n```json\n)(.*?)(\n```)', text, re.S)
@@ -258,7 +298,6 @@ def slim_contents(text):
 def traces(n, size):
     """The drawing tracer's SVGs (trace_drawings.py) for the drawings the website can show (those with a Drive copy),
     gzipped: trace_overlay.js unpacks them, and makes the DXF and KiCad files from them in the browser (trace_cad.js)."""
-    import gzip
     shown = {}
     for f in os.listdir(os.path.join(SITE, '_catalog', 'drive')):
         shown.update(json.load(open(os.path.join(SITE, '_catalog', 'drive', f), encoding='utf-8')))
@@ -294,7 +333,9 @@ def traces(n, size):
 def you_tube(n, size):
     """The YouTube series (YOU_TUBE/): its index, scripts and shot lists. Their pictures are shown from the archive's Drive
     copies, as the viewer shows them; no videos (they go to YouTube), voice, or copied media."""
-    src = next((d for d in (os.path.join(ROOT, 'YOU_TUBE'), os.path.join(os.path.dirname(ROOT), 'YOU_TUBE')) if os.path.isdir(d)), '')   # its own repo, beside 2026/
+    import wbs_home   # its own repo: the clone in WBSps.ca/Github.WardBeckSystems (also linked beside 2026/)
+    src = next((d for d in (os.path.join(ROOT, 'YOU_TUBE'), os.path.join(os.path.dirname(ROOT), 'YOU_TUBE'),
+                            wbs_home.repo_dir('YOU_TUBE')) if os.path.isdir(d)), '')
     if not src:
         return n, size
     drive = {}
@@ -358,6 +399,24 @@ def redirect_stub(rel):
 
 
 def main():
+    ap = argparse.ArgumentParser(description=__doc__.split('\n', 1)[0],
+                                 epilog='site/ is a local mirror with its own history: never push it.')
+    ap.add_argument('root', nargs='?', default=os.path.join(TOP, '2026'), help='the archive working tree (default: WBSps.ca/2026)')
+    ap.add_argument('site', nargs='?', default=os.path.join(TOP, 'site'), help='the site folder to rebuild (default: WBSps.ca/site)')
+    ap.add_argument('--dry-run', action='store_true', help='count what would be copied; site/ is not touched')
+    args = ap.parse_args()
+    configure(args.root, args.site)
+    if args.dry_run:
+        n = size = 0
+        for root, dirs, files in os.walk(ROOT):
+            dirs[:] = [d for d in dirs if d not in SKIP_DIRS and not d.startswith('_old_')]
+            for fn in files:
+                src = os.path.join(root, fn)
+                if wanted(os.path.relpath(src, ROOT).replace(os.sep, '/')) and os.path.getsize(src) <= 90_000_000:
+                    n, size = n + 1, size + os.path.getsize(src)
+        print(f'dry run: {n} files, {size / 1e6:.0f} MB (before scrubbing; traces and YOU_TUBE not counted) would go to {SITE}; '
+              f'{len(BANNED)} banned or private paths left out; nothing written')
+        return
     if os.path.isdir(SITE):   # rebuild the pages, keep the repository
         for name in os.listdir(SITE):
             if name not in ('.git', 'CNAME', 'README.md'):
@@ -395,8 +454,6 @@ def main():
                                       separators=(',', ':'))
                 if rel.endswith('.md') and '"drawing":{' in text:   # the line drawing stays in the archive's notes; here a pointer
                     text = slim_contents(text)
-                if rel.endswith('.md') and '"drawing":{' in text:   # the line drawing stays in the archive's notes; here a pointer
-                    text = slim_contents(text)
                 if rel.startswith('timelines/data/') and rel.endswith('.csv'):   # no rows about private or banned files
                     text = '\n'.join(l for l in text.split('\n') if not PRIVATE_SRC.search(l) and not any(b in l for b in BANNED)) + '\n'
                 if rel.startswith('_catalog/') and re.match(r'(?s)\s*(window\.[\w.]+\s*=\s*)?[\[{]', text):   # catalogues and lookups
@@ -419,8 +476,8 @@ def main():
     n, size = traces(n, size)
     n, size = you_tube(n, size)
     open(os.path.join(SITE, '.nojekyll'), 'w').close()
-    if True:   # always rewritten: it sends visitors to the hosted site
-        open(os.path.join(SITE, 'README.md'), 'w').write(
+    with open(os.path.join(SITE, 'README.md'), 'w', encoding='utf-8') as f:   # always rewritten: it sends visitors to the hosted site
+        f.write(
             '# WBSps.ca: the Ward-Beck Systems archive\n\n'
             '## ▶ Open the archive: **https://wardbecksystems.github.io/WBSps.ca/**\n\n'
             'This repository is the website itself. Browse it there, not here: the binder index, the wiki, the timeline, '

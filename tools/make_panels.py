@@ -1,31 +1,57 @@
 #!/usr/bin/env python3
 # Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
-"""A front panel as vectors for every module: 2026/_catalog/panels/<Mxxx>.svg (module_extras.py links each one to
-<module>/MECHANICAL/<Mxxx> - front panel.svg).
+"""A front panel as vectors for every module: 2026/_catalog/panels/<M>.svg (module_extras.py links each one into the
+module repo as MECHANICAL/<M> - front panel.svg).
 
 Each panel comes from the best thing in the archive that shows the module's face, in this order:
-  cad       CorelDRAW / CAD panel art (tools/panels.json "cad": an SVG already converted from the .cdr / .dwg)
-  traced    a front-panel drawing the drawing tracer turned into vectors ("<drawing> (EXTRACTED).svg": FRONT PANEL,
-            ESCUTCHEON, FACE PLATE, SILK, PANEL LAYOUT): its line work and lettering, cropped to the panel
-  layout    a -04- module layout (or other mechanical drawing) that draws the front panel, cropped the same way
-  drawing   such a drawing not traced yet: the crop traced here (timelines/trace_svg.cjs, the tracer's line-art preset)
-  photo     a front photo or data-sheet picture: the face squared up from four corners (tools/panels.json "quad") and
-            traced from its light/dark edges
-  none      nothing in the archive shows the panel: a plain outline, marked data-from="none", with a small note
-The crop is found by shape: two long parallel edges closed top and bottom, tall and narrow (a module), with the
-most drawn parts (knobs, keys, meters, lettering) inside. tools/panels.json overrides any module: a source file, a
-box (fractions of the upright sheet), four corners of a photo, panel art, or "none" with the reason; "long" draws
-a whole-console sheet larger so the one strip cut out of it keeps its detail, "note" is kept as data-note (a variant
-sharing another's panel, a strip of a console layout).
-Console modules (the M900 series, built into Renaissance consoles) are drawn under the console job's number, not the
-module's, so the console folders are searched too: 2026/Consoles drawings whose title names the module (console_drawings)
-and the "layouts" tools/m900_series.json lists for it.
-Every panel is portrait (tall, one module wide); a panel drawn sideways is stood up. <svg data-from="<2026 path>"
-data-kind="<kind>"> records where it came from. Never draws a control or legend that is not in the source.
+    cad       CorelDRAW / CAD panel art (tools/panels.json "cad": an SVG already converted from the .cdr / .dwg)
+    traced    a front-panel drawing the drawing tracer turned into vectors ("<drawing> (EXTRACTED).svg": FRONT PANEL,
+              ESCUTCHEON, FACE PLATE, SILK, PANEL LAYOUT): its line work and lettering, cropped to the panel
+    layout    a -04- module layout (or other mechanical drawing) that draws the front panel, cropped the same way
+    drawing   such a drawing not traced yet: the crop traced here (tools/pipeline/trace_svg.cjs, line-art preset)
+    photo     a front photo or data-sheet picture: the face squared up from four corners (tools/panels.json "quad")
+              and traced from its light/dark edges
+    none      nothing in the archive shows the panel: a plain outline, marked data-from="none", with a small note
+The crop is found by shape: two long parallel edges closed top and bottom, tall and narrow (a module), with the most
+drawn parts (knobs, keys, meters, lettering) inside. tools/panels.json overrides any module: a source file, a box
+(fractions of the upright sheet), four corners of a photo, panel art, or "none" with the reason; "long" draws a
+whole-console sheet larger so the one strip cut out of it keeps its detail; "note" is kept as data-note. Console
+modules (the M900 series, built into Renaissance consoles) are drawn under the console job's number, so the console
+drawings in 2026/Consoles whose title names the module are searched too, with the "layouts" tools/m900_series.json
+lists. Every panel is portrait (a panel drawn sideways is stood up); <svg data-from="<2026 path>" data-kind="<kind>">
+records where it came from. It never draws a control or legend that is not in the source.
 
-    python3 -I tools/make_panels.py [Mxxx ...] [--list] [--sheet out.png] [--report out.tsv]
+Reads:   the module folders (2026/Modules/<CAT>/<M> links to the clones, tools/modules_home.py) and their kind
+         folders; 2026/Consoles; 2026/timelines/wbs_timeline.db (scan rotations, read only); tools/panels.json;
+         tools/m900_series.json. Paths in panels.json and m900_series.json are relative to 2026/.
+Writes:  2026/_catalog/panels/<M>.svg (only when it changed); --report a TSV; --sheet contact-sheet PNGs;
+         --propose numbered candidate PNGs and a JSON of boxes for tools/panels.json
+Status:  active (built 2026-11-25; M900 console drawings added 2026-11-25)
+Rerun:   safe: each panel is rebuilt from its sources and written only when the SVG text changed; slow (traces scans)
+Needs:   numpy, opencv-python (cv2), Pillow, cairosvg (--sheet); node (tools/pipeline/trace_svg.cjs, for untraced
+         drawings)
+
+Usage:
+    python3 tools/make_panels.py --help
+    python3 tools/make_panels.py M460A --list                  # the candidate drawings of a module, best first; nothing written
+    python3 tools/make_panels.py M460A --dry-run               # build its panel and say what it came from; nothing written
+    python3 -I tools/make_panels.py                            # every module
+    python3 -I tools/make_panels.py M460A M462 --sheet /tmp/panels.png --report /tmp/panels.tsv
+    python3 -I tools/make_panels.py M460A --propose /tmp/m460a # numbered boxes to choose from, for tools/panels.json
+
+Tutorial:
+    1. Run --list for a module to see which drawings it would try; then --dry-run to see the kind and source chosen.
+    2. If the choice is wrong, use --propose OUT, look at OUT_00.png, and copy the right box from OUT.json into
+       tools/panels.json under the module's code ("src" + "box", or "quad" for a photo, or "none" with the reason).
+    3. Run it for the modules you changed with --sheet to look at the result; then run tools/module_extras.py to link
+       the panels into the module repos, and tools/module_models.py / tools/symbol_synth.py, which use them.
+    4. A missing source in panels.json (moved by a recategorization) shows as an error line and a blank outline:
+       point the entry at the file's new 2026/Modules/<CAT>/<M>/... path.
+
+Related: tools/module_extras.py, tools/module_models.py, tools/symbol_synth.py, tools/panels.json,
+         tools/m900_series.json, tools/pipeline/trace_svg.cjs, tools/make_module_svg_gallery.py
 """
-import glob
+import argparse
 import io
 import json
 import os
@@ -63,10 +89,12 @@ CODE_OCR = re.compile(r'\bM([0-9IGQ])([0-9OIL])([0-9OILSBG])([A-Z]{0,3})\b')
 
 # ---------------------------------------------------------------- sources
 
-def module_dirs():
-    """{code: [module dir, ...]} (a code filed under two categories pools both folders)."""
+def module_dirs(refresh=True):
+    """{code: [module dir, ...]} (a code filed under two categories pools both folders): every registered module as
+    its 2026/Modules/<CAT>/<M> link. refresh: rebuild the links first (modules_home.module_dirs); else only read them."""
+    paths = modules_home.module_dirs() if refresh else sorted(os.path.join(MODULES, c, m) for c, m, _ in modules_home.modules())
     out = {}
-    for d in sorted(glob.glob(os.path.join(MODULES, '*', '*'))):
+    for d in paths:
         if os.path.isdir(d) and not os.path.basename(d).startswith(('.', '_')):
             out.setdefault(os.path.basename(d), []).append(d)
     return out
@@ -603,42 +631,57 @@ def propose(codes, mods, out):
 
 
 def main():
-    args = sys.argv[1:]
-    opt = lambda k: args[args.index(k) + 1] if k in args else None
-    sheet_out, report = opt('--sheet'), opt('--report')
-    codes = [a for a in args if re.match(r'^R?M\w+$', a)]
-    conf = json.load(open(CONF, encoding='utf-8')) if os.path.exists(CONF) else {}
+    ap = argparse.ArgumentParser(description='A front panel SVG for every module (2026/_catalog/panels/<M>.svg).')
+    ap.add_argument('codes', nargs='*', help='module codes (M460A ...); default every module')
+    ap.add_argument('--list', action='store_true', help='print the candidate drawings of each module, write nothing')
+    ap.add_argument('--dry-run', action='store_true', help='build the panels, print kind and source, write nothing')
+    ap.add_argument('--sheet', metavar='OUT.png', help='also write contact sheets of the panels (OUT_NN.png)')
+    ap.add_argument('--report', metavar='OUT.tsv', help='also write code / kind / source as a TSV')
+    ap.add_argument('--propose', metavar='OUT', help='numbered candidate boxes (OUT_NN.png, OUT.json) instead of panels')
+    a = ap.parse_args()
+    codes = [c for c in a.codes if re.match(r'^R?M\w+$', c)]
+    for c in set(a.codes) - set(codes):
+        print(f'not a module code, ignored: {c}', file=sys.stderr)
+    conf = {}
+    if os.path.exists(CONF):
+        with open(CONF, encoding='utf-8') as fh:
+            conf = json.load(fh)
     conf = {k: v for k, v in conf.items() if not k.startswith('_')}
-    mods = module_dirs()
-    if opt('--propose'):
-        propose(codes or sorted(c for c in mods if candidates(mods[c])), mods, opt('--propose'))
+    mods = module_dirs(refresh=not (a.list or a.dry_run))
+    unknown = [c for c in codes if c not in mods]
+    if unknown:
+        raise SystemExit(f'no module folder for: {", ".join(unknown)}')
+    if a.propose:
+        propose(codes or sorted(c for c in mods if candidates(mods[c])), mods, a.propose)
         return
-    if '--list' in args:
+    if a.list:
         for code in codes or mods:
             for rank, p in sorted(candidates(mods[code]) + console_candidates(code)):
                 print(code, rank, rel(p))
         return
-    os.makedirs(OUT, exist_ok=True)
+    if not a.dry_run:
+        os.makedirs(OUT, exist_ok=True)
     rows, count = [], {}
     for code in codes or sorted(mods):
         try:
             svg, kind, src = make(code, mods[code], conf)
-        except Exception as e:
+        except Exception as e:   # one bad source never stops the rest: the module gets the blank outline
             print(f'{code}: {e}', file=sys.stderr)
             svg, kind, src = blank(code), 'none', ''
         p = os.path.join(OUT, code + '.svg')
-        if not os.path.exists(p) or open(p, encoding='utf-8').read() != svg:
+        if not a.dry_run and (not os.path.exists(p) or open(p, encoding='utf-8').read() != svg):
             with open(p, 'w', encoding='utf-8') as fh:
                 fh.write(svg)
         count[kind] = count.get(kind, 0) + 1
         rows.append((code, kind, src))
         print(f'{code}\t{kind}\t{src}', flush=True)
-    print(f'{len(rows)} panels: ' + ', '.join(f'{k} {v}' for k, v in sorted(count.items())))
-    if report:
-        with open(report, 'w', encoding='utf-8') as fh:
+    print(f'{len(rows)} panels: ' + ', '.join(f'{k} {v}' for k, v in sorted(count.items()))
+          + (' (dry run: nothing written)' if a.dry_run else ''))
+    if a.report and not a.dry_run:
+        with open(a.report, 'w', encoding='utf-8') as fh:
             fh.write('code\tkind\tsource\n' + ''.join(f'{c}\t{k}\t{s}\n' for c, k, s in rows))
-    if sheet_out:
-        sheet([r[0] for r in rows], sheet_out)
+    if a.sheet and not a.dry_run:
+        sheet([r[0] for r in rows], a.sheet)
 
 
 if __name__ == '__main__':

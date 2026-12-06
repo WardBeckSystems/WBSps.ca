@@ -1,15 +1,46 @@
-"""Write live statistics to 2026/STATUS.md and 2026/status.html (the HTML page reloads itself every 30 s).
+#!/usr/bin/env python3
+# Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
+"""Show how far the archive work has got: a live status sheet, refreshed every minute while long jobs run.
 
-Reads the timeline database read-only, the OCR logs, and the Engineering/Scans databases. Cheap enough to run
-every minute (stats_loop.sh does that).
+Measures progress in the timeline database itself (logs are buffered until a step ends): PDF pages OCR'd, drawing
+title blocks read, unsorted scans read, hover-link word positions, the OCR passes' progress files, and the
+Engineering/Scans databases of other sessions; whether each job is running is read from `ps`. Then the archive's
+counts (files, modules, jobs, people, prices, pages ...). Writes them as Markdown and as a typed binder sheet that
+reloads itself every 30 s.
 
-usage: python3 stats.py ROOT_2026
+Reads:   wbs_timeline.db (read-only); logs/*.progress; ROOT/Engineering/Scans/*/scans.db; WBSps.env (file counts);
+         ROOT/PAGES/*.md, ROOT/_previews/manifest.json; `ps -eo args`
+Writes:  ROOT/STATUS.md and ROOT/status.html (overwritten each run)
+Status:  active (stats_loop.sh runs it every minute during long OCR / rebuild passes)
+Rerun:   safe: read-only except the two status files, which it overwrites.
+Needs:   standard library only; `ps`
+
+Usage:
+    python3 tools/pipeline/stats.py --help
+    python3 tools/pipeline/stats.py 2026 --dry-run     # print STATUS.md to the screen, nothing written
+    python3 tools/pipeline/stats.py 2026               # write 2026/STATUS.md and 2026/status.html
+
+Tutorial:
+    1. While a long OCR or run_all.sh pass runs, start tools/pipeline/stats_loop.sh in the background.
+    2. Open 2026/status.html in a browser; it reloads every 30 s. "running" jobs are found by their process names.
+    3. For a one-off look, run stats.py ROOT --dry-run and read the table on the screen.
+    4. Stop the loop when the work is done (see stats_loop.sh).
+
+Related: tools/pipeline/stats_loop.sh, tools/pipeline/run_all.sh, tools/pipeline/title_blocks.py
 """
-import datetime, glob, html, json, os, re, sqlite3, subprocess, sys
+import argparse
+import datetime
+import glob
+import html
+import json
+import os
+import re
+import sqlite3
+import subprocess
 
-ROOT = os.path.abspath(sys.argv[1])
-HERE = os.path.join(ROOT, 'timelines')
+HERE = os.path.dirname(os.path.abspath(__file__))   # tools/pipeline: wbs_timeline.db and logs/ link to 2026/timelines
 DB = os.path.join(HERE, 'wbs_timeline.db')
+ROOT = None   # the archive tree (2026), set by main()
 
 
 def q(con, sql, default=0):
@@ -39,6 +70,12 @@ def running(pattern):
 
 
 def main():
+    global ROOT
+    ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    ap.add_argument('root', help='the archive tree (2026): STATUS.md and status.html go here')
+    ap.add_argument('--dry-run', action='store_true', help='print STATUS.md to the screen; write nothing')
+    a = ap.parse_args()
+    ROOT = os.path.abspath(a.root)
     con = sqlite3.connect(f'file:{DB}?mode=ro', uri=True, timeout=10)
     now = datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')
     # progress measured in the database itself (logs are buffered until a step ends)
@@ -161,10 +198,13 @@ def main():
         pct = 100 * p[0] / p[1]
         return f'{p[0]:,} / {p[1]:,} ({pct:.0f}%)'
 
-    md = [f'# Archive status', '', f'_Updated {now} — refreshed every minute by `tools/pipeline/stats_loop.sh`._', '',
+    md = ['# Archive status', '', f'_Updated {now} — refreshed every minute by `tools/pipeline/stats_loop.sh`._', '',
           '## Work in progress', '', '| Job | Progress | State |', '|---|---|---|']
     md += [f'| {n} | {bar(p) or (p[2] if p else "—")} | {s} |' for n, p, s in work]
     md += ['', '## Archive', '', '| | |', '|---|---|'] + [f'| {k} | {v:,} |' if isinstance(v, int) else f'| {k} | {v} |' for k, v in stats]
+    if a.dry_run:
+        print('\n'.join(md))
+        return
     with open(os.path.join(ROOT, 'STATUS.md'), 'w', encoding='utf-8') as f:
         f.write('\n'.join(md) + '\n')
 

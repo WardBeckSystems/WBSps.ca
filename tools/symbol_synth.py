@@ -1,36 +1,66 @@
 #!/usr/bin/env python3
 # Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
-"""The symbol of every module, synthesized from its repository's own data: KiCad, SVG, DXF, PowerPoint and Visio.
+"""Synthesize every module's symbol and panels from its repository's own data: KiCad, SVG, DXF, PowerPoint and Visio.
 
-    python3 tools/symbol_synth.py [--data-only] [--check] [CODE ...]
+Two steps, both per module repository (WBSps.ca/Github.WardBeckSystems/MODULES/…/MODULES.<CAT>.<M>-<Function>, found
+through tools/wbs_home.py):
 
-Two steps, both per module repository (WBSps.ca/Github.WardBeckSystems/MODULES/…/MODULES.<CAT>.<M>-<Function>):
-
-1. Data. RTO.json in the repo is the module's pinout. When it lacks a connector on its pins (the older, derived files) or the
-   repo has none, it is filled from the archive's other readings of the same connector: the RTO-144 sheet
+1. Data. RTO.json in the repo is the module's pinout. When it lacks a connector on its pins (the older, derived files)
+   or the repo has none, it is filled from the archive's other readings of the same connector: the RTO-144 sheet
    (Engineering/RTO-144/<M>/<M>.rto144.json, checked against the schematics) and the I/O pin readings (Engineering/IO).
-   Each pin then has connector, pin, signal, kind, port and polarity. A newer RTO.json (made by tools/pinout_build.py from
-   the pinout pictures) is kept as it is: it is the best reading.
-2. Symbols, from RTO.json alone, all from one layout (inputs left, outputs right, power top, grounds bottom, each port's
-   + / - together, no-connects hidden), coloured by the module's category (CATEGORY_COLOURS):
+   Each pin then has connector, pin, signal, kind, port and polarity. A newer RTO.json (made by tools/pinout_build.py
+   from the pinout pictures) is kept as it is: it is the best reading.
+2. Drawings, from RTO.json alone, all from one layout (inputs left, outputs right, power top, grounds bottom, each
+   port's + / - together, no-connects hidden, on the 2.54 mm grid), coloured by the module's category
+   (CATEGORY_COLOURS) and pins by kind (PIN_COLOURS). The pages are drawn by tools/symbol_sheets.py.
 
-     KICAD/<M>.kicad_sym          the KiCad symbol (KiCad 8 and later)
-     KICAD/<M>.pptx               beside it, a PowerPoint deck: the symbol, the front panel, the back panel (every shape editable)
-     KICAD/<M>.vsdx               the same three pages for Visio
-     KICAD/<M>-symbol.svg         the symbol as a picture (the site, the README); <M>-symbol.dxf for CAD (layers per kind of pin)
-     KICAD/<M>-front-panel.svg    the best front panel the archive has (tools/make_panels.py: panel art, traced drawing, layout,
-                                  photo), when there is one
-     KICAD/<M>-back-panel.svg     the connectors as seen from the rear, every contact with its signal, coloured by kind: what
-                                  to wire to
+Every output says it was synthesized and from what. Edit RTO.json (or the readings it is made from), never the outputs.
+A module with no pinout read anywhere gets no symbol; it is listed (RULEBOOK 2.4: never invent pins).
 
-Every output says it was synthesized and from what; edit RTO.json (or the readings it is made from), never the outputs.
---check: report what would change, write nothing. A module with no pinout read anywhere gets no symbol (listed).
+Reads:   each module repo's RTO.json and MECHANICAL/<M> - front panel.svg (tools/make_panels.py);
+         Engineering/RTO-144/<M>/<M>.rto144.json and Engineering/IO/<M>.pins.json
+Writes:  RTO.json (filled, when it changed) and in KICAD/: <M>.kicad_sym, <M>.pptx and <M>.vsdx (symbol, front panel,
+         back panel), <M>-symbol.svg, <M>-symbol.dxf, <M>-front-panel.svg, <M>-back-panel.svg. The first outputs'
+         <M>-symbol.pptx/.vsdx are removed, and an output that was a link (into Engineering) becomes the module's own file
+Status:  active (the one symbol generator, RULEBOOK 2.2; synth_one is also called by tools/pinout_build.py, and
+         tools/make_symbol_showcase.py imports modules, title_of, rel, CATEGORY_COLOURS)
+Rerun:   safe; the outputs are rewritten from the data each time. Nothing is committed: commit in each module repo
+Needs:   ezdxf, python-pptx; Inkscape (front panel PNG, run with a clean environment); tools/wbs_home.py, tools/symbol_sheets.py
+
+Usage:
+    python3 tools/symbol_synth.py --help
+    python3 tools/symbol_synth.py --check            # what would change (RTO.json filled, modules drawn), nothing written
+    python3 tools/symbol_synth.py M124 M460          # these modules: data, then every drawing
+    python3 tools/symbol_synth.py --data-only        # fill every RTO.json, draw nothing
+    python3 tools/symbol_synth.py                    # every module
+
+Tutorial:
+    1. After a pinout changes (RTO.json, an RTO-144 sheet, an I/O reading), run --check, then the module codes concerned.
+    2. Look at what it made (RULEBOOK 4): the -symbol.svg and -back-panel.svg in Chrome, the .pptx and .vsdx through
+       LibreOffice to PDF, the .dxf with ezdxf's drawing add-on. Then tools/kicad_checks.py reads every symbol back.
+    3. A module listed under "no pinout data" needs its pinout read (tools/pinout_build.py from the pinout pictures),
+       not made up.
+    4. Commit the KICAD/ folder and RTO.json in each module repo (explicit paths), then refresh the showcase
+       (tools/make_symbol_showcase.py).
+
+Related: tools/symbol_sheets.py, tools/pinout_build.py, tools/make_panels.py, tools/kicad_checks.py,
+         tools/make_symbol_showcase.py, tools/wbs_home.py
 """
-import json, math, os, re, sys
-from xml.sax.saxutils import escape as xesc
+import argparse
+import json
+import math
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import wbs_home  # noqa: E402  where each repo's clone is
 
 TOP = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-HOME = os.path.join(TOP, 'WBSps.ca', 'Github.WardBeckSystems')
+HOME = wbs_home.HOME
 ENG = os.path.join(HOME, 'Engineering')
 G = 2.54                     # KiCad grid (mm)
 CH = 1.05                    # width of one character of the 1.27 mm KiCad font, near enough
@@ -67,7 +97,6 @@ CONF = {'high': 4, 'medium': 3, 'low': 2, 'variant': 1}
 
 def modules():
     """[(code, category, repo dir)] of every module repository (wherever tools/wbs_home.py keeps it)."""
-    import wbs_home
     out = []
     for name, d in sorted(wbs_home.repos().items()):
         m = re.match(r'^MODULES\.([A-Z0-9-]+)\.(R?[A-Z]*\d+[A-Z0-9]*?)(?:-.+)?$', name)
@@ -93,8 +122,10 @@ def from_sheet(code):
     p = os.path.join(ENG, 'RTO-144', code, code + '.rto144.json')
     if not os.path.exists(p):
         return None, None
-    d = json.load(open(p))
+    with open(p, encoding='utf-8') as fh:
+        d = json.load(fh)
     pins = []
+
     def add(addr, signal, kind, port=None, pol=None):
         if addr:
             c, n = split_addr(addr)
@@ -125,7 +156,8 @@ def from_io(code):
     p = os.path.join(ENG, 'IO', code + '.pins.json')
     if not os.path.exists(p):
         return None, None
-    d = json.load(open(p))
+    with open(p, encoding='utf-8') as fh:
+        d = json.load(fh)
     pins = []
     for x in d.get('pins', []):
         k = x.get('kind') or 'other'
@@ -150,7 +182,10 @@ def merge(pins):
 def module_data(code, cat, repo):
     """(RTO.json dict to keep in the repo, changed?) — None when nothing about the module's pins is known."""
     path = os.path.join(repo, 'RTO.json')
-    cur = json.load(open(path)) if os.path.exists(path) else None
+    cur = None
+    if os.path.exists(path):
+        with open(path, encoding='utf-8') as fh:
+            cur = json.load(fh)
     if cur and cur.get('connectors') and all(p.get('connector') is not None for p in cur.get('pins', [])):
         return cur, False          # pinout_build's reading of the pictures: kept
     sheet, sheet_src = from_sheet(code)
@@ -415,7 +450,6 @@ def front_page(repo, code, work):
     frm = (re.search(r'data-from="([^"]*)"', head) or [None, ''])[1]
     vb = [float(v) for v in (re.search(r'viewBox="([-\d. ]+)"', head) or [None, '0 0 100 600'])[1].split()]
     png = os.path.join(work, f'{code}-front.png')
-    import subprocess
     subprocess.run(['inkscape', src, '--export-type=png', f'--export-filename={png}', '--export-height=2400',
                     '--export-background=#ffffff', '--export-background-opacity=1'], capture_output=True, timeout=180,
                    env={'HOME': os.environ.get('HOME', '/tmp'), 'PATH': '/usr/bin:/bin'})   # clean: a snap's libraries break it
@@ -442,11 +476,15 @@ OUTPUTS = ('{c}.kicad_sym', '{c}.pptx', '{c}.vsdx', '{c}-symbol.svg', '{c}-symbo
 OLD = ('{c}-symbol.pptx', '{c}-symbol.vsdx')       # the first outputs, folded into <M>.pptx / <M>.vsdx
 
 
+def write(path, text):
+    with open(path, 'w', encoding='utf-8') as fh:
+        fh.write(text)
+
+
 def synth_one(code, cat, repo, data):
     """Every drawing of one module into its KICAD/ folder, from its RTO.json (data): the KiCad symbol, and beside it the same
     symbol with the module's front and back panels as a PowerPoint deck, a Visio document and SVGs, and the symbol as DXF.
     tools/pinout_build.py calls it too."""
-    import shutil, tempfile
     import symbol_sheets as sh
     title = title_of(repo, code)
     lay = layout(code, cat, data, title)
@@ -466,11 +504,11 @@ def synth_one(code, cat, repo, data):
         back = back_page(lay, data)
         front, front_src, _ = front_page(repo, code, work)
         pages = [(f'{name} · symbol', sym)] + ([(f'{code} · front panel', front)] if front else []) + [(f'{code} · back panel: the connectors, rear view', back)]
-        open(out['{c}.kicad_sym'], 'w').write(kicad_sym(lay, meta))
+        write(out['{c}.kicad_sym'], kicad_sym(lay, meta))
         sh.pptx(pages, out['{c}.pptx'], f'{code} symbol and panels', foot)
         sh.vsdx(pages, out['{c}.vsdx'], f'{code} symbol and panels')
-        open(out['{c}-symbol.svg'], 'w').write(sh.svg(sym, f'{name}: symbol'))
-        open(out['{c}-back-panel.svg'], 'w').write(sh.svg(back, f'{name}: back panel, rear view of the connectors'))
+        write(out['{c}-symbol.svg'], sh.svg(sym, f'{name}: symbol'))
+        write(out['{c}-back-panel.svg'], sh.svg(back, f'{name}: back panel, rear view of the connectors'))
         if front_src:
             shutil.copyfile(front_src, out['{c}-front-panel.svg'])
         elif os.path.exists(out['{c}-front-panel.svg']):
@@ -485,22 +523,30 @@ def category_of(repo):
 
 
 def main():
-    args = [a for a in sys.argv[1:] if not a.startswith('--')]
-    check, data_only = '--check' in sys.argv, '--data-only' in sys.argv
+    ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    ap.add_argument('codes', nargs='*', metavar='CODE', help='module codes (M124 …); default: every module')
+    ap.add_argument('--check', '--dry-run', dest='check', action='store_true',
+                    help='report what would change, write nothing')
+    ap.add_argument('--data-only', action='store_true', help='fill RTO.json, draw nothing')
+    a = ap.parse_args()
+    args, check, data_only = a.codes, a.check, a.data_only
     done, nodata, data_changed = [], [], []
     for code, cat, repo in modules():
         if args and code not in args:
             continue
         data, changed = module_data(code, cat, repo)
         if not data:
-            nodata.append(code); continue
+            nodata.append(code)
+            continue
         if changed:
             data_changed.append(code)
             if not check:
-                with open(os.path.join(repo, 'RTO.json'), 'w') as fh:
-                    json.dump(data, fh, indent=1, ensure_ascii=False); fh.write('\n')
+                with open(os.path.join(repo, 'RTO.json'), 'w', encoding='utf-8') as fh:
+                    json.dump(data, fh, indent=1, ensure_ascii=False)
+                    fh.write('\n')
         if data_only or check:
-            done.append(code); continue
+            done.append(code)
+            continue
         synth_one(code, cat, repo, data)
         done.append(code)
     print(f'{len(done)} modules synthesized{" (data only)" if data_only else ""}{" (check: nothing written)" if check else ""}; '

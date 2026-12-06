@@ -1,13 +1,37 @@
-// The drawing tracer's batch worker (trace_drawings.py feeds it): one ink-on-paper sheet in, one layered SVG out.
-// stdin: one JSON job per line {raw, w, h, out, dtype, text: [[x0,y0,x1,y1],…], title_block: [x0,y0,x1,y1] | null}
-//   raw   1 byte per pixel, 0 = ink, 255 = paper, already upright with the scanner's edges cleared
-// The sheet is traced with the extractor suite's line-art preset (src/svgConverter.ts) and every ink path is sorted by
-// where it lies: inside a lettering box → class "text", inside the title block → class "tb", the rest → class "line".
-// stdout: one line per job, {out, paths, bytes} or {out, error}.
+#!/usr/bin/env node
+/**
+ * Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
+ *
+ * trace_svg.cjs: the drawing tracer's batch worker, so trace_drawings.py can turn ink-on-paper sheets into layered SVG.
+ *
+ * trace_drawings.py starts it once and feeds it jobs on stdin, one JSON per line: {raw, w, h, out, dtype,
+ * text: [[x0,y0,x1,y1], ...], title_block: [x0,y0,x1,y1] | null}, where raw is 1 byte per pixel (0 = ink, 255 = paper,
+ * already upright with the scanner's edges cleared). The sheet is traced with the extractor suite's line-art preset
+ * (imagetracerjs; finer for -06- / -07- layouts) and every ink path is sorted by where it lies: inside a lettering box
+ * -> class "text", inside the title block -> class "tb", the rest -> class "line"; one <path> per class. stdout: one
+ * line per job, {out, paths, line, text, tb, bytes} or {out, error}. The raw file is deleted after each job.
+ *
+ * Reads:   jobs on stdin; each job's raw file; imagetracerjs from 2026/extractors/node_modules
+ * Writes:  each job's out SVG (2026/_traces/<sha16>.svg); deletes the raw temp file
+ * Status:  library (a worker process started by trace_drawings.py)
+ * Rerun:   safe: each job overwrites its own SVG.
+ * Needs:   node; npm install in 2026/extractors (imagetracerjs)
+ *
+ * Usage:
+ *     node tools/pipeline/trace_svg.cjs < jobs.jsonl          (trace_drawings.py does this; one JSON job per line)
+ *
+ * Tutorial:
+ *     1. You do not run it by hand: trace_drawings.py starts it. To test a change, run trace_drawings.py with
+ *        --only <path part> --limit 3.
+ *     2. If it fails with "Cannot find module", run npm install in 2026/extractors.
+ *     3. Look at the SVGs in 2026/_traces/ in the viewer: line work, lettering and title block in their own colours.
+ *
+ * Related: tools/pipeline/trace_drawings.py, tools/pipeline/trace_cad.cjs
+ */
 const fs = require('fs');
 const path = require('path');
 const readline = require('readline');
-const ImageTracer = require(path.join(__dirname, '..', 'extractors', 'node_modules', 'imagetracerjs'));
+const ImageTracer = require(path.join(__dirname, '..', '..', '2026', 'extractors', 'node_modules', 'imagetracerjs'));   // this file: tools/pipeline
 
 const LINE_ART = {
   ltres: 1, qtres: 1, pathomit: 12, rightangleenhance: true, colorsampling: 0, numberofcolors: 2,

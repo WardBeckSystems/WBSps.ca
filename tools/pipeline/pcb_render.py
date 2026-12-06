@@ -1,12 +1,36 @@
-"""Render PCB layout files to layered SVG for the browser viewer.
+#!/usr/bin/env python3
+# Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
+"""Render old PCB layout files to layered SVG, so a board can be looked at in the browser without its CAD program.
 
-Supports Tango-PCB PLUS ASCII (.pcb, 1980s, units = mils) and Eagle 6+ XML (.brd, units = mm).
-Each layer becomes <g class="layer" id="L-<id>" data-name=".." data-color=".."> so viewer.html can toggle it;
-pads carry <title>REF pin</title> for hover. Y is flipped so the board reads as it does in the CAD tool.
+Reads Tango-PCB PLUS ASCII (.pcb, 1980s, units = mils) and Eagle 6+ XML (.brd, units = mm), told apart by the
+file's first bytes. Each layer becomes <g class="layer" id="L-<id>" data-name=".." data-color=".."> so the viewer
+can toggle it; pads carry <title>REF pin</title> for hover. Y is flipped so the board reads as it does in the CAD
+tool. render(path) returns the SVG text; make_previews.py calls it for every board in the archive.
 
-usage: python3 pcb_render.py IN_FILE OUT_SVG
+Reads:   one .pcb (Tango) or .brd (Eagle) file
+Writes:  OUT_SVG (overwritten) when run on its own; nothing when imported
+Status:  library (imported by make_previews.py: render()); also a command-line tool
+Rerun:   safe: the same board gives the same SVG.
+Needs:   standard library only
+
+Usage:
+    python3 tools/pipeline/pcb_render.py --help
+    python3 tools/pipeline/pcb_render.py BOARD.pcb --dry-run       # parse it and count the layers, nothing written
+    python3 tools/pipeline/pcb_render.py BOARD.pcb BOARD.svg       # write the layered SVG
+
+Tutorial:
+    1. To check one board, run it with --dry-run: it prints how many layers it found, or why it is not a board.
+    2. Write the SVG and open it in a browser; layers are <g> groups you can hide in the inspector.
+    3. A layer with the wrong colour or name: the tables TANGO_LAYERS / EAGLE_LAYERS at the top map them.
+    4. The site's viewer gets these SVGs through make_previews.py on the next run_all.sh.
+
+Related: tools/pipeline/make_previews.py, tools/pipeline/import_cam.py
 """
-import html, math, re, shlex, sys
+import argparse
+import html
+import math
+import re
+import shlex
 import xml.etree.ElementTree as ET
 
 # ------------------------------------------------------------------ layer tables
@@ -282,8 +306,22 @@ def render(path):
     raise ValueError('not a Tango-PCB or Eagle XML board')
 
 
-if __name__ == '__main__':
-    svg = render(sys.argv[1])
-    with open(sys.argv[2], 'w', encoding='utf-8') as fh:
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    ap.add_argument('board', help='a Tango-PCB .pcb or Eagle .brd file')
+    ap.add_argument('out', nargs='?', help='the SVG to write')
+    ap.add_argument('--dry-run', action='store_true', help='render in memory and count the layers; write nothing')
+    a = ap.parse_args()
+    if not a.out and not a.dry_run:
+        ap.error('give OUT_SVG, or --dry-run')
+    svg = render(a.board)
+    if a.dry_run:
+        print(f'{a.board}: {svg.count("<g class")} layers (not written)')
+        return
+    with open(a.out, 'w', encoding='utf-8') as fh:
         fh.write(svg)
-    print(f'{sys.argv[2]}: {svg.count("<g class")} layers')
+    print(f'{a.out}: {svg.count("<g class")} layers')
+
+
+if __name__ == '__main__':
+    main()

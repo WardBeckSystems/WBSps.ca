@@ -1,9 +1,32 @@
-"""Misc extractor: archives, Java bytecode, images, audio/video, build/shell
+#!/usr/bin/env python3
+# Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
+"""Sidecar text for archives, Java bytecode, images, audio and video, build and shell scripts, and files with no extension.
+
+Misc extractor: archives, Java bytecode, images, audio/video, build/shell
 scripts and files without an extension.
 
 Everything is read in place and in memory only: archives are listed from their
 central directory / headers (never extracted to disk), media files only have
 their headers parsed, and nothing is ever executed.
+
+Reads:   the one file it is given, read-only and in memory (never executed, never extracted to disk)
+Writes:  nothing (run.py writes the sidecar from the dict extract() returns; see core.py for its keys)
+Status:  library (loaded by tools/shuffler_sidecars/run.py for the extensions in EXTS; used 2026-11-12 for the
+         WBS - DATA SHUFFLER sidecars)
+Rerun:   safe; no side effects
+Needs:   Pillow for image facts (optional); other families' extractors for archive members it hands on
+
+Usage:
+    cd tools/shuffler_sidecars && python3 -m extractors.misc --help
+    cd tools/shuffler_sidecars && python3 -m extractors.misc FILE.zip          # print what it reads, as JSON
+    python3 tools/shuffler_sidecars/run.py test --ext zip --limit 30           # sample sidecars into preview/
+
+Tutorial:
+    1. To improve how a file reads, run this module on it and look at the JSON (paragraphs, functions, outline).
+    2. Change the parser, run it again, then run.py test --ext <the extensions> on a sample and read preview/.
+    3. Keep it read-only and quick (run.py falls back to the generic reader after 120 s).
+
+Related: tools/shuffler_sidecars/core.py, tools/shuffler_sidecars/run.py
 """
 import os, re, struct, datetime, collections
 
@@ -2192,3 +2215,8 @@ def _extract(path):
     if r is not None:
         return r
     return _noext(path, name)
+
+
+if __name__ == '__main__':
+    import core as _core   # run as: python3 -m extractors.misc (from tools/shuffler_sidecars)
+    _core.cli(extract, __doc__)

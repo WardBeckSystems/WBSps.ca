@@ -1,25 +1,52 @@
-"""Run the archive's extractors on new scans: the scanner page of the WBSps extractor suite calls this for each upload.
+#!/usr/bin/env python3
+# Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
+"""Run the archive's extractors on new scans, so a fresh upload is identified and filed like the rest of the archive.
 
-For each file, as JSON:
-  identity     size, SHA-256 (is it already in the archive, and where) and MD5 (its copy on Google Drive, with the
-               Drive metadata: id, folder path, modified, public or private, view / preview / thumbnail links)
-  text         the PDF text layer, else EasyOCR (GPU) with word boxes
-  rotation     how the sheet reads best: 0 / 90 / 180 / 270 (the audit_rotation.py test)
-  title block  drawing number, type, title, date, year, drawn / checked by, issue (title_blocks.parse)
-  models       module and product codes it names (build.py's rules), dates it holds (find_dates.py's patterns)
-  filing       the name and folder it would get in 2026 (YEAR - CODE - title)
-Reads the archive database and the Drive listing; writes nothing.
+The scanner page of the WBSps extractor suite (2026/extractors) calls this for each upload. For each file it prints,
+as one JSON list: identity (size, SHA-256: is it already in the archive and where; MD5: its copy on Google Drive with
+the Drive metadata and view / preview / thumbnail links); text (the PDF text layer, else EasyOCR with word boxes, on
+the CPU if the GPU is busy); rotation (0 / 90 / 180 / 270, the audit_rotation.py test); title block (title_blocks.parse);
+models and dates it names (build.py's and find_dates.py's rules); filing (the name and folder it would get in 2026:
+YEAR - CODE - title).
 
-usage: OCR_GPU=1 <ocr venv python> scan_one.py FILE [FILE …]
+Reads:   the FILEs; wbs_timeline.db (read-only); data/drive_listing.csv; the pipeline modules title_blocks, find_dates,
+         build, audit_rotation (imported)
+Writes:  nothing (JSON to stdout)
+Status:  active (called by the extractor suite's scanner page)
+Rerun:   safe: read-only.
+Needs:   the OCR venv (easyocr, torch, numpy, Pillow); pdftotext and pdftoppm (poppler); OCR_GPU=1 to use the GPU
+
+Usage:
+    python3 tools/pipeline/scan_one.py --help
+    OCR_GPU=1 2026/extractors/ocr_tool/venv-gpu/bin/python tools/pipeline/scan_one.py SCAN.jpg [SCAN2.pdf ...]
+
+Tutorial:
+    1. Normally the scanner page runs it; to test by hand, run it with the OCR venv on one scan.
+    2. Read the JSON: in_archive (already filed?), drive (a Drive copy?), title_block, models and filing.
+    3. A wrong filing usually means a wrong title-block reading: compare "text" with the sheet; the rules are in
+       title_blocks.py and build.py.
+    4. It writes nothing: filing the scan for real is build.py's job on the next run_all.sh.
+
+Related: tools/pipeline/title_blocks.py, tools/pipeline/build.py, tools/pipeline/find_dates.py,
+         tools/pipeline/audit_rotation.py, tools/pipeline/extractors.py
 """
-import csv, hashlib, json, os, re, sqlite3, subprocess, sys, tempfile
+import argparse
+import csv
+import hashlib
+import json
+import os
+import re
+import sqlite3
+import subprocess
+import sys
+import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.dirname(HERE)
+ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '2026'))   # the archive tree (this script: tools/pipeline)
 DB = os.path.join(HERE, 'wbs_timeline.db')
 ARCHIVE = os.path.join(os.path.dirname(ROOT), 'WBSps.env')
-FILES = sys.argv[1:]
 sys.path.insert(0, HERE)
+tb = fd = bd = ar = None   # the pipeline modules, loaded by main()
 
 
 def load(module, argv):
@@ -31,10 +58,13 @@ def load(module, argv):
         sys.argv = saved
 
 
-tb = load('title_blocks', ['title_blocks.py', 'parse', DB, ROOT])
-fd = load('find_dates', ['find_dates.py', DB])
-bd = load('build', ['build.py', ARCHIVE, ROOT, DB])
-ar = load('audit_rotation', ['audit_rotation.py', DB, ROOT])
+def load_modules():
+    """The four pipeline modules scan_one uses; some read their arguments when imported."""
+    global tb, fd, bd, ar
+    tb = load('title_blocks', ['title_blocks.py', 'parse', DB, ROOT])
+    fd = load('find_dates', ['find_dates.py', DB])
+    bd = load('build', ['build.py', ARCHIVE, ROOT, DB])
+    ar = load('audit_rotation', ['audit_rotation.py', DB, ROOT])
 
 
 def hashes(path):
@@ -130,13 +160,17 @@ def dates_in(text):
 
 
 def main():
+    ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    ap.add_argument('files', nargs='+', metavar='FILE', help='scans or PDFs to read')
+    a = ap.parse_args()
+    load_modules()
     con = sqlite3.connect(f'file:{DB}?mode=ro', uri=True)
     known = {c for (c,) in con.execute('SELECT code FROM modules')}
     drive = drive_by_md5()
     import easyocr
     reader = easyocr.Reader(['en'], gpu=os.environ.get('OCR_GPU') == '1', verbose=False)
     results = []
-    for path in FILES:
+    for path in a.files:
         name = os.path.basename(path)
         sha, md5 = hashes(path)
         r = {'file': name, 'size': os.path.getsize(path), 'sha256': sha, 'md5': md5}

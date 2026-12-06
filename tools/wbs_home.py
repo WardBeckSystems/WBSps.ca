@@ -2,21 +2,46 @@
 # Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
 """Where each WardBeckSystems repository lives in the official local copy, WBSps.ca/Github.WardBeckSystems.
 
-Names repeated ten or more times are kept in a folder (user, 2026-11-28): a family of ten or more repos sharing the part
-of the name before the first dot gets a folder of that name, and inside it a group of ten or more sharing the next part
-gets one too. The repo's own folder keeps the repo's full name, so it still matches GitHub:
+Every tool that needs a clone asks here instead of building the path by hand. It scans the home folder (three levels
+down) for folders holding .git, and knows the nesting rule (user, 2026-11-28): a family of ten or more repos sharing the
+part of the name before the first dot gets a folder of that name, and inside it a group of ten or more sharing the next
+part gets one too. The repo's own folder keeps its full GitHub name:
 
     MODULES/AMPLIFIERS/MODULES.AMPLIFIERS.M124-Line-Amplifier     (MODULES: 349; MODULES.AMPLIFIERS: 62)
     MODULES/MODULES.COMPUTERS.M5200-…                             (MODULES.COMPUTERS: 5, under ten)
     CONSOLE/MODEL/CONSOLE.MODEL.L1202A                            CONSOLE/CONSOLE.730050
     SUBASSEMBLY/SUBASSEMBLY.SA14-293      INTERCOM/INTERCOM.…     PRODUCTS/PRODUCTS.PODS
-    CONSOLE/Console, INTERCOM/Intercom    a family's index repo goes in its family's folder (Console and CONSOLE would clash
-                                          where case does not count: macOS, Windows)
+    CONSOLE/Console, INTERCOM/Intercom    a family's index repo goes in its family's folder (Console and CONSOLE would
+                                          clash where case does not count: macOS, Windows)
     Engineering, PHOTOS, Premote.WBSps.ca …  everything else at the top
 
+Reads:   the folders under WBSps.ca/Github.WardBeckSystems (only names and .git markers; scanned on first use, cached)
+Writes:  nothing
+Status:  library (imported by most tools: symbol_synth, sim_home, verify_repos, sort_rd_drive, nest_home, pinout_build,
+         relink_media, distribute_to_repo, make_project_repos, audit_images, …)
+Rerun:   safe; repos(refresh=True) rescans after clones move
+Needs:   standard library only
+
+Usage:
+    python3 -c "import sys; sys.path.insert(0, 'tools'); import wbs_home; print(wbs_home.repo_dir('Engineering'))"
+
     from wbs_home import HOME, repo_dir, nest, repos
+    HOME                                                -> WBSps.ca/Github.WardBeckSystems (absolute)
+    repos()                                             -> {repo name: absolute folder} of every clone
     repo_dir('MODULES.AMPLIFIERS.M124-Line-Amplifier')  -> its folder (absolute), wherever it is now
     nest(name)                                          -> where a repo of that name belongs (relative to HOME)
+    rel(name)                                           -> its path from the WBSps.ca root (WBSps.ca/Github.WardBeckSystems/…)
+    families()                                          -> the family folders (MODULES, CONSOLE, …)
+    path_re()                                           -> regex: group 1 the repo, group 2 the path in it
+
+Tutorial:
+    1. In a tool in tools/: put tools/ on sys.path (sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))))
+       and `import wbs_home`. Never join HOME and a repo name yourself: the clone may sit in a family folder.
+    2. For a repo not cloned yet, repo_dir() returns where it belongs (nest), so a tool can clone or git init there.
+    3. After tools/nest_home.py re-files clones in the same run, call repos(refresh=True).
+    4. To read a repo name out of a stored path or link, use path_re().match(...) instead of splitting on '/'.
+
+Related: tools/nest_home.py, tools/modules_home.py, tools/module_layout.py, tools/sim_home.py
 """
 import os, re
 from collections import Counter

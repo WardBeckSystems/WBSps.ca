@@ -1,30 +1,58 @@
 #!/usr/bin/env python3
 # Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
-"""Audit: thumbnails and duplicate pictures, and which copy wins (highest resolution, then the sharpest).
+"""Find thumbnails and duplicate pictures, and say which copy wins: the highest resolution, then the sharpest.
 
-    audit_images.py OUT_DIR ROOT...
-
-Every picture under the ROOTs (hard links count once) gets: its size in pixels, a 64-bit difference hash (dHash, of the
-picture shrunk to 9x8 grey) and a sharpness score (variance of its edges at a common 512 px scale).
+Every picture under the ROOTs (hard links count once) is measured once: its size in pixels, a 64-bit difference
+hash (dHash, of the picture shrunk to 9x8 grey), a 256-bit one, a 32x32 grey copy and a sharpness score (variance
+of its edges at a common 512 px scale). Pictures are then grouped:
   exact      same bytes (sha256)
-  same       the same picture: dHash within 6 bits and the same aspect ratio (±3 %): re-saves, resizes, thumbnails
-  thumbnail  a member of a group that is at most a quarter of the winner's pixels, or named like one (_small, thumb,
-             -150x150 ...)
-Winner of each group: most pixels, then sharpest, then biggest file. Out: OUT_DIR/audit.json (every group, winner first),
-OUT_DIR/losers.tsv (loser, winner, why, where), OUT_DIR/index.html (the report, thumbnails of each group side by side).
-Pictures under 48 px either way (web bullets, spacers, icons) are counted but not grouped. Cache: OUT_DIR/cache.json.
+  same       the same picture: dHash within 6 bits, the same aspect ratio (within 3 %) and a close 32x32 match:
+             re-saves, resizes, thumbnails
+  thumbnail  a member of a group that is at most a quarter of the winner's pixels, or named like one (_small,
+             thumb, -150x150 ...)
+Names that say "a different shot or sheet" (camera frame numbers, drawing numbers, issue, sheet, page, module,
+figure) keep two look-alikes apart: they are listed as similar, not grouped. The winner of each group has the most
+pixels, then is the sharpest, then the biggest file. Pictures under 48 px either way (web bullets, spacers, icons),
+near-blank pages and Doxygen graphs are counted but not grouped. Each file is named by its repo (tools/wbs_home.py
+path_re, so the family folders MODULES/<CAT>/ ... are read right) or by its source tree.
+
+Reads:   every .jpg .jpeg .png .gif .bmp .tif .tiff .webp under the ROOTs (generated folders such as _previews,
+         _catalog, thumbs, target, node_modules are left out); OUT_DIR/cache.json from an earlier run
+Writes:  OUT_DIR/audit.json (every group, winner first), OUT_DIR/losers.tsv (loser, winner, kind, loser_in,
+         winner_in), OUT_DIR/similar.tsv (look-alikes kept apart), OUT_DIR/index.html (the report, thumbnails of each
+         group side by side), OUT_DIR/thumbs/, OUT_DIR/cache.json (the measurements, keyed by path, size and mtime)
+Status:  active (first run 2026-11-26)
+Rerun:   yes; only new or changed pictures are measured again, every output in OUT_DIR is rewritten
+Needs:   Pillow, numpy; 12 worker processes; a first run over the whole home folder takes a long time
+
+Usage:
+    python3 tools/audit_images.py --help
+    python3 tools/audit_images.py OUT_DIR ROOT [ROOT ...]          # audit the ROOTs, report in OUT_DIR
+    python3 tools/audit_images.py logs/picture_audit WBSps.ca/Github.WardBeckSystems
+
+Tutorial:
+    1. Pick an OUT_DIR outside the repos (logs/... or the scratch folder) and keep it between runs: its cache.json
+       saves re-measuring every picture.
+    2. Give as ROOTs the folder of the repo clones (WBSps.ca/Github.WardBeckSystems) and any source trees to compare
+       against; files outside the repos are reported only, never changed by tools/apply_audit.py.
+    3. Open OUT_DIR/index.html: winners are outlined in green. Check a sample of each kind by eye before acting
+       (RULEBOOK 4.5: screenshots of different pages with the same layout can look the same).
+    4. Apply the result with tools/apply_audit.py OUT_DIR (try --dry-run first).
+
+Related: tools/apply_audit.py, tools/wbs_home.py, tools/drop_thumbnails.py
 """
+import argparse
 import base64
 import hashlib
 import html
 import json
 import os
 import re
-import sys
 from collections import defaultdict
 from multiprocessing import Pool
 from urllib.parse import quote
 
+import numpy as np
 from PIL import Image, ImageFilter, ImageStat
 
 import wbs_home
@@ -84,6 +112,11 @@ def measure(item):
         return p, dict(w=w, h=h, d=bits, D=f'{big:064x}', v=v32, s=round(sharp, 1), b=size, t=mtime)
     except Exception as e:      # unreadable / truncated: reported, not grouped
         return p, dict(err=str(e)[:120], b=size, t=mtime)
+
+
+def save_json(obj, path, **kw):
+    with open(path, 'w') as fh:
+        json.dump(obj, fh, **kw)
 
 
 def sha(p):
@@ -155,10 +188,17 @@ class DSU:
 
 
 def main():
-    out, roots = sys.argv[1], sys.argv[2:]
+    ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    ap.add_argument('out', help='the report folder (audit.json, losers.tsv, index.html, cache.json)')
+    ap.add_argument('roots', nargs='+', help='folders to audit (the repo clones, source trees)')
+    a = ap.parse_args()
+    out, roots = a.out, a.roots
     os.makedirs(out, exist_ok=True)
     cache_f = os.path.join(out, 'cache.json')
-    cache = json.load(open(cache_f)) if os.path.isfile(cache_f) else {}
+    cache = {}
+    if os.path.isfile(cache_f):
+        with open(cache_f) as fh:
+            cache = json.load(fh)
     items = walk(roots)
     todo = [it for it in items if not (it[0] in cache and cache[it[0]].get('b') == it[1] and cache[it[0]].get('t') == it[2]
                                         and ('D' in cache[it[0]] or 'err' in cache[it[0]]))]
@@ -168,10 +208,10 @@ def main():
             cache[p] = m
             if i % 5000 == 0:
                 print(f'  {i}/{len(todo)}', flush=True)
-                json.dump(cache, open(cache_f, 'w'))
+                save_json(cache, cache_f)
     live = {p for p, _, _ in items}
     cache = {p: m for p, m in cache.items() if p in live}
-    json.dump(cache, open(cache_f, 'w'))
+    save_json(cache, cache_f)
 
     good = {p: m for p, m in cache.items() if 'err' not in m}
     errs = {p: m for p, m in cache.items() if 'err' in m}
@@ -199,7 +239,6 @@ def main():
     for p, m in big.items():
         for k in range(8):
             buckets[(k, (m['d'] >> (8 * k)) & 255)].append(p)
-    import numpy as np
     POP = np.array([bin(x).count('1') for x in range(256)], dtype=np.uint8)
     names = list(big)
     hashes = np.array([big[p]['d'] for p in names], dtype=np.uint64)
@@ -265,7 +304,7 @@ def main():
                 rows.append((p, win, kind, where(p, roots), where(win, roots)))
         report.append(members)
     report.sort(key=lambda g: -len(g))
-    json.dump(dict(groups=report, unreadable=sorted(errs), tiny=tiny, pictures=len(cache)), open(os.path.join(out, 'audit.json'), 'w'), indent=0)
+    save_json(dict(groups=report, unreadable=sorted(errs), tiny=tiny, pictures=len(cache)), os.path.join(out, 'audit.json'), indent=0)
     with open(os.path.join(out, 'similar.tsv'), 'w') as f:
         f.write('a\tb\ta_in\tb_in\n')
         for x, y in sorted(similar):
@@ -326,7 +365,8 @@ h1{font-size:20px;margin:0 0 4px}.mut{color:var(--mut)}.g{background:var(--card)
         parts.append('</div>')
     if len(report) > 1500:
         parts.append(f'<p class="mut">… {len(report) - 1500} more groups in audit.json / losers.tsv</p>')
-    open(os.path.join(out, 'index.html'), 'w').write('\n'.join(parts))
+    with open(os.path.join(out, 'index.html'), 'w') as fh:
+        fh.write('\n'.join(parts))
 
 
 if __name__ == '__main__':

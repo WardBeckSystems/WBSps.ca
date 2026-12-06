@@ -1,10 +1,33 @@
-"""VHDL extractor: entities, architectures, processes, functions/procedures,
+#!/usr/bin/env python3
+# Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
+"""Sidecar text for VHDL: entities, architectures, processes, functions, components, packages, signals, instances.
+
+VHDL extractor: entities, architectures, processes, functions/procedures,
 components, packages; libraries, signals, constants, types, instances.
 
 Also handles tool-generated VHDL (Altera MegaWizard / IP Toolbench, Quartus
 .cmp component files, Xilinx CORE Generator .vho templates, sch2hdl .vhf and
 netgen netlists). Non-VHDL .cmp files (Eagle/Gerber component-side plots and
 anything else) are detected by content and fall back to plain text.
+
+Reads:   the one file it is given, read-only and in memory (never executed, never extracted to disk)
+Writes:  nothing (run.py writes the sidecar from the dict extract() returns; see core.py for its keys)
+Status:  library (loaded by tools/shuffler_sidecars/run.py for the extensions in EXTS; used 2026-11-12 for the
+         WBS - DATA SHUFFLER sidecars)
+Rerun:   safe; no side effects
+Needs:   standard library only
+
+Usage:
+    cd tools/shuffler_sidecars && python3 -m extractors.vhdl --help
+    cd tools/shuffler_sidecars && python3 -m extractors.vhdl FILE.vhd          # print what it reads, as JSON
+    python3 tools/shuffler_sidecars/run.py test --ext vhd --limit 30           # sample sidecars into preview/
+
+Tutorial:
+    1. To improve how a file reads, run this module on it and look at the JSON (paragraphs, functions, outline).
+    2. Change the parser, run it again, then run.py test --ext <the extensions> on a sample and read preview/.
+    3. Keep it read-only and quick (run.py falls back to the generic reader after 120 s).
+
+Related: tools/shuffler_sidecars/core.py, tools/shuffler_sidecars/run.py
 """
 import re, bisect, collections
 import core
@@ -941,3 +964,8 @@ def dir_count(ports):
 
 def _off(src, line):
     return src.nl[line - 2] + 1 if line >= 2 and line - 2 < len(src.nl) else 0
+
+
+if __name__ == '__main__':
+    import core as _core   # run as: python3 -m extractors.vhdl (from tools/shuffler_sidecars)
+    _core.cli(extract, __doc__)

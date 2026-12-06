@@ -1,23 +1,48 @@
 #!/usr/bin/env python3
 # Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
-"""Apply the picture audit (tools/audit_images.py): the highest resolution wins, then the sharpest.
+"""Apply the picture audit (tools/audit_images.py) to the repo clones: the highest resolution wins, then the sharpest.
 
-    apply_audit.py AUDIT_DIR G_DIR [--repos NAME...] [--skip PREFIX...] [--dry-run]
+From AUDIT_DIR/losers.tsv, for each loser inside a repo clone under G_DIR (the clone is found by walking up to the
+folder that holds .git, so the family folders MODULES/<CAT>/, CONSOLE/ ... work):
+  winner in the same repo    the loser goes (git rm); its note goes too when the winner has one, else it becomes the
+                             winner's note
+  winner in another repo     exact copy: kept (each repo stays whole); thumbnail / same picture: upgraded, i.e.
+                             replaced by the winner's file under the loser's name (the winner's extension), note kept
+Losers outside the repos (2026/, hard drive recovery/, _stage/) are only reported. The winner is copied before the
+loser is removed, and files are unlinked before they are replaced (many are hard links to the archive's own copy).
+A repo with uncommitted changes is skipped. Each repo is committed and pushed.
 
-From AUDIT_DIR/losers.tsv, for each loser inside a repo clone in G_DIR:
-  winner in the same repo       the loser goes (git rm); its note goes too when the winner has one, else it becomes the
-                                winner's note
-  winner in another repo        exact copy: kept (each repo stays whole); thumbnail / same picture: upgraded, i.e.
-                                replaced by the winner's file under the loser's name (the winner's extension), note kept
-Losers outside the repos (2026/, hard drive recovery/, _stage/) are only reported. Files are unlinked before they are
-replaced (many are hard links to the archive's own copy). Each repo is committed and pushed.
+Reads:   AUDIT_DIR/losers.tsv (from tools/audit_images.py), the pictures and their notes (<file>.md or OCR/<file>.md)
+Writes:  in each repo clone: pictures removed or replaced, notes moved or extended, one commit, a push
+Status:  active (first run 2026-11-26)
+Rerun:   yes; files gone or moved since the audit are left for the next audit, repos with changes are skipped
+Needs:   git (push rights to the WardBeckSystems repos), standard library only
+
+Usage:
+    python3 tools/apply_audit.py --help
+    python3 tools/apply_audit.py AUDIT_DIR --dry-run                # the counts per action, nothing changed
+    python3 tools/apply_audit.py AUDIT_DIR                          # every repo under WBSps.ca/Github.WardBeckSystems
+    python3 tools/apply_audit.py AUDIT_DIR G_DIR --repos NAME ...   # only these repos
+    python3 tools/apply_audit.py AUDIT_DIR --skip PREFIX ...        # leave repos starting so (another session's)
+
+Tutorial:
+    1. Run tools/audit_images.py first, and open its AUDIT_DIR/index.html: check a sample of groups by eye
+       ("the same picture" can be wrong for screenshots of pages with the same layout, RULEBOOK 4.5).
+    2. Run this with --dry-run and read the counts: drop / upgrade per repo, exact copies kept, gone since the audit.
+    3. Use --skip for repos another session is working in, then run it for real.
+    4. Read each repo's line: -dropped ~upgraded and "pushed"; a PUSH FAILED repo is committed locally only.
+
+Related: tools/audit_images.py, tools/wbs_home.py
 """
 import argparse
 import csv
 import os
 import shutil
 import subprocess
+import time
 from collections import defaultdict
+
+import wbs_home
 
 TRAILER = '\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>'
 
@@ -35,22 +60,40 @@ def note_of(path):
     return None
 
 
+def clone_of(path, g):
+    """The repo clone (the folder holding .git) under g that path is in; None outside g or outside every clone."""
+    g = os.path.abspath(g)
+    d = os.path.dirname(os.path.abspath(path))
+    while d != g and d.startswith(g + os.sep):
+        if os.path.exists(os.path.join(d, '.git')):
+            return d
+        d = os.path.dirname(d)
+    return None
+
+
 def repo_of(path, g):
-    rel = os.path.relpath(path, g)
-    return None if rel.startswith('..') else rel.split(os.sep)[0]
+    """The name of the repo path is in (its clone folder's name); None when it is in none."""
+    c = clone_of(path, g)
+    if c is None:
+        rel = os.path.relpath(path, g)
+        return None if rel.startswith('..') else '_' + rel.split(os.sep)[0]   # loose: reported only
+    return os.path.basename(c)
 
 
 def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument('audit')
-    ap.add_argument('g')
-    ap.add_argument('--repos', nargs='*')
-    ap.add_argument('--skip', nargs='*', default=[])
-    ap.add_argument('--dry-run', action='store_true')
+    ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    ap.add_argument('audit', help='the audit folder of tools/audit_images.py (holds losers.tsv)')
+    ap.add_argument('g', nargs='?', default=wbs_home.HOME,
+                    help='the folder of the repo clones (default: WBSps.ca/Github.WardBeckSystems)')
+    ap.add_argument('--repos', nargs='*', help='only these repos (by name)')
+    ap.add_argument('--skip', nargs='*', default=[], help='leave repos whose name starts with one of these')
+    ap.add_argument('--dry-run', action='store_true', help='print the counts; nothing changed')
     a = ap.parse_args()
     g = os.path.normpath(a.g)
-    rows = list(csv.DictReader(open(os.path.join(a.audit, 'losers.tsv'), encoding='utf-8'), delimiter='\t'))
+    with open(os.path.join(a.audit, 'losers.tsv'), encoding='utf-8') as fh:
+        rows = list(csv.DictReader(fh, delimiter='\t'))
     plan = defaultdict(list)
+    clones = {}   # repo name -> its clone folder
     report = defaultdict(int)
     for r in rows:
         loser, winner, kind = os.path.normpath(r['loser']), os.path.normpath(r['winner']), r['kind']
@@ -64,6 +107,7 @@ def main():
         if not os.path.isfile(loser) or not os.path.isfile(winner):
             report['gone since the audit'] += 1
             continue
+        clones[lr] = clone_of(loser, g)
         if lr == wr:
             plan[lr].append(('drop', loser, winner, kind))
         elif kind == 'exact':
@@ -77,7 +121,7 @@ def main():
     if a.dry_run:
         return
     for repo, ops in sorted(plan.items()):
-        clone = os.path.join(g, repo)
+        clone = clones[repo]
         if subprocess.run(['git', '-C', clone, 'status', '--porcelain', '--untracked-files=no'],
                           capture_output=True, text=True).stdout.strip():
             print(f'skip {repo}: uncommitted changes')
@@ -107,7 +151,8 @@ def main():
                     shutil.copy2(winner, tmp)     # the winner first: nothing is removed if it cannot be copied
                 except OSError as e:
                     print(f'  skip {loser}: {e}')
-                    os.path.exists(tmp) and os.remove(tmp)
+                    if os.path.exists(tmp):
+                        os.remove(tmp)
                     continue
                 os.remove(loser)              # unlink: it may be a hard link to the archive's copy
                 rm.add(loser)
@@ -116,12 +161,13 @@ def main():
                 rm.discard(new)
                 if ln and new != loser:
                     nn = os.path.join(os.path.dirname(ln), os.path.basename(new) + '.md')
-                    t = open(ln, encoding='utf-8', errors='surrogateescape').read()
+                    with open(ln, encoding='utf-8', errors='surrogateescape') as fh:
+                        t = fh.read()
                     os.remove(ln)
                     rm.add(ln)
-                    open(nn, 'w', encoding='utf-8', errors='surrogateescape').write(
-                        t + f'\n- **Upgraded:** replaced by the higher-resolution copy `{os.path.basename(winner)}` '
-                            f'({repo_of(winner, g)}), 2026-11-26\n')
+                    with open(nn, 'w', encoding='utf-8', errors='surrogateescape') as fh:
+                        fh.write(t + f'\n- **Upgraded:** replaced by the higher-resolution copy `{os.path.basename(winner)}` '
+                            f'({repo_of(winner, g)}), {time.strftime("%Y-%m-%d")}\n')
                     add.add(nn)
         rel = lambda p: os.path.relpath(p, clone)
         gone = [rel(p) for p in rm if not os.path.exists(p)]

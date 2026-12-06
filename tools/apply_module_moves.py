@@ -1,26 +1,53 @@
 #!/usr/bin/env python3
 # Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
-"""After sort_module_folders.py: every path that named a moved module file names its new place.
+"""Make the archive pipeline follow moved module files: every path that named a moved file names its new place.
 
-In:  tools/module_moves.tsv (old <TAB> new, relative to 2026/, e.g. Modules/FILTERS/M462/x.jpg -> Modules/FILTERS/M462/SCHEMATICS/x.jpg)
-Fix: the timeline database (every text column that holds a path), 2026/_catalog (drive map re-sharded, everything.js,
-     hotspots.js, folders/, rotation, traces …), and every .md / .html / .js / .json page under 2026 that links a module
-     file, raw or URL-encoded (%20). Only exact, whole file names are replaced.
+The pipeline still thinks in 2026-relative module paths (Modules/<CAT>/<M>/...; 2026/Modules is a folder of links
+into the module clones, tools/modules_home.py). Given a list of moves (old <TAB> new, both 2026-relative), it
+rewrites, as whole file names only (raw, or URL-encoded with %20 / quote()):
+  the timeline database   every text column of every table that holds a "Modules/" path
+  2026/_catalog/drive and 2026/_catalog/traces   the 256-slice maps keyed by path, re-sharded (FNV-1a, as
+                          make_drive_links.py / drive_lookup.js)
+  every .md .html .js .json .csv .svg .txt file under 2026/ (the pipeline's working tree; links are not followed,
+                          so the clones themselves are not touched)
+The site's own pages at the WBSps.ca root link the clones by their WBSps.ca/Github.WardBeckSystems/ paths: those are
+fixed by tools/relink_media.py, not here.
 
-    python3 tools/apply_module_moves.py [--moves MOVES.tsv] [--db-only|--files-only] [--dry]
+Reads:   tools/module_moves.tsv (tools/sort_module_folders.py) or the --moves file (e.g. tools/module_category_moves.tsv
+         from tools/recategorize_modules.py); tools/pipeline/wbs_timeline.db (-> 2026/timelines/); 2026/
+Writes:  the database rows, 2026/_catalog/drive/*.json and traces/*.json, the text files under 2026/ (in place)
+Status:  active (pipeline follow-up of tools/sort_module_folders.py and tools/recategorize_modules.py; first run
+         2026-11-25, the module files sorted into kind folders)
+Rerun:   yes; a path already moved no longer matches an old name. --dry-run counts without writing
+Needs:   standard library only (sqlite3)
+
+Usage:
+    python3 tools/apply_module_moves.py --help
+    python3 tools/apply_module_moves.py --dry-run                     # counts per table / map / files, nothing written
+    python3 tools/apply_module_moves.py                               # database, catalog maps and 2026 files
+    python3 tools/apply_module_moves.py --moves tools/module_category_moves.tsv --db-only
+
+Tutorial:
+    1. Run it right after the tool that moved the files and wrote the moves list (sort_module_folders.py,
+       recategorize_modules.py), and after tools/modules_home.py has rebuilt the 2026/Modules links.
+    2. Stop any pipeline run that writes the database first; then try --dry-run and read the counts.
+    3. Run it. The database is changed in place: keep a copy if the counts look surprising.
+    4. Then fix the site's links with tools/relink_media.py and check with tools/audit_site.py --only offline.
+
+Related: tools/sort_module_folders.py, tools/recategorize_modules.py, tools/modules_home.py, tools/relink_media.py
 """
+import argparse
 import json
 import os
 import sqlite3
-import sys
+from collections import defaultdict
 from urllib.parse import quote
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-Y2026 = os.path.join(ROOT, '2026')
-DB = os.path.join(Y2026, 'timelines', 'wbs_timeline.db')
-MOVES = (sys.argv[sys.argv.index('--moves') + 1] if '--moves' in sys.argv     # e.g. tools/module_category_moves.tsv
-         else os.path.join(ROOT, 'tools', 'module_moves.tsv'))
-DRY = '--dry' in sys.argv
+Y2026 = os.path.join(ROOT, '2026')   # the pipeline's working tree (untracked), where its paths are relative to
+DB = os.path.join(ROOT, 'tools', 'pipeline', 'wbs_timeline.db')   # a link to 2026/timelines/wbs_timeline.db
+MOVES = os.path.join(ROOT, 'tools', 'module_moves.tsv')   # set from --moves in main()
+DRY = False                                                # set from --dry-run in main()
 TEXT_EXT = {'.md', '.html', '.js', '.json', '.csv', '.svg', '.txt'}
 SKIP_DIRS = {'.git', 'node_modules', 'venv', 'venv-gpu', '__pycache__', 'extractors', '_packages', 'target', 'thumbs', 'pdfjs'}
 DELIM = set('"\'\n\t`|)],;#?&<>') | {'\r'}
@@ -96,6 +123,7 @@ def fix_db(raw, enc):
                             con.execute(f'UPDATE OR IGNORE "{t}" SET "{c}"=? WHERE rowid=?', (w, rid))
     if not DRY:
         con.commit()
+    con.close()
     print(f'database: {n} values')
 
 
@@ -120,7 +148,6 @@ def fix_drive(which='drive'):
     print(f'{which} map: {moved} of {len(m)} keys moved')
     if DRY:
         return
-    from collections import defaultdict
     h = lambda key: f'{_fnv(key) & 0xFF:02x}'
     shards = defaultdict(dict)
     for k, v in out.items():
@@ -169,11 +196,20 @@ def fix_files(raw, enc):
 
 
 def main():
+    global MOVES, DRY
+    ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    ap.add_argument('--moves', default=MOVES, help='the moves list, old<TAB>new (default: tools/module_moves.tsv)')
+    only = ap.add_mutually_exclusive_group()
+    only.add_argument('--db-only', action='store_true', help='only the timeline database')
+    only.add_argument('--files-only', action='store_true', help='only the catalog maps and the files under 2026/')
+    ap.add_argument('--dry-run', '--dry', action='store_true', help='count what would change; nothing written')
+    a = ap.parse_args()
+    MOVES, DRY = a.moves, a.dry_run
     raw, enc = load()
     print(f'{len(raw)} moves')
-    if '--files-only' not in sys.argv:
+    if not a.files_only:
         fix_db(raw, enc)
-    if '--db-only' not in sys.argv:
+    if not a.db_only:
         fix_drive('drive')
         fix_drive('traces')
         fix_files(raw, enc)

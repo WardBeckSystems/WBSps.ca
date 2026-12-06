@@ -1,31 +1,58 @@
 #!/usr/bin/env python3
 # Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
-"""KiCad's own checks on every KiCad file of the archive: ERC on each schematic, DRC on each board (kicad-cli).
+"""Run KiCad's own checks on every KiCad file of the archive: ERC on each schematic, DRC on each board.
 
-    python3 tools/kicad_checks.py [--jobs 8] [--only REPO ...] [--force]
+The public repos are the submodules registered in .gitmodules under the home folder (private repos are never
+registered). In each clone, git lists the committed .kicad_sch and .kicad_pcb files with their blob ids. Each new or
+changed file is checked with `kicad-cli sch erc` or `kicad-cli pcb drc` (all severities, JSON report, 5 minutes at
+most, several at a time); a file whose blob is unchanged keeps its last result. Violations are counted by severity
+and kind, and kept (up to 250 per file) with their items and positions. viewer.html shows a schematic or board with
+KiCanvas and lists its violations beside it; PAGES/KiCad-Checks.html is the index. A schematic traced from a scan is
+lines with no parts yet, so its open wire ends are expected, not faults.
 
-Reads every .kicad_sch and .kicad_pcb committed in the public submodule clones (WBSps.ca/Github.WardBeckSystems/<repo>),
-runs `kicad-cli sch erc` / `kicad-cli pcb drc` (all severities, JSON) on it, and writes what they found for the site:
+Reads:   .gitmodules; the KiCad files committed in each public clone under WBSps.ca/Github.WardBeckSystems (wbs_home);
+         the last _catalog/kicad_checks/index.json
+Writes:  _catalog/kicad_checks/index.json (one row per file: repo, folder, path, blob, check, counts by severity, the
+         commonest kinds, KiCad version) and _catalog/kicad_checks/<repo>.json (every violation of that repo's files);
+         a repo's file is removed when it has no checked files left
+Status:  active
+Rerun:   safe: only files whose blob changed are checked again (all with --force); the JSON is rewritten each run
+Needs:   KiCad 9 (kicad-cli on PATH), git
 
-    _catalog/kicad_checks/index.json     one row per file: repo, path, check, counts by severity, the commonest kinds
-    _catalog/kicad_checks/<repo>.json    every violation of that repo's files (capped per file), with the items and where
+Usage:
+    python3 tools/kicad_checks.py --help
+    python3 tools/kicad_checks.py --only CONSOLE.EuroConsole       # check one repo's files (repeat --only for more)
+    python3 tools/kicad_checks.py                                  # every public repo, changed files only
+    python3 tools/kicad_checks.py --force --jobs 4                 # check everything again, 4 at a time
 
-viewer.html shows a schematic or board with KiCanvas and lists its violations beside it; PAGES/KiCad-Checks.html is the
-index. A file is checked again only when its blob changes (the blob id is kept), unless --force.
+Tutorial:
+    1. Commit the KiCad file in its repo clone first: only committed files are checked, by blob id.
+    2. Make sure the repo is a registered submodule (in .gitmodules); private repos are never checked.
+    3. Run with --only <repo> for a quick look; the last lines name the files kicad-cli could not check.
+    4. Open PAGES/KiCad-Checks.html (and the file in viewer.html) and read the violations; fix the data, not the output.
+    5. Run without --only before committing _catalog/kicad_checks/ (with --only the index keeps rows of files that
+       may since have gone).
+
+Related: tools/eagle2kicad_pcb.py, tools/symbol_synth.py, tools/wbs_home.py, viewer.html
 """
-import json, os, re, subprocess, sys, tempfile
+import argparse
+import json
+import os
+import re
+import subprocess
+import sys
+import tempfile
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 
 TOP = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-HOME = 'WBSps.ca/Github.WardBeckSystems'
+sys.path.insert(0, os.path.join(TOP, 'tools'))
+import wbs_home  # noqa: E402
+
+HOME = os.path.relpath(wbs_home.HOME, TOP).replace(os.sep, '/')   # WBSps.ca/Github.WardBeckSystems, as .gitmodules writes it
 OUT = os.path.join(TOP, '_catalog', 'kicad_checks')
 CAP = 250            # violations kept per file (the counts are always whole)
 SEV = ('error', 'warning', 'exclusion', 'info')
-
-
-def arg(name, default):
-    return type(default)(sys.argv[sys.argv.index(name) + 1]) if name in sys.argv else default
 
 
 DIRS = {}   # repo name -> its folder under HOME (MODULES/AMPLIFIERS/MODULES.AMPLIFIERS.M124-…; tools/wbs_home.py)
@@ -86,8 +113,13 @@ def violations(check, rep):
 
 
 def main():
-    jobs, force = arg('--jobs', 8), '--force' in sys.argv
-    only = [a for i, a in enumerate(sys.argv) if i and sys.argv[i - 1] == '--only']
+    ap = argparse.ArgumentParser(description="KiCad's ERC / DRC (kicad-cli) on every committed KiCad file of the public repos.")
+    ap.add_argument('--jobs', type=int, default=8, help='checks run at once (default 8)')
+    ap.add_argument('--only', action='extend', nargs='+', default=[], metavar='REPO',
+                    help='only these repos (by repo name); may be repeated')
+    ap.add_argument('--force', action='store_true', help='check every file again, changed or not')
+    a = ap.parse_args()
+    jobs, force, only = a.jobs, a.force, a.only
     os.makedirs(OUT, exist_ok=True)
     idx_path = os.path.join(OUT, 'index.json')
     old = {(r['repo'], r['path']): r for r in json.load(open(idx_path))['files']} if os.path.exists(idx_path) else {}

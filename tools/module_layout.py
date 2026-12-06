@@ -1,22 +1,48 @@
 #!/usr/bin/env python3
 # Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
-"""Where a file goes inside a module folder (Products/Modules/<CATEGORY>/<Mxxx>/), shared by every archive script.
+"""Where a file goes inside a module folder: the one shared rule for every archive script.
 
-    <Mxxx>/README.md, index.html          the module's front page (stay at the top)
-    <Mxxx>/RTO.json                        the module's RTO-144 edge connector, pin by pin (tools/module_extras.py)
-    <Mxxx>/SCHEMATICS/                     drawings: schematics, component layouts, mechanical, CAD, tracings, and
-                                           "<drawing> (EXTRACTED).svg": the vectors traced from each scanned drawing
-    <Mxxx>/MECHANICAL/                     mechanical drawings: front panels, cover plates, metalwork (-03-), and
-                                           "<Mxxx> - front panel.svg", the front panel as vectors
-    <Mxxx>/PINOUTS/                        pinouts, connector layouts and rear views, RTO-144 connection sheets
-    <Mxxx>/KICAD/                          KiCad: a schematic from each extracted electrical drawing, the module symbol,
-                                           its PCB projects (Engineering/PCB)
-    <Mxxx>/MANUALS/                        manuals, manual pages, price lists, connection sheets, documents, ads
-    <Mxxx>/PHOTOS/                         photographs of the device
-    <Mxxx>/SOFTWARE/                       program listings, firmware, the plugin/ crate
-    <Mxxx>/OCR/                            the .md note (date, origin, OCR text) of every file above: OCR/<file name>.md
+A module repo (MODULES.<CAT>.<M>-<Function>) keeps its files in kind folders. kind_of() reads a file's name (drawing
+number first: the tt in nnn-tt-sss is the kind of drawing, 03/04 mechanical, 01/02/06/07/09 schematics, 08 manuals),
+its extension, the folder it came from and, for a picture, its colour, and answers the folder it belongs in.
+note_for() and note_target() map a file to its .md note (OCR/<name>.md) and back; module_files() lists a module's
+archive files in either layout (sorted into kind folders, or loose). The folders:
+    README.md, index.html, RTO.json   the module's front page and its RTO-144 pinout stay at the top
+    SCHEMATICS/   schematics, component layouts, CAD, tracings, "<drawing> (EXTRACTED).svg" vectors
+    MECHANICAL/   front panels, cover plates, metalwork, "<Mxxx> - front panel.svg"
+    PINOUTS/      pinouts, connector layouts and rear views, RTO-144 connection sheets
+    KICAD/        KiCad schematics, the module symbol and its family, PCB projects
+    MANUALS/      manuals and manual pages, price lists, documents, ads
+    PHOTOS/       photographs of the device
+    SOFTWARE/     program listings, firmware, the plugin/ crate
+    OCR/          the .md note (date, origin, OCR text) of every file above
+module_dir_of() and note_for() recognise a module folder by a ".../Modules/<CAT>/<M>/" path: the 2026/Modules link
+farm (tools/modules_home.py), as the pipeline uses it. A path inside a clone under Github.WardBeckSystems/MODULES/
+is not seen as a module folder, so its note is put beside the file.
 
-Import it (`sys.path` gets tools/) and use kind_of(), note_for() and module_files().
+Reads:   tools/module_manuals.txt (pages found by their content to be manual pages); the picture itself (Pillow)
+         when colourful() must tell a photo from a paper scan; a note's "Original file" line (origin_of)
+Writes:  nothing (a library: it only answers where things go)
+Status:  library (imported by tools/sort_module_folders.py, render_cad_pdfs.py, make_module_readmes.py,
+         engineering/make_catalog.py, and pipeline/build.py, make_contents.py, make_packages.py, make_site.py,
+         folder_index.py, make_training.py, refresh_notes.py, make_curve_notes.py, make_html.py, make_wiki.py)
+Rerun:   nothing to rerun; importing it only reads tools/module_manuals.txt
+Needs:   standard library; Pillow for colourful() (without it every picture counts as a scan)
+
+Usage:
+    python3 tools/module_layout.py --help
+    python3 tools/module_layout.py FILE [FILE ...]      # print the kind folder each file name belongs in
+    import sys; sys.path.insert(0, 'tools'); from module_layout import KINDS, kind_of, note_for, module_files
+
+Tutorial:
+    1. Before filing a new file into a module repo, ask: python3 tools/module_layout.py "1977 - 457-04-005 - FRONT
+       PANEL.jpg" prints MECHANICAL. A wrong answer is fixed here (the word lists, BY_TYPE), never by hand-filing.
+    2. A manual page that its name does not give away goes in tools/module_manuals.txt (one file name a line).
+    3. After changing a rule, run tools/sort_module_folders.py --dry-run to see which files would move.
+    4. Keep every public name (KINDS, TOP, kind_of, note_for, note_target, module_files, module_dir_of, origin_of,
+       is_note, traced_source, colourful, MANUAL_FILES ...): the pipeline imports them.
+
+Related: tools/sort_module_folders.py, tools/modules_home.py, tools/wbs_home.py, tools/module_extras.py
 """
 import os
 import re
@@ -196,3 +222,17 @@ def module_files(moddir):
         elif name not in TOP and not is_note(name) and not name.startswith('.'):
             out.append((None, name, p))
     return out
+
+
+def main():
+    import argparse
+    ap = argparse.ArgumentParser(description='Print the kind folder each module file name belongs in.')
+    ap.add_argument('files', nargs='*', help='file names (or paths) to sort')
+    a = ap.parse_args()
+    for f in a.files:
+        name = os.path.basename(f)
+        print(f'{kind_of(name, path=f if os.path.exists(f) else None) or "(top)"}\t{name}')
+
+
+if __name__ == '__main__':
+    main()

@@ -1,26 +1,47 @@
-"""Read the text inside CAD / EDA files into the timeline database (labels, title blocks, part values; no OCR).
+#!/usr/bin/env python3
+# Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
+"""Read the text inside the archive's CAD / EDA files (labels, title blocks, part values) into the timeline database, without OCR.
 
-  .dxf          TEXT / MTEXT / ATTRIB / block-attribute values (ezdxf)
-  .dwg          printable strings (AutoCAD R11/R12 stores text in plain bytes)
-  .pcb          Tango-PCB TEXT records, component references and types;  binary P-CAD: printable strings
-  .brd          Eagle XML texts, element names and values
-  .plt / .hpg   HPGL plotter labels (LB…^C)
-  .dsn / .sch   OrCAD printable / UTF-16 strings
-One `pages` row per file (method 'cad'); identical files are read once. Resumable.
+Each kind is read its own way:
+  .dxf          TEXT / MTEXT / ATTRIB / block-attribute values (ezdxf; printable strings if ezdxf fails)
+  .dwg          printable strings (AutoCAD R11/R12 keeps text as plain bytes)
+  .pcb          Tango-PCB COMP / TEXT / NET records; binary P-CAD: printable strings
+  .brd          Eagle XML texts, element names and values, signal names
+  .plt / .hpg   HPGL plotter labels (LB...^C); lettering drawn as pen strokes has no text to recover
+  .dsn / .sch   OrCAD printable and UTF-16 strings
+Backups and files without an extension (.bak .$$$ .dbk .wrk .old .tmp) are recognised by their first bytes. One
+`pages` row per file (method 'cad'); identical files are read once.
 
-usage: python3 extract_cad.py ARCHIVE_DIR DB_PATH
+Reads:   ARCHIVE_DIR (WBSps.ca/WBSps.env, and tools/pipeline/data/unzipped for zip contents; run_all.sh runs both)
+Writes:  DB tables documents (category 'cad') and pages (method 'cad'); new files only
+Status:  active (run_all.sh, after extract_office.py)
+Rerun:   yes, resumable: a file already stored (same SHA-256) is skipped
+Needs:   ezdxf (python package) for DXF; otherwise standard library
+
+Usage:
+    python3 tools/pipeline/extract_cad.py --help
+    python3 tools/pipeline/extract_cad.py ARCHIVE_DIR DB --dry-run   # how many new CAD files, nothing written
+    python3 tools/pipeline/extract_cad.py WBSps.env tools/pipeline/wbs_timeline.db
+    python3 tools/pipeline/extract_cad.py tools/pipeline/data/unzipped tools/pipeline/wbs_timeline.db
+
+Tutorial:
+    1. Lay the archive view out first (archive_store.py view) and unpack the zips (unzip_all.py); run_all.sh does both.
+    2. It prints "N CAD / EDA files read"; a page that says "[unreadable: ...]" names the error for that file.
+    3. find_dates.py and make_mentions.py then use the text (dates in title blocks, module numbers on drawings).
+
+Related: tools/pipeline/extract_office.py, tools/pipeline/unzip_all.py, tools/pipeline/import_cam.py, tools/pipeline/import_orcad.py
 """
-import hashlib, os, re, sqlite3, sys
+import argparse, collections, hashlib, os, re, sqlite3
 import xml.etree.ElementTree as ET
 
-ARCHIVE, DB = sys.argv[1], sys.argv[2]
 SKIP = re.compile(r'/forum/|/attachments/|/gallery|/compiled/', re.I)
 EXT = {'.dxf', '.dwg', '.pcb', '.brd', '.plt', '.hpg', '.dsn', '.sch'}
 SNIFF = {'.bak', '.$$$', '.dbk', '', '.wrk', '.old', '.tmp'}   # backups / no extension: decide by the file's first bytes
 
 
 def sniff(path):
-    head = open(path, 'rb').read(64)
+    with open(path, 'rb') as f:
+        head = f.read(64)
     if head.startswith(b'AC10'):
         return '.dwg'
     if head.lstrip().startswith(b';Tango'):
@@ -95,7 +116,8 @@ def hpgl_text(data):
 
 
 def read(path, ext):
-    data = open(path, 'rb').read()
+    with open(path, 'rb') as f:
+        data = f.read()
     if ext == '.dxf':
         try:
             return dxf_text(path)
@@ -114,7 +136,14 @@ def read(path, ext):
 
 
 def main():
-    con = sqlite3.connect(DB, timeout=60)
+    ap = argparse.ArgumentParser(description=__doc__.split('\n', 1)[0])
+    ap.add_argument('archive', help='the folder to read: WBSps.ca/WBSps.env or tools/pipeline/data/unzipped')
+    ap.add_argument('db', help='the timeline database, tools/pipeline/wbs_timeline.db')
+    ap.add_argument('--dry-run', action='store_true', help='count the new CAD files by kind, write nothing')
+    a = ap.parse_args()
+    ARCHIVE, DB = a.archive, a.db
+    con = sqlite3.connect(f'file:{DB}?mode=ro', uri=True, timeout=60) if a.dry_run else sqlite3.connect(DB, timeout=60)
+    would = collections.Counter()
     n = 0
     seen = set()
     for root, _, files in os.walk(ARCHIVE):
@@ -134,6 +163,9 @@ def main():
             if h in seen or con.execute('SELECT 1 FROM documents WHERE sha256=?', (h,)).fetchone():
                 continue
             seen.add(h)
+            if a.dry_run:
+                would[ext] += 1
+                continue
             try:
                 text = read(p, ext)
             except Exception as e:
@@ -145,6 +177,9 @@ def main():
             n += 1
             if n % 200 == 0:
                 con.commit()
+    if a.dry_run:
+        print(f'{sum(would.values())} new CAD / EDA files would be read (nothing written):', dict(would))
+        return
     con.commit()
     print(f'{n} CAD / EDA files read')
 

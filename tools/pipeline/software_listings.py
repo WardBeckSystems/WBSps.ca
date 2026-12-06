@@ -1,23 +1,43 @@
-"""Ward-Beck engineering software listings -> firmware, versions and change notes, device by device.
+#!/usr/bin/env python3
+# Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
+"""Turn Ward-Beck's engineering software listings into firmware, versions and change notes, device by device.
 
-Sources (WBS - DATA SHUFFLER/):
-  WBS - #SOFTWARE LISTINGS OFFICIAL - FULL HISTORY - #Engineering_.xlsx   the master: kept up to 2018
-  SOFTWARE LISTINGS - #Engineering.xls                                    the 2016-06-01 copy (Excel 97), compared row by row
+Sources (WBS - DATA SHUFFLER/): "WBS - #SOFTWARE LISTINGS OFFICIAL - FULL HISTORY - #Engineering_.xlsx", the master
+kept up to 2018, and "SOFTWARE LISTINGS - #Engineering.xls", the 2016-06-01 copy (Excel 97), compared row by row.
+The workbook has flat lists (Standard Products: the PIC / Atmel microcontroller per product; Altera, Lattice, Sharc:
+FPGA / CPLD / DSP boot EEPROM; OpenGear: card release dates), one row per device part with its released version,
+date and note; and revision sheets (AMS8-1, AMS8-1B, AMS8-2, AMS16, DEMUX-3, DEMUX-4, RLM SERIES, MLCs, AIP8-2A,
+RLM216), one row per product revision ("PFV" = product firmware version) with the version of every chip on every
+board. parse() returns {'devices': {code: {parts, tables, related}}, 'sheets', 'compare', 'programming', 'sources'};
+sections(), family_pointer(), index_page() and only_page() write the Markdown make_wiki.py puts on the device pages.
 
-The workbook has three kinds of sheet:
-  flat lists      Standard Products (the PIC / Atmel microcontroller per product), Altera, Lattice, Sharc (FPGA / CPLD / DSP
-                  boot EEPROM), OpenGear (card release dates): one row per device part, its released version, date, note
-  revision sheets AMS8-1, AMS8-1B, AMS8-2, AMS16, DEMUX-3, DEMUX-4, RLM SERIES, MLCs, AIP8-2A, RLM216: one row per product
-                  revision ("PFV" = product firmware version) with the version of every chip on every board in it
+Reads:   the two workbooks in WBS - DATA SHUFFLER/ beside the WBSps.ca repo root (or --xlsx / --xls)
+Writes:  OUT.json (default tools/pipeline/data/software.json, overwritten); nothing when imported
+Status:  library (imported by make_wiki.py, which also writes data/software.json and falls back to it when the
+         workbooks or openpyxl / xlrd are missing); also a command-line tool. make_timeline.py reads the JSON.
+Rerun:   safe: the JSON is rewritten whole from the workbooks.
+Needs:   openpyxl (the .xlsx); xlrd (the .xls copy, optional). Not in `python3 -I`: run with the user's python3.
 
-parse() returns {'devices': {code: {...}}, 'sheets': [...], 'compare': [...], 'programming': [...]}; each device carries
-  parts     [{label, role, chip, osc, version, unreleased, date, note, tested, folder, sheet}]   one per flat-list row
-  tables    [{title, sheet, columns, rows:[{date, status, rev, comps{}, notes, tested}], remarks:[(row_index, text)]}]
-  related   [(table title, sheet, the device it lives on)]  e.g. the DEMUX-4 build for AMS4 also shows on AMS4
+Usage:
+    python3 tools/pipeline/software_listings.py --help
+    python3 tools/pipeline/software_listings.py --dry-run          # parse and print the counts, nothing written
+    python3 tools/pipeline/software_listings.py                    # write tools/pipeline/data/software.json
+    python3 tools/pipeline/software_listings.py OUT.json --xlsx PATH.xlsx --xls PATH.xls
 
-usage: python3 software_listings.py [OUT.json]
+Tutorial:
+    1. On 2026-12-06 the "WBS - DATA SHUFFLER" folder was not beside the repo root; until it is back (or you pass
+       --xlsx), make_wiki.py uses the last data/software.json. Find the workbooks before rerunning.
+    2. Run with --dry-run: it prints devices, version rows and the differences between the .xlsx and the .xls.
+    3. A product missing its firmware: its name in the workbook did not map to a code; see NAMES and TABLE_DEVICE.
+    4. Run without --dry-run, then make_wiki.py (device pages) and make_timeline.py (firmware on the timeline).
+
+Related: tools/pipeline/make_wiki.py, tools/pipeline/make_timeline.py
 """
-import datetime, json, os, re, sys
+import argparse
+import datetime
+import json
+import os
+import re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SHUFFLER = os.path.join(os.path.dirname(os.path.dirname(HERE)), 'WBS - DATA SHUFFLER')
@@ -595,10 +615,22 @@ def only_page(code, data, front):
                                                        ['All software', '[Software](Software.md)']])]
                      + sections(code, data))
 
-if __name__ == '__main__':
-    d = parse()
-    out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, 'data', 'software.json')
-    with open(out, 'w', encoding='utf-8') as f:
-        json.dump(d, f, indent=1, ensure_ascii=False)
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    ap.add_argument('out', nargs='?', default=os.path.join(HERE, 'data', 'software.json'),
+                    help='the JSON to write (default tools/pipeline/data/software.json)')
+    ap.add_argument('--xlsx', default=XLSX, help='the FULL HISTORY workbook (.xlsx)')
+    ap.add_argument('--xls', default=XLS, help='the 2016 copy (.xls) to compare against; optional')
+    ap.add_argument('--dry-run', action='store_true', help='parse and print the counts; write nothing')
+    a = ap.parse_args()
+    d = parse(a.xlsx, a.xls)
     n = sum(len(v['parts']) + sum(len(t['rows']) for t in v['tables']) for v in d['devices'].values())
-    print(f'software: {len(d["devices"])} devices, {n} version rows, {len(d["compare"])} differences .xlsx vs .xls -> {out}')
+    if not a.dry_run:
+        with open(a.out, 'w', encoding='utf-8') as f:
+            json.dump(d, f, indent=1, ensure_ascii=False)
+    print(f'software: {len(d["devices"])} devices, {n} version rows, {len(d["compare"])} differences .xlsx vs .xls -> '
+          + ('(dry run, not written)' if a.dry_run else a.out))
+
+
+if __name__ == '__main__':
+    main()

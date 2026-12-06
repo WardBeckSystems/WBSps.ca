@@ -1,35 +1,65 @@
-"""What each file holds, in the order it holds it: a "Contents (JSON)" block at the end of every file's note.
+#!/usr/bin/env python3
+# Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
+"""Say what each archive file holds, in the order it holds it: a "Contents (JSON)" block at the end of every note.
 
-For every filed file with a note (<file>.md beside it, or <M>/OCR/<file>.md in a module folder; written by build.py), the block lists, page by page in the order of the
-document (or, on a sheet, top to bottom and left to right, the way it reads):
-  title_block   the drawing's title block (number, title, date, drawn / checked …)
+For every filed file with a note (<file>.md beside it, or <M>/OCR/<file>.md in a module folder: tools/module_layout.py
+note_for; written by build.py), the block lists, page by page in the order of the document (on a sheet, top to bottom
+and left to right, the way it reads):
+  title_block   the drawing's title block (number, title, date, drawn / checked ...)
   sections      the manual's headings on that page (make_sections.py)
-  modules       the model numbers named there (make_mentions.py), with their boxes on a sheet
-  parts         the parts-list lines read there (make_bom.py)
-  dates         the dates found there
+  modules       the model numbers named there (make_mentions.py), with their boxes on a sheet (hot_boxes, hotspots.py)
+  parts         the parts-list lines read there (bom_ocr.py)
+  dates         the dates found there (up to 8 per page)
   connections   inputs / outputs / power / control named there (make_io.py)
   text          on a sheet, its words in reading order (the training set's word boxes)
 and, for a traced drawing, "drawing": the vector line drawing itself (trace_drawings.py): its sheet (viewBox in pixels
 of the upright sheet, turn, size letter), the traced ink outlines as SVG path data per layer (line, text, tb), the
 centre lines (cl-line, cl-text, cl-tb), the blocks of a functional diagram and the words typed in. The overlay
 _traces/<sha16>.svg is the same drawing, ready to show.
+The device pages (PAGES/<code>.md) get one too: the device's connections (its RTO-144 sheet or Engineering/IO), what
+it is made of (reg_used), what it is part of (job_modules) and its documents in the archive's order, each in brief.
+An existing block is replaced; the rest of the note is left alone.
 
-The device pages (PAGES/<code>.md) get one too: the device's connections, what it is made of, what it is part of and
-its documents in the archive's order, each with its own contents in brief.
+Reads:   DB tables title_blocks, sections, mentions, dates, documents, bom_ocr, io_ports, hot_boxes, files, reg_used,
+         job_modules, modules; ROOT/_traces/*.svg; ROOT/extractors/training/drawings.json;
+         ROOT/Engineering/RTO-144/<code>/<code>.rto144.json and ROOT/Engineering/IO/*.io.json
+Writes:  the notes (.md) of every filed file and ROOT/PAGES/<code>.md, in place (their Contents block only)
+Status:  active (run_all.sh, after build.py, trace_drawings.py and make_wiki.py, before make_html.py)
+Rerun:   safe and idempotent: the block is replaced each run
+Needs:   standard library only; tools/module_layout.py
 
-Run after build.py, trace_drawings.py and make_wiki.py, and before make_html.py; written again on every run.
-usage: python3 -I make_contents.py DB_PATH ROOT_2026
+DB is the timeline database (tools/pipeline/wbs_timeline.db). ROOT is the archive working tree, WBSps.ca/2026
+(run_all.sh: tools/pipeline/../../2026): the files table's dest paths are relative to it.
+
+Usage:
+    python3 tools/pipeline/make_contents.py --help
+    python3 tools/pipeline/make_contents.py tools/pipeline/wbs_timeline.db 2026 --dry-run   # notes it would update
+    python3 tools/pipeline/make_contents.py tools/pipeline/wbs_timeline.db 2026             # write the blocks
+
+Tutorial:
+    1. Run it after the tables it reads are filled (run_all.sh order) and before make_html.py, which folds the block
+       away on the page.
+    2. --dry-run counts the file notes and device pages it would update (it still reads every trace).
+    3. Open a drawing's note: the "## Contents (JSON)" block at its end should list its title block and modules.
+
+Related: tools/pipeline/make_html.py, tools/pipeline/trace_drawings.py, tools/pipeline/make_mentions.py,
+         tools/pipeline/make_io.py, tools/module_layout.py, tools/pipeline/run_all.sh
 """
-import json, os, re, sqlite3, sys
+import argparse
+import json
+import os
+import re
+import sqlite3
+import sys
 from collections import defaultdict
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'tools'))
 from module_layout import note_for   # module files: note in <M>/OCR/, files in kind folders; elsewhere beside the file
 
-DB, ROOT = sys.argv[1], os.path.abspath(sys.argv[2])
+ROOT = ''        # set by main(): the archive working tree
+DRY_RUN = False  # set by main(): count the notes, write nothing
 HEAD = '## Contents (JSON)'
 BLOCK = re.compile(r'\n## Contents \(JSON\)\n.*?\n```\n', re.S)
-TRAIN = os.path.join(ROOT, 'extractors', 'training', 'drawings.json')
 
 
 def put(md_path, data):
@@ -38,10 +68,13 @@ def put(md_path, data):
         text = open(md_path, encoding='utf-8').read()
     except OSError:
         return False
+    if DRY_RUN:
+        return True
     text = BLOCK.sub('\n', text).rstrip('\n') + '\n'
     body = json.dumps(data, ensure_ascii=False, separators=(',', ':') if 'drawing' in data else (',', ': '),
                       indent=None if 'drawing' in data else 1)   # a drawing's note: compact (its line drawing is long)
-    open(md_path, 'w', encoding='utf-8').write(text + f'\n{HEAD}\n\n```json\n{body}\n```\n')
+    with open(md_path, 'w', encoding='utf-8') as f:
+        f.write(text + f'\n{HEAD}\n\n```json\n{body}\n```\n')
     return True
 
 
@@ -78,7 +111,15 @@ def drawing(sha):
 
 
 def main():
-    con = sqlite3.connect(DB, timeout=120)
+    global ROOT, DRY_RUN
+    ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    ap.add_argument('db', help='the timeline database (tools/pipeline/wbs_timeline.db)')
+    ap.add_argument('root', help='the archive working tree (WBSps.ca/2026)')
+    ap.add_argument('--dry-run', action='store_true', help='count the notes it would update, write nothing')
+    a = ap.parse_args()
+    ROOT, DRY_RUN = os.path.abspath(a.root), a.dry_run
+    TRAIN = os.path.join(ROOT, 'extractors', 'training', 'drawings.json')
+    con = sqlite3.connect(a.db, timeout=120)
     have = {r[0] for r in con.execute("SELECT name FROM sqlite_master")}
     q = lambda name, sql, a=(): con.execute(sql, a).fetchall() if name in have else []
     by_page = defaultdict(lambda: defaultdict(lambda: defaultdict(list)))   # sha → page → what → [...]
@@ -108,7 +149,8 @@ def main():
                             for (x0, y0, x1, y1), t in json.loads(data)]
     words = {}
     if os.path.exists(TRAIN):
-        words = {r['path']: r['text'] for r in json.load(open(TRAIN, encoding='utf-8'))}
+        with open(TRAIN, encoding='utf-8') as f:
+            words = {r['path']: r['text'] for r in json.load(f)}
     npages = dict(q('documents', 'SELECT sha256, pages FROM documents'))
     files = q('files', 'SELECT dest, sha256, kind, item, year FROM files ORDER BY dest')
     n = nd = 0
@@ -175,7 +217,7 @@ def main():
                                   ('documents', docs)) if v not in (None, [], '')}
         if put(md, data):
             nm += 1
-    print(f'contents: {n} file notes ({nd} with their line drawing), {nm} device pages')
+    print(f'contents{" (dry run: would update)" if DRY_RUN else ""}: {n} file notes ({nd} with their line drawing), {nm} device pages')
 
 
 if __name__ == '__main__':

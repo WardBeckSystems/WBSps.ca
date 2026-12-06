@@ -1,28 +1,56 @@
 #!/usr/bin/env python3
-"""Console and Intercom: every Ward-Beck job (project) in 2026/Consoles as a folder of its own repository, by job number.
-
-  Console/   → WardBeckSystems/Console    the audio and radio console jobs (and the console folders with no job number)
-  Intercom/  → WardBeckSystems/Intercom   the intercom jobs: MicroCOM, MiniCOM, intercom matrices, IFB
+# Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
+"""Sort every Ward-Beck console and intercom job in 2026/Consoles by job number, into the Console and Intercom repos.
 
 Jobs are named YY#### (two-digit year, four-digit number): 5-digit numbers as written in the 1970s and early 1990s
-(73035, 94021) are padded (730035, 940021), and folders of the same job are merged. A job is an intercom when its name and
-its drawings' names say so (INTERCOM, MicroCOM, MiniCOM, IFB, matrix, communications system, crosspoint...) more than
-they say console; INTERCOM_JOBS / CONSOLE_JOBS below settle the rest by hand.
+(73035, 94021) are padded (730035, 940021), and folders of the same job are merged. A job is an intercom when its name
+and its drawings' names say so (INTERCOM, MicroCOM, MiniCOM, IFB, matrix, communications system, crosspoint ...) more
+than they say console; INTERCOM_JOBS / CONSOLE_JOBS settle the rest by hand. Media are hard links to the archive's own
+files and stay offline (tools/module.gitignore); every file git would keep (the .md notes) is replaced by the
+published site's copy (PUBLISHED: private and banned files left out, logins and e-mail addresses scrubbed), and one
+not on the site is left out. Each job gets a README; each repo a README and jobs.csv. Console folders with no job
+number go under Console/_other/. The helpers (collect, kind_of, files_of, page, safe, yr, SRC, PUBLISHED, REPOS, TOP)
+are what tools/make_project_repos.py builds on: since 2026-11-26 every project is its own repo (CONSOLE.*,
+INTERCOM.*) and Console / Intercom are submodule indexes, so this script's own run is history.
 
-Media are hard links to the archive's own files (no copies, no extra disk) and stay offline (tools/module.gitignore).
-Every file git would keep (the .md notes) is taken from the published site's copy (WBSps.ca/Consoles, made by
-make_site.py: private and banned files left out, logins and e-mail addresses scrubbed); one not on the site is left out. Each job gets a README with its
-files and a link to its page on the archive site; each repository a README and jobs.csv listing every job.
+Reads:   2026/Consoles/<decade>/<job folders>; 2026/timelines/data/jobs.csv (years); PUBLISHED (Products/Consoles,
+         the site's old copy: gone now, see Status)
+Writes:  (old layout) Console/ and Intercom/ at the WBSps.ca root: every job folder, README.md, jobs.csv, .gitignore,
+         after emptying them (only .git, .gitignore, .gitmodules are kept)
+Status:  library (imported by tools/make_project_repos.py); its own run is one-off (done 2026-11-26: the job-number
+         Console and Intercom repos), superseded by tools/make_project_repos.py. Console/ and Products/ are gone, so
+         a real run stops with a message; --dry-run still counts the jobs.
+Rerun:   a real run empties and rebuilds Console/ and Intercom/ at the root (the old layout): do not, use
+         tools/make_project_repos.py
+Needs:   standard library only; git
 
-usage: python3 tools/make_job_repos.py        (rerun after the archive changes; the repositories' .git is kept)
+Usage:
+    python3 tools/make_job_repos.py --help
+    python3 tools/make_job_repos.py --dry-run     # count the jobs by kind (console / intercom) and the folders with no
+                                                  # job number, nothing written
+    python3 tools/make_job_repos.py               # stops: the old Console/ folder is gone (see tools/make_project_repos.py)
+
+Tutorial:
+    1. To see how the archive's job folders group and sort, run --dry-run: it reads 2026/Consoles only.
+    2. To build the project repos, use tools/make_project_repos.py (it imports this module's helpers).
+    3. To file a job by hand as intercom or console, add its number to INTERCOM_JOBS or CONSOLE_JOBS here; both
+       tools follow it.
+
+Related: tools/make_project_repos.py, tools/make_console_series_pages.py, tools/wbs_home.py
 """
-import csv, os, re, shutil, subprocess
+import argparse
+import csv
+import os
+import re
+import shutil
+import subprocess
+import sys
 from collections import defaultdict
 from urllib.parse import quote
 
 TOP = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(TOP, '2026', 'Consoles')
-PUBLISHED = os.path.join(TOP, 'Products', 'Consoles')   # the site's copy: what may be public
+PUBLISHED = os.path.join(TOP, 'Products', 'Consoles')   # the site's copy: what may be public (Products/ is gone)
 JOBS_CSV = os.path.join(TOP, '2026', 'timelines', 'data', 'jobs.csv')
 SITE = 'https://wardbecksystems.github.io/WBSps.ca/2026/Consoles/'
 GITIGNORE = os.path.join(TOP, 'tools', 'module.gitignore')
@@ -159,7 +187,19 @@ def job_readme(path, title, no, year, kind, folders, notes):
 
 
 def main():
+    ap = argparse.ArgumentParser(description='The console and intercom jobs of 2026/Consoles by job number '
+                                 '(old layout; the project repos are made by tools/make_project_repos.py).')
+    ap.add_argument('--dry-run', action='store_true', help='count the jobs by kind, write nothing')
+    dry = ap.parse_args().dry_run
     jobs, other, years = collect()
+    if dry:
+        kinds = [kind_of(no, folders) for no, folders in jobs.items()]
+        print(f"{len(jobs)} jobs: {kinds.count('console')} console, {kinds.count('intercom')} intercom; "
+              f'{len(other)} console folders with no job number (dry run)')
+        return
+    if not os.path.isdir(os.path.join(TOP, REPOS['console'][0])):
+        sys.exit('Console/ is not at the WBSps.ca root any more: the jobs are project repos now, made by '
+                 'tools/make_project_repos.py. Nothing written.')
     rows = defaultdict(list)
     for name, *_ in REPOS.values():
         repo = os.path.join(TOP, name)

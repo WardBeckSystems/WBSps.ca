@@ -1,25 +1,52 @@
-"""Store every JSON about a file as a blob, in the order things happened to that file.
+#!/usr/bin/env python3
+# Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
+"""Keep every JSON record about an archive file in one place, in the order things happened to that file.
 
-Table `blobs` (one row per event, JSON as a UTF-8 BLOB) and view `file_history`:
-  seq 10 archive.catalog   record from dataset_catalog.json (the original archive scan)
+Each record goes into the database as a blob (JSON as UTF-8), tagged with the file it is about (`target`: its path
+inside WBSps.env, or its own path for files outside it), a sequence number and a stage:
+  seq 10 archive.catalog   the record from dataset_catalog.json (the original archive scan)
   seq 20 archive.meta      <file>.meta.json sidecar
   seq 30 archive.exif      <file>.exif.json sidecar (image size, camera EXIF)
   seq 40 archive.ocr       <file>.ocr.json sidecar (earlier OCR)
-  seq 50 inventory         matching row(s) of manual_inventory.json
-  seq 60 pipeline.read     PDF/image read for this timeline (pages, text layer, PDF creation date)
-  seq 70 pipeline.text     one blob per page: text layer or EasyOCR result
-  seq 80 pipeline.dates    dates found in the file
-  seq 90 pipeline.sorted   where the file was copied in 2026/, its year and how it was decided
-`target` is the file's path inside WBSps.env (or its own path for files outside it).
-Read one file's history:  SELECT seq, stage, json(data) FROM file_history WHERE target = '...';
+  seq 50 inventory         the matching row(s) of manual_inventory.json (by job or module number)
+  seq 60 pipeline.read     PDF/image read for the timeline (pages, text layer, PDF creation date)
+  seq 70 pipeline.text     one blob per page: the text layer or the EasyOCR result
+  seq 80 pipeline.dates    the dates found in the file
+  seq 90 pipeline.sorted   where the file was filed in 2026/, its year and how it was decided
+Paths written when the archive was called WBSps.ca (PROJECT_DIR/WBSps.ca/...) are made archive-relative too.
+One file's history:  SELECT seq, stage, json(data) FROM file_history WHERE target = '...';
 
-usage: python3 ingest_json.py DB_PATH ARCHIVE_DIR PROJECT_DIR
+Reads:   DB tables files, documents, pages, dates; ARCHIVE_DIR's *.meta.json, *.exif.json, *.ocr.json sidecars;
+         PROJECT_DIR/dataset_catalog.json and PROJECT_DIR/manual_inventory.json
+Writes:  DB table blobs and view file_history (dropped and made again)
+Status:  active (run_all.sh)
+Rerun:   safe: the blobs table is rebuilt from scratch every run
+Needs:   standard library only
+
+DB is the timeline database (tools/pipeline/wbs_timeline.db). ARCHIVE_DIR is WBSps.ca/WBSps.env, the drop folder
+archive_store.py view lays out during run_all.sh (empty or missing between runs, so run it inside a run). PROJECT_DIR
+is the WBSps.ca repo root (run_all.sh passes the parent of 2026/), where the two catalogue files sit.
+
+Usage:
+    python3 tools/pipeline/ingest_json.py --help
+    python3 tools/pipeline/ingest_json.py tools/pipeline/wbs_timeline.db WBSps.env .   # rebuild blobs / file_history
+
+Tutorial:
+    1. Run it after build.py and archive_store.py settle (run_all.sh does), so the files table is current.
+    2. Read the counts per stage it prints; a stage at 0 means its source is missing (e.g. WBSps.env empty).
+    3. Look a file up with the SELECT above in sqlite3.
+
+Related: tools/pipeline/build.py, tools/pipeline/archive_store.py, tools/pipeline/find_dates.py, tools/pipeline/run_all.sh
 """
-import json, os, re, sqlite3, sys, time
+import argparse
+import json
+import os
+import re
+import sqlite3
+import time
 from collections import defaultdict
 
-DB, ARCHIVE, PROJECT = sys.argv[1:4]
-OLD_PREFIX = os.path.join(PROJECT, 'WBSps.ca') + os.sep     # the archive's name when the sidecars were written
+ARCHIVE = OLD_PREFIX = ''   # set by main(): the archive folder; the archive's old name when the sidecars were written
 SIDECARS = (('.meta.json', 20, 'archive.meta'), ('.exif.json', 30, 'archive.exif'), ('.ocr.json', 40, 'archive.ocr'))
 
 
@@ -36,7 +63,15 @@ def stamp(path):
 
 
 def main():
-    con = sqlite3.connect(DB)
+    global ARCHIVE, OLD_PREFIX
+    ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    ap.add_argument('db', help='the timeline database (tools/pipeline/wbs_timeline.db)')
+    ap.add_argument('archive', help='the archive drop folder (WBSps.ca/WBSps.env, laid out by archive_store.py view)')
+    ap.add_argument('project', help='the WBSps.ca repo root (dataset_catalog.json, manual_inventory.json)')
+    a = ap.parse_args()
+    ARCHIVE, PROJECT = a.archive, a.project
+    OLD_PREFIX = os.path.join(PROJECT, 'WBSps.ca') + os.sep
+    con = sqlite3.connect(a.db)
     con.executescript('''
     DROP VIEW IF EXISTS file_history; DROP TABLE IF EXISTS blobs;
     CREATE TABLE blobs (id INTEGER PRIMARY KEY, target TEXT, sha256 TEXT, seq INTEGER, stage TEXT,
@@ -58,7 +93,8 @@ def main():
     # 10: original archive catalogue
     cat_path = os.path.join(PROJECT, 'dataset_catalog.json')
     if os.path.exists(cat_path):
-        cat = json.load(open(cat_path, encoding='utf-8'))
+        with open(cat_path, encoding='utf-8') as f:
+            cat = json.load(f)
         for r in cat.get('records', []):
             put(rel(r.get('relative_path', '')), 10, 'archive.catalog', 'dataset_catalog.json', stamp(cat_path), r)
         summary = {k: v for k, v in cat.items() if k != 'records'}
@@ -72,7 +108,8 @@ def main():
                 if fn.endswith(suffix):
                     p = os.path.join(root, fn)
                     try:
-                        obj = json.load(open(p, encoding='utf-8'))
+                        with open(p, encoding='utf-8') as f:
+                            obj = json.load(f)
                     except (ValueError, UnicodeDecodeError) as e:
                         obj = {'unreadable': str(e)}
                     put(rel(p[:-len(suffix)]), seq, stage, rel(p), stamp(p), obj)
@@ -82,7 +119,8 @@ def main():
     # 50: physical manual inventory rows, attached to every copied file that names the same job or module
     inv_path = os.path.join(PROJECT, 'manual_inventory.json')
     if os.path.exists(inv_path):
-        inv = json.load(open(inv_path, encoding='utf-8'))
+        with open(inv_path, encoding='utf-8') as f:
+            inv = json.load(f)
         put('_manual_inventory', 50, 'inventory', 'manual_inventory.json', stamp(inv_path), inv)
         keyed = defaultdict(list)
         for r in inv:

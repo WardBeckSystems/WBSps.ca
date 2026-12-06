@@ -1,19 +1,48 @@
-"""Convert every PCB in the archive to KiCad, with renders and a summary per board.
+#!/usr/bin/env python3
+# Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
+"""Every PCB in an archive folder converted to KiCad, with top and bottom renders and a summary per board.
 
-Usage: python3 convert_boards.py <source folder (read-only)> <output folder>
+It walks a source folder (read-only) for .PCB and .BRD files and groups identical files by SHA-256, so each board is
+converted once and every copy's path is recorded. Tango-PCB Plus ASCII boards go through tango2kicad.py, with the
+best-matching Tango .NET netlist from the same project folder (its parts must agree with the board's on reference and
+footprint); Eagle XML boards go through KiCad's own Eagle importer; P-CAD 2002 binary and unknown files are listed as
+skipped. Each board is named from its own documents (titles.py: the scan databases' title blocks first, then the netlist
+header). kicad-cli draws the renders. At the end it runs link_subassemblies.py to link each board to its
+SUBASSEMBLY.SA14-nnn repo.
 
-- Tango-PCB Plus ASCII .PCB -> tango2kicad.py, with the best-matching Tango .NET from the same project
-  folder when at least 60% of its pins land on the board.
-- Eagle XML .brd -> KiCad's own Eagle importer.
-- Anything else (P-CAD 2002 binary, Tango binary) is listed as skipped.
-Identical files (same SHA-256) are converted once; every original path is recorded.
-Writes <out>/<project> - <board>/ with .kicad_pcb, -top.svg, -bottom.svg, README.md, board.json,
-and <out>/boards.json + <out>/index.html.
+Reads:   <source folder> (*.PCB, *.BRD, *.NET; the H-drive engineering copy, read-only);
+         the Engineering repo's Scans/*/scans.db (title blocks, from scan_ingest.py), via tools/wbs_home.py
+Writes:  <output>/<board>/ (<stem>.kicad_pcb, <stem>-top.svg, <stem>-bottom.svg, README.md, board.json,
+         <stem>.convert.json), <output>/boards.json, <output>/index.html; then link_subassemblies.py's edits.
+         Default output: Engineering/PCB at the site root.
+Status:  active (last full run made Engineering/PCB: 66 boards, from a source folder WBSps.env/WBSps Engineering from
+         H drive that is no longer on this machine; the H-drive files are now in the ENGINEERING.RD-H-Drive repo)
+Rerun:   rewrites every board folder it converts, boards.json and index.html. Engineering/PCB/index.html has later
+         hand edits (wbs_scan.js version stamp, 2026-12-06): check `git diff Engineering/PCB` after a run.
+Needs:   KiCad 9 (kicad-cli, and its pcbnew Python module for Eagle boards); tools/engineering/tango2kicad.py, titles.py
+
+Usage:
+    python3 tools/engineering/convert_boards.py --help
+    python3 tools/engineering/convert_boards.py SOURCE --dry-run          # list each board, its format, netlist and name
+    python3 tools/engineering/convert_boards.py SOURCE [OUTPUT]           # convert, render, index, link sub-assemblies
+
+Tutorial:
+    1. Find the folder holding the original .PCB/.BRD files (a clone of ENGINEERING.RD-H-Drive, or a fresh copy of the
+       H drive). It is only read.
+    2. Run with --dry-run: check the board count (66 last time) and that the names look like drawing titles.
+    3. Run it (several minutes: one KiCad process per board). Each line shows format, board name and a tick or why not.
+    4. Check `git diff --stat Engineering/PCB`, open Engineering/PCB/index.html, and put back any hand edits lost.
+
+Related: tools/engineering/tango2kicad.py, tools/engineering/titles.py, tools/engineering/link_subassemblies.py,
+         tools/engineering/scan_ingest.py, tools/make_subassemblies.py
 """
-import collections, hashlib, html, json, os, re, subprocess, sys
+import argparse, collections, hashlib, html, json, os, re, subprocess, sqlite3, sys
+from urllib.parse import quote
 
-SRC, OUT = os.path.abspath(sys.argv[1]), os.path.abspath(sys.argv[2])
 TOOLS = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.dirname(TOOLS))
+SRC = OUT = ''
+SCAN_TITLES = {}
 e = html.escape
 
 
@@ -101,18 +130,19 @@ def best_netlist(board):
 
 
 sys.path.insert(0, TOOLS)
+sys.path.insert(0, os.path.dirname(TOOLS))
 from titles import title_info, safe_filename, wordy, domain_score  # noqa: E402
+import wbs_home  # noqa: E402
 
 
-def scan_titles():
+def scan_titles(scans):
     """Title-block names from the scan databases, by drawing series (14-302) and by SA14 device (SA14-288 -> 14-288)"""
     out = {}
-    scans = os.path.join(os.path.dirname(OUT), 'Scans')
     for d in sorted(os.listdir(scans)) if os.path.isdir(scans) else []:
         db = os.path.join(scans, d, 'scans.db')
         if not os.path.exists(db):
             continue
-        con = __import__('sqlite3').connect(f'file:{db}?mode=ro', uri=True)
+        con = sqlite3.connect(f'file:{db}?mode=ro', uri=True)
         stored = 'display_name' in {r[1] for r in con.execute('pragma table_info(scans)')}
         rows = con.execute("select rel, kind, method, text, title_block" + (", dwg_no, device, title, title_source" if stored else "") +
                            " from scans where method not in ('strings', 'skipped')")
@@ -136,9 +166,6 @@ def scan_titles():
                     out[key] = (rank, t['device'], t['title'])
         con.close()
     return out
-
-
-SCAN_TITLES = scan_titles()
 
 
 def board_title(stem, netlist):
@@ -180,87 +207,112 @@ pcbnew.SaveBoard(sys.argv[2], b)
 print(len(b.GetFootprints()), len(b.GetTracks()))
 '''
 
-groups = collections.defaultdict(list)
-for r, ds, fs in os.walk(SRC):
-    ds.sort()
-    for f in sorted(fs):
-        if f.lower().endswith(('.pcb', '.brd')):
-            p = os.path.join(r, f)
-            groups[sha(p)].append(p)
 
-os.makedirs(OUT, exist_ok=True)
-boards, used = [], set()
-for h, paths in sorted(groups.items(), key=lambda kv: slug(kv[1][0])):
-    paths.sort(key=lambda p: ('-2026' in p, len(p)))  # prefer the main tree over the zip parts
-    src = paths[0]
-    kind = fmt(src)
-    net, score = best_netlist(src) if kind == 'tango' else (None, 0)
-    title = board_title(os.path.splitext(os.path.basename(src))[0], net)
-    name = slug(src, title)
-    while name in used:
-        name += '+'
-    used.add(name)
-    d = os.path.join(OUT, name)
-    rec = {'board': name, 'title': title, 'format': kind, 'sha256': h, 'source': os.path.relpath(src, SRC),
-           'copies': [os.path.relpath(p, SRC) for p in paths], 'kicad_pcb': None}
-    stem = os.path.splitext(os.path.basename(src))[0]
-    pcb = os.path.join(d, stem + '.kicad_pcb')
-    if kind == 'tango':
-        cmd = ['python3', os.path.join(TOOLS, 'tango2kicad.py'), src, d] + (['--net', net] if net else [])
-        res = run(cmd)
-        rec['netlist'] = {'file': os.path.relpath(net, SRC), 'match': round(score, 2)} if net else None
-        try:
-            rec['convert'] = json.load(open(os.path.join(d, stem + '.convert.json')))
-        except (OSError, ValueError):
-            rec['error'] = res.stderr[-800:]
-    elif kind == 'eagle':
-        os.makedirs(d, exist_ok=True)
-        res = run(['python3', '-c', EAGLE, src, pcb])
-        if res.returncode or not os.path.exists(pcb):
-            rec['skipped'] = ("Eagle import needs KiCad's layer-mapping dialog: open it in KiCad with "
-                              "File > Import > Non-KiCad Board File")
-    else:
-        rec['skipped'] = 'P-CAD 2002 binary: KiCad imports only P-CAD ASCII' if kind == 'pcad-binary' else 'unrecognised format'
-    if os.path.exists(pcb):
-        rec['kicad_pcb'] = os.path.relpath(pcb, OUT)
-        for side, layers, extra in (('top', 'F.Cu,F.SilkS,Edge.Cuts', []), ('bottom', 'B.Cu,B.SilkS,Edge.Cuts', ['--mirror'])):
-            svg = os.path.join(d, f'{stem}-{side}.svg')
-            run(['kicad-cli', 'pcb', 'export', 'svg', '--layers', layers, '--mode-single', '--page-size-mode', '2',
-                 '--exclude-drawing-sheet', *extra, '-o', svg, pcb])
-            if os.path.exists(svg):
-                rec[side] = os.path.relpath(svg, OUT)
-        c = rec.get('convert', {}).get('counts', {})
-        with open(os.path.join(d, 'README.md'), 'w') as f:
-            f.write(f'# {name}\n\n' + (f'**{title}**\n\n' if title else '') +
-                    f'Converted to KiCad from `{rec["source"]}` ({kind}).\n\n')
-            if rec.get('top'):
-                f.write(f'![Top]({os.path.basename(rec["top"])})\n\n')
-            if c:
-                f.write('| Components | Pads | Track segments | Vias | Pours |\n|---|---|---|---|---|\n'
-                        f'| {c.get("components")} | {c.get("pads")} | {c.get("tracks")} | {c.get("vias")} | {c.get("pours")} |\n\n')
-            nl = rec.get('netlist')
-            applied = rec.get('convert', {}).get('nets', {}) or {}
-            f.write(f'Nets: {"from `" + nl["file"] + "`" if nl and applied.get("applied") else "none (no matching netlist)"}.\n\n')
-            f.write('Other copies of the same file:\n\n' + ''.join(f'- `{p}`\n' for p in rec['copies'][1:]) if len(rec['copies']) > 1 else '')
-        with open(os.path.join(d, 'board.json'), 'w') as f:
-            json.dump(rec, f, indent=2)
-    boards.append(rec)
-    print(f'{kind:12} {name}', '✓' if rec['kicad_pcb'] else rec.get('skipped') or 'FAILED', flush=True)
+def q(p):
+    return '/'.join(quote(x) for x in p.split('/'))
 
-with open(os.path.join(OUT, 'boards.json'), 'w') as f:
-    json.dump(boards, f, indent=2)
 
-from urllib.parse import quote
-q = lambda p: '/'.join(quote(x) for x in p.split('/'))
-cards = ''.join(
-    f'<li><a href="{q(b["kicad_pcb"].rsplit("/", 1)[0])}/README.md"><img loading="lazy" src="{q(b["top"])}" alt=""></a>'
-    f'<b>{e(b["board"])}</b><small>{e(b["format"])} · {b.get("convert", {}).get("counts", {}).get("components", "?")} parts'
-    f'{" · nets" if (b.get("convert", {}).get("nets") or {}).get("applied") else ""}</small>'
-    f'<a href="{q(b["kicad_pcb"])}">.kicad_pcb</a></li>'
-    for b in boards if b.get('top'))
-skipped = ''.join(f'<li>{e(b["board"])}: {e(b.get("skipped") or b.get("error", "failed")[:120])}</li>' for b in boards if not b.get('top'))
-with open(os.path.join(OUT, 'index.html'), 'w') as f:
-    f.write(f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+def main():
+    global SRC, OUT, SCAN_TITLES
+    ap = argparse.ArgumentParser(description=__doc__.split('\n\n')[0],
+                                 formatter_class=argparse.RawDescriptionHelpFormatter, epilog=__doc__)
+    ap.add_argument('source', help='folder holding the original .PCB/.BRD files (read-only)')
+    ap.add_argument('output', nargs='?', default=os.path.join(ROOT, 'Engineering', 'PCB'),
+                    help='where the board folders go (default: Engineering/PCB at the site root)')
+    ap.add_argument('--scans', default=os.path.join(wbs_home.repo_dir('Engineering'), 'Scans'),
+                    help="scan databases for board titles (default: the Engineering repo's Scans/)")
+    ap.add_argument('--dry-run', action='store_true', help='list each board, its format, netlist and name; write nothing')
+    args = ap.parse_args()
+    SRC, OUT = os.path.abspath(args.source), os.path.abspath(args.output)
+    SCAN_TITLES = scan_titles(args.scans)
+
+    groups = collections.defaultdict(list)
+    for r, ds, fs in os.walk(SRC):
+        ds.sort()
+        for f in sorted(fs):
+            if f.lower().endswith(('.pcb', '.brd')):
+                p = os.path.join(r, f)
+                groups[sha(p)].append(p)
+
+    if not args.dry_run:
+        os.makedirs(OUT, exist_ok=True)
+    boards, used = [], set()
+    for h, paths in sorted(groups.items(), key=lambda kv: slug(kv[1][0])):
+        paths.sort(key=lambda p: ('-2026' in p, len(p)))  # prefer the main tree over the zip parts
+        src = paths[0]
+        kind = fmt(src)
+        net, score = best_netlist(src) if kind == 'tango' else (None, 0)
+        title = board_title(os.path.splitext(os.path.basename(src))[0], net)
+        name = slug(src, title)
+        while name in used:
+            name += '+'
+        used.add(name)
+        d = os.path.join(OUT, name)
+        rec = {'board': name, 'title': title, 'format': kind, 'sha256': h, 'source': os.path.relpath(src, SRC),
+               'copies': [os.path.relpath(p, SRC) for p in paths], 'kicad_pcb': None}
+        stem = os.path.splitext(os.path.basename(src))[0]
+        pcb = os.path.join(d, stem + '.kicad_pcb')
+        if args.dry_run:
+            print(f'{kind:12} {name}' + (f'  (nets: {os.path.relpath(net, SRC)}, {score:.0%})' if net else '') +
+                  (f'  [{len(paths)} copies]' if len(paths) > 1 else ''))
+            continue
+        if kind == 'tango':
+            cmd = ['python3', os.path.join(TOOLS, 'tango2kicad.py'), src, d] + (['--net', net] if net else [])
+            res = run(cmd)
+            rec['netlist'] = {'file': os.path.relpath(net, SRC), 'match': round(score, 2)} if net else None
+            try:
+                rec['convert'] = json.load(open(os.path.join(d, stem + '.convert.json')))
+            except (OSError, ValueError):
+                rec['error'] = res.stderr[-800:]
+        elif kind == 'eagle':
+            os.makedirs(d, exist_ok=True)
+            res = run(['python3', '-c', EAGLE, src, pcb])
+            if res.returncode or not os.path.exists(pcb):
+                rec['skipped'] = ("Eagle import needs KiCad's layer-mapping dialog: open it in KiCad with "
+                                  "File > Import > Non-KiCad Board File")
+        else:
+            rec['skipped'] = 'P-CAD 2002 binary: KiCad imports only P-CAD ASCII' if kind == 'pcad-binary' else 'unrecognised format'
+        if os.path.exists(pcb):
+            rec['kicad_pcb'] = os.path.relpath(pcb, OUT)
+            for side, layers, extra in (('top', 'F.Cu,F.SilkS,Edge.Cuts', []), ('bottom', 'B.Cu,B.SilkS,Edge.Cuts', ['--mirror'])):
+                svg = os.path.join(d, f'{stem}-{side}.svg')
+                run(['kicad-cli', 'pcb', 'export', 'svg', '--layers', layers, '--mode-single', '--page-size-mode', '2',
+                     '--exclude-drawing-sheet', *extra, '-o', svg, pcb])
+                if os.path.exists(svg):
+                    rec[side] = os.path.relpath(svg, OUT)
+            c = rec.get('convert', {}).get('counts', {})
+            with open(os.path.join(d, 'README.md'), 'w') as f:
+                f.write(f'# {name}\n\n' + (f'**{title}**\n\n' if title else '') +
+                        f'Converted to KiCad from `{rec["source"]}` ({kind}).\n\n')
+                if rec.get('top'):
+                    f.write(f'![Top]({os.path.basename(rec["top"])})\n\n')
+                if c:
+                    f.write('| Components | Pads | Track segments | Vias | Pours |\n|---|---|---|---|---|\n'
+                            f'| {c.get("components")} | {c.get("pads")} | {c.get("tracks")} | {c.get("vias")} | {c.get("pours")} |\n\n')
+                nl = rec.get('netlist')
+                applied = rec.get('convert', {}).get('nets', {}) or {}
+                f.write(f'Nets: {"from `" + nl["file"] + "`" if nl and applied.get("applied") else "none (no matching netlist)"}.\n\n')
+                f.write('Other copies of the same file:\n\n' + ''.join(f'- `{p}`\n' for p in rec['copies'][1:]) if len(rec['copies']) > 1 else '')
+            with open(os.path.join(d, 'board.json'), 'w') as f:
+                json.dump(rec, f, indent=2)
+        boards.append(rec)
+        print(f'{kind:12} {name}', '✓' if rec['kicad_pcb'] else rec.get('skipped') or 'FAILED', flush=True)
+
+    if args.dry_run:
+        print(f'{len(used)} boards from {sum(len(v) for v in groups.values())} files; dry run, nothing written')
+        return
+    with open(os.path.join(OUT, 'boards.json'), 'w') as f:
+        json.dump(boards, f, indent=2)
+
+    cards = ''.join(
+        f'<li><a href="{q(b["kicad_pcb"].rsplit("/", 1)[0])}/README.md"><img loading="lazy" src="{q(b["top"])}" alt=""></a>'
+        f'<b>{e(b["board"])}</b><small>{e(b["format"])} · {b.get("convert", {}).get("counts", {}).get("components", "?")} parts'
+        f'{" · nets" if (b.get("convert", {}).get("nets") or {}).get("applied") else ""}</small>'
+        f'<a href="{q(b["kicad_pcb"])}">.kicad_pcb</a></li>'
+        for b in boards if b.get('top'))
+    skipped = ''.join(f'<li>{e(b["board"])}: {e(b.get("skipped") or b.get("error", "failed")[:120])}</li>' for b in boards if not b.get('top'))
+    with open(os.path.join(OUT, 'index.html'), 'w') as f:
+        f.write(f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>WBS Boards in KiCad</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;700;800&family=Overpass+Mono&display=swap">
 <style>
@@ -283,6 +335,10 @@ h2 {{ font-size: 13px; letter-spacing: .14em; text-transform: uppercase; border-
 <ul class="g">{cards}</ul>
 {f"<h2>Not converted</h2><ul>{skipped}</ul>" if skipped else ""}
 </main></body></html>''')
-print(f'{sum(1 for b in boards if b["kicad_pcb"])} of {len(boards)} boards converted to {OUT}')
-# each board to its SUBASSEMBLY.SA14-nnn repo and back (board.json, README, the cards above, the repos' READMEs)
-subprocess.run(['python3', os.path.join(TOOLS, 'link_subassemblies.py')])
+    print(f'{sum(1 for b in boards if b["kicad_pcb"])} of {len(boards)} boards converted to {OUT}')
+    # each board to its SUBASSEMBLY.SA14-nnn repo and back (board.json, README, the cards above, the repos' READMEs)
+    subprocess.run(['python3', os.path.join(TOOLS, 'link_subassemblies.py')])
+
+
+if __name__ == '__main__':
+    main()

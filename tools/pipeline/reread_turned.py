@@ -1,15 +1,36 @@
-"""Read the title blocks of turned drawings again, the right way up.
+#!/usr/bin/env python3
+# Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
+"""Read the title blocks of turned drawings again, the right way up, so they are named from what they really say.
 
 The first title-block pass read every scan as it lay, so a drawing on its side or upside down gave nonsense
-("OOSL OOVL OOSL", "SUAAVJ LNDNI GNNDOW"). For every drawing the rotation audit says to turn, this turns the sheet
-upright, reads its title-block corner as title_blocks.py does, and replaces its tb_ocr text. Then
-`title_blocks.py parse` and the next build name the file from what the drawing really says.
+("OOSL OOVL OOSL", "SUAAVJ LNDNI GNNDOW"). For every drawing the rotation audit (table rotation_audit, verdict
+"rotate N") says to turn, this turns the sheet upright, reads its title-block corner with EasyOCR as title_blocks.py
+does, and replaces its tb_ocr text. Table tb_reread remembers which were read at which angle, so each is read once.
 
-usage: OCR_GPU=1 <ocr venv python> reread_turned.py DB_PATH ROOT_2026
+Reads:   wbs_timeline.db (files, rotation_audit, tb_reread, tb_ocr); the drawing images under ROOT
+Writes:  wbs_timeline.db tables tb_ocr (rows replaced) and tb_reread
+Status:  active (run_all.sh, after make_rotation.py; run with the OCR venv)
+Rerun:   safe: drawings already re-read at the same angle are skipped; a changed angle is read again.
+Needs:   the OCR venv (easyocr, torch, Pillow); OCR_GPU=1 to use the GPU
+
+Usage:
+    python3 tools/pipeline/reread_turned.py --help
+    python3 tools/pipeline/reread_turned.py tools/pipeline/wbs_timeline.db 2026 --dry-run   # how many, nothing written
+    OCR_GPU=1 2026/extractors/ocr_tool/venv-gpu/bin/python tools/pipeline/reread_turned.py \
+        tools/pipeline/wbs_timeline.db 2026                                                   # read them upright
+
+Tutorial:
+    1. Run after audit_rotation.py and make_rotation.py have filled rotation_audit (run_all.sh does it in order).
+    2. --dry-run prints how many turned drawings are waiting (no OCR loaded, nothing written).
+    3. Run it with the OCR venv; it prints "read upright i/n" every 25 drawings and commits as it goes.
+    4. Then `title_blocks.py parse` and the next build.py name the files from the new readings.
+
+Related: tools/pipeline/title_blocks.py, tools/pipeline/audit_rotation.py, tools/pipeline/make_rotation.py
 """
-import os, sqlite3, sys, tempfile
-
-DB, ROOT = sys.argv[1], os.path.abspath(sys.argv[2])
+import argparse
+import os
+import sqlite3
+import tempfile
 
 
 def corner_text(reader, path, deg):
@@ -36,24 +57,35 @@ def corner_text(reader, path, deg):
 
 
 def main():
-    con = sqlite3.connect(DB, timeout=120)
-    con.execute('CREATE TABLE IF NOT EXISTS tb_reread (sha256 TEXT PRIMARY KEY, rotate INTEGER)')
-    con.execute('CREATE TABLE IF NOT EXISTS tb_ocr (sha256 TEXT PRIMARY KEY, path TEXT, text TEXT)')
-    done = dict(con.execute('SELECT sha256, rotate FROM tb_reread'))
+    ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    ap.add_argument('db', help='the archive database (tools/pipeline/wbs_timeline.db)')
+    ap.add_argument('root', help='the archive tree the files table is relative to (2026)')
+    ap.add_argument('--dry-run', action='store_true', help='count the turned drawings waiting; write nothing')
+    a = ap.parse_args()
+    root = os.path.abspath(a.root)
+    if a.dry_run:
+        con = sqlite3.connect(f'file:{a.db}?mode=ro', uri=True, timeout=120)
+        have = {r[0] for r in con.execute("SELECT name FROM sqlite_master WHERE type = 'table'")}
+        done = dict(con.execute('SELECT sha256, rotate FROM tb_reread')) if 'tb_reread' in have else {}
+    else:
+        con = sqlite3.connect(a.db, timeout=120)
+        con.execute('CREATE TABLE IF NOT EXISTS tb_reread (sha256 TEXT PRIMARY KEY, rotate INTEGER)')
+        con.execute('CREATE TABLE IF NOT EXISTS tb_ocr (sha256 TEXT PRIMARY KEY, path TEXT, text TEXT)')
+        done = dict(con.execute('SELECT sha256, rotate FROM tb_reread'))
     dest_of = {}
     for d, h in con.execute('SELECT dest, sha256 FROM files'):
         dest_of.setdefault(h, d)
     todo = [(h, r) for h, r in con.execute("SELECT sha256, rotate FROM rotation_audit WHERE verdict LIKE 'rotate %'")
-            if done.get(h) != r and h in dest_of and os.path.exists(os.path.join(ROOT, dest_of[h]))]
+            if done.get(h) != r and h in dest_of and os.path.exists(os.path.join(root, dest_of[h]))]
     print(f'{len(todo)} turned drawings to read again upright', flush=True)
-    if not todo:
+    if not todo or a.dry_run:
         return
     import easyocr
     reader = easyocr.Reader(['en'], gpu=os.environ.get('OCR_GPU') == '1', verbose=False)
     for i, (h, deg) in enumerate(todo, 1):
         dest = dest_of[h]
         try:
-            text = corner_text(reader, os.path.join(ROOT, dest), deg)
+            text = corner_text(reader, os.path.join(root, dest), deg)
         except Exception as e:
             print('skip', dest, e, flush=True)
             continue

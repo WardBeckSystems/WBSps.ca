@@ -1,17 +1,42 @@
-"""Connect the device simulations (siumulation.html + siumulation-plugins/) with the wiki's device pages.
+#!/usr/bin/env python3
+# Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
+"""Connect the device simulations with the wiki's device pages, both ways, so each can link to the other.
 
-In:  siumulation-plugins/_manifest.json (one entry per simulated product) and the device pages in PAGES/.
-Out: timelines/data/sim_links.json  {plugin id: [wiki page, ...]} and the reverse {page: [plugin id, ...]}, read by
-     make_wiki.py (a "full simulation" link in each device page's Try it row), and
-     siumulation-plugins/wiki_links.js  window.SIM_WIKI = {plugin id: [page, ...]}, read by the simulator and its index
-     (a "wiki page" link on each product).
-A plugin matches a page by its product name, its id, or any model code in either (AMS82 also tries AMS8-2, DEMUX1 also
-tries DEMUX-1); ALIASES adds the ones the names do not give.
-usage: python3 -I sim_links.py ROOT_2026
+A simulation plugin (siumulation-plugins/_manifest.json) matches a device page (PAGES/<code>.md) by its product
+name, its id, or any model code in either (AMS82 also tries AMS8-2, DEMUX1 also tries DEMUX-1); ALIASES adds the
+ones the names do not give. Variants with no simulation of their own open their base product's (AMS8-1AAEM ->
+ams81, by base_codes()), and whole families (FAMILIES: R2xx consoles, the serial box line) open their line's.
+
+Reads:   ROOT/siumulation-plugins/_manifest.json; the names of ROOT/PAGES/*.md
+Writes:  tools/pipeline/data/sim_links.json ({"plugins": {id: [page]}, "pages": {page: [id]}}; data/ is 2026/timelines/data),
+         read by make_wiki.py, make_sim.py and sim_pages.py; ROOT/siumulation-plugins/wiki_links.js
+         (window.SIM_WIKI = {id: [page]}), read by the simulator and its index
+Status:  active (run_all.sh, after sim_pages.py)
+Rerun:   safe and idempotent: both files are rewritten whole from the manifest and the pages.
+Needs:   standard library only
+
+Usage:
+    python3 tools/pipeline/sim_links.py --help
+    python3 tools/pipeline/sim_links.py 2026 --dry-run    # what it would link, nothing written
+    python3 tools/pipeline/sim_links.py 2026              # write data/sim_links.json and 2026/siumulation-plugins/wiki_links.js
+
+Tutorial:
+    1. Run after simulations were added or renamed, and after sim_pages.py (run_all.sh keeps that order).
+    2. Pick ROOT: run_all.sh passes 2026/. The published simulator and pages now live at the WBSps.ca root
+       (siumulation-plugins/, PAGES/), and those copies are newer than 2026/'s: to link the live site, pass the
+       repo root (`.`), and check git diff on siumulation-plugins/wiki_links.js afterwards.
+    3. Read the "not matched" list it prints: a plugin there has no device page; add an ALIASES entry if it should.
+    4. make_wiki.py and make_sim.py read data/sim_links.json on their next run.
+
+Related: tools/pipeline/sim_pages.py, tools/pipeline/make_wiki.py, tools/pipeline/make_sim.py, tools/pipeline/run_all.sh
 """
-import json, os, re, sys
+import argparse
+import json
+import os
+import re
 
-ROOT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '2026'))
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '2026'))   # the default archive tree; main() sets the one given
 ALIASES = {'demux4': ['DEMUX-4'], 'avm': ['AVM4', 'AVM4E'], 'avb-vid-buddy': ['AVB1'], 'dms': ['DMS-1', 'DMS1'],
            'opengear': ['D6203A'], 'qsp': ['QSP2', 'QSP6'], 'rlm': ['RLM2', 'RLM12', 'RLM16', 'RLM24', 'RLM216'],
            'sms': ['SMS4', 'SMS4A'], 'vms': ['VMS44', 'VMS33'], 'ama': ['AMA4'], 'serialbox': ['MF100'],
@@ -32,15 +57,25 @@ def base_codes(code):
             return out
         c = m.group(1)
         out.append(c)
-norm = lambda s: re.sub(r'[^A-Z0-9]', '', s.upper())
+
+
+def norm(s):
+    return re.sub(r'[^A-Z0-9]', '', s.upper())
 
 
 def main():
+    global ROOT
+    ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    ap.add_argument('root', nargs='?', default=ROOT, help='the tree with PAGES/ and siumulation-plugins/ (default 2026)')
+    ap.add_argument('--dry-run', action='store_true', help='print what it would link; write nothing')
+    a = ap.parse_args()
+    ROOT = os.path.abspath(a.root)
     pages = sorted(f[:-3] for f in os.listdir(os.path.join(ROOT, 'PAGES')) if f.endswith('.md'))
     by_norm = {}
     for p in pages:
         by_norm.setdefault(norm(p), []).append(p)
-    man = json.load(open(os.path.join(ROOT, 'siumulation-plugins', '_manifest.json'), encoding='utf-8'))
+    with open(os.path.join(ROOT, 'siumulation-plugins', '_manifest.json'), encoding='utf-8') as f:
+        man = json.load(f)
     out = {}
     for e in man:
         prod = re.sub(r'#.*', '', e.get('product', '') or '')
@@ -80,10 +115,14 @@ def main():
     for p, ks in rev.items():
         for k in ks:
             out.setdefault(k, []).append(p)
-    os.makedirs(os.path.join(ROOT, 'timelines', 'data'), exist_ok=True)
-    json.dump({'plugins': out, 'pages': rev}, open(os.path.join(ROOT, 'timelines', 'data', 'sim_links.json'), 'w', encoding='utf-8'),
-              ensure_ascii=False, indent=0)
-    with open(os.path.join(ROOT, 'siumulation-plugins', 'wiki_links.js'), 'w', encoding='utf-8') as f:
+    if not a.dry_run:
+        os.makedirs(os.path.join(HERE, 'data'), exist_ok=True)
+        with open(os.path.join(HERE, 'data', 'sim_links.json'), 'w', encoding='utf-8') as f:
+            json.dump({'plugins': out, 'pages': rev}, f, ensure_ascii=False, indent=0)
+    else:
+        print('dry run: nothing written')
+    with open(os.devnull if a.dry_run else os.path.join(ROOT, 'siumulation-plugins', 'wiki_links.js'), 'w',
+              encoding='utf-8') as f:
         f.write('/* GENERATED by tools/pipeline/sim_links.py: each simulated product\'s wiki device page(s) in PAGES/. */\n'
                 'window.SIM_WIKI = ' + json.dumps(out, ensure_ascii=False, separators=(',', ':')) + ';\n')
     print(f'sim_links: {len(out)} of {len(man)} simulations linked to {len(rev)} device pages;',

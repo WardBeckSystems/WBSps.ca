@@ -1,16 +1,35 @@
-"""Structured parts lists from scanned manuals: re-read parts-list pages with word positions and rebuild table rows.
+#!/usr/bin/env python3
+# Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
+"""Turn the parts lists in scanned manuals into structured rows (ref, part, value, part number) for the BOM table.
 
-Targets OCR'd pages whose text has a parts-list heading (PARTS LIST, REFERENCE DESIGNATOR, BILL OF MATERIALS) and that
-belong to a device without a structured parts list yet. Each page is rendered, read with EasyOCR detail=1 (boxes cached
-in ocr_boxes), grouped into rows, and rows that start with a reference designator (C12, R4, Q2, IC1, CR3, T1, J2 …) are kept.
-Output table bom_ocr (board, device, source, ref, part, value, manufacturer, mpn, line); make_bom.py merges it into bom.
+It picks the OCR'd pages whose text has a parts-list heading (PARTS LIST, REFERENCE DESIGNATOR, BILL OF MATERIALS,
+COMPONENT LIST), at least three C/R/Q references, and a device that has no structured parts list yet. Each page is
+rendered (pdftoppm, 200 dpi) or opened, read again with EasyOCR word boxes (cached in ocr_boxes), the words grouped
+into rows by height, and the rows that start with a reference designator (C12, R4, Q2, IC1, CR3, T1, J2 ...) kept.
+The board comes from an SA14-nnn / 14-nnn / n-nnn number on the page. ROOT_2026 is the pipeline's working tree
+WBSps.ca/2026 (untracked; not the site root); a page whose file is not filed there is read from WBSps.ca/WBSps.env.
 
-usage: <ocr venv python> bom_ocr.py DB_PATH ROOT_2026   (OCR_GPU=1 for the GPU)
+Reads:   DB tables pages, documents, files, bom; the filed PDFs and images under ROOT_2026
+Writes:  DB tables ocr_boxes (word boxes per page) and bom_ocr (board, device, source "sha#page", ref, part, value,
+         manufacturer, mpn, line); make_bom.py merges bom_ocr into bom
+Status:  active (run_all.sh, with the GPU venv; failures do not stop the run)
+Rerun:   yes; pages already in bom_ocr are skipped and cached boxes are reused
+Needs:   the OCR venv (easyocr, torch, Pillow; public/extractors/ocr_tool/venv-gpu), pdftoppm (poppler-utils); OCR_GPU=1 for the GPU
+
+Usage:
+    python3 tools/pipeline/bom_ocr.py --help
+    python3 tools/pipeline/bom_ocr.py DB ROOT_2026 --dry-run   # how many parts-list pages it would read, nothing written
+    OCR_GPU=1 public/extractors/ocr_tool/venv-gpu/bin/python tools/pipeline/bom_ocr.py tools/pipeline/wbs_timeline.db 2026
+
+Tutorial:
+    1. Run after OCR has filled the pages table and make_bom.py has made bom once (it skips devices that have one).
+    2. Watch "parts-list pages i/n, r component rows": 0 rows on many pages means the row grouping is off for that layout.
+    3. Then run make_bom.py to merge bom_ocr into bom and data/bom.csv; check a device's parts list on its wiki page.
+
+Related: tools/pipeline/make_bom.py, tools/pipeline/ocr_media.py, tools/pipeline/run_all.sh
 """
-import json, os, re, sqlite3, subprocess, sys, tempfile
+import argparse, json, os, re, sqlite3, subprocess, tempfile
 
-DB, ROOT = sys.argv[1], os.path.abspath(sys.argv[2])
-ARCHIVE = os.path.join(os.path.dirname(ROOT), 'WBSps.env')
 HEAD = re.compile(r'PARTS?\s+LIST|REFERENCE\s+DESIGNATOR|BILL\s+OF\s+MATERIALS|COMPONENT\s+LIST', re.I)
 REF = re.compile(r'^(?:C|R|Q|U|IC|D|CR|L|T|J|P|S|SW|K|F|X|Y|VR|RV|RT|Z|TP|LED|DS|M|B|E)\d{1,3}[A-Z]?(?:[-,]\d{1,3})?$')
 VALUE = re.compile(r'^(?:\d+(?:[.,]\d+)?\s?(?:[pnuµm]?F|[kKmM]?\s?(?:Ω|OHMS?)?|[kKmM]|[pnuµ]?H|V|W|%)|\d+(?:[.,]\d+)?/\d+V?|\d+[KkMR]\d*|\d+(?:\.\d+)?(?:UF|PF|NF|K|M))$', re.I)
@@ -57,12 +76,24 @@ def parse(rows):
 
 
 def main():
-    con = sqlite3.connect(DB, timeout=120)
-    con.executescript('''CREATE TABLE IF NOT EXISTS ocr_boxes (sha256 TEXT, page INTEGER, data TEXT, PRIMARY KEY (sha256, page));
-        CREATE TABLE IF NOT EXISTS bom_ocr (board TEXT, device TEXT, source TEXT, ref TEXT, part TEXT, value TEXT,
-                                            manufacturer TEXT, mpn TEXT, line TEXT);''')
-    have_bom = {d for (d,) in con.execute("SELECT DISTINCT device FROM bom WHERE device != ''")}
-    done_pages = {(s, p) for s, p in con.execute("SELECT substr(source, 1, instr(source, '#') - 1), CAST(substr(source, instr(source, '#') + 1) AS INTEGER) FROM bom_ocr")}
+    ap = argparse.ArgumentParser(description=__doc__.split('\n', 1)[0])
+    ap.add_argument('db', help='the timeline database, tools/pipeline/wbs_timeline.db')
+    ap.add_argument('root', help='the pipeline working tree, WBSps.ca/2026')
+    ap.add_argument('--dry-run', action='store_true', help='count the parts-list pages it would read, write nothing')
+    a = ap.parse_args()
+    DB, ROOT = a.db, os.path.abspath(a.root)
+    ARCHIVE = os.path.join(os.path.dirname(ROOT), 'WBSps.env')
+    if a.dry_run:
+        con = sqlite3.connect(f'file:{DB}?mode=ro', uri=True, timeout=120)
+    else:
+        con = sqlite3.connect(DB, timeout=120)
+        con.executescript('''CREATE TABLE IF NOT EXISTS ocr_boxes (sha256 TEXT, page INTEGER, data TEXT, PRIMARY KEY (sha256, page));
+            CREATE TABLE IF NOT EXISTS bom_ocr (board TEXT, device TEXT, source TEXT, ref TEXT, part TEXT, value TEXT,
+                                                manufacturer TEXT, mpn TEXT, line TEXT);''')
+    tables = {n for (n,) in con.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+    have_bom = {d for (d,) in con.execute("SELECT DISTINCT device FROM bom WHERE device != ''")} if 'bom' in tables else set()
+    done_pages = {(s, p) for s, p in con.execute("SELECT substr(source, 1, instr(source, '#') - 1), CAST(substr(source, instr(source, '#') + 1) AS INTEGER) FROM bom_ocr")} \
+        if 'bom_ocr' in tables else set()
     dest_of = {}
     for d, h in con.execute('SELECT dest, sha256 FROM files'):
         dest_of.setdefault(h, []).append(d)
@@ -80,6 +111,8 @@ def main():
             continue
         targets.append((h, page, src, sorted(owners)[0] if owners else '', text))
     print(f'{len(targets)} parts-list pages to read', flush=True)
+    if a.dry_run:
+        return
     import easyocr
     reader = easyocr.Reader(['en'], gpu=os.environ.get('OCR_GPU') == '1', verbose=False)
     from PIL import Image

@@ -1,3 +1,30 @@
+// Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
+/**
+ * Module panel layouts for the index's margin simulator: the controls each kind of Ward-Beck module shows.
+ *
+ * TPL maps a module kind (input, eq, comp, sum, select, monitor, meter, da, amp, osc, psu, logic, intercom) to a
+ * one-line description and its controls (switches, knobs with range and unit, buttons, a fader); tplFor(m) picks
+ * the layout for a model from its name and category. The helpers below it (dbToLin, toDbu, the audio-graph state) are the start of the simulator's own code.
+ * It is a fragment, not a page script: make_index.py reads it as text into PANEL_TPL (or takes the same block from
+ * timelines/simulator_template.html when that file exists, to stay in step with the simulator).
+ *
+ * Reads:   nothing (data and small helpers)
+ * Writes:  nothing
+ * Status:  library (read by tools/engineering/make_index.py; the index page no longer includes PANEL_TPL, so it is
+ *          currently unused: neither index.html nor 2026/index.html contains tplFor)
+ * Rerun:   n/a
+ * Needs:   a browser (inlined into a page script); node --check to test the syntax
+ *
+ * Usage:
+ *     node --check tools/engineering/panel_tpl.js
+ *
+ * Tutorial:
+ *     1. To change a module kind's controls, edit its TPL entry: [type, id, LABEL, default, min, max, unit].
+ *     2. Keep it in step with the simulator (timelines/simulator_template.html), which make_index.py prefers.
+ *     3. Run node --check, then make_index.py --dry-run.
+ *
+ * Related: tools/engineering/make_index.py
+ */
 const TPL = {
   input: { what: 'Input module: mic/line gain stage, 3-band EQ with high-pass, channel ON and fader.',
     controls: [['sw','mic','MIC/LINE',1], ['knob','gain','GAIN',30,0,70,'dB'], ['sw','pad','PAD -20',0], ['knob','hf','HF',0,-15,15,'dB'],

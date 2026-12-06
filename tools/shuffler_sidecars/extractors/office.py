@@ -1,4 +1,8 @@
-"""Office documents and spreadsheets.
+#!/usr/bin/env python3
+# Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
+"""Sidecar text for office documents and spreadsheets: Word, RTF, WordPerfect, PowerPoint, Excel, CSV, Access and more.
+
+Office documents and spreadsheets.
 
 Word (.doc/.dot/.wbk via catdoc, .docx/.docm XML), RTF (own stripper),
 WordPerfect 5/6+ (.wpd, own best-effort decoder), PowerPoint (.ppt via
@@ -10,6 +14,25 @@ Formats are sniffed from the file's magic bytes, not trusted from the
 extension: in this archive many .xls are really xlsx, some .doc are RTF or
 WordPerfect, .slk are Gerber silkscreen layers, .dot are Graphviz graphs and
 .msg are Synplify log files.
+
+Reads:   the one file it is given, read-only and in memory (never executed, never extracted to disk)
+Writes:  nothing (run.py writes the sidecar from the dict extract() returns; see core.py for its keys)
+Status:  library (loaded by tools/shuffler_sidecars/run.py for the extensions in EXTS; used 2026-11-12 for the
+         WBS - DATA SHUFFLER sidecars)
+Rerun:   safe; no side effects
+Needs:   catdoc and catppt (old Word and PowerPoint), xlrd (.xls), openpyxl (.xlsx), olefile (.msg, OLE); each optional
+
+Usage:
+    cd tools/shuffler_sidecars && python3 -m extractors.office --help
+    cd tools/shuffler_sidecars && python3 -m extractors.office FILE.doc          # print what it reads, as JSON
+    python3 tools/shuffler_sidecars/run.py test --ext doc --limit 30           # sample sidecars into preview/
+
+Tutorial:
+    1. To improve how a file reads, run this module on it and look at the JSON (paragraphs, functions, outline).
+    2. Change the parser, run it again, then run.py test --ext <the extensions> on a sample and read preview/.
+    3. Keep it read-only and quick (run.py falls back to the generic reader after 120 s).
+
+Related: tools/shuffler_sidecars/core.py, tools/shuffler_sidecars/run.py
 """
 import os, re, io, csv, zipfile, struct, datetime, subprocess, collections
 import xml.etree.ElementTree as ET
@@ -1729,3 +1752,8 @@ def _mdb(path):
     if not tables:
         r.setdefault('notes', []).append('No user tables found in the database catalogue.')
     return r
+
+
+if __name__ == '__main__':
+    import core as _core   # run as: python3 -m extractors.office (from tools/shuffler_sidecars)
+    _core.cli(extract, __doc__)

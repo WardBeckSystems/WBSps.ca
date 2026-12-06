@@ -1,16 +1,45 @@
 #!/usr/bin/env python3
 # Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
-"""Split PDF packages into a folder per section (user: "the R2K manual should have been exploded").
+"""Split big PDF manual packages into a folder per section, each piece under 1 MB, with its OCR beside it.
 
-    python3 tools/explode_manual.py [--dry-run]
+For each package listed in _catalog/manual_sections.json (repo, file, folder, title, sections with their page
+ranges), in that repo's clone: <folder>/<section>/ gets the section's pages as a PDF, cut by Ghostscript so it keeps
+only the fonts and pictures it uses (pdfseparate + pdfunite when gs fails); a piece over 1 MB is halved until each part
+is under it. Beside each piece goes <piece>.md, its pages' OCR taken from the package's note (### Page n). The folder
+gets a README.md page map. The package and its note are then removed with git rm, and _catalog/exploded.json records
+{old file name: its first piece, from the WBSps.ca root} so old links still open the manual. A package already removed is
+rebuilt from git's last copy of it. (User: "the R2K manual should have been exploded".)
 
-From _catalog/manual_sections.json: for each package, in its repo clone, <folder>/<section>/ gets the section's pages
-as a PDF (a piece over 1 MB is cut into parts under it) and, beside each piece, its pages' OCR from the package's
-note; <folder>/README.md has the page map. The package itself is then removed (git rm) and recorded in
-_catalog/exploded.json, {old file name: clone path of its first piece}, so links to it still open the manual.
-Running it again rebuilds the same files.
+Reads:   _catalog/manual_sections.json; each package PDF and its .md note in its repo clone (wbs_home.repos()), or
+         git history of the clone when it was already exploded
+Writes:  in each clone, <folder>/<section>/*.pdf + .md and <folder>/README.md, and `git rm` of the package (staged in
+         the clone, not committed); _catalog/exploded.json
+Status:  active
+Rerun:   safe: each section folder is emptied and rebuilt, the same pieces come out; exploded.json is updated
+Needs:   Ghostscript (gs), poppler-utils (pdfseparate, pdfunite), git
+
+Usage:
+    python3 tools/explode_manual.py --help
+    python3 tools/explode_manual.py --dry-run     # print each package's README page map, no PDFs cut
+    python3 tools/explode_manual.py               # cut every package listed, git rm the packages
+
+Tutorial:
+    1. Add the package to _catalog/manual_sections.json: repo, file (path in the clone), folder (where the sections
+       go), title, about, and sections as [name "NN - Title", first page, last page, what].
+    2. Run --dry-run and read the page map: every page of the package should be in one section.
+    3. Run it. Check a few pieces open, are under 1 MB, and that their .md holds the right pages' text.
+    4. In the clone: commit and push the new folders and the removal. Then commit _catalog/exploded.json in WBSps.ca
+       with an explicit path, and run tools/relink_media.py so site links reach the first piece.
+
+Related: tools/relink_media.py, tools/make_console_series_pages.py, tools/wbs_home.py
 """
-import argparse, json, os, re, subprocess, sys, tempfile
+import argparse
+import json
+import os
+import re
+import subprocess
+import sys
+import tempfile
 from urllib.parse import quote
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -68,9 +97,12 @@ def ocr_pages(note):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument('--dry-run', action='store_true'); a = ap.parse_args()
+    ap = argparse.ArgumentParser(description='Split PDF manual packages into a folder per section (each piece under 1 MB).')
+    ap.add_argument('--dry-run', action='store_true', help='print the page maps, cut nothing, write nothing')
+    a = ap.parse_args()
     repos = wbs_home.repos()
     done = json.load(open(OUT, encoding='utf-8')) if os.path.exists(OUT) else {}
+    scratch = []
     for m in json.load(open(DATA, encoding='utf-8'))['manuals']:
         clone = repos[m['repo']]
         src = os.path.join(clone, m['file'])
@@ -86,6 +118,7 @@ def main():
             tmp.close(); src_pdf = tmp.name
             note_txt = subprocess.run(['git', '-C', clone, 'show', f'{blob}:{m["file"]}.md'], capture_output=True, text=True).stdout
             ntmp = src_pdf + '.md'; open(ntmp, 'w', encoding='utf-8').write(note_txt); note = ntmp
+            scratch += [src_pdf, ntmp]   # git's copy, removed at the end
         else:
             src_pdf, note = src, src + '.md'
         ocr = ocr_pages(note)
@@ -124,6 +157,8 @@ def main():
         print(f'{m["file"]}: {len(rows)} sections -> {m["folder"]}/')
     if not a.dry_run:
         json.dump(done, open(OUT, 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
+    for f in scratch:
+        os.remove(f)
 
 
 if __name__ == '__main__':

@@ -1,19 +1,43 @@
 #!/usr/bin/env node
-/* Preview pictures for siumulation-index.html: one PNG per ready plugin, its front panel as the simulator draws it.
-
-   usage: node tools/simulation/make_previews.js [id …]      (no ids: every "ready" plugin in plugins.js)
-          --force   redraw previews that already exist and are newer than the plugin file
-
-   Opens siumulation.html?plugin=<id>#<first tab> in headless Chrome (DevTools protocol over Node's own WebSocket, nothing
-   to install), takes the first large panel drawing in the view (an <svg>, <img> or, failing those, the first card) and saves
-   <repo>/SIMULATION/<id>.png, beside the plugin in its device's repository. The index shows it on the product's card; a product with no preview shows none.
-*/
+// Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
+/**
+ * Preview pictures for siumulation-index.html: one PNG per ready plugin, its front panel as the simulator draws it.
+ *
+ * For each "ready" plugin in siumulation-plugins/plugins.js it opens siumulation.html?plugin=<id>#<tab> in headless
+ * Chrome (DevTools protocol over Node's own WebSocket, a random debug port and a fresh profile, nothing to install),
+ * seeks to mid-second so meters and displays are lit, hides the header, transport and tabs, and photographs the
+ * largest panel drawing in the view (an <svg> or <img>, trying the first four tabs; failing those, a canvas or the
+ * first card), at most 720 px wide. A preview newer than its plugin file is skipped unless --force.
+ *
+ * Reads:   siumulation-plugins/plugins.js; siumulation.html and each plugin <repo>/SIMULATION/<id>.js (by file://)
+ * Writes:  <repo>/SIMULATION/<id>.png beside each plugin, in its device's repository
+ * Status:  active (run after a plugin's drawing changes; the index shows the PNG on the product's card)
+ * Rerun:   safe; only missing or stale previews are drawn unless --force
+ * Needs:   Node 22+ (its own fetch and WebSocket); google-chrome or chromium
+ *
+ * Usage:
+ *     node tools/simulation/make_previews.js --help
+ *     node tools/simulation/make_previews.js --dry-run [id ...]   # list the previews it would draw, start nothing
+ *     node tools/simulation/make_previews.js [id ...] [--force]   # no ids: every ready plugin
+ *
+ * Tutorial:
+ *     1. Run node tools/simulation/build_catalog.js first, so plugins.js knows the plugin and its tabs.
+ *     2. Run with --dry-run to see which previews are missing or stale.
+ *     3. Run it (about 2-3 s a plugin). "with nothing to show" lists plugins with no panel drawing to photograph.
+ *     4. Look at the PNGs, then commit them in each device repo (they sit in its SIMULATION/ folder).
+ *
+ * Related: tools/simulation/build_catalog.js, tools/sim_home.py
+ */
 const fs = require('fs'), path = require('path'), os = require('os'), { spawn } = require('child_process');
 
 const PLUG = path.resolve(__dirname, '..', '..', 'siumulation-plugins'), ROOT = path.dirname(PLUG);   // this script: tools/simulation
 const CHROME = ['/usr/bin/google-chrome', '/usr/bin/google-chrome-stable', '/usr/bin/chromium'].find(f => fs.existsSync(f));
 const PORT = 9333 + Math.floor(Math.random() * 500);
-const args = process.argv.slice(2), force = args.includes('--force'), ids = args.filter(a => !a.startsWith('--'));
+const args = process.argv.slice(2), force = args.includes('--force'), dry = args.includes('--dry-run'), ids = args.filter(a => !a.startsWith('-'));
+if (args.includes('--help') || args.includes('-h')) {
+  console.log(fs.readFileSync(__filename, 'utf8').match(/\/\*\*([\s\S]*?)\*\//)[1].replace(/^ \* ?/gm, ''));
+  process.exit(0);
+}
 
 global.window = {};
 eval(fs.readFileSync(path.join(PLUG, 'plugins.js'), 'utf8'));   // window.SIM_CATALOG
@@ -38,7 +62,18 @@ const PICK = `((canvasOk) => {
   return {x: r.left + scrollX, y: r.top + scrollY, w: r.width, h: Math.min(r.height, 900), tag: el.tagName};
 })`;
 
+// a preview is drawn when it is missing or older than its plugin (or always, with --force)
+const stale = e => {
+  const out = path.join(ROOT, e.dir, e.id + '.png'), src = path.join(ROOT, e.dir, e.file);
+  return force || !fs.existsSync(out) || !fs.existsSync(src) || fs.statSync(out).mtimeMs <= fs.statSync(src).mtimeMs;
+};
+
 async function main() {
+  if (dry) {
+    const todo = cat.filter(stale);
+    console.log(`${todo.length} of ${cat.length} previews to draw${todo.length ? ': ' + todo.map(e => e.id).join(', ') : ''} (dry run)`);
+    return;
+  }
   if (!CHROME) throw new Error('no Chrome found');
   const prof = fs.mkdtempSync(path.join(os.tmpdir(), 'wbs-prev-'));
   const chrome = spawn(CHROME, ['--headless=new', `--remote-debugging-port=${PORT}`, `--user-data-dir=${prof}`, '--no-first-run',
@@ -55,8 +90,8 @@ async function main() {
   await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: 'light' }] });
   const done = [], failed = [];
   for (const e of cat) {
-    const out = path.join(ROOT, e.dir, e.id + '.png'), src = path.join(ROOT, e.dir, e.file);
-    if (!force && fs.existsSync(out) && fs.existsSync(src) && fs.statSync(out).mtimeMs > fs.statSync(src).mtimeMs) continue;
+    const out = path.join(ROOT, e.dir, e.id + '.png');
+    if (!stale(e)) continue;
     // the first tab with a panel drawing; a timeline canvas or the first card only if no tab has one
     const tabs = (e.tabs && e.tabs.length ? e.tabs : [{ id: 'sim' }]).map(t => t.id);
     let r2 = null;

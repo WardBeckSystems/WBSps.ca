@@ -1,22 +1,38 @@
 #!/usr/bin/env python3
-"""Build complete KLC-compliant KiCad symbol libraries for all Ward-Beck Systems modules.
+# Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
+"""KiCad symbol libraries for every Ward-Beck module, laid out to the KiCad Library Convention, for the site.
 
-Adheres strictly to the KiCad Library Convention (https://klc.kicad.org/):
-- KLC S4.1: Pins placed on a 100 mil (2.54 mm) grid. Positive power at Top, grounds/negative
-  power at Bottom, inputs on Left, outputs on Right.
-- KLC S4.2: Standard symbol body, line width 0.254 mm (10 mil), background fill.
-- KLC S4.3: Electrical pin types: power_in, input, output, bidirectional, passive, no_connect.
-- KLC S4.4: Functional pin grouping (inputs grouped, outputs grouped, power details grouped,
-  spacing between distinct functional groups).
-- KLC S3.1: Standard symbol properties (Reference, Value, Footprint, Datasheet, Description,
-  ki_keywords, ki_description, Manufacturer, Category, Year, Power, Impedance).
+Reads each module from the pipeline database (code, category, year, name, documentation sections), adds its pins from
+the site's RTO-144 sheets (Engineering/RTO-144/*/*.rto144.json) and I/O files (Engineering/IO/*.pins.json, *.io.json),
+and lays out one symbol per module by KLC rules: 2.54 mm grid, inputs left, outputs right, power on top, grounds at the
+bottom, functional groups apart, standard properties (Reference, Value, Footprint, Datasheet, Manufacturer, Category,
+Year, Power, Impedance). It writes one library per module, one per category, an RTO-144 library, a master library of
+all modules, the symbol catalogue the site's generator (kicad.html) reads, and the KICAD folder's index page.
 
-Outputs:
-- Top-level master library of all symbols: WBS_All_Modules.kicad_sym
-- Per-category libraries: WBS_<CATEGORY>.kicad_sym
-- Individual symbol libraries: <CODE>.kicad_sym
-- JavaScript catalog dataset: _catalog/wbs_symbols.js
-- HTML index: Engineering/KICAD/index.html
+Reads:   tools/pipeline/wbs_timeline.db (modules, sections); Engineering/RTO-144/*/*.rto144.json;
+         Engineering/IO/*.pins.json and *.io.json (all at the site root)
+Writes:  Engineering/KICAD/<CODE>.kicad_sym, WBS_<CATEGORY>.kicad_sym, WBS_RTO144_Modules.kicad_sym,
+         WBS_All_Modules.kicad_sym, index.html; Engineering/WBS_All_Modules.kicad_sym;
+         Engineering/RTO-144/WBS_Modules.kicad_sym and <CODE>/<CODE>.kicad_sym (where that folder exists);
+         _catalog/wbs_symbols.js
+Status:  active (the site's KiCad library pages; each module repo's own symbol family comes from tools/symbol_synth.py)
+Rerun:   safe, regenerates every file listed above. Overwrites Engineering/KICAD/index.html, which later commits
+         edited by hand (link fixes 2026-11-27 to 2026-12-06): compare with `git log -- Engineering/KICAD/index.html`.
+Needs:   standard library only (sqlite3)
+
+Usage:
+    python3 tools/engineering/build_kicad_libraries.py --help
+    python3 tools/engineering/build_kicad_libraries.py --dry-run     # count modules and symbols, list the files, write nothing
+    python3 tools/engineering/build_kicad_libraries.py               # write every library, the catalogue and the index
+
+Tutorial:
+    1. Run it after the pipeline database or the RTO-144 / IO files change (tools/engineering/make_rto144.py first).
+    2. Start with --dry-run: check the module count and the category count look right.
+    3. Run it, then `git diff --stat Engineering/KICAD _catalog/wbs_symbols.js` and put back any hand edits to
+       Engineering/KICAD/index.html that the rerun lost.
+    4. Open kicad.html?m=<CODE> and Engineering/KICAD/index.html in a browser to check a symbol or two.
+
+Related: tools/symbol_synth.py, tools/kicad_checks.py, tools/engineering/make_rto144.py, kicad.html
 """
 
 import collections
@@ -25,16 +41,25 @@ import html
 import json
 import os
 import re
+import argparse
 import sqlite3
-import sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
-SITE_DIR = os.path.join(ROOT, 'site')
-DIR_2026 = os.path.join(ROOT, '2026')
-DB_PATH = os.path.join(DIR_2026, 'timelines', 'wbs_timeline.db')
+SITE_DIR = ROOT   # the site's pages are at the repo root (were in site/ and 2026/)
+DB_PATH = os.path.join(ROOT, 'tools', 'pipeline', 'wbs_timeline.db')
+DRY = False
 
 G = 2.54  # 100 mil grid in mm
 PIN_LEN = 5.08  # 200 mil pin length in mm
+
+
+def write(path, text):
+    """Write one output file (or, with --dry-run, only name it)."""
+    if DRY:
+        print(f'  would write {os.path.relpath(path, ROOT)} ({len(text):,} chars)')
+        return
+    with open(path, 'w', encoding='utf-8') as f:
+        f.write(text)
 
 
 def q(s):
@@ -545,6 +570,11 @@ def make_lib_file(symbols, gen_name="WBS KiCad Library Generator"):
 
 
 def main():
+    global DRY
+    ap = argparse.ArgumentParser(description=__doc__.split('\n\n')[0],
+                                 formatter_class=argparse.RawDescriptionHelpFormatter, epilog=__doc__)
+    ap.add_argument('--dry-run', action='store_true', help='count and list what would be written, write nothing')
+    DRY = ap.parse_args().dry_run
     print("Loading Ward-Beck module dataset from all archive sources...")
     all_raw_modules = load_all_module_data()
     print(f"Total modules discovered: {len(all_raw_modules)}")
@@ -563,9 +593,8 @@ def main():
 
     # Target directories
     site_kicad_dir = os.path.join(SITE_DIR, 'Engineering', 'KICAD')
-    dir2026_kicad_dir = os.path.join(DIR_2026, 'Engineering', 'KICAD')
-    os.makedirs(site_kicad_dir, exist_ok=True)
-    os.makedirs(dir2026_kicad_dir, exist_ok=True)
+    if not DRY:
+        os.makedirs(site_kicad_dir, exist_ok=True)
 
     # 1. Generate individual .kicad_sym files for EVERY module
     print("Writing individual .kicad_sym files...")
@@ -575,17 +604,12 @@ def main():
         safe_c = safe_filename(code)
         
         # In Engineering/KICAD/<CODE>.kicad_sym
-        for d in (site_kicad_dir, dir2026_kicad_dir):
-            with open(os.path.join(d, f"{safe_c}.kicad_sym"), 'w', encoding='utf-8') as f:
-                f.write(lib_content)
+        write(os.path.join(site_kicad_dir, f"{safe_c}.kicad_sym"), lib_content)
                 
         # If module has an RTO folder, also update/save there
-        rto_site = os.path.join(SITE_DIR, 'Engineering', 'RTO-144', code.replace('/', '-'))
-        rto_2026 = os.path.join(DIR_2026, 'Engineering', 'RTO-144', code.replace('/', '-'))
-        for r_dir in (rto_site, rto_2026):
-            if os.path.isdir(r_dir):
-                with open(os.path.join(r_dir, f"{safe_c}.kicad_sym"), 'w', encoding='utf-8') as f:
-                    f.write(lib_content)
+        r_dir = os.path.join(SITE_DIR, 'Engineering', 'RTO-144', code.replace('/', '-'))
+        if os.path.isdir(r_dir):
+            write(os.path.join(r_dir, f"{safe_c}.kicad_sym"), lib_content)
 
     # 2. Generate per-category libraries
     print("Writing per-category .kicad_sym libraries...")
@@ -596,9 +620,7 @@ def main():
         lib_content = make_lib_file(sexprs, gen_name=f"WBSps KiCad - Category {cat}")
         filename = f"WBS_{cat_safe}.kicad_sym"
 
-        for d in (site_kicad_dir, dir2026_kicad_dir):
-            with open(os.path.join(d, filename), 'w', encoding='utf-8') as f:
-                f.write(lib_content)
+        write(os.path.join(site_kicad_dir, filename), lib_content)
 
         category_summary.append({
             'category': cat,
@@ -611,12 +633,8 @@ def main():
     if rto_syms:
         rto_sexprs = [generate_kicad_symbol_sexpr(s) for s in rto_syms]
         rto_lib = make_lib_file(rto_sexprs, gen_name="WBSps KiCad - RTO-144 Modules")
-        for d in (site_kicad_dir, dir2026_kicad_dir):
-            with open(os.path.join(d, "WBS_RTO144_Modules.kicad_sym"), 'w', encoding='utf-8') as f:
-                f.write(rto_lib)
-        for d in (os.path.join(SITE_DIR, 'Engineering', 'RTO-144'), os.path.join(DIR_2026, 'Engineering', 'RTO-144')):
-            with open(os.path.join(d, "WBS_Modules.kicad_sym"), 'w', encoding='utf-8') as f:
-                f.write(rto_lib)
+        write(os.path.join(site_kicad_dir, "WBS_RTO144_Modules.kicad_sym"), rto_lib)
+        write(os.path.join(SITE_DIR, 'Engineering', 'RTO-144', "WBS_Modules.kicad_sym"), rto_lib)
 
     # 3. Generate Top-Level Master Library of ALL Symbols
     print("Writing top-level Master Library of ALL symbols...")
@@ -625,14 +643,11 @@ def main():
 
     for dest_path in (
         os.path.join(site_kicad_dir, "WBS_All_Modules.kicad_sym"),
-        os.path.join(dir2026_kicad_dir, "WBS_All_Modules.kicad_sym"),
         os.path.join(SITE_DIR, "Engineering", "WBS_All_Modules.kicad_sym"),
-        os.path.join(DIR_2026, "Engineering", "WBS_All_Modules.kicad_sym")
     ):
-        with open(dest_path, 'w', encoding='utf-8') as f:
-            f.write(master_lib)
+        write(dest_path, master_lib)
 
-    print(f"Master library written with {len(all_sexprs)} symbols ({os.path.getsize(dest_path):,} bytes).")
+    print(f"Master library: {len(all_sexprs)} symbols ({len(master_lib.encode()):,} bytes).")
 
     # 4. Generate JavaScript catalog for client-side generator
     print("Writing updated _catalog/wbs_symbols.js...")
@@ -641,9 +656,7 @@ def main():
                  f"// Generated from RTO-144, IO pinouts, and archive technical documentation.\n" \
                  f"window.WBS_SYMBOLS = {catalog_json};\n"
 
-    for d in (os.path.join(SITE_DIR, '_catalog'), os.path.join(DIR_2026, '_catalog')):
-        with open(os.path.join(d, 'wbs_symbols.js'), 'w', encoding='utf-8') as f:
-            f.write(js_content)
+    write(os.path.join(SITE_DIR, '_catalog', 'wbs_symbols.js'), js_content)
 
     # 5. Generate HTML index for KICAD directory
     print("Writing Engineering/KICAD/index.html...")
@@ -746,11 +759,9 @@ a:hover {{ text-decoration: underline; }}
 </body>
 </html>
 """
-    for d in (site_kicad_dir, dir2026_kicad_dir):
-        with open(os.path.join(d, 'index.html'), 'w', encoding='utf-8') as f:
-            f.write(index_html)
+    write(os.path.join(site_kicad_dir, 'index.html'), index_html)
 
-    print("Complete! All KiCad libraries, symbols, and catalog data generated successfully.")
+    print("Dry run: nothing written." if DRY else "Complete! All KiCad libraries, symbols, and catalog data generated successfully.")
 
 
 if __name__ == '__main__':

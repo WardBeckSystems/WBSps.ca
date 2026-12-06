@@ -2,12 +2,36 @@
 # Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
 """PAGES/Symbols.html: the showcase of every module's synthesized drawings (tools/symbol_synth.py).
 
-    python3 tools/make_symbol_showcase.py
+It lists every module repo whose KICAD/ folder holds the synthesized <M>.pptx, with its title, category and contact
+count (RTO.json), and writes one page: a player that steps through the modules (symbol, front panel, back panel side
+by side, every 4.5 s, arrow keys and space), then every module as a card in its category's colour with links to its
+files (the KiCad symbol, the PowerPoint deck, the Visio document, the DXF and the SVG). The page's head and style are
+taken from PAGES/Test-Procedures.html so it wears the site's paper skin; the drawings are linked from the clones.
 
-A player that steps through the modules (symbol, front panel, back panel side by side), then every module as a card in
-its category's colour with its files: the KiCad symbol, the PowerPoint deck, the Visio document, the DXF and the SVGs.
+Reads:   the module clones (tools/symbol_synth.py modules(): KICAD/<M>.pptx, <M>-front-panel.svg, RTO.json);
+         PAGES/Test-Procedures.html (the page shell); symbol_synth.CATEGORY_COLOURS
+Writes:  PAGES/Symbols.html
+Status:  active (first built 2026-11-28; linked from the home page)
+Rerun:   safe: the page is rewritten whole each time (hand edits to it are lost)
+Needs:   standard library (imports tools/symbol_synth.py)
+
+Usage:
+    python3 tools/make_symbol_showcase.py --help
+    python3 tools/make_symbol_showcase.py --dry-run          # how many modules the page would show; nothing written
+    python3 tools/make_symbol_showcase.py                    # write PAGES/Symbols.html
+
+Tutorial:
+    1. Run after tools/symbol_synth.py has made or remade symbols (a module shows only once its .pptx exists).
+    2. Open PAGES/Symbols.html in a browser: the player should step through the modules; click a card to show it.
+    3. A missing front panel shows "No picture ... in the archive yet": that is tools/make_panels.py's to find.
+    4. Commit PAGES/Symbols.html with an explicit path.
+
+Related: tools/symbol_synth.py, tools/kicad_checks.py, tools/make_panels.py
 """
-import html, json, os, sys
+import argparse
+import json
+import os
+import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import symbol_synth as ss
@@ -17,18 +41,26 @@ OUT = os.path.join(TOP, 'PAGES', 'Symbols.html')
 
 
 def main():
+    ap = argparse.ArgumentParser(description='Write PAGES/Symbols.html, the showcase of every synthesized module symbol.')
+    ap.add_argument('--dry-run', action='store_true', help='count the modules, write nothing')
+    a = ap.parse_args()
     rows = []
     for code, cat, repo in ss.modules():
         kd = os.path.join(repo, 'KICAD')
         if not os.path.exists(os.path.join(kd, f'{code}.pptx')):
             continue
         base = '../' + ss.rel(repo) + '/KICAD/'
-        has = lambda f: os.path.exists(os.path.join(kd, f))
+        with open(os.path.join(repo, 'RTO.json'), encoding='utf-8') as fh:
+            pins = json.load(fh).get('pins', [])
         rows.append({'c': code, 't': ss.title_of(repo, code), 'k': cat, 'b': base,
-                     'f': has(f'{code}-front-panel.svg'), 'n': len(json.load(open(os.path.join(repo, 'RTO.json'))).get('pins', []))})
+                     'f': os.path.exists(os.path.join(kd, f'{code}-front-panel.svg')), 'n': len(pins)})
+    if a.dry_run:
+        print(f'{OUT}: would show {len(rows)} modules (dry run: nothing written)')
+        return
     cats = sorted({r['k'] for r in rows})
     colours = {k: ss.CATEGORY_COLOURS.get(k, ('#F4F2EC', '#444444')) for k in cats}
-    shell = open(os.path.join(TOP, 'PAGES', 'Test-Procedures.html')).read()
+    with open(os.path.join(TOP, 'PAGES', 'Test-Procedures.html'), encoding='utf-8') as fh:
+        shell = fh.read()
     head = shell[:shell.index('</style>')].replace('<title>Test procedures · WBSps.ca Archive</title>',
                                                     '<title>Symbols · WBSps.ca Archive</title>')
     css = '''
@@ -106,7 +138,8 @@ addEventListener('keydown', e => {{ if (e.target.closest('input')) return;
 draw(); play(true);
 </script></body></html>
 '''
-    open(OUT, 'w').write(head + css + body)
+    with open(OUT, 'w', encoding='utf-8') as fh:
+        fh.write(head + css + body)
     print(f'{OUT}: {len(rows)} modules')
 
 

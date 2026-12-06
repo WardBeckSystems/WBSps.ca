@@ -1,13 +1,40 @@
 #!/usr/bin/env python3
-"""
-Python Master Orchestrator for Rust Image Processing & Data Suite
-Generates test dataset & images, compiles Rust code if needed, and executes full suite.
-"""
+# Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
+"""Smoke-test the Rust image and data suite end to end, then open its web dashboard.
 
-import os
-import sys
+Builds rust_image_data_suite (cargo build --release) when its binary is missing, writes a small text sample and a
+synthetic test image (PNG with Pillow, else a PPM), runs `rust_image_data_suite run-all` on them and prints a summary
+of its JSON report: OCR, image analysis, SVG vectorising, photo identification, word analysis and the sorting
+benchmarks. Then it starts the suite's API server (`serve`, dashboard from public/extractors/dist) on the port unless
+one is already listening, and opens it in the default browser.
+
+Reads:   rust_image_data_suite/ (the Rust project, untracked at the WBSps.ca root), public/extractors/dist (dashboard)
+Writes:  rust_image_data_suite/data_samples.txt, test_image.png (or .ppm), report_output.json; the release binary
+         when it has to build; starts a background server process
+Status:  active (developer check of the Rust suite; not part of the site build)
+Rerun:   yes; overwrites the three sample / report files, reuses a server already on the port
+Needs:   cargo (Rust) to build; Pillow optional (PPM fallback); a browser
+
+Usage:
+    python3 tools/run_suite.py --help
+    python3 tools/run_suite.py                 # build if needed, run-all, print the report, serve on 26303 and open it
+    python3 tools/run_suite.py 8080            # the same, server on port 8080 (or set RUST_PORT)
+
+Tutorial:
+    1. Install Rust (cargo) once; the first run compiles the suite in release mode, which takes a few minutes.
+    2. Run it and read the report: every sorting algorithm should say "Verified YES".
+    3. The dashboard opens in the browser; the server keeps running in the background (stop it by its PID).
+
+Related: rust_image_data_suite/, public/extractors/
+"""
+import argparse
 import json
+import os
+import socket
 import subprocess
+import sys
+import time
+import webbrowser
 from pathlib import Path
 
 # Try importing PIL for synthetic image creation, otherwise create raw PPM/BMP images
@@ -149,10 +176,6 @@ def display_summary_report(data):
         print(f"   {s['algorithm']:<24} | {time_str:<14} | {s['comparisons']:<12} | {s['swaps']:<12} | {verif}")
     print("\n" + "="*70 + "\n")
 
-import socket
-import time
-import webbrowser
-
 def ensure_rust_bin():
     if not TARGET_BIN.exists():
         print(f"[Python] Compiling Rust release binary at {RUST_DIR}...")
@@ -161,10 +184,7 @@ def ensure_rust_bin():
             print("Error: Failed to compile Rust binary.")
             sys.exit(1)
 
-def launch_web_interface():
-    port = int(os.environ.get("RUST_PORT", 26303))
-    if len(sys.argv) > 1 and sys.argv[1].isdigit():
-        port = int(sys.argv[1])
+def launch_web_interface(port):
     url = f"http://127.0.0.1:{port}"
     
     sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
@@ -183,10 +203,17 @@ def launch_web_interface():
     print(f"🌐 Opening web application in default browser: {url}")
     webbrowser.open(url)
 
-if __name__ == "__main__":
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("port", nargs="?", type=int, default=int(os.environ.get("RUST_PORT", 26303)),
+                    help="port for the dashboard server (default: $RUST_PORT or 26303)")
+    a = ap.parse_args()
     ensure_rust_bin()
     text_path = create_sample_text_data()
     img_path = create_sample_image()
     run_rust_pipeline(img_path, text_path)
-    launch_web_interface()
+    launch_web_interface(a.port)
 
+
+if __name__ == "__main__":
+    main()

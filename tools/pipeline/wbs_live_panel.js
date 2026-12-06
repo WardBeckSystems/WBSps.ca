@@ -1,14 +1,30 @@
 /**
- * wbs_live_panel.js — a Ward-Beck module's front panel, live, built from OPEN-AIR's controls (libControl: WBS-ELMA
- * knobs, LTP fader, wink and trapezoid buttons, needle VU meter) and laid out by the simulator's panel templates
- * (TPL / tplFor, the same ones wbs_panel.js draws as a CAD line drawing).
+ * Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
  *
- *   <div class="wbs-live" data-m="M450B" data-n="Program Summing Amplifier" data-cat="SUMMING"></div>
- *   wbsLivePanel(div, {m, n, cat})        draws into the div; every control turns, slides and lights
+ * wbs_live_panel.js: a Ward-Beck module's front panel, live, so a visitor can turn its knobs on the device page.
  *
- * Needs, loaded before it: _catalog/libcontrol/react.js, react-dom.js, libcontrol.js (+ libcontrol.css) and
- * _catalog/wbs_panel.js (for the layouts). Presets: _catalog/libcontrol/wbs_presets.json (from the OPEN-AIR samples).
- * The intercom / microCOM family gets trapezoid buttons, everything else wink buttons.
+ * Built from OPEN-AIR's controls (libControl: WBS-ELMA knobs, LTP fader, wink and trapezoid buttons, needle VU meter)
+ * and laid out by the simulator's panel templates (window.WBS_TPL / wbsTplFor, the same ones wbs_panel.js draws as a
+ * CAD line drawing). The intercom / microCOM family gets trapezoid buttons, everything else wink buttons. Each control
+ * takes a preset from _catalog/libcontrol/wbs_presets.json (from the OPEN-AIR samples) with its own legend.
+ *
+ * Reads:   _catalog/libcontrol/wbs_presets.json (by URL, beside it); the div's data-m / data-n / data-cat
+ * Writes:  nothing on the server; draws into the div
+ * Status:  runtime (served on the site as _catalog/wbs_live_panel.js; copied there by make_html.py)
+ * Rerun:   n/a (a browser script); edit here, then make_html.py copies it into _catalog/
+ * Needs:   a browser; loaded before it: _catalog/libcontrol/react.js, react-dom.js, libcontrol.js (+ libcontrol.css)
+ *          and _catalog/wbs_panel.js (for the layouts)
+ *
+ * Usage:
+ *     <div class="wbs-live" data-m="M450B" data-n="Program Summing Amplifier" data-cat="SUMMING"></div>
+ *     wbsLivePanel(div, {m, n, cat})        draws into the div; every control turns, slides and lights
+ *
+ * Tutorial:
+ *     1. Edit this file, never the copy in _catalog/; node --check it.
+ *     2. Run make_html.py and open a module page; flip to the live panel and try a knob, the fader and a key.
+ *     3. A wrong layout is the simulator's template (simulator_template.html TPL), not this file.
+ *
+ * Related: tools/pipeline/wbs_panel.js, tools/pipeline/make_html.py, tools/pipeline/simulator_template.html
  */
 (() => {
   const me = document.currentScript ? document.currentScript.src : '';

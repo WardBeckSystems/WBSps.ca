@@ -1,17 +1,44 @@
 #!/usr/bin/env python3
 # Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
-"""The site's module pages after modules moved category (tools/module_categories.tsv) or moved into their clones.
+"""Bring the site's module pages in line after modules changed category or moved into their repo clones.
 
-    python3 tools/fix_module_pages.py [--dry-run]
+Four passes, each writing a page only when its text changes. 1. PAGES/<M>.md/.html: for every module listed in
+tools/module_categories.tsv, the category link, label, data-cat and front-matter category follow the module's
+category now (from .gitmodules, tools/modules_home.py). 2. PAGES/Category-<CAT>.md/.html: each module's table row moves
+to its category's page (a new category's page is made from UNSORTED's); PAGES/Modules.md/.html list every category
+with its count. 3. Products/Modules/index.html and <CAT>/index.html, the front-panel card pages: rebuilt from
+.gitmodules (skipped now that Products/ is gone). 4. Viewer links ?f=../Products/Modules/<CAT>/<M>/<file> (the old flat
+layout) are pointed at the file in the module's clone, found by its name; a link with no single file of that name is
+left as it was.
 
-- PAGES/<M>.md/.html: the category link, label and data-cat follow the module's category.
-- PAGES/Category-<CAT>.md/.html: each module's row is on its category's page (a new category's page is made from
-  another's); PAGES/Modules.md/.html list every category with its count.
-- Products/Modules/index.html and Products/Modules/<CAT>/index.html: the front-panel cards, rebuilt from .gitmodules.
-- Viewer links ?f=../Products/Modules/<CAT>/<M>/<file> (the old flat layout, gone) point at the file in the module's
-  clone, found by name (the kind folder it was sorted into); one with no file of that name is left as it was.
+Reads:   tools/module_categories.tsv, tools/module_names.tsv, .gitmodules (modules_home.modules()), PAGES/*.md/.html,
+         the module clones (file names); Products/Modules/ when it still exists
+Writes:  PAGES/<M>.*, PAGES/Category-*.*, PAGES/Modules.*, viewer links in PAGES/*; Products/Modules/**/index.html
+         only if Products/Modules is there
+Status:  one-off (done 2026-11-27: after the module categories moved and the modules went into their clones)
+Rerun:   safe and idempotent: a second run finds nothing to change
+Needs:   standard library only
+
+Usage:
+    python3 tools/fix_module_pages.py --help
+    python3 tools/fix_module_pages.py --dry-run      # list how many pages would change, nothing written
+    python3 tools/fix_module_pages.py                # rewrite the pages that changed
+
+Tutorial:
+    1. After moving a module to another category, add a row (code, from, to) to tools/module_categories.tsv and
+       re-register its submodule under the new category name.
+    2. Run --dry-run: it prints the viewer links it could and could not point at the clones, and the page count.
+    3. Run it, then `git diff --stat -- PAGES` and open a moved module's page and both category pages.
+    4. Commit the pages with explicit paths.
+
+Related: tools/modules_home.py, tools/relink_media.py, tools/wbs_home.py
 """
-import csv, html, os, re, sys
+import argparse
+import csv
+import html
+import os
+import re
+import sys
 from collections import defaultdict
 from urllib.parse import quote, unquote
 
@@ -21,7 +48,7 @@ import modules_home  # noqa: E402
 
 PAGES = os.path.join(TOP, 'PAGES')
 PROD = os.path.join(TOP, 'Products', 'Modules')
-DRY = '--dry-run' in sys.argv
+DRY = False   # set by --dry-run in main()
 SAFE = "/%:@&=+$,;!*~()"
 e = html.escape
 
@@ -44,6 +71,10 @@ def names():
 
 
 def main():
+    global DRY
+    ap = argparse.ArgumentParser(description="Fix the module pages' categories, category tables and viewer links.")
+    ap.add_argument('--dry-run', action='store_true', help='count the pages that would change, write nothing')
+    DRY = ap.parse_args().dry_run
     changed = []
     mods = modules_home.modules()
     cat_of = {m: c for c, m, _ in mods}
@@ -116,7 +147,18 @@ def main():
                 s = s[:found[0].start()] + '\n'.join(out) + s[found[-1].end():]
                 wr(mp, s, changed)
 
-    # 3. Products/Modules card pages
+    # 3. Products/Modules card pages (Products/ is phased out: only while it is still there)
+    if os.path.isdir(PROD):
+        cards(mods, changed)
+    else:
+        print('Products/Modules is gone: its card pages are skipped')
+
+    viewer_links(clone_of, changed)
+    print(f'{len(changed)} pages {"would change" if DRY else "changed"}')
+
+
+def cards(mods, changed):
+    """Products/Modules/index.html and <CAT>/index.html: the front-panel cards, rebuilt from .gitmodules."""
     nm = names()
     by_cat = defaultdict(list)
     for c, m, d in mods:
@@ -155,7 +197,9 @@ def main():
                    for c, ms in sorted(by_cat.items()))
     wr(p, head + body + tail, changed)
 
-    # 4. viewer links into the old flat Products/Modules layout
+
+def viewer_links(clone_of, changed):
+    """4. Viewer links into the old flat Products/Modules layout -> the file in the module's clone."""
     index = {}
 
     def find(code, name):
@@ -195,7 +239,6 @@ def main():
                     quote(os.path.relpath(hit, os.path.dirname(viewer)).replace(os.sep, '/'), safe=SAFE))
         wr(p, VIEW.sub(sub, s), changed)
     print(f'viewer links: {fixed} pointed at the clones, {left} left (no single file of that name)')
-    print(f'{len(changed)} pages {"would change" if DRY else "changed"}')
 
 
 if __name__ == '__main__':

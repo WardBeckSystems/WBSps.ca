@@ -1,4 +1,6 @@
-"""Training set for the extractor suite's SVG tracer: every Ward-Beck drawing, labelled, so schematics trace into clean drawings.
+#!/usr/bin/env python3
+# Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
+"""Build the training set for the extractor suite's SVG tracer: every Ward-Beck drawing, labelled, so schematics trace clean.
 
 One record per drawing image: a drawing number in its name, or filed in a module's drawing folders
 (Modules/<CAT>/<Mxxx>/SCHEMATICS, MECHANICAL, PINOUTS: tools/module_layout.py) without one, its type then read from
@@ -17,21 +19,41 @@ PDFs (manuals, schematics), one record per page, the same fields and also:
   page, pages        which page of how many (number and dtype from that page's title block, else from the one drawing
                      number read on it); text from the PDF's own text layer, the hover-link pass or EasyOCR (--detect),
                      as fractions of the page as pdftoppm draws it
-Out: 2026/extractors/training/drawings.json, pages.json (the PDF pages: kept apart, so a path stays one drawing in
-     drawings.json), annotations.json (the suite's training-library format, pictures only) and summary.json.
 
-usage: python3 -I make_training.py DB_PATH                      write the set from what the extractors found
-       OCR_GPU=1 <ocr venv python> make_training.py DB_PATH --detect [--only PATH-SUBSTRING]   first read word boxes for
-                                          drawings and PDF pages that have none (--only: just those PDFs)
+Reads:   DB tables files, documents, pages, title_blocks, rotation, drive_links, hot_boxes, training_boxes,
+         training_pages; ROOT_2026 (WBSps.ca/2026; Modules/<CAT>/<M> are links to the module clones) and
+         ROOT_2026/Engineering/PCB/boards.json
+Writes:  ROOT_2026/extractors/training/drawings.json, pages.json, annotations.json, summary.json (replaced);
+         with --detect also DB tables training_boxes and training_pages (word boxes added, kept between runs)
+Status:  active (run_all.sh, --detect with the GPU OCR venv, after reread_turned.py and title_blocks.py parse)
+Rerun:   safe; the JSON files are rewritten; --detect only reads drawings and pages that have no word boxes yet
+Needs:   Pillow + numpy (photo check); with --detect easyocr (public/extractors/ocr_tool/venv-gpu, OCR_GPU=1) and
+         poppler-utils (pdfinfo, pdftotext, pdftoppm)
+
+Usage:
+    python3 tools/pipeline/make_training.py --help
+    python3 tools/pipeline/make_training.py --dry-run          # count drawings and PDFs, nothing written
+    python3 -I tools/pipeline/make_training.py [DB_PATH]       # write the set from what the extractors found
+    OCR_GPU=1 public/extractors/ocr_tool/venv-gpu/bin/python tools/pipeline/make_training.py DB_PATH --detect [--only PATH-SUBSTRING]
+                                                               # first read word boxes for drawings / PDF pages with none
+
+Tutorial:
+    1. Run after the rotation audit and title-block parse (run_all.sh does both first).
+    2. New drawings: run with --detect on the GPU venv (--only limits the PDF pass to paths containing a substring).
+    3. Read the summary JSON it prints: drawings, by type, with text boxes / title block / KiCad target, PDF pages.
+    4. trace_drawings.py and make_curve_notes.py read the set next.
+
+Related: tools/pipeline/trace_drawings.py, tools/pipeline/make_curve_notes.py, tools/pipeline/make_rotation.py,
+         tools/module_layout.py
 """
-import html, json, os, re, sqlite3, subprocess, sys, tempfile
+import argparse, html, json, os, re, sqlite3, subprocess, tempfile
 from collections import Counter, defaultdict
 
-DB = sys.argv[1]
-DETECT = '--detect' in sys.argv
-arg = lambda k, d=None: sys.argv[sys.argv.index(k) + 1] if k in sys.argv else d
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.dirname(HERE)
+TOP = os.path.dirname(os.path.dirname(HERE))   # the WBSps.ca repo
+# The archive working tree. This was os.path.dirname(HERE) while the script lived in 2026/timelines; after the move to
+# tools/pipeline that named tools/, so no drawing was found. main() may set another with --root.
+ROOT = os.path.join(TOP, '2026')
 OUT = os.path.join(ROOT, 'extractors', 'training')
 DRAW = re.compile(r'(?<![\dA-Z])([A-D] ?)?((?:\d{1,2}-)?\d{2,6})[-_ .](0[1-9])[-_ .](\d{3})(?!\d)')
 TYPES = {'01': 'functional', '02': 'schematic', '03': 'mechanical', '04': 'layout', '05': 'assembly', '06': 'component layout',
@@ -185,9 +207,25 @@ def title_box(text):
 
 
 def main():
-    con = sqlite3.connect(DB, timeout=120)
-    con.execute('CREATE TABLE IF NOT EXISTS training_boxes (sha256 TEXT PRIMARY KEY, data TEXT)')
-    con.execute('CREATE TABLE IF NOT EXISTS training_pages (sha256 TEXT, page INTEGER, data TEXT, PRIMARY KEY (sha256, page))')
+    global ROOT, OUT
+    ap = argparse.ArgumentParser(description=__doc__.split('\n', 1)[0])
+    ap.add_argument('db', nargs='?', default=os.path.join(HERE, 'wbs_timeline.db'), help='the timeline database')
+    ap.add_argument('--detect', action='store_true', help='first read word boxes (EasyOCR) for drawings and PDF pages with none')
+    ap.add_argument('--only', metavar='PATH-SUBSTRING', help='with --detect: only the PDFs whose path contains this')
+    ap.add_argument('--root', default=ROOT, help='the archive working tree (default: WBSps.ca/2026)')
+    ap.add_argument('--dry-run', action='store_true', help='count drawings and PDFs, write nothing')
+    args = ap.parse_args()
+    if args.dry_run and args.detect:
+        ap.error('--dry-run and --detect do not go together')
+    ROOT = os.path.abspath(args.root)
+    OUT = os.path.join(ROOT, 'extractors', 'training')
+    DB = args.db
+    if args.dry_run:
+        con = sqlite3.connect(f'file:{DB}?mode=ro', uri=True)
+    else:
+        con = sqlite3.connect(DB, timeout=120)
+        con.execute('CREATE TABLE IF NOT EXISTS training_boxes (sha256 TEXT PRIMARY KEY, data TEXT)')
+        con.execute('CREATE TABLE IF NOT EXISTS training_pages (sha256 TEXT, page INTEGER, data TEXT, PRIMARY KEY (sha256, page))')
     have = {r[0] for r in con.execute("SELECT name FROM sqlite_master")}
     drawings, seen, loose, photos = [], set(), [], []
     for dest, h, item in con.execute('SELECT dest, sha256, item FROM files ORDER BY dest'):
@@ -206,13 +244,17 @@ def main():
                 continue
             number, dtype = nd
             drawings.append((dest, h, item or '', (None, number, dtype, None)))
-    if photos:
+    if photos and not args.dry_run:
         print(f'{len(photos)} photographs in drawing folders, not traced: ' + '; '.join(photos), flush=True)
     pdfs, npages = [], dict(con.execute("SELECT sha256, pages FROM documents WHERE pages > 0"))
     for dest, h, item in con.execute("SELECT dest, sha256, item FROM files WHERE lower(dest) LIKE '%.pdf' ORDER BY dest"):
         if h not in seen and os.path.exists(os.path.join(ROOT, dest)):
             seen.add(h)
             pdfs.append((dest, h, item or '', npages.get(h) or pdf_pages(os.path.join(ROOT, dest))))
+    if args.dry_run:
+        print(f'dry run: {len(drawings)} drawings ({len(photos)} photographs in drawing folders left out), {len(pdfs)} PDFs '
+              f'({sum(p[3] for p in pdfs)} pages) -> {OUT}; nothing written')
+        return
     # word boxes: the hover-link pass (hot_boxes, pixels) and this script's own pass (training_boxes, fractions)
     hot, hotp = {}, {}
     if 'hot_boxes' in have:
@@ -222,13 +264,13 @@ def main():
                 hot[h] = hotp[h, p]
     own = {h: json.loads(d) for h, d in con.execute('SELECT sha256, data FROM training_boxes')}
     ownp = {(h, p): json.loads(d) for h, p, d in con.execute('SELECT sha256, page, data FROM training_pages')}
-    if DETECT:
+    if args.detect:
         todo = [(h, d) for d, h, _, _ in drawings if h not in hot and h not in own and os.path.exists(os.path.join(ROOT, d))]
         print(f'{len(todo)} drawings to read for word boxes', flush=True)
         detect(con, todo)
         own = {h: json.loads(d) for h, d in con.execute('SELECT sha256, data FROM training_boxes')}
         todo = [(h, d, [p for p in range(1, n + 1) if (h, p) not in hotp and (h, p) not in ownp]) for d, h, _, n in pdfs]
-        todo = [t for t in todo if t[2] and (not arg('--only') or arg('--only') in t[1])]
+        todo = [t for t in todo if t[2] and (not args.only or args.only in t[1])]
         print(f'{len(todo)} PDFs to read for word boxes ({sum(len(t[2]) for t in todo)} pages)', flush=True)
         detect_pages(con, todo)
         ownp = {(h, p): json.loads(d) for h, p, d in con.execute('SELECT sha256, page, data FROM training_pages')}
@@ -290,16 +332,17 @@ def main():
                           'title': title or '', 'drawn': drawn or '', 'year': year, 'rotate': 0, 'text': text,
                           'title_block': title_box(text), 'target': None})
     os.makedirs(OUT, exist_ok=True)
-    json.dump(recs, open(os.path.join(OUT, 'drawings.json'), 'w', encoding='utf-8'), separators=(',', ':'))
-    json.dump(pages, open(os.path.join(OUT, 'pages.json'), 'w', encoding='utf-8'), separators=(',', ':'))
-    json.dump(annotations, open(os.path.join(OUT, 'annotations.json'), 'w', encoding='utf-8'), separators=(',', ':'))
+    for name, data in (('drawings.json', recs), ('pages.json', pages), ('annotations.json', annotations)):
+        with open(os.path.join(OUT, name), 'w', encoding='utf-8') as f:
+            json.dump(data, f, separators=(',', ':'))
     summary = {'drawings': len(recs), 'by_type': Counter(r['type'] or 'unknown' for r in recs),
                'with_text_boxes': sum(1 for r in recs if r['text']), 'with_title_block': sum(1 for r in recs if r['title_block']),
                'turned': sum(1 for r in recs if r['rotate']), 'with_kicad_target': sum(1 for r in recs if r['target']),
                'on_drive': sum(1 for r in recs if r['drive']), 'annotations': len(annotations),
                'pdfs': len(pdfs), 'pdf_pages': len(pages), 'pdf_pages_with_text_boxes': sum(1 for r in pages if r['text']),
                'pdf_pages_by_type': Counter(r['type'] or 'unknown' for r in pages)}
-    json.dump(summary, open(os.path.join(OUT, 'summary.json'), 'w'), indent=1)
+    with open(os.path.join(OUT, 'summary.json'), 'w', encoding='utf-8') as f:
+        json.dump(summary, f, indent=1)
     print(json.dumps(summary))
 
 

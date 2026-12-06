@@ -1,17 +1,37 @@
-"""Stage 2: find dates in the stored page text and score them.
+#!/usr/bin/env python3
+# Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
+"""Stage 2: find every date written in the stored page text and score how much it can be trusted.
 
-Fills the `dates` table: one row per date mention, with the surrounding text and a kind/score:
-  manual_issue 3 MANUAL ISSUE #2 ... MAY 1979
-  copyright 3   (c) 1978, Copyright 1978, ©1978
-  labelled  3   DATE: 12-4-77, ISSUED 77/04, DRAWN ... 1977
-  month     2   APRIL 1978, Jan. 78
-  numeric   2   12/04/77 (slash dates only)
-  year      1   a bare 19xx with no label (weak; part numbers can look like years)
-usage: python3 find_dates.py DB_PATH
+Each page's text (whitespace flattened) is searched with six patterns, strongest first; a span taken by a stronger
+pattern is not counted again:
+  manual_issue 3  MANUAL ISSUE #2 ... MAY 1979
+  copyright    3  (c) 1978, Copyright 1978, (c)1978 (a copyright of another company scores 1)
+  labelled     3  DATE: 12-4-77, ISSUED 77/04, DRAWN ... 1977
+  month        2  APRIL 1978, Jan. 78
+  numeric      2  12/04/77 (slash dates only: NNN-NN-NNN is Ward-Beck's drawing-number format)
+  year         1  a bare 19xx with no label (weak; part numbers can look like years)
+Only 1967 (Ward-Beck's founding) to 2026 counts; two-digit years mean 19xx. The month is kept only when unambiguous.
+
+Reads:   DB table pages (every page of text from the extractors and OCR)
+Writes:  DB table dates (doc_id, page, kind, score, year, month, raw, context), dropped and rebuilt
+Status:  active (run_all.sh, after the extractors; scan_one.py imports PATTERNS and parse())
+Rerun:   yes; the table is rebuilt from scratch each time
+Needs:   standard library only
+
+Usage:
+    python3 tools/pipeline/find_dates.py --help
+    python3 tools/pipeline/find_dates.py DB --dry-run   # count the mentions by kind, nothing written
+    python3 tools/pipeline/find_dates.py tools/pipeline/wbs_timeline.db
+
+Tutorial:
+    1. Run after new text has come in (extract_*.py, ocr_media.py); run_all.sh does it before build.py.
+    2. Read the counts per kind with their year ranges; a year outside 1967-2026 cannot appear.
+    3. build.py and make_dates_infer.py use the score >= 2 mentions to date files and models.
+
+Related: tools/pipeline/build.py, tools/pipeline/make_dates_infer.py, tools/pipeline/scan_one.py
 """
-import re, sqlite3, sys
+import argparse, collections, re, sqlite3
 
-DB = sys.argv[1]
 Y4 = r'(19(?:6[7-9]|[7-9]\d)|20(?:[01]\d|2[0-6]))'   # Ward-Beck was founded in 1967; up to today
 MONTHS = 'JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|SEPT|OCT|NOV|DEC'
 MON_FULL = r'(?:JANUARY|FEBRUARY|MARCH|APRIL|MAY|JUNE|JULY|AUGUST|SEPTEMBER|OCTOBER|NOVEMBER|DECEMBER|' + MONTHS + r')\.?'
@@ -53,12 +73,20 @@ def parse(kind, m):
 
 
 def main():
-    con = sqlite3.connect(DB)
-    con.executescript("""
-    DROP TABLE IF EXISTS dates;
-    CREATE TABLE dates (doc_id INTEGER, page INTEGER, kind TEXT, score INTEGER, year INTEGER, month INTEGER,
-                        raw TEXT, context TEXT);
-    """)
+    ap = argparse.ArgumentParser(description=__doc__.split('\n', 1)[0])
+    ap.add_argument('db', help='the timeline database, tools/pipeline/wbs_timeline.db')
+    ap.add_argument('--dry-run', action='store_true', help='count the mentions by kind, write nothing')
+    a = ap.parse_args()
+    if a.dry_run:
+        con = sqlite3.connect(f'file:{a.db}?mode=ro', uri=True)
+    else:
+        con = sqlite3.connect(a.db)
+        con.executescript("""
+        DROP TABLE IF EXISTS dates;
+        CREATE TABLE dates (doc_id INTEGER, page INTEGER, kind TEXT, score INTEGER, year INTEGER, month INTEGER,
+                            raw TEXT, context TEXT);
+        """)
+    kinds = collections.Counter()
     rows = con.execute('SELECT doc_id, page, text FROM pages').fetchall()
     n = 0
     for doc_id, page, text in rows:
@@ -76,9 +104,14 @@ def main():
                 k, sc = kind, score
                 if kind == 'copyright' and not re.search(r'WARD|WBS', ctx, re.I):
                     k, sc = 'copyright (other company)', 1   # e.g. "Copyright 1987 OrCAD" in a tool's output
-                con.execute('INSERT INTO dates VALUES (?,?,?,?,?,?,?,?)',
-                            (doc_id, page, k, sc, year, month, m.group(0), ctx))
+                kinds[k] += 1
+                if not a.dry_run:
+                    con.execute('INSERT INTO dates VALUES (?,?,?,?,?,?,?,?)',
+                                (doc_id, page, k, sc, year, month, m.group(0), ctx))
                 n += 1
+    if a.dry_run:
+        print(n, 'date mentions would be stored (nothing written):', dict(kinds))
+        return
     con.commit()
     print(n, 'date mentions')
     for r in con.execute('SELECT kind, COUNT(*), MIN(year), MAX(year) FROM dates GROUP BY kind'):

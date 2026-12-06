@@ -1,4 +1,29 @@
-"""Shared helpers for the WBS - DATA SHUFFLER sidecar generator.
+#!/usr/bin/env python3
+# Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
+"""Shared helpers for the WBS - DATA SHUFFLER sidecar generator (run.py) and its extractors.
+
+Keywords by frequency (part-number-like tokens weighted up, stop words dropped), a short summary from the first
+sentences of the text, paragraph splitting, a capped text reader that tolerates any encoding, a binary sniffer, and
+cli(), the command line every extractor offers to try it on one file. It also states the contract every extractor in
+extractors/ follows (below).
+
+Reads:   only the files handed to it
+Writes:  nothing
+Status:  library (imported by tools/shuffler_sidecars/run.py and every extractors/*.py)
+Rerun:   n/a; no side effects
+Needs:   standard library only
+
+Usage:
+    cd tools/shuffler_sidecars && python3 -c "import core; print(core.keywords(open('core.py').read()))"
+    cd tools/shuffler_sidecars && python3 -m extractors.pdf FILE.pdf        # any extractor, through core.cli()
+
+Tutorial:
+    1. A new file family: add extractors/<family>.py with EXTS (and NAMES), extract(path) returning the dict below,
+       and at the end `if __name__ == '__main__': core.cli(extract, __doc__)`.
+    2. Try it on one file with python3 -m extractors.<family> FILE, then on a sample with run.py test --ext ... .
+    3. Keep extractors read-only and quick: run.py stops one after 120 s and uses the generic reader.
+
+Related: tools/shuffler_sidecars/run.py, tools/shuffler_sidecars/extractors/
 
 Extractor contract (extractors/<family>.py)
 ------------------------------------------
@@ -147,3 +172,17 @@ def looks_binary(path, n=8192):
         return True
     ctrl = sum(1 for b in chunk if b < 9 or (13 < b < 32))
     return ctrl / len(chunk) > 0.10
+
+
+def cli(extract, doc=''):
+    """Command line for an extractor: run extract() on one file and print the result as JSON (nothing is written)."""
+    import argparse, json
+    ap = argparse.ArgumentParser(description=(doc or '').split('\n\n')[0],
+                                 formatter_class=argparse.RawDescriptionHelpFormatter, epilog=doc)
+    ap.add_argument('file', help='the file to read')
+    ap.add_argument('--full', action='store_true', help='print every paragraph (default: the first 20)')
+    args = ap.parse_args()
+    r = extract(args.file) or {}
+    if not args.full and isinstance(r.get('paragraphs'), list) and len(r['paragraphs']) > 20:
+        r['paragraphs'] = r['paragraphs'][:20] + [f'... {len(r["paragraphs"]) - 20} more paragraphs (--full)']
+    print(json.dumps(r, indent=2, ensure_ascii=False, default=str))

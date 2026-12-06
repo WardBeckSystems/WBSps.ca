@@ -1,10 +1,33 @@
-"""FPGA project / constraint / script / schematic-symbol files.
+#!/usr/bin/env python3
+# Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
+"""Sidecar text for FPGA project, constraint, script and schematic-symbol files: devices, pins, sources, settings.
+
+FPGA project / constraint / script / schematic-symbol files.
 
 Altera Quartus II & MAX+PLUS II (qsf qpf qip qdf qar sdc tcl bsf bdf gdf tdf vwf scf
 acf fit hif mif cdf jdi ppf), Xilinx ISE / CORE Generator (ucf ncf pcf xdc xco cgp cgc
 xise gise ise prj xst spl tfi xaw ipf cpj), ModelSim (mpf mti do), Lattice lpf, plus a
 few P-CAD/Gerber/report formats that share these extensions in the archive
 (bsm bss bst tsm tss apr apr_lib sta) and misc binaries (qpw qws rlf).
+
+Reads:   the one file it is given, read-only and in memory (never executed, never extracted to disk)
+Writes:  nothing (run.py writes the sidecar from the dict extract() returns; see core.py for its keys)
+Status:  library (loaded by tools/shuffler_sidecars/run.py for the extensions in EXTS; used 2026-11-12 for the
+         WBS - DATA SHUFFLER sidecars)
+Rerun:   safe; no side effects
+Needs:   standard library only
+
+Usage:
+    cd tools/shuffler_sidecars && python3 -m extractors.fpga_project --help
+    cd tools/shuffler_sidecars && python3 -m extractors.fpga_project FILE.qsf          # print what it reads, as JSON
+    python3 tools/shuffler_sidecars/run.py test --ext qsf --limit 30           # sample sidecars into preview/
+
+Tutorial:
+    1. To improve how a file reads, run this module on it and look at the JSON (paragraphs, functions, outline).
+    2. Change the parser, run it again, then run.py test --ext <the extensions> on a sample and read preview/.
+    3. Keep it read-only and quick (run.py falls back to the generic reader after 120 s).
+
+Related: tools/shuffler_sidecars/core.py, tools/shuffler_sidecars/run.py
 """
 import os, re, zlib, time, collections
 import core
@@ -1934,3 +1957,8 @@ def extract(path):
         return r
     except Exception as e:
         return _fallback(path, f'{type(e).__name__}: {str(e)[:100]}')
+
+
+if __name__ == '__main__':
+    import core as _core   # run as: python3 -m extractors.fpga_project (from tools/shuffler_sidecars)
+    _core.cli(extract, __doc__)

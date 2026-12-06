@@ -1,25 +1,49 @@
 #!/usr/bin/env python3
 # Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
-"""Is every file in its repository on GitHub? One line per clone in WBSps.ca/Github.WardBeckSystems, and what is still
-left in the source folders.
+"""Check that every file of every WardBeckSystems clone is on GitHub, and count what is still left in the source folders.
 
-    verify_repos.py [G_DIR] [--repos NAME...] [--out FILE.tsv]
+For each clone (eight at a time) it fetches origin and compares: files in the folder, files in GitHub's main,
+uncommitted changes, commits not pushed, ignored files (kept on disk only) and LFS objects not uploaded. OK means local
+HEAD is origin's main, nothing is uncommitted and no LFS object is waiting (GitHub refuses a push with missing content,
+so HEAD == origin/main means GitHub holds every committed file). A repo that is not OK is BUSY if a distribute/build
+run is working in it right now (or its index is locked), else CHECK. Then, for each source folder in SOURCES that still
+exists, it counts the files not yet in a repo.
 
-Per repo: files in the folder · files in GitHub's main · untracked/modified (not committed) · commits not pushed ·
-ignored files (kept on disk only) · LFS objects not uploaded. OK = everything in the folder is in GitHub's main
-(GitHub refuses a push with missing content, so local HEAD == origin/main means GitHub holds every file).
+Reads:   every clone under WBSps.ca/Github.WardBeckSystems (tools/wbs_home.py) or under G_DIR; git fetch from GitHub;
+         the module list in .gitmodules (tools/modules_home.py); the source folders in SOURCES
+Writes:  nothing in the repos (git fetch updates their origin refs); --out FILE.tsv when given
+Status:  active (written 2026-11-26 for the move into repos; the check before a local copy is deleted)
+Rerun:   safe; read-only apart from the fetch
+Needs:   git, git-lfs (for repos with LFS), pgrep; network access to GitHub
+
+Usage:
+    python3 tools/verify_repos.py --help
+    python3 tools/verify_repos.py                              # every clone, then the leftovers
+    python3 tools/verify_repos.py --repos Engineering PHOTOS   # just these repos
+    python3 tools/verify_repos.py --out /tmp/repos.tsv         # also a table, one row per repo
+
+Tutorial:
+    1. Run it before deleting or trashing any local copy (RULEBOOK 1, tools/REORGANIZE.md): only an OK repo is safe.
+    2. Read the CHECK lines: uncommitted files (first three shown), unpushed commits, LFS objects not uploaded.
+       Fix them in that repo (commit explicit paths, push as WardBeckSystems), then run again.
+    3. BUSY means another run is filling the repo now: wait and run again.
+    4. "kept on disk only (ignored)" lists repos whose ignored files exist nowhere else: decide whether they matter.
+    5. The last block counts files still in the old source folders; zero means that folder is empty of archive data.
+
+Related: tools/wbs_home.py, tools/modules_home.py, tools/distribute_to_repo.py, tools/REORGANIZE.md
 """
 import argparse
 import os
 import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor
-import sys
+
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import modules_home  # noqa: E402
 import wbs_home  # noqa: E402
 
 TOP = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# where archive files came from; a folder that is gone is skipped (Intercom and hard drive recovery are done)
 SOURCES = ['WBSps.ca/Github.WardBeckSystems', '2026/PHOTOS', '2026/DOCUMENTS', '2026/Engineering', 'Intercom', 'hard drive recovery',
            'WBSps.ca/Github.WardBeckSystems/_stage']
 
@@ -51,11 +75,11 @@ def check(repo):
     _, ign = git(repo, 'ls-files', '-o', '-i', '--exclude-standard')
     _, ahead = git(repo, 'rev-list', '--count', f'{remote}..HEAD') if not rc else (0, '?')
     lfs = ''
-    if os.path.isfile(os.path.join(repo, '.gitattributes')) and 'lfs' in open(os.path.join(repo, '.gitattributes')).read():
+    attrs = os.path.join(repo, '.gitattributes')
+    if os.path.isfile(attrs) and 'lfs' in open(attrs, encoding='utf-8', errors='replace').read():
         _, out = git(repo, 'lfs', 'push', '--dry-run', 'origin', 'HEAD')
         lfs = str(len([l for l in out.splitlines() if l.startswith('push ')]))
-    files = sum(1 for r, ds, fs in os.walk(repo) if '/.git' not in r + '/' and not r.endswith('/.git')
-                for f in fs) if True else 0
+    files = sum(len(fs) for r, ds, fs in os.walk(repo) if '/.git' not in r + '/' and not r.endswith('/.git'))
     n_st = len([l for l in st.splitlines() if l.strip()])
     n_ign = len([l for l in ign.splitlines() if l.strip()])
     gh = len(on_gh.splitlines()) if not rc2 else 0
@@ -80,9 +104,9 @@ def leftovers():
             if s == 'WBSps.ca/Github.WardBeckSystems':   # every module is its own clone
                 rels = []
                 for d in [x for _, _, x in modules_home.modules()]:
-                        if os.path.exists(os.path.join(d, '.git')):
-                            r = subprocess.run(['git', '-C', d, 'ls-files', '-o', '-z'], capture_output=True).stdout
-                            rels += [x for x in r.split(b'\0') if x and not x.endswith(b'index.html')]
+                    if os.path.exists(os.path.join(d, '.git')):
+                        r = subprocess.run(['git', '-C', d, 'ls-files', '-o', '-z'], capture_output=True).stdout
+                        rels += [x for x in r.split(b'\0') if x and not x.endswith(b'index.html')]
             out.append((s, len(rels)))
         else:
             out.append((s, sum(len(fs) for _, _, fs in os.walk(p))))
@@ -90,23 +114,24 @@ def leftovers():
 
 
 def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument('g', nargs='?', default=wbs_home.HOME)
-    ap.add_argument('--repos', nargs='*')
-    ap.add_argument('--out')
+    ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    ap.add_argument('g', nargs='?', default=wbs_home.HOME, metavar='G_DIR',
+                    help='a folder of clones (default: WBSps.ca/Github.WardBeckSystems, family folders included)')
+    ap.add_argument('--repos', nargs='*', metavar='NAME', help='only these repos')
+    ap.add_argument('--out', metavar='FILE.tsv', help='also write the table here')
     a = ap.parse_args()
     if os.path.abspath(a.g) == os.path.abspath(wbs_home.HOME):   # the clones, wherever their family folders are
         found = sorted(wbs_home.repos().items())
     else:
         found = [(d, os.path.join(a.g, d)) for d in os.listdir(a.g)]
     repos = [p for d, p in sorted(found)   # by repo name
-             if not d.startswith('_') and os.path.isdir(os.path.join(p, '.git'))
+             if not d.startswith('_') and os.path.exists(os.path.join(p, '.git'))   # a dir, or a submodule's gitfile
              and (not a.repos or d in a.repos)]
     with ThreadPoolExecutor(8) as ex:
         rows = list(ex.map(check, repos))
     cols = ['repo', 'state', 'folder', 'github', 'uncommitted', 'unpushed', 'ignored', 'lfs_unuploaded']
     if a.out:
-        with open(a.out, 'w') as f:
+        with open(a.out, 'w', encoding='utf-8') as f:
             f.write('\t'.join(cols) + '\n')
             for r in rows:
                 f.write('\t'.join(str(r[c]) for c in cols) + '\n')

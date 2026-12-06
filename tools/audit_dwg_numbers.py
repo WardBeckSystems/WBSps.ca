@@ -1,26 +1,51 @@
 #!/usr/bin/env python3
-"""Audit: does every schematic / mechanical drawing carry its drawing number
-(##-###-##-###) in its file name as [DWG ##-###-##-###]?
+# Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
+"""Audit whether every schematic and mechanical drawing carries its drawing number in its name as [DWG ##-###-##-###].
 
-Read-only. For every drawing file under WBSps.ca/Github.WardBeckSystems it
-looks for the number in:
+Read-only for the archive. It walks every clone in WBSps.ca/Github.WardBeckSystems (the repo of each file is read
+with tools/wbs_home.py path_re, so the family folders work) and takes as a drawing any file in a SCHEMATICS,
+MECHANICAL, KICAD, ORCAD or DRAWINGS folder, any CAD file, any file with a traced json or a title-block sidecar, and
+any file whose name holds a number. Software, photo, video and XTM repos, MANUALS/PHOTOS/OCR folders and the
+(traced)/(EXTRACTED) derivatives are left out. For each drawing it looks for ##-###-##-### numbers in:
   name      the file name itself
-  title     the sidecar's title block ("- **Drawing:**") / traced json sheet.number
-  ocr       the sidecar's full OCR text, the traced json words
-  content   text inside the file (PDF text, DXF TEXT/MTEXT, SVG <text>)
+  title     the sidecar's title block ("- **Drawing:**", "- **Title:**") / the traced json's sheet.number
+  ocr       the sidecar's full OCR text, the traced json's words
+  content   text inside the file (PDF text of the first 20 pages, DXF/SVG/SCH text, printable strings of DWG/CDR/...)
+and gives it a status: OK-bracketed, in-name-not-bracketed, found-inside-not-in-name, near-miss-only (only a short
+or joined form like 701-02-101) or none-found.
 
-Writes tools/dwg_number_audit.tsv (one row per drawing) and
-tools/DWG-NUMBER-AUDIT.md (summary + lists).
+Reads:   every drawing file under WBSps.ca/Github.WardBeckSystems, its .md sidecar (beside it or in the repo's OCR/),
+         its "(traced).json"
+Writes:  tools/dwg_number_audit.tsv (one row per drawing), tools/DWG-NUMBER-AUDIT.md (summary and lists)
+Status:  active (first run 2026-11-27)
+Rerun:   yes; read-only for the archive, both outputs are overwritten. Slow: it reads every drawing and runs
+         pdftotext on each PDF
+Needs:   pdftotext (poppler-utils) for PDF text; otherwise standard library
 
-    python3 tools/audit_dwg_numbers.py
+Usage:
+    python3 tools/audit_dwg_numbers.py --help
+    python3 tools/audit_dwg_numbers.py                  # audit, write the two outputs, print the summary
+
+Tutorial:
+    1. Run it after drawings were added or renamed. It prints the head of DWG-NUMBER-AUDIT.md when done.
+    2. Read tools/DWG-NUMBER-AUDIT.md: counts per status and per repo family, and the first 60 of each list.
+    3. Rename with tools/apply_dwg_names.py (it reads dwg_number_audit.tsv); drawings that show more than one
+       number need a human pick.
+
+Related: tools/apply_dwg_names.py, tools/wbs_home.py
 """
-import csv, json, os, re, subprocess, sys
+import argparse
+import csv
+import json
+import os
+import re
+import subprocess
 from collections import Counter, defaultdict
 
 import wbs_home
 
 ROOT = wbs_home.HOME
-REPO_RX = wbs_home.path_re()
+REPO_RX = None   # wbs_home.path_re(), made in main() (it scans the clones)
 OUT_TSV = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'dwg_number_audit.tsv')
 OUT_MD = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'DWG-NUMBER-AUDIT.md')
 
@@ -100,14 +125,15 @@ def file_text(path, ext):
             r = subprocess.run(['pdftotext', '-l', '20', path, '-'], capture_output=True,
                                timeout=60)
             return r.stdout.decode('utf8', 'replace')
-        except Exception:
+        except (OSError, subprocess.SubprocessError):
             return ''
     if ext in ('.dxf', '.svg', '.sch', '.kicad_sch', '.dsn', '.eps'):
         return read(path)
     if ext in ('.dwg', '.schdoc', '.pcbdoc', '.pcb', '.cdr'):
         # binary: pull printable runs (DWG text is often UTF-16 in R2007+)
         try:
-            b = open(path, 'rb').read(30_000_000)
+            with open(path, 'rb') as fh:
+                b = fh.read(30_000_000)
         except OSError:
             return ''
         runs = re.findall(rb'[ -~]{6,}', b)
@@ -134,6 +160,9 @@ def is_drawing(rel, dp, fn, ext, cars, tj):
 
 
 def main():
+    global REPO_RX
+    argparse.ArgumentParser(description=__doc__.split('\n')[0]).parse_args()
+    REPO_RX = wbs_home.path_re()
     rows = []
     for dp, fn in walk():
         ext = os.path.splitext(fn)[1].lower()
@@ -145,7 +174,7 @@ def main():
         rel = os.path.relpath(path, ROOT)
         m = REPO_RX.search('Github.WardBeckSystems/' + rel.replace(os.sep, '/'))
         top = m.group(1) if m else rel.split(os.sep)[0]   # the repo, wherever its folder is
-        if top in ('PHOTOS', 'YOU_TUBE', 'youtube-editor', 'XTM', 'WebRouter', 'Premote',
+        if top in ('PHOTOS', 'YOU_TUBE', 'youtube-editor', 'XTM', 'XTM.WBSps.ca', 'WebRouter', 'Premote', 'Premote.WBSps.ca',
                    'Ward-Beck-Audio-Tap', 'Ward-Beck-Plugin-Core', 'Ward-Beck-Generators',
                    'Microcom-Simulator', 'Public_Page', '_stage', '_audit'):
             continue
@@ -165,10 +194,11 @@ def main():
             ocr_txt += t
         if tj:
             try:
-                d = json.load(open(tj))
+                with open(tj) as fh:
+                    d = json.load(fh)
                 title_txt += str(d.get('sheet', {}).get('number', '')) + '\n'
                 ocr_txt += json.dumps(d.get('text', {}).get('lines', []))
-            except Exception:
+            except (OSError, ValueError, AttributeError):   # unreadable or not json: the drawing is audited without it
                 pass
         content = file_text(path, ext)
 
@@ -207,7 +237,8 @@ def main():
     rows.sort(key=lambda r: (r['status'], r['path']))
     with open(OUT_TSV, 'w', newline='') as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0].keys()), delimiter='\t')
-        w.writeheader(); w.writerows(rows)
+        w.writeheader()
+        w.writerows(rows)
 
     st = Counter(r['status'] for r in rows)
     by_kind = defaultdict(Counter)
@@ -241,7 +272,8 @@ def main():
         for r in sub[:60]:
             L.append(f"- `{r['path']}` — {r['numbers'] or r['near']} ({r['where'] or 'near'})")
         L.append('')
-    open(OUT_MD, 'w').write('\n'.join(L))
+    with open(OUT_MD, 'w') as fh:
+        fh.write('\n'.join(L))
     print('\n'.join(L[:30]))
 
 

@@ -1,9 +1,36 @@
 #!/usr/bin/env python3
-"""Minimal MPASM-compatible assembler for the DMS-1 front-panel PIC sources (PIC16C73B / PIC16F73).
-Supports exactly what the DMS1V100-V102 sources use: #INCLUDE, MACRO/ENDM (no parameters), EQU, ORG, RES,
-END, ERRORLEVEL/LIST (ignored), case-insensitive symbols (/c-), default radix decimal (/rdec), 0x.., B'..', ..H.
-Output: JSON with code words, per-address source refs, labels, RAM symbols, cycle info."""
-import sys, os, re, json
+# Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
+"""A minimal MPASM-compatible assembler for the DMS-1 front-panel PIC sources (PIC16C73B / PIC16F73).
+
+It assembles exactly what the DMS1V100-V102 sources use: #INCLUDE (a P16xxx processor header becomes the built-in SFR
+table), MACRO/ENDM without parameters, EQU, ORG, RES, END, ERRORLEVEL/LIST (ignored), case-insensitive symbols (/c-),
+decimal default radix (/rdec), and 0x.., B'..', D'..', ..H numbers, over the 35 PIC16 instructions, in two passes.
+The Asm object holds the result: code (address -> 14-bit word), refs (address -> source file and line), labels and
+ram (RAM symbols). Given an Intel HEX file, it compares the words and lists any differences. The DMS simulator
+(PRODUCTS.DMS SIMULATION/dms.js) runs the firmware assembled this way; its V102 result matches the MPLAB backup
+DMS1V101.BKX word for word (1094 words, 0 differences).
+
+Reads:   <source folder>/<main .asm> and its includes; optionally an Intel HEX (.hex / .BKX) to compare
+Writes:  nothing (prints the word count, last address, RAM use, and the differences against the hex)
+Status:  one-off (done 2026-11-12: assembled DMS1V100-V102 for the DMS simulator, dms.js); kept to re-check them
+Rerun:   safe, read-only
+Needs:   standard library only. The sources (PIC VERSIONS/Dms1v100..Dms1v102 of the DMS archive folder) are not in
+         any clone under WBSps.ca/Github.WardBeckSystems; get them from the archive drive.
+
+Usage:
+    python3 tools/simulation/dms-mpasm.py --help
+    python3 tools/simulation/dms-mpasm.py FOLDER MAIN.asm                 # assemble, print a summary
+    python3 tools/simulation/dms-mpasm.py FOLDER MAIN.asm BACKUP.BKX      # and compare with a hex backup
+
+Tutorial:
+    1. Point it at one firmware version's folder (e.g. Dms1v102) and its main .asm.
+    2. Give the MPLAB hex backup from the same folder as the third argument: "diffs 0" means the assembly is exact.
+    3. For other uses, load the file with importlib (its name has a hyphen) and read Asm(folder, main).run().code,
+       .refs, .labels and .ram.
+
+Related: tools/simulation/build_catalog.js, tools/sim_home.py
+"""
+import argparse, os, re
 
 SFR = dict(INDF=0, TMR0=1, PCL=2, STATUS=3, FSR=4, PORTA=5, PORTB=6, PORTC=7, PCLATH=0x0A, INTCON=0x0B, PIR1=0x0C,
            PIR2=0x0D, TMR1L=0x0E, TMR1H=0x0F, T1CON=0x10, TMR2=0x11, T2CON=0x12, SSPBUF=0x13, SSPCON=0x14, CCPR1L=0x15,
@@ -153,11 +180,20 @@ def hexwords(path):
             mem[(base + addr + i) // 2] = b[4 + i] | (b[5 + i] << 8)
     return mem
 
-if __name__ == '__main__':
-    folder, main = sys.argv[1], sys.argv[2]
-    a = Asm(folder, main).run()
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split('\n\n')[0],
+                                 formatter_class=argparse.RawDescriptionHelpFormatter, epilog=__doc__)
+    ap.add_argument('folder', help='the firmware version folder (holds the .asm and its includes)')
+    ap.add_argument('main', help='the main .asm file name (found case-insensitively in the folder)')
+    ap.add_argument('hex', nargs='?', help='an Intel HEX file (.hex, .BKX) to compare the words with')
+    args = ap.parse_args()
+    a = Asm(args.folder, args.main).run()
     print(len(a.code), 'words, last', hex(max(a.code)), 'RAM', len(a.ram), hex(max(a.ram.values())))
-    if len(sys.argv) > 3:
-        h = hexwords(sys.argv[3]); diff = [k for k in set(h) | set(a.code) if h.get(k) != a.code.get(k)]
+    if args.hex:
+        h = hexwords(args.hex); diff = [k for k in set(h) | set(a.code) if h.get(k) != a.code.get(k)]
         print('hex words', len(h), 'diffs', len(diff), sorted(diff)[:20])
         for k in sorted(diff)[:10]: print(hex(k), hex(h.get(k, -1)), hex(a.code.get(k, -1)), a.refs.get(k))
+
+
+if __name__ == '__main__':
+    main()

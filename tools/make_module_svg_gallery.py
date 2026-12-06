@@ -1,25 +1,52 @@
 #!/usr/bin/env python3
 # Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
-"""Products/Modules/svg.html: every module and its SVGs on one page.
+"""svg.html: every module and its SVGs on one page, with the PODs and R2K modules from their simulator art.
 
-Each module shows its front panel (MECHANICAL/<M> - front panel.svg, from _catalog/panels) and, folded under it, every
-traced drawing ("<scan> (EXTRACTED).svg" beside its scan in SCHEMATICS / MECHANICAL / PINOUTS), plus the scans that
-have no traced SVG yet. Re-run after new panels or traces (module_extras.py), then page_chrome.py for the site skin.
+Each module shows its front panel (MECHANICAL/<M> - front panel.svg, from 2026/_catalog/panels via module_extras.py)
+or, when it has none, its best traced drawing as a stand-in; folded under it, every traced drawing ("<scan>
+(EXTRACTED).svg" beside its scan in SCHEMATICS / MECHANICAL / PINOUTS) and the scans with no traced SVG yet (linked
+to viewer.html). Below the modules: every POD (front and rear) and every R2K module, drawn from the simulator art in
+each device repo's SIMULATION/assets (siumulation-plugins/_manifest.json "dir"). A search box and a filter (with a
+panel / no panel / drawings not traced) work in the page. Every link is relative to where the page is written.
 
-    python3 tools/make_module_svg_gallery.py
+Reads:   the module folders (2026/Modules/<CAT>/<M> links to the clones, tools/modules_home.py) and their kind
+         folders; siumulation-plugins/_manifest.json and each SIMULATION/assets/; the PRODUCTS.PODS and
+         CONSOLE.MODEL.R2K clones (tools/wbs_home.py)
+Writes:  the page, by default Products/Modules/svg.html (or --out PATH)
+Status:  broken (its home Products/Modules/ was removed 2026-12-04 with the rest of Products/ and the page with it; it
+         refuses the default until the user chooses a new home: pass --out). Fixed 2026-12-06: the POD and R2K
+         sections crashed on the many simulator asset folders and read the gone 2026/Products/PODS and Consoles/.
+Rerun:   safe: the page is written whole each time
+Needs:   standard library
+
+Usage:
+    python3 tools/make_module_svg_gallery.py --help
+    python3 tools/make_module_svg_gallery.py --dry-run                    # the counts the page would show; nothing written
+    python3 tools/make_module_svg_gallery.py --out PAGES/Module-SVGs.html # write the page there (links made relative to it)
+
+Tutorial:
+    1. Decide where the page lives on the site (Products/ is gone); pass that path with --out every time.
+    2. Run after new panels or traces (tools/make_panels.py, tools/module_extras.py), then the site skin
+       (tools/pipeline/page_chrome.py) if the page should wear it.
+    3. Open the page: modules with no front panel show "no front panel yet"; use the filter to list them.
+    4. Commit the page with an explicit path.
+
+Related: tools/make_panels.py, tools/module_extras.py, tools/modules_home.py, tools/make_symbol_showcase.py
 """
-import glob
+import argparse
 import html
 import json
 import os
 import re
-from urllib.parse import quote
 import sys
+from urllib.parse import quote
+
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import modules_home  # noqa: E402  the module folders (2026/Modules/<CAT>/<M> -> clones)
+import wbs_home  # noqa: E402  where each repo's clone is
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-MODS = os.path.join(ROOT, 'Products', 'Modules')
+MODS = os.path.join(ROOT, 'Products', 'Modules')   # the page's old home (removed 2026-12-04): main() sets both from --out
 OUT = os.path.join(MODS, 'svg.html')
 SCAN = re.compile(r'\.(jpe?g|png|tiff?|pdf)$', re.I)
 DRAWING_KINDS = ('MECHANICAL', 'SCHEMATICS', 'PINOUTS')
@@ -73,6 +100,7 @@ def best_drawing(traced):
 
 
 def card(m):
+    """One module's card: its front panel (or a stand-in), the source line, and its drawings folded under it."""
     base = os.path.relpath(m['real'], MODS).replace(os.sep, '/')          # the clone, from this page
     froot = os.path.relpath(m['real'], ROOT).replace(os.sep, '/')         # the clone, from the root viewer
     state = 'blank' if m['blank'] else 'panel' if m['panel'] else 'nopanel'
@@ -97,7 +125,7 @@ def card(m):
         label = n[:-len(' (EXTRACTED).svg')]
         items.append(f'<li><a href="{href}"><img loading="lazy" alt="" src="{href}"></a><span><small>{k}</small> {e(label)}</span></li>')
     for k, n in m['untraced']:
-        items.append(f'<li class="todo"><a href="../../viewer.html?f={u(froot)}/{k}/{u(n)}"><div class="none">not traced yet</div>'
+        items.append(f'<li class="todo"><a href="{u(up(ROOT))}viewer.html?f={u(froot)}/{k}/{u(n)}"><div class="none">not traced yet</div>'
                      f'</a><span><small>{k}</small> {e(n)}</span></li>')
     total = len(m['traced']) + len(m['untraced'])
     drawings = ''
@@ -112,9 +140,31 @@ def card(m):
             f'<figure>{fig}</figure>{src}{drawings}</section>')
 
 
-# the simulator art, in each device repo's SIMULATION/assets/ (siumulation-plugins/_manifest.json "dir")
-ASSETS = sorted({os.path.join(ROOT, e['dir'], 'assets')
-                 for e in json.load(open(os.path.join(ROOT, 'siumulation-plugins', '_manifest.json'))) if e.get('dir')})
+def up(d):
+    """The folder d as a relative prefix from the page ('../../', '' when it is the page's own folder)."""
+    r = os.path.relpath(d, MODS).replace(os.sep, '/')
+    return '' if r == '.' else r + '/'
+
+
+_assets = None
+
+
+def asset_dirs():
+    """The simulator art folders: each device repo's SIMULATION/assets/ (siumulation-plugins/_manifest.json "dir")."""
+    global _assets
+    if _assets is None:
+        with open(os.path.join(ROOT, 'siumulation-plugins', '_manifest.json'), encoding='utf-8') as fh:
+            manifest = json.load(fh)
+        _assets = sorted({os.path.join(ROOT, e['dir'], 'assets') for e in manifest if e.get('dir')})
+        _assets = [d for d in _assets if os.path.isdir(d)]
+    return _assets
+
+
+def asset_names():
+    """Every simulator art file name, across all the asset folders."""
+    return sorted({n for d in asset_dirs() for n in os.listdir(d)})
+
+
 R2K = ['R201', 'R202', 'R203', 'R204', 'R205', 'R206', 'R206A', 'R207', 'R208', 'R209', 'R209A', 'R210', 'R221', 'R241',
        'R248', 'R251', 'R252', 'R254', 'R257', 'METERBRIDGE']
 
@@ -127,7 +177,7 @@ def product_card(code, link, faces, note=''):
     """A POD or R2K module: its faces (front, rear …) from the simulator art in its repo's SIMULATION/assets."""
     imgs = []
     for label, name in faces:
-        art = next((os.path.join(d, name) for d in ASSETS if os.path.exists(os.path.join(d, name))), None)
+        art = next((os.path.join(d, name) for d in asset_dirs() if os.path.exists(os.path.join(d, name))), None)
         if art:
             href = u(os.path.relpath(art, os.path.dirname(OUT)))
             imgs.append(f'<a href="{href}" title="{e(label)}"><img decoding="async" alt="{e(code)} {e(label)}" src="{href}"></a>'
@@ -142,28 +192,43 @@ def product_card(code, link, faces, note=''):
 def products():
     """(section name, cards, count with art, total)"""
     out = []
-    pod_dir = os.path.join(ROOT, '2026', 'Products', 'PODS')
-    folders = {d for d in os.listdir(pod_dir) if os.path.isdir(os.path.join(pod_dir, d))}
+    pod_dir = wbs_home.repo_dir('PRODUCTS.PODS')   # a folder per POD in the PODS repo
+    folders = {d for d in os.listdir(pod_dir) if re.match(r'POD\d', d) and os.path.isdir(os.path.join(pod_dir, d))} \
+        if os.path.isdir(pod_dir) else set()
     alias = {'POD14B': 'pod14b-unbalance-in', 'POD23A': 'pod23-a', 'POD29L': 'pod29l'}
-    art = {re.sub(r'-front.*', '', n) for n in os.listdir(ASSETS) if re.match(r'pod[^-]*(-a|-unbalance-in)?-front', n)}
+    names = asset_names()
+    art = {re.sub(r'-front.*', '', n) for n in names if re.match(r'pod[^-]*(-a|-unbalance-in)?-front', n)}
     codes = folders | {next((k for k, v in alias.items() if v == a), a.upper()) for a in art}
     cards = []
     for c in sorted(codes, key=natural):
         b = alias.get(c, c.lower())
-        names = sorted(os.listdir(ASSETS))
         front = next((n for n in (f'{b}-front.svg', f'{b}-front-white.svg', f'{b}-front-green.svg') if n in names), None)
         rears = [n for n in names if re.fullmatch(re.escape(b) + r'-rear[^/]*\.svg', n) and '-ink' not in n]
         faces = ([('front', front)] if front else []) + [(n[len(b) + 1:-4].replace('-', ' '), n) for n in rears]
-        link = f'../Products/PODS/{u(c)}/' if c in folders else ''
+        link = f'{u(up(os.path.join(pod_dir, c)))}' if c in folders else ''
         cards.append(product_card(c, link, faces, 'pods'))
     out.append(('PODS', cards, sum('class="mod prod panel"' in c for c in cards), len(cards)))
-    cards = [product_card(c, '../Consoles/1990-1999/R2K/', [('front', f'consoles-r2k-{c.lower()}.svg')], 'r2k') for c in R2K]
+    r2k = u(up(wbs_home.repo_dir('CONSOLE.MODEL.R2K')))   # the R2K console model's repo
+    cards = [product_card(c, r2k, [('front', f'consoles-r2k-{c.lower()}.svg')], 'r2k') for c in R2K]
     out.append(('R2K', cards, sum('class="mod prod panel"' in c for c in cards), len(cards)))
     return out
 
 
 def main():
-    mods = [module(d.rstrip(os.sep)) for d in modules_home.module_dirs()]
+    global OUT, MODS
+    ap = argparse.ArgumentParser(description='svg.html: every module and its SVGs on one page.')
+    ap.add_argument('--out', help='where to write the page (default Products/Modules/svg.html, whose folder is gone)')
+    ap.add_argument('--dry-run', action='store_true', help='print the counts, write nothing')
+    a = ap.parse_args()
+    if a.out:
+        OUT = os.path.abspath(a.out)
+        MODS = os.path.dirname(OUT)
+    if not a.dry_run and not os.path.isdir(MODS):
+        raise SystemExit(f'{os.path.relpath(MODS, ROOT)}/ does not exist (Products/ was removed 2026-12-04): '
+                         'choose where the page lives and pass --out PATH')
+    dirs = (sorted(os.path.join(modules_home.FARM, c, m) for c, m, _ in modules_home.modules()) if a.dry_run
+            else modules_home.module_dirs())
+    mods = [module(d.rstrip(os.sep)) for d in dirs if os.path.isdir(d)]
     n_panel = sum(m['panel'] and not m['blank'] for m in mods)
     n_blank = sum(m['blank'] for m in mods)
     n_tr = sum(len(m['traced']) for m in mods)
@@ -180,7 +245,7 @@ def main():
         f'<a href="#{e(n)}">{e(n)}</a>' for n, *_ in extra)
     prod_line = ' · '.join(f'{n}: {k} of {t} drawn' for n, _, k, t in extra)
     page = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Module SVGs · WBSps.ca Archive</title><link rel="icon" href="../WBS_Logo.svg">
+<title>Module SVGs · WBSps.ca Archive</title><link rel="icon" href="{u(up(ROOT))}WBS_Logo.svg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&display=swap">
 <style>:root{{--desk:#2b2a27;--paper:#fbfaf4;--ink:#1f1e1c;--faint:#6d6a63;--rule:#cfcabc;--link:#1f3f6b;--hl:#efe9d2}}*{{box-sizing:border-box}}
 html{{background:var(--desk)}}body{{margin:0;padding:28px 16px 60px;color:var(--ink);font:15px/1.55 "Courier Prime","Courier New",Courier,monospace}}
@@ -205,7 +270,7 @@ details[open]{{grid-column:1/-1}}.mod:has(details[open]){{grid-column:1/-1}}.mod
 .grid.wide{{grid-template-columns:repeat(auto-fill,minmax(340px,1fr))}}
 .mod figure.faces{{height:auto;min-height:120px;flex-direction:column;gap:4px;padding:6px}}.mod figure.faces img{{height:auto;max-height:240px;width:100%}}
 .hide{{display:none}}.foot{{margin-top:30px;text-align:center;color:var(--faint);font-size:13px}}</style></head><body><article class="sheet">
-<div class="crumbs"><a href="../index.html">Index</a><a href="./">Modules</a><a href="svg.html">SVGs</a></div>
+<div class="crumbs"><a href="{u(up(ROOT))}index.html">Index</a><a href="{e(os.path.basename(OUT))}">SVGs</a></div>
 <h1>Module SVGs</h1>
 <p><small>{len(mods)} modules · {n_panel} front panels drawn{f" · {n_blank} outline only (no panel art in the archive)" if n_blank else ""} · {n_tr} drawings traced, {n_un} not traced yet · {prod_line}</small></p>
 <div class="bar"><input id="q" type="search" placeholder="M460, FILTERS …" aria-label="Find a module">
@@ -221,6 +286,10 @@ function go(){{var t=q.value.trim().toLowerCase(),k=f.value;mods.forEach(functio
 m.classList.toggle('hide',!ok);}});}}q.addEventListener('input',go);f.addEventListener('change',go);}})();
 </script></body></html>
 '''
+    if a.dry_run:
+        print(f'{os.path.relpath(OUT, ROOT)}: {len(mods)} modules, {n_panel} panels, {n_blank} outlines, {n_tr} traced, '
+              f'{n_un} untraced, {prod_line} (dry run: nothing written)')
+        return
     with open(OUT, 'w', encoding='utf-8') as fh:
         fh.write(page)
     print(f'{OUT}: {len(mods)} modules, {n_panel} panels, {n_blank} outlines, {n_tr} traced, {n_un} untraced, '

@@ -1,16 +1,40 @@
-"""A wiki device page for every device simulation that has no device page of its own.
+#!/usr/bin/env python3
+# Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
+"""Give every device simulation a wiki device page when the archive has none, so no simulated product is orphaned.
 
-In:  siumulation-plugins/plugins.js (window.SIM_CATALOG: id, product, name, year, family, folder, summary, highlights, tabs)
-     and timelines/data/sim_links.json (sim_links.py: which plugins already have a wiki page).
-Out: PAGES/<product>.md for each unmatched plugin (front matter `made_by: "sim_pages"`). Only pages carrying that marker
-     are ever rewritten or removed, so a page make_wiki.py writes for the same code always wins.
-Run before sim_links.py (run_all.sh), so the next sim_links pass links these pages both ways.
+For each ready plugin in the simulator catalogue (window.SIM_CATALOG in siumulation-plugins/plugins.js) that has no
+device page (data/sim_links.json, made by sim_links.py), writes PAGES/<product>.md: front matter marked
+`made_by: "sim_pages"`, a link to open the simulation, family, year (YYYY|n), depth, its tabs, archive folder,
+summary, highlights and footnotes. Only pages carrying that marker are ever rewritten or removed, so a page
+make_wiki.py writes for the same code always wins; a marked page whose plugin now has a real page is removed.
 
-usage: python3 -I sim_pages.py ROOT_2026
+Reads:   ROOT/siumulation-plugins/plugins.js and _manifest.json; tools/pipeline/data/sim_links.json; ROOT/PAGES/*.md
+Writes:  ROOT/PAGES/<product>.md (only its own marked pages; removes its own stale ones and their .html)
+Status:  active (run_all.sh, before sim_links.py)
+Rerun:   safe and idempotent: a page is rewritten only when its text changed; other pages are never touched.
+Needs:   standard library only
+
+Usage:
+    python3 tools/pipeline/sim_pages.py --help
+    python3 tools/pipeline/sim_pages.py 2026 --dry-run    # count pages it would write / remove, nothing written
+    python3 tools/pipeline/sim_pages.py 2026              # write 2026/PAGES/<product>.md for unmatched simulations
+
+Tutorial:
+    1. Run before sim_links.py (run_all.sh does), so the next sim_links pass links these pages both ways.
+    2. ROOT: run_all.sh passes 2026/; the live site's PAGES/ and siumulation-plugins/ are at the WBSps.ca root and
+       newer, so pass `.` to work on the site itself. --dry-run first.
+    3. Read the counts it prints (written, removed); open one written page to check it reads well.
+    4. make_html.py turns the .md pages into HTML on its next run.
+
+Related: tools/pipeline/sim_links.py, tools/pipeline/make_wiki.py, tools/pipeline/make_html.py
 """
-import json, os, re, sys
+import argparse
+import json
+import os
+import re
 
-ROOT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '2026'))
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '2026'))   # the default archive tree; main() sets the one given
 PAGES = os.path.join(ROOT, 'PAGES')
 MARK = 'made_by: "sim_pages"'
 
@@ -41,9 +65,16 @@ esc = lambda s: str(s).replace('|', '\\|')
 
 
 def main():
+    global ROOT, PAGES
+    ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    ap.add_argument('root', nargs='?', default=ROOT, help='the tree with PAGES/ and siumulation-plugins/ (default 2026)')
+    ap.add_argument('--dry-run', action='store_true', help='count the pages it would write and remove; write nothing')
+    a = ap.parse_args()
+    ROOT = os.path.abspath(a.root)
+    PAGES = os.path.join(ROOT, 'PAGES')
     try:
-        linked = set(json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'sim_links.json'),
-                                    encoding='utf-8'))['plugins'])
+        with open(os.path.join(HERE, 'data', 'sim_links.json'), encoding='utf-8') as f:
+            linked = set(json.load(f)['plugins'])
     except (OSError, ValueError, KeyError):
         linked = set()
     mine = {f[:-3] for f in os.listdir(PAGES) if f.endswith('.md') and MARK in open(os.path.join(PAGES, f), encoding='utf-8').read(400)}
@@ -86,14 +117,20 @@ def main():
                   f'{prod}. See the [simulation index](../siumulation-index.html) for every simulated product.', '']
         text = '\n'.join(lines)
         if not os.path.exists(path) or open(path, encoding='utf-8').read() != text:
-            open(path, 'w', encoding='utf-8').write(text)
+            if not a.dry_run:
+                with open(path, 'w', encoding='utf-8') as f:
+                    f.write(text)
             made += 1
         keep.add(name)
     for old in mine - keep:   # a plugin that now has a real page, or was removed
+        if a.dry_run:
+            print('would remove', old + '.md')
+            continue
         os.remove(os.path.join(PAGES, old + '.md'))
         if os.path.exists(os.path.join(PAGES, old + '.html')):
             os.remove(os.path.join(PAGES, old + '.html'))
-    print(f'sim_pages: {len(keep)} simulation-only device pages ({made} written, {len(mine - keep)} removed)')
+    print(f'sim_pages: {len(keep)} simulation-only device pages ({made} {"to write" if a.dry_run else "written"}, '
+          f'{len(mine - keep)} {"to remove" if a.dry_run else "removed"})')
 
 
 if __name__ == '__main__':

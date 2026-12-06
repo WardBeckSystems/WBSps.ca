@@ -1,16 +1,36 @@
-"""Modules named inside other files: a drawing, scan or manual page whose text names a module that is not its own.
+#!/usr/bin/env python3
+# Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
+"""Find modules named inside other files, so device pages can say "shown in other drawings" and consoles know their modules.
 
-Table mentions(sha256, page, code, owner): the file's pages mention module `code`; owner is the folder it is filed in
-(blank when unfiled).
-Table connected(job, code, dest, page): a job's / console's own drawing or document names the module, so the console
-uses it; these are also added to job_modules. Used for "shown in other drawings" on device pages and for the viewer's hover links.
+Reads the text of every page (OCR, text layers, Word text) and looks for module numbers (M460A, RM 520, M4O6 read as
+M406). A number that is a known module and is not the folder the file is filed in becomes a mention. When the file
+belongs to a job or a console, the job is taken to use that module: a `connected` row, also added to job_modules.
+hotspots.py imports CODE and canon() from here, so they stay at the top level.
 
-usage: python3 make_mentions.py DB_PATH
+Reads:   DB tables modules, files, pages, documents, job_modules
+Writes:  DB tables mentions(sha256, page, code, owner) and connected(job, code, dest, page), both dropped and rebuilt;
+         new rows in job_modules (INSERT OR IGNORE, never removed)
+Status:  active (run_all.sh, after make_sections.py); library (hotspots.py imports CODE, canon)
+Rerun:   safe; mentions and connected are rebuilt from scratch, job_modules only grows
+Needs:   standard library only
+
+Usage:
+    python3 tools/pipeline/make_mentions.py --help
+    python3 tools/pipeline/make_mentions.py --dry-run     # count what would be written, nothing changed
+    python3 tools/pipeline/make_mentions.py [DB_PATH]     # rebuild the tables (DB default: tools/pipeline/wbs_timeline.db)
+
+Tutorial:
+    1. Run it after OCR and after build.py has filed the files (run_all.sh does this for you).
+    2. Read the two printed lines: how many jobs/modules got linked, and how many mentions were found.
+    3. A wrong link (a console said to use a module it never had) comes from OCR text; fix the reading, not the table.
+    4. Then run make_wiki.py and make_html.py so the device pages show "shown in other drawings".
+
+Related: tools/pipeline/hotspots.py, tools/pipeline/make_wiki.py, tools/engineering/make_index.py
 """
-import re, sqlite3, sys
+import argparse, os, re, sqlite3
 from collections import defaultdict
 
-DB = sys.argv[1]
+HERE = os.path.dirname(os.path.abspath(__file__))
 CODE = re.compile(r'(?<![A-Z0-9])(R?M\s?[0-9OIl]{3,4}[A-Z]{0,2})(?![a-z0-9])')
 
 
@@ -25,7 +45,11 @@ def canon(t):
 
 
 def main():
-    con = sqlite3.connect(DB, timeout=120)
+    ap = argparse.ArgumentParser(description=__doc__.split('\n', 1)[0])
+    ap.add_argument('db', nargs='?', default=os.path.join(HERE, 'wbs_timeline.db'), help='the timeline database')
+    ap.add_argument('--dry-run', action='store_true', help='count the mentions and links, write nothing')
+    args = ap.parse_args()
+    con = sqlite3.connect(f'file:{args.db}?mode=ro', uri=True) if args.dry_run else sqlite3.connect(args.db, timeout=120)
     known = {c for (c,) in con.execute('SELECT code FROM modules')}
     owners = defaultdict(set)
     for dest, h in con.execute('SELECT dest, sha256 FROM files'):
@@ -40,13 +64,13 @@ def main():
                 c = re.sub(r'[A-Z]+$', '', c)   # M466A not a module of its own: M466
             if c in known and c not in owners.get(h, ()):
                 rows.add((h, page, c, ','.join(sorted(owners.get(h, ())))))
-    con.executescript('DROP TABLE IF EXISTS mentions; CREATE TABLE mentions (sha256 TEXT, page INTEGER, code TEXT, owner TEXT);')
-    con.executemany('INSERT INTO mentions VALUES (?,?,?,?)', sorted(rows))
+    if not args.dry_run:
+        con.executescript('DROP TABLE IF EXISTS mentions; CREATE TABLE mentions (sha256 TEXT, page INTEGER, code TEXT, owner TEXT);')
+        con.executemany('INSERT INTO mentions VALUES (?,?,?,?)', sorted(rows))
     # a console drawing that names M470A: the job uses an M470A
     files_of = defaultdict(list)
     for dest, h, kind, item in con.execute("SELECT dest, sha256, kind, item FROM files WHERE kind IN ('job', 'console')"):
         files_of[h].append((dest, kind, item))
-    con.executescript('DROP TABLE IF EXISTS connected; CREATE TABLE connected (job TEXT, code TEXT, dest TEXT, page INTEGER);')
     links = set()
     for h, page, code, _ in rows:
         for dest, kind, item in files_of.get(h, []):
@@ -55,6 +79,11 @@ def main():
             for job in (owner or '').replace(' ', '').split(','):
                 if job:
                     links.add((job, code, dest, page))
+    if args.dry_run:
+        print(f'dry run: {len(rows)} mentions of {len({r[2] for r in rows})} modules; {len(links)} job/console links '
+              f'({len({l[0] for l in links})} jobs); nothing written')
+        return
+    con.executescript('DROP TABLE IF EXISTS connected; CREATE TABLE connected (job TEXT, code TEXT, dest TEXT, page INTEGER);')
     con.executemany('INSERT INTO connected VALUES (?,?,?,?)', sorted(links))
     con.executemany('INSERT OR IGNORE INTO job_modules VALUES (?,?)', sorted({(j, c) for j, c, _, _ in links}))
     con.commit()

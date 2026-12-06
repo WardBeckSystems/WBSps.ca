@@ -1,24 +1,55 @@
-"""Ward-Beck's OrCAD (SDT, DOS) schematics, netlists and bills of materials, brought out of the archive (copied:
-WBSps.env stays as it is) and drawn live on Engineering/ORCAD/index.html.
+#!/usr/bin/env python3
+# Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
+"""Bring Ward-Beck's OrCAD (SDT, DOS) schematics, netlists and bills of materials out of the archive, drawn live.
 
-What is read from each file:
-  .SCH  OrCAD SDT "32bit Schematic" (binary): the title block (title, drawing number, date), every part placed on the
-        sheet (record type 3: its position, reference and value), net labels (type 7) and ports (type 9) where they sit,
-        and the sheets it calls. The part symbols themselves live in OrCAD's libraries, which the archive does not hold,
-        so a part is drawn as a box; what it connects to comes from the netlist.
-  .NET  OrCAD PCB II netlist: parts [reference, footprint, value] and nets (name, part,pin …)
+Every .SCH, .NET, .BOM and .LIB file is found in the archive folders and inside ZIP files (imploded members through
+unzip); "wbsPS-NOT UPLOADED" is left out and the same bytes seen twice are kept once. Files are grouped into one
+project per folder, whichever drive export they came from. What is read:
+  .SCH  OrCAD SDT "32bit Schematic" (binary, starts x100): the title block (title, drawing number, date), every part
+        placed on the sheet (record type 3: position, reference, value), net labels (type 7) and ports (type 9) where
+        they sit, and the sheets it calls. The part symbols live in OrCAD's libraries, which the archive does not
+        hold, so the page draws a part as a box; what it connects to comes from the netlist.
+  .NET  OrCAD PCB II netlist: parts [reference, footprint, value] and nets (name, part,pin ...)
   .BOM  the bill of materials: item, quantity, references, part
-Found in folders and inside ZIP files; "wbsPS-NOT UPLOADED" is left out; the same file seen twice is kept once.
-Out: Engineering/ORCAD/<project>/ (the files, and orcad.json) and Engineering/ORCAD/index.html (orcad_index.json).
+A folder with nothing readable is dropped. The archive is only copied from, never changed.
 
-usage: python3 -I import_orcad.py ARCHIVE_DIR ROOT_2026
+Reads:   every file under ARCHIVE_DIR (and inside its ZIPs); tools/pipeline/orcad_template.html
+Writes:  ROOT/Engineering/ORCAD/<project>/ (the files and orcad.json), ROOT/Engineering/ORCAD/orcad_index.json and
+         index.html (the live drawing page)
+Status:  active (run_all.sh)
+Rerun:   rebuilds from scratch: ROOT/Engineering/ORCAD/ is deleted and written again
+Needs:   standard library only; unzip (for imploded ZIP members)
+
+ARCHIVE_DIR is WBSps.ca/WBSps.env, the drop folder that archive_store.py view lays out at the start of run_all.sh and
+empties at the end (empty or missing between runs). ROOT is the archive working tree, WBSps.ca/2026
+(run_all.sh: tools/pipeline/../../2026).
+
+Usage:
+    python3 tools/pipeline/import_orcad.py --help
+    python3 tools/pipeline/import_orcad.py WBSps.env 2026 --dry-run   # projects and files found, nothing written
+    python3 tools/pipeline/import_orcad.py WBSps.env 2026             # rebuild Engineering/ORCAD
+
+Tutorial:
+    1. Make sure WBSps.env holds the archive (archive_store.py view, as run_all.sh does).
+    2. --dry-run counts the OrCAD files and the project folders they group into.
+    3. Run it; the last line counts projects, sheets, nets and BOM lines. Open 2026/Engineering/ORCAD/index.html and
+       check a schematic draws with its parts and labels.
+
+Related: tools/pipeline/import_cam.py, tools/pipeline/orcad_template.html, tools/pipeline/archive_store.py,
+         tools/pipeline/run_all.sh
 """
-import hashlib, json, os, re, shutil, struct, subprocess, sys, zipfile
+import argparse
+import hashlib
+import json
+import os
+import re
+import shutil
+import struct
+import subprocess
+import zipfile
 from collections import defaultdict
 
-ARCHIVE, ROOT = os.path.abspath(sys.argv[1]), os.path.abspath(sys.argv[2])
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(ROOT, 'Engineering', 'ORCAD')
 PRIVATE = re.compile(r'(?i)wbsPS-NOT UPLOADED')
 EXT = ('.SCH', '.NET', '.BOM', '.LIB')
 
@@ -110,6 +141,13 @@ def read_bom(t):
 
 
 def main():
+    ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    ap.add_argument('archive', help='the archive drop folder (WBSps.ca/WBSps.env, laid out by archive_store.py view)')
+    ap.add_argument('root', help='the archive working tree (WBSps.ca/2026)')
+    ap.add_argument('--dry-run', action='store_true', help='count the OrCAD files and project folders, write nothing')
+    a = ap.parse_args()
+    ARCHIVE, ROOT = os.path.abspath(a.archive), os.path.abspath(a.root)
+    OUT = os.path.join(ROOT, 'Engineering', 'ORCAD')
     found = {}   # sha → (archive place, name, bytes)
     for root, dirs, files in os.walk(ARCHIVE):
         if PRIVATE.search(root):
@@ -141,6 +179,9 @@ def main():
         key = norm(place)
         groups[key].setdefault(name, data)
         where.setdefault(key, place.rstrip('!'))
+    if a.dry_run:
+        print(f'OrCAD (dry run): {len(found)} distinct files in {len(groups)} project folders (those with nothing readable are dropped)')
+        return
     if os.path.isdir(OUT):
         shutil.rmtree(OUT)
     os.makedirs(OUT)
@@ -176,11 +217,13 @@ def main():
         meta = {'name': label, 'folder': folder, 'source': where[place], 'title': title, 'number': number,
                 'date': next((s['date'] for s in sheets if s['date']), ''), 'sheets': sheets, 'netlists': nets, 'boms': boms,
                 'libraries': sorted(n for n in files if n.upper().endswith('.LIB'))}
-        json.dump(meta, open(os.path.join(OUT, folder, 'orcad.json'), 'w'), indent=1)
+        with open(os.path.join(OUT, folder, 'orcad.json'), 'w') as f:
+            json.dump(meta, f, indent=1)
         projects.append({k: meta[k] for k in ('name', 'folder', 'source', 'title', 'number', 'date')} |
                         {'sheets': len(sheets), 'parts': sum(len(s['parts']) for s in sheets), 'nets': sum(len(n['nets']) for n in nets),
                          'bom_items': sum(len(b['items']) for b in boms)})
-    json.dump(projects, open(os.path.join(OUT, 'orcad_index.json'), 'w'), indent=1)
+    with open(os.path.join(OUT, 'orcad_index.json'), 'w') as f:
+        json.dump(projects, f, indent=1)
     shutil.copy(os.path.join(HERE, 'orcad_template.html'), os.path.join(OUT, 'index.html'))
     print(f'OrCAD: {len(projects)} projects, {sum(p["sheets"] for p in projects)} schematic sheets, '
           f'{sum(p["nets"] for p in projects)} nets, {sum(p["bom_items"] for p in projects)} BOM lines')

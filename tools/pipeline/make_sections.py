@@ -1,19 +1,36 @@
-"""Split every device manual into sections and separate the boilerplate repeated across manuals.
+#!/usr/bin/env python3
+# Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
+"""Split every device manual into sections and store the boilerplate repeated across manuals once.
 
-Sections are found by their headings (CIRCUIT DESCRIPTION, SPECIFICATIONS, INSTALLATION, OPERATION, MAINTENANCE /
-ALIGNMENT, PARTS LIST, WARRANTY, GENERAL DESCRIPTION …) in the text layer, OCR or Word text of each device's documents.
-Each section's paragraphs are fingerprinted (normalised 8-word shingles); a paragraph that recurs in the manuals of
-SHARED_MIN or more different devices is boilerplate: it is stored once in `shared_text` and the section keeps only what
-is specific to the device.
+Sections are found by their headings in capitals (CIRCUIT DESCRIPTION, SPECIFICATIONS, INSTALLATION, OPERATION,
+MAINTENANCE / ALIGNMENT, PARTS LIST, WARRANTY, GENERAL DESCRIPTION …) in the text layer, OCR or Word text of each
+device's documents; a heading in a table of contents, a parts-table column or OCR debris is not taken. Each section's
+paragraphs are fingerprinted (the first 40 normalised words); a paragraph found in the manuals of SHARED_MIN (5) or
+more devices is boilerplate: it is stored once in shared_text, and the section keeps only what is its own.
 
-Tables: sections(sha256, device, kind, heading, page, text, own_text, shared_ids) · shared_text(id, kind, text, devices, docs)
+Reads:   DB tables files (which device folder a file is filed in), pages, documents
+Writes:  DB tables sections(sha256, device, kind, heading, page, text, own_text, shared_ids) and
+         shared_text(id, kind, text, devices, docs), both dropped and rebuilt
+Status:  active (run_all.sh, after make_viewer.py and bom_ocr.py)
+Rerun:   safe; both tables are rebuilt from scratch
+Needs:   standard library only
 
-usage: python3 make_sections.py DB_PATH
+Usage:
+    python3 tools/pipeline/make_sections.py --help
+    python3 tools/pipeline/make_sections.py --dry-run     # count sections and boilerplate, nothing written
+    python3 tools/pipeline/make_sections.py [DB_PATH]     # rebuild the tables
+
+Tutorial:
+    1. Run after OCR and filing (run_all.sh does). It reads every page of every filed document: a few minutes.
+    2. Read the summary: sections per kind, devices, and the share of device-specific text.
+    3. make_wiki.py shows the sections on each device page with the boilerplate folded away.
+
+Related: tools/pipeline/make_wiki.py, tools/module_specs.py
 """
-import hashlib, re, sqlite3, sys
+import argparse, hashlib, os, re, sqlite3
 from collections import defaultdict
 
-DB = sys.argv[1]
+HERE = os.path.dirname(os.path.abspath(__file__))
 SHARED_MIN = 5
 KINDS = [
     ('circuit', 'Circuit description', r'CIRCUIT\s+DESCRIPTION|THEORY\s+OF\s+OPERATION|FUNCTIONAL\s+DESCRIPTION|CIRCUIT\s+OPERATION|BLOCK\s+DIAGRAM\s+DESCRIPTION'),
@@ -57,10 +74,11 @@ def fingerprint(p):
 
 
 def main():
-    con = sqlite3.connect(DB, timeout=120)
-    con.executescript('''DROP TABLE IF EXISTS sections; DROP TABLE IF EXISTS shared_text;
-        CREATE TABLE sections (sha256 TEXT, device TEXT, kind TEXT, heading TEXT, page INTEGER, text TEXT, own_text TEXT, shared_ids TEXT);
-        CREATE TABLE shared_text (id TEXT PRIMARY KEY, kind TEXT, text TEXT, devices INTEGER, docs INTEGER);''')
+    ap = argparse.ArgumentParser(description=__doc__.split('\n', 1)[0])
+    ap.add_argument('db', nargs='?', default=os.path.join(HERE, 'wbs_timeline.db'), help='the timeline database')
+    ap.add_argument('--dry-run', action='store_true', help='count sections and boilerplate, write nothing')
+    args = ap.parse_args()
+    con = sqlite3.connect(f'file:{args.db}?mode=ro', uri=True) if args.dry_run else sqlite3.connect(args.db, timeout=120)
     owners = defaultdict(set)
     for dest, h in con.execute('SELECT dest, sha256 FROM files'):
         p = dest.split('/')
@@ -114,6 +132,13 @@ def main():
                 sample.setdefault(f, p)
                 fkind.setdefault(f, kind)
     shared = {f for f, d in seen_dev.items() if len(d) >= SHARED_MIN}
+    if args.dry_run:
+        print(f'dry run: {len(found)} sections in {len(docs)} documents, {len({r[1] for r in found})} devices; '
+              f'{len(shared)} shared boilerplate paragraphs; nothing written')
+        return
+    con.executescript('''DROP TABLE IF EXISTS sections; DROP TABLE IF EXISTS shared_text;
+        CREATE TABLE sections (sha256 TEXT, device TEXT, kind TEXT, heading TEXT, page INTEGER, text TEXT, own_text TEXT, shared_ids TEXT);
+        CREATE TABLE shared_text (id TEXT PRIMARY KEY, kind TEXT, text TEXT, devices INTEGER, docs INTEGER);''')
     con.executemany('INSERT INTO shared_text VALUES (?,?,?,?,?)',
                     [(f, fkind[f], sample[f][:3000], len(seen_dev[f]), len(seen_doc[f])) for f in shared])
     rows = []

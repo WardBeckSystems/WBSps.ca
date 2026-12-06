@@ -1,3 +1,30 @@
+// Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
+/**
+ * cam.js: draw Ward-Beck's board manufacturing files and pen plots live in the browser, with no stored renders.
+ *
+ * window.WbsCam, bundled by esbuild from 2026/extractors/src/camDraw.ts (npm run build:cad). apertures(text) reads a
+ * D-code table (Tango .APT / .REP, CADSTAR FILM.USR, RS-274X %AD); gerber(text, ap, unit) a photoplot layer; excellon(text)
+ * an NC drill tape; hpgl(text) a pen plot; boardSvg(layers) stacks the layers into one SVG; plotSvg(plot) draws a plot;
+ * LAYER_COLOURS gives each layer role its colour. Engineering/CAM and Engineering/Plots pages (cam_template.html) use it.
+ *
+ * Reads:   the Gerber, drill, aperture and HPGL files a page fetches (Engineering/CAM/<board>/, cam.json beside them)
+ * Writes:  nothing; returns SVG markup to the page
+ * Status:  runtime (served on the site as _catalog/cam.js; import_cam.py copies it there from tools/pipeline)
+ * Rerun:   n/a; this file is build output: edit camDraw.ts and rebuild, never this file
+ * Needs:   a browser; to rebuild, Node and esbuild in 2026/extractors
+ *
+ * Usage:
+ *     <script src="../../_catalog/cam.js"></script>   then WbsCam.boardSvg(...) / WbsCam.plotSvg(...)
+ *     (cd 2026/extractors && npm run -s build:cad)     # rebuild from camDraw.ts
+ *
+ * Tutorial:
+ *     1. Change the drawing in 2026/extractors/src/camDraw.ts, then run npm run -s build:cad there.
+ *     2. The build writes 2026/timelines/cam.js (package.json still points at ../timelines); copy it over this file
+ *        and put this header back, then run import_cam.py so _catalog/cam.js is refreshed.
+ *     3. Open an Engineering/CAM board page and check every layer toggles and lines up with the drill holes.
+ *
+ * Related: tools/pipeline/import_cam.py, tools/pipeline/cam_template.html, tools/pipeline/make_site.py
+ */
 "use strict";
 var WbsCam = (() => {
   var __defProp = Object.defineProperty;

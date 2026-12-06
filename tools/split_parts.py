@@ -1,18 +1,39 @@
 #!/usr/bin/env python3
 # Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
-"""PARTS.html is too big for one page (user, 2026-12-06): its long lists go onto their own wiki sheets.
+"""Split the long lists of PARTS onto their own wiki sheets, so PARTS.html stays a small page (user, 2026-12-06).
 
-    python3 tools/split_parts.py
+From PARTS.md (made by the inventory pipeline, tools/pipeline/make_parts.py, and tools/internal_parts.py) it takes two
+sections: "Parts by device" becomes PAGES/Parts-by-device.md (.html), a section per device linked to the device's wiki
+page; "Full parts list" becomes PAGES/Parts-<category>.md (.html), one sheet per top category (WBS-CUSTOM, Passive,
+Electromechanical, Semiconductor, Hardware; the small ones together as Other). In PARTS.md and PARTS.html each section
+becomes a short list of its sheets, with an id so #parts-by-device and #full-parts-list still land there, and a marker
+comment so a section already split is left as it is. The sheets are rendered like every wiki sheet
+(tools/internal_parts.render_wiki).
 
-From PARTS.md (made by the inventory pipeline, tools/pipeline/make_parts.py, and tools/internal_parts.py):
-  "Parts by device"   -> PAGES/Parts-by-device.md (.html): a section per device, linked to the device's wiki page
-  "Full parts list"   -> PAGES/Parts-<category>.md (.html): one sheet per top category (WBS-CUSTOM, Passive,
-                         Electromechanical, Semiconductor, Hardware; the small ones together as Other)
-In PARTS.md and PARTS.html each section becomes a short list of its sheets (with an id, so #parts-by-device and
-#full-parts-list still land there). The sheets are rendered like every wiki sheet (tools/internal_parts.render_wiki).
-Run after anything rebuilds PARTS.md / PARTS.html; a section already split is left as it is.
+Reads:   PARTS.md, PARTS.html (site root); PAGES/<device>.md (to link a device's page when it has one)
+Writes:  PAGES/Parts-by-device.md/.html, PAGES/Parts-<category>.md/.html; PARTS.md and PARTS.html rewritten in place
+Status:  active (first run 2026-12-06: PARTS.html 485 KB -> 49 KB)
+Rerun:   safe; a split section carries the marker and is skipped. Run it after anything rebuilds PARTS.md / PARTS.html
+Needs:   standard library only; tools/internal_parts.py and tools/pipeline/make_html.py (the wiki renderer)
+
+Usage:
+    python3 tools/split_parts.py --help
+    python3 tools/split_parts.py --dry-run          # which sections are still whole, nothing written
+    python3 tools/split_parts.py                    # split them, write the sheets, rewrite PARTS.md/.html
+
+Tutorial:
+    1. Run it right after the parts pipeline (tools/pipeline/make_parts.py) or tools/internal_parts.py rebuilds PARTS.
+    2. Read the last line: which sections it split and how big PARTS.html is now (it should be well under 100 KB).
+    3. Open PARTS.html and one of the PAGES/Parts-*.html sheets; check the #parts-by-device and #full-parts-list links.
+    4. A KeyError on a section title means PARTS.md renamed its ## heading: update the titles in main().
+
+Related: tools/internal_parts.py, tools/pipeline/make_parts.py, tools/pipeline/make_html.py
 """
-import html, os, re, sys
+import argparse
+import html
+import os
+import re
+import sys
 from collections import defaultdict
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -38,7 +59,8 @@ def sheet(name, title, body):
     md = ['---', 'type: "index"', f'title: "{title}"', 'tags: ["parts"]', '---', '', f'# {title}', '',
           '[← Parts](../PARTS.md)', ''] + body + ['', '_Split from PARTS.md by `tools/split_parts.py`._', '']
     rel = os.path.join('PAGES', name + '.md')
-    open(os.path.join(ROOT, rel), 'w', encoding='utf-8').write('\n'.join(md))
+    with open(os.path.join(ROOT, rel), 'w', encoding='utf-8') as fh:
+        fh.write('\n'.join(md))
     internal_parts.render_wiki(rel.replace('.md', '.html'), rel)
 
 
@@ -78,11 +100,29 @@ def full_list(seg):
     return intro, made
 
 
+def read(path):
+    with open(path, encoding='utf-8') as fh:
+        return fh.read()
+
+
+def write(path, text):
+    with open(path, 'w', encoding='utf-8') as fh:
+        fh.write(text)
+
+
 def main():
+    ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    ap.add_argument('--dry-run', action='store_true', help='say which sections are still whole, write nothing')
+    args = ap.parse_args()
     p_md, p_ht = os.path.join(ROOT, 'PARTS.md'), os.path.join(ROOT, 'PARTS.html')
-    md, ht = open(p_md, encoding='utf-8').read(), open(p_ht, encoding='utf-8').read()
-    new = {}   # section title -> (markdown, html) that replaces it
+    md, ht = read(p_md), read(p_ht)
     sec = sections(md)
+    if args.dry_run:
+        todo = [t for t in ('Parts by device', 'Full parts list') if MARK not in md[sec[t][0]:sec[t][1]]]
+        print(f'would split: {", ".join(todo) or "nothing (both sections already split)"}; '
+              f'PARTS.html is {len(ht.encode()) // 1024} KB')
+        return
+    new = {}   # section title -> the markdown that replaces it
     a, b = sec['Parts by device']
     if MARK not in md[a:b]:
         lead, n = by_device(md[a:b])
@@ -94,7 +134,7 @@ def main():
         new['Full parts list'] = (intro + ' One sheet per category:\n\n'
                                   + '\n'.join(f'- [{g if g != "Other" else "Other categories"}](PAGES/{f}.md) — {w}' for g, f, w in made))
     for title, text in new.items():
-        sec = sections(md); a, b = sec[title]
+        a, b = sections(md)[title]
         md = md[:a] + f'## {title}\n\n{MARK}\n{text}\n\n' + md[b:]
         h = re.sub(r'\[([^\]]+)\]\(([^)]+)\.md\)', lambda m: f'<a href="{m.group(2)}.html">{html.escape(m.group(1))}</a>', html.escape(text, quote=False))
         h = re.sub(r'^- (.*)$', r'<li>\1</li>', h, flags=re.M)
@@ -106,8 +146,8 @@ def main():
         if j < 0:
             j = ht.index('<div class="foot">', i)
         ht = ht[:i] + h + '\n' + ht[j:]
-    open(p_md, 'w', encoding='utf-8').write(md)
-    open(p_ht, 'w', encoding='utf-8').write(ht)
+    write(p_md, md)
+    write(p_ht, ht)
     print(f'PARTS split: {", ".join(new) or "nothing new"}; PARTS.html now {len(ht.encode()) // 1024} KB')
 
 

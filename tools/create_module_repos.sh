@@ -1,20 +1,43 @@
 #!/usr/bin/env bash
-# create_module_repos.sh — make every module folder (2026/Modules/<CATEGORY>/<Mxxx>) its own GitHub repo
-# WardBeckSystems/MODULES.<CATEGORY>.<Mxxx>, with a README that shows each image from the Google Drive archive,
-# and put it back into WBSps.ca as a submodule. Safe to stop (Ctrl-C) and run again: finished modules are skipped.
+# Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
 #
-#   tools/create_module_repos.sh                       every module
-#   tools/create_module_repos.sh AMPLIFIERS POWER      every module in these categories
-#   tools/create_module_repos.sh 2026/Modules/LOGIC/M201 ...
+# Make every module folder of the old 2026/Modules/<CATEGORY>/<Mxxx> layout its own GitHub repo, MODULES.<CAT>.<Mxxx>.
 #
-# Settings (environment):  OWNER=WardBeckSystems  VISIBILITY=public  PAUSE=30 (s between new repos)
-#                          WAIT=300 (s to wait when GitHub says "too quickly")  TRIES=20
-#                          NO_PARENT_COMMIT=1 (don't commit / push WBSps.ca at the end)
-# Log: logs/create_module_repos.log
+# For each module folder it writes the README (tools/make_module_readmes.py), commits the files WBSps.ca tracked
+# there into a new git repo with a media-free .gitignore, creates WardBeckSystems/MODULES.<CAT>.<Mxxx> with gh
+# (waiting out GitHub's "too quickly" limit), pushes, and swaps the folder for a submodule in WBSps.ca. A folder that
+# is already a submodule only gets its README pushed. At the end it commits and pushes WBSps.ca.
 #
-# GitHub limits how fast an account may create repos (a burst of 10-20, then a pause that can last an hour);
-# the script waits and retries on its own. Needs: git, gh (logged in as an account that can create repos in OWNER),
-# python3 (README via tools/make_module_readmes.py).
+# Reads:   2026/Modules/<CAT>/<M>/ (the files WBSps.ca tracked there), .gitmodules, GitHub (gh)
+# Writes:  a git repo in each module folder, the GitHub repos, .gitmodules + submodule links in WBSps.ca (committed
+#          and pushed), logs/create_module_repos.log
+# Status:  one-off (done 2026-11-25: the module folders became MODULES.<CAT>.<M> repos; they now live in
+#          WBSps.ca/Github.WardBeckSystems/MODULES/ and 2026/Modules is only a folder of links, tools/modules_home.py)
+# Rerun:   do not: the old layout is gone, and its final step is a bare `git commit` of the shared WBSps.ca index,
+#          which takes other sessions' staged work (RULEBOOK 6.1). Finished modules are skipped if it is run.
+# Needs:   bash, git, gh (logged in to an account that can create repos in WardBeckSystems), flock, python3
+#
+# Usage:
+#     tools/create_module_repos.sh --help
+#     tools/create_module_repos.sh                          # every module under 2026/Modules
+#     tools/create_module_repos.sh AMPLIFIERS POWER         # every module in these categories
+#     tools/create_module_repos.sh 2026/Modules/LOGIC/M201  # one module folder
+#   Settings (environment): OWNER=WardBeckSystems VISIBILITY=public PAUSE=30 (s between new repos)
+#     WAIT=300 (s to wait when GitHub says "too quickly") TRIES=20 NO_PARENT_COMMIT=1 (no WBSps.ca commit / push)
+#
+# Tutorial:
+#     1. Kept as the record of how the module repos were made. New repos today: tools/create_repos.py (a queue of
+#        repos) or tools/make_project_repos.py, with paths from tools/wbs_home.py (nest / repo_dir).
+#     2. If it is ever run again: set NO_PARENT_COMMIT=1, then commit .gitmodules and the new links yourself with
+#        `git commit -- <paths>`.
+#     3. Read logs/create_module_repos.log: OK / SKIP / FAIL / WAIT per module, and the totals at the end.
+#
+# Related: tools/make_module_readmes.py, tools/modules_home.py, tools/create_repos.py, tools/wbs_home.py
+
+if [ "${1:-}" = "-h" ] || [ "${1:-}" = "--help" ]; then
+  sed -n '3,/^# Related:/{s/^# \{0,1\}//;p}' "${BASH_SOURCE[0]}"
+  exit 0
+fi
 
 set -uo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"

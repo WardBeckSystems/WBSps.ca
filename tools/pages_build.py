@@ -1,18 +1,45 @@
 #!/usr/bin/env python3
 # Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
-"""The published site: WBSps.ca and every public submodule at its recorded commit, small files only.
+"""Build the published site: WBSps.ca and every public submodule at its recorded commit, small files only.
 
+GitHub Pages cannot take the whole archive (the module repos alone are 36 GB; a Pages site is ~1-10 GB). So the site
+holds the pages and every file up to --max-bytes (pages, notes, SVG, traced JSON, KiCad, small pictures). A larger
+file stays in its repository, and 404.html sends a link to it on to the file on GitHub. No submodule is checked out:
+each is fetched at its gitlink's commit with --filter=blob:limit (big blobs never download), and its small blobs are
+written straight from git (cat-file --batch). A local clone that already holds the commit is read instead (no
+network). Nested submodules, symlinks and LFS pointers are skipped, and so are DXF drawings and Rust build output
+(OFF_SITE). Repos registered only for their device simulations publish SIMULATION/ alone (SITE_PART). The site's own
+code (html, js, css) is never capped.
+
+Reads:   WBSps.ca HEAD (git ls-tree), .gitmodules, each submodule at its gitlink (local clone or GitHub fetch)
+Writes:  OUT/ (the site tree, plus OUT/.nojekyll); prints the file count and size of the build
+Status:  active (runs in CI: .github/workflows/pages.yml, `_site --max-bytes 1000000 --jobs 16`)
+Rerun:   yes; writes over files in OUT, never deletes from it (start from an empty OUT for a clean build)
+Needs:   git; network for submodules with no local clone
+
+Usage:
+    python3 tools/pages_build.py --help
+    python3 tools/pages_build.py OUT --dry-run              # count WBSps.ca's own files and list the submodules
     python3 tools/pages_build.py OUT [--max-bytes 2000000] [--jobs 8] [--only SUBMODULE-PATH ...]
 
-GitHub Pages cannot take the whole archive (the module repos alone are 36 GB; a Pages site is ~1-10 GB), so the site
-holds the pages and everything up to --max-bytes (pages, notes, SVG, traced JSON, KiCad, small pictures). A larger file
-stays in its repository: 404.html sends a link to it on to the file on GitHub.
+Tutorial:
+    1. Commit first: the build reads HEAD and the recorded gitlinks, not the working tree.
+    2. To test one repo, build into a scratch folder (`--only WBSps.ca/Github.WardBeckSystems/Engineering`) with the
+       CI's --max-bytes 1000000, and open the files it wrote.
+    3. Read the last line: the site's size must stay under the 10 GB Pages limit (a 10.70 GB site was refused).
+    4. Every "LEFT OUT" line is a submodule that could not be read (private, gone, commit not pushed): fix it, or
+       its pages are missing from the site.
+    5. CI runs it on every push to main; the Actions log shows the same lines.
 
-No submodule is checked out: each is fetched at its gitlink's commit with --filter=blob:limit (big blobs never
-download), and its small blobs are written straight from git (cat-file --batch). Nested submodules and LFS pointers are
-skipped, and so are DXF drawings and Rust build output (OFF_SITE). Runs in CI (.github/workflows/pages.yml) and locally.
+Related: tools/public_links.py (imports SITE_PART), tools/audit_site.py, 404.html, .github/workflows/pages.yml
 """
-import os, re, shutil, subprocess, sys, tempfile, threading
+import argparse
+import os
+import re
+import shutil
+import subprocess
+import tempfile
+import threading
 from concurrent.futures import ThreadPoolExecutor
 
 TOP = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -31,10 +58,6 @@ SITE_PART = {n: ('SIMULATION/',) for n in (
     'PRODUCTS.CUSTOM-SYSTEMS', 'PRODUCTS.DEMUX4', 'PRODUCTS.DMS', 'PRODUCTS.IMP', 'PRODUCTS.M400', 'PRODUCTS.MF8200',
     'PRODUCTS.MICRO', 'PRODUCTS.MLC', 'PRODUCTS.MP-8100', 'PRODUCTS.OBSOLETE', 'PRODUCTS.OPENGEAR', 'PRODUCTS.PPM',
     'PRODUCTS.QTP', 'PRODUCTS.QUBE', 'PRODUCTS.RLM', 'PRODUCTS.SERIALBOX', 'PRODUCTS.SLM', 'PRODUCTS.XTM4')}
-
-
-def arg(name, default):
-    return type(default)(sys.argv[sys.argv.index(name) + 1]) if name in sys.argv else default
 
 
 def git(d, *a, inp=None):
@@ -127,18 +150,31 @@ def fetch_one(sub, out, limit, work):
 
 
 def main():
-    out = os.path.abspath(sys.argv[1])
-    limit = arg('--max-bytes', 2_000_000)
-    jobs = arg('--jobs', 8)
-    os.makedirs(out, exist_ok=True)
+    ap = argparse.ArgumentParser(description=__doc__.split('\n')[0],
+                                 epilog='CI: python3 tools/pages_build.py _site --max-bytes 1000000 --jobs 16')
+    ap.add_argument('out', help='folder to write the site into (created when missing)')
+    ap.add_argument('--max-bytes', type=int, default=2_000_000, help='largest data file published (default 2000000)')
+    ap.add_argument('--jobs', type=int, default=8, help='submodules fetched at once (default 8)')
+    ap.add_argument('--only', action='append', default=[], metavar='SUBMODULE-PATH',
+                    help='testing: only the submodules whose path starts with this (repeatable)')
+    ap.add_argument('--dry-run', action='store_true', help='count and list; fetch and write nothing')
+    a = ap.parse_args()
+    out = os.path.abspath(a.out)
+    limit, jobs = a.max_bytes, a.jobs
     blobs = [b for b in small_blobs(TOP, 'HEAD', limit) if not b[0].startswith(SKIP_TOP)]
+    subs = submodules()
+    if a.only:
+        subs = [x for x in subs if any(x[0].startswith(o) for o in a.only)]
+    if a.dry_run:
+        print(f'WBSps.ca: {len(blobs)} files, {sum(b[2] for b in blobs) / 1e6:.0f} MB (LFS pointers not yet left out)')
+        for path, url, sha in subs:
+            print(f'  {sha[:9]} {path}  {url}')
+        print(f'{len(subs)} submodules would be read into {out} (dry run: nothing written)')
+        return
+    os.makedirs(out, exist_ok=True)
     n, total = write_blobs(TOP, blobs, out)
     print(f'WBSps.ca: {n} files, {total / 1e6:.0f} MB')
     open(os.path.join(out, '.nojekyll'), 'w').close()
-    subs = submodules()
-    only = [a for i, a in enumerate(sys.argv) if i and sys.argv[i - 1] == '--only']   # testing: these submodules only
-    if only:
-        subs = [x for x in subs if any(x[0].startswith(o) for o in only)]
     with tempfile.TemporaryDirectory() as work, ThreadPoolExecutor(jobs) as pool:
         results = list(pool.map(lambda s: fetch_one(s, out, limit, work), subs))
     files = sum(r[1] for r in results) + n

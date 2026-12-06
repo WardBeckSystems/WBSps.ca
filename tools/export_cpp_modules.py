@@ -1,23 +1,39 @@
 #!/usr/bin/env python3
 # Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
-"""File each module's part of the earlier C++ plugin suite (2030.env/vst) into the module's own folder / repo:
+"""File each module's part of the earlier C++ plugin suite (2030.env/vst, CLAP) into the module's own repo.
 
-    2026/Modules/<CAT>/<Mxxx>/SOFTWARE/cpp/
-        README.md          what is here and where it came from
-        <Mxxx>.json        the module's catalog entry (web/module_catalog.py): title, circuit summary, signal path,
-                           plus its CLAP descriptor and its index in the suite
-        vst/               PluginProcessor / PluginEditor / CMakeLists.txt / README.md (2030.env/vst/<dir>/)
-        dsp/               the DSP cores the module's code includes (2030.env/vst/core, followed include by include)
-        shell/             the CLAP shell: ClapSingleEntry.cpp (built with WBS_SINGLE_MODULE_INDEX = the index) and
-                           registry.cpp: this module's descriptor, parameter table and createPluginInstance case
-        gui/               layout.hpp (its ModuleGuiLayouts block), circuit.hpp (its CircuitDiagramDefinitions
-                           block) and the console's panel art: module_<index>_{real,cad,signal}.svg
-        notes/             the build plan (2030.env/modules/<...>_Build_Plan.md)
+For each module in MODULES (its index in the suite, its vst/ folder, CLAP descriptor, parameter builder and build
+plans), the module's SOFTWARE/cpp/ is emptied and refilled with copies: vst/ (PluginProcessor, PluginEditor,
+CMakeLists.txt, README.md), dsp/ (the core headers and sources it includes, followed include by include),
+shell/ (ClapSingleEntry.cpp and registry.cpp: its descriptor, parameter table and createPluginInstance case, cut out
+of ClapModuleRegistry.cpp by brace matching), gui/ (its blocks of ModuleGuiLayouts.hpp and
+CircuitDiagramDefinitions.hpp, the panel art module_<index>_*.svg), notes/ (the build plan), <Mxxx>.json (the
+module's MODULE_CATALOG entry from web/module_catalog.py plus its CLAP id and name) and a README.md. Only what the
+module needs, copied: the suite itself is not changed.
 
-Not the whole build: only what this module needs, copied (the suite in 2030.env stays as it is).
+Reads:   2030.env/vst (clap_wrapper/ClapModuleRegistry.cpp, ClapSingleEntry.cpp, core/, <module dirs>),
+         2030.env/web/module_catalog.py and web/static/svg, 2030.env/modules/*_Build_Plan.md
+Writes:  <module clone>/SOFTWARE/cpp/ for each module (found through tools/modules_home.py), replaced whole
+Status:  one-off (done 2026-11-26: filed M404/M464, M402, M462A, M462B, M522B, M406, M7880, M467, M466/M466M,
+         M472, M405D; 2030.env is no longer in WBSps.ca, so it stops with a message)
+Rerun:   would replace each module's SOFTWARE/cpp/ whole; only possible with a 2030.env checkout at the WBSps.ca root
+Needs:   standard library only
 
-    python3 tools/export_cpp_modules.py [M464 ...]
+Usage:
+    python3 tools/export_cpp_modules.py --help
+    python3 tools/export_cpp_modules.py M464 M406      # only these modules
+    python3 tools/export_cpp_modules.py                # every module in MODULES
+
+Tutorial:
+    1. Only if the 2030 C++ suite changes and its modules' copies must follow: put a 2030.env checkout back at the
+       WBSps.ca root (the tool stops when it is missing).
+    2. Add or fix the module's row in MODULES (suite index, codes, vst dir, descriptor, params builder, plans).
+    3. Run it for one module first and read SOFTWARE/cpp/README.md and shell/registry.cpp in the clone.
+    4. Commit and push in the module's clone; then record its gitlink in WBSps.ca with an explicit path.
+
+Related: tools/modules_home.py, tools/build_plugins.py
 """
+import argparse
 import ast
 import glob
 import json
@@ -26,7 +42,7 @@ import re
 import shutil
 import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import modules_home  # noqa: E402  the module folders (2026/Modules/<CAT>/<M> -> clones)
+import modules_home  # noqa: E402  the module folders (2026/Modules/<CAT>/<M> links -> the clones)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ENV = os.path.join(ROOT, '2030.env')
@@ -202,7 +218,12 @@ Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights 
 
 
 def main():
-    want = set(sys.argv[1:])
+    ap = argparse.ArgumentParser(description="File each module's part of the 2030 C++ plugin suite into SOFTWARE/cpp/.")
+    ap.add_argument('codes', nargs='*', metavar='CODE', help='only these modules (e.g. M464); default every one')
+    want = set(ap.parse_args().codes)
+    if not os.path.isdir(VST):
+        sys.exit(f'{os.path.relpath(VST, ROOT)} is not here: the 2030 suite is gone from WBSps.ca (its copies are in '
+                 'each module\'s SOFTWARE/cpp/). Put a 2030.env checkout back to run this again.')
     reg = open(REG, encoding='utf-8').read()
     layouts = open(os.path.join(CORE, 'ModuleGuiLayouts.hpp'), encoding='utf-8').read()
     circuits = open(os.path.join(CORE, 'CircuitDiagramDefinitions.hpp'), encoding='utf-8').read()

@@ -1,13 +1,31 @@
 #!/usr/bin/env python3
 # Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
-"""No more PSDs: every .psd becomes a .jpg of its flattened image (at most 4000 px, at most 1 MB), and the .psd is deleted.
+"""Turn every Photoshop .psd into a .jpg of its flattened image, so the archive holds no PSDs.
 
-    psd_to_jpg.py PATH... [--notes-root DIR]... [--git] [--dry-run]
+Each X.psd under the PATHs becomes X.jpg (X (from psd).jpg when an X.jpg is already there): flattened, at most 4000 px
+on the long side and about 1 MB, metadata stripped. The JPEG is checked (it opens and has the PSD's shape) before the
+PSD is deleted. Its note X.psd.md is renamed X.jpg.md (git mv when git tracks it) and its text points at the JPEG;
+--notes-root also renames the note's copy in another tree with the same layout. --git stages the change in the
+file's repo (git rm --cached the PSD, git add the JPEG); the caller commits.
 
-X.psd -> X.jpg (X (from psd).jpg when an X.jpg is already there). The JPEG is checked (it opens, same size as the PSD)
-before the PSD goes. Its note X.psd.md is renamed X.jpg.md (git mv when git tracks it) and its text points at the JPEG;
---notes-root also renames the note's copy in another tree with the same layout (the published site copy).
---git: in a git repo, stage the change (git rm the PSD, git add the JPEG); the caller commits.
+Reads:   every *.psd under each PATH (and its .psd.md note)
+Writes:  X.jpg beside each X.psd; deletes X.psd; renames X.psd.md -> X.jpg.md; with --git, stages in the file's repo
+Status:  active (called by tools/distribute_to_repo.py before moving PSDs, and by tools/psd_sweep.sh)
+Rerun:   yes; a PATH with no PSD left does nothing (exit 1 when any conversion failed)
+Needs:   ImageMagick (convert, identify); git for --git
+
+Usage:
+    python3 tools/psd_to_jpg.py --help
+    python3 tools/psd_to_jpg.py PATH... --dry-run     # list the PSDs and their sizes, nothing written
+    python3 tools/psd_to_jpg.py PATH... [--git] [--notes-root DIR]...
+
+Tutorial:
+    1. Run --dry-run on the folder or clone to see how many PSDs there are and how big.
+    2. Run it (with --git inside a repo). Large PSDs take a while; ImageMagick's limits are raised for them.
+    3. Read the last line: "converted N, failed M". A failed PSD is left as it was; open it by hand.
+    4. Look at a few JPEGs against the PSD's layers before committing: a flatten can hide a layer that was off.
+
+Related: tools/psd_sweep.sh, tools/distribute_to_repo.py, tools/shrink_jpegs.py
 """
 import argparse
 import os
@@ -37,10 +55,11 @@ def rename_note(old, new):
     if os.path.isfile(old):
         os.rename(old, new)
     psd, jpg = os.path.basename(old)[:-3], os.path.basename(new)[:-3]
-    t = open(new, encoding='utf-8', errors='surrogateescape').read()
+    with open(new, encoding='utf-8', errors='surrogateescape') as fh:
+        t = fh.read()
     if psd in t:
-        open(new, 'w', encoding='utf-8', errors='surrogateescape').write(
-            t.replace(psd, jpg) + f'\n- **Converted:** from `{psd}` (PSD, flattened) to JPEG, 2026-11-26\n')
+        with open(new, 'w', encoding='utf-8', errors='surrogateescape') as fh:
+            fh.write(t.replace(psd, jpg) + f'\n- **Converted:** from `{psd}` (PSD, flattened) to JPEG, 2026-11-26\n')
     if tracked(new):
         subprocess.run(['git', '-C', os.path.dirname(new), 'add', '--', os.path.basename(new)])
 
@@ -63,7 +82,8 @@ def convert(psd, a):
         return round(w / h, 2)
     if r.returncode or not os.path.isfile(tmp) or (dims and size_of(tmp) and shape(size_of(tmp)) != shape(dims)):
         print(f'FAILED {psd}: {r.stderr.strip()[:200]}', file=sys.stderr)
-        os.path.exists(tmp) and os.remove(tmp)
+        if os.path.exists(tmp):
+            os.remove(tmp)
         return False
     os.rename(tmp, jpg)
     was_tracked = a.git and tracked(psd)
@@ -84,11 +104,12 @@ def convert(psd, a):
 
 
 def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument('paths', nargs='+')
-    ap.add_argument('--notes-root', action='append', default=[])
-    ap.add_argument('--git', action='store_true')
-    ap.add_argument('--dry-run', action='store_true')
+    ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    ap.add_argument('paths', nargs='+', metavar='PATH', help='folders searched (recursively) for .psd')
+    ap.add_argument('--notes-root', action='append', default=[], metavar='DIR',
+                    help="also rename the note's copy at the same place under DIR (repeatable)")
+    ap.add_argument('--git', action='store_true', help="stage the change in the file's repo")
+    ap.add_argument('--dry-run', action='store_true', help='list the PSDs, write nothing')
     a = ap.parse_args()
     ok = bad = 0
     for top in a.paths:

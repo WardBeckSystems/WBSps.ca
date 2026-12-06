@@ -1,14 +1,43 @@
-"""Build 2026/PARTS.md (and copy the inventory sources to 2026/PARTS/) from the WBS-INVENTORY download.
+#!/usr/bin/env python3
+# Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
+"""Turn the WBS-INVENTORY spreadsheets into one parts page, PARTS.md, and keep the source files beside it in PARTS/.
 
-usage: python3 make_parts.py INVENTORY_DIR OUT_ROOT
+Reads the inventory download's workbooks (xlsx_read.py): the MiSys part naming convention, the shelf naming (unit +
+shelf + bin), the August 2015 ERP parts clean-up (V3: every part, its category, old and new description; the
+EuroBlock cross-reference on its second sheet) and the July 2015 inventory count form. Parts whose number names a
+product (M460, POD7, AMS8 …) are also grouped under that device. The whole folder is copied to OUT_ROOT/PARTS/ and
+its Footprints/ sub-folders are listed.
+
+Reads:   INVENTORY_DIR (the WBS-INVENTORY folder of the archive, e.g. WBSps.env/Company sort 2026/WBS-INVENTORY-…):
+         #Inventory #Part #NamingConventions.xlsx, WBS Shelf Naming.xlsx, Fixing ERP Parts - V3 - 20150828.xlsx,
+         Inventory (Responses).xlsx, Footprints/
+Writes:  OUT_ROOT/PARTS.md (overwritten) and OUT_ROOT/PARTS/ (the folder copied in, existing files overwritten)
+Status:  one-off (done 2026-10-17: wrote 2026/PARTS.md and 2026/PARTS/; the site's PARTS.md has since been split and
+         extended by tools/split_parts.py and tools/internal_parts.py)
+Rerun:   only into the archive working tree (OUT_ROOT = WBSps.ca/2026). Never with OUT_ROOT = the WBSps.ca root: it
+         would overwrite the site's PARTS.md and lose what split_parts.py and internal_parts.py added
+Needs:   standard library only (xlsx_read.py here)
+
+Usage:
+    python3 tools/pipeline/make_parts.py --help
+    python3 tools/pipeline/make_parts.py INVENTORY_DIR OUT_ROOT --dry-run    # parse and count, nothing written
+    python3 tools/pipeline/make_parts.py INVENTORY_DIR WBSps.ca/2026         # write 2026/PARTS.md and 2026/PARTS/
+
+Tutorial:
+    1. Only when a newer WBS-INVENTORY download arrives. Lay it out (archive_store.py view) and find its folder.
+    2. --dry-run: it prints how many parts and devices it read; nothing changes.
+    3. Run it into 2026, compare 2026/PARTS.md with the site's PARTS.md, and carry new parts over by hand or through
+       split_parts.py; then make_html.py renders it.
+
+Related: tools/pipeline/xlsx_read.py, tools/split_parts.py, tools/internal_parts.py
 """
-import datetime, os, re, shutil, sys
+import argparse, datetime, os, re, shutil, sys
 from collections import defaultdict
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import xlsx_read
+import xlsx_read  # noqa: E402
 
-INV, ROOT = sys.argv[1], sys.argv[2]
+INV = ROOT = None   # set by main() from the command line
 DEVICE = re.compile(r'\b(AMS\d+[A-Z]?\d*|POD\d+[A-Z]?|QTP|RTO-?\d*|MLC\d+[A-Z]?|AIP\d+|VMS\d+|XTM\d+|DMS\d+|SLM|'
                     r'D\d{4}[A-Z]?|M\d{3,4}[A-Z]{0,3})(?=[-\s/]|$)', re.I)
 
@@ -35,6 +64,15 @@ def excel_date(v):
 
 
 def main():
+    global INV, ROOT
+    ap = argparse.ArgumentParser(description=__doc__.split('\n', 1)[0])
+    ap.add_argument('inventory_dir', help='the WBS-INVENTORY folder')
+    ap.add_argument('out_root', help='where PARTS.md and PARTS/ go (the archive working tree, WBSps.ca/2026)')
+    ap.add_argument('--dry-run', action='store_true', help='read the workbooks and count; write nothing')
+    args = ap.parse_args()
+    INV, ROOT = args.inventory_dir, args.out_root
+    if os.path.exists(os.path.join(ROOT, '.git')):
+        ap.error(f'{ROOT} is a git repository (the site root?): PARTS.md there is the site\'s own; use WBSps.ca/2026')
     out = ['# Ward-Beck Parts', '',
            'Built from the **WBS-INVENTORY** folder (`WBSps.env/Company sort 2026/WBS-INVENTORY-…`). '
            'Everything in that folder is about parts and stock, not device history, so it lives here. '
@@ -103,6 +141,9 @@ def main():
     out += ['## Inventory count log', '', '_From the `Inventory (Responses).xlsx` scan form (July 2015)._', '',
             md_table(resp[0], [[excel_date(r[0])] + r[1:] for r in resp[1:]]), '']
 
+    if args.dry_run:
+        print(f'dry run: {len(parts)} parts, {len(by_dev)} devices with their own parts; nothing written')
+        return
     # copy sources and list footprints
     dst = os.path.join(ROOT, 'PARTS')
     shutil.copytree(INV, dst, dirs_exist_ok=True)

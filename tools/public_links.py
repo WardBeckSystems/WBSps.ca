@@ -1,26 +1,48 @@
 #!/usr/bin/env python3
 # Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
-"""Every link on the repos' pages goes to the public site, at the file's place now.
+"""Point every link on the repos' own pages at the public site, at each file's place now.
 
-    python3 tools/public_links.py [--dry-run] [--only SUBMODULE-PATH ...]
+The pages inside WBSps.ca's public submodules (module, console, product repos: their index.html, OCR/index.html ...)
+were written with relative links (../../../viewer.html?f=..., ../../../PAGES/...). The repos then moved (into
+MODULES/<CAT>/, CONSOLE/ ...: tools/nest_home.py) and media moved out of Products/, DOCUMENTS/, Consoles/ into repos, so
+those links went nowhere. Each link is found again: (1) where it points as written, from the page (viewer links also
+from the viewer's folder, the root and 2026/), or with its leading ../ dropped, from the root; (2) through the repo moves
+(tools/nest_moves.json, tools/submodule_moves.json) and any Github.WardBeckSystems/<repo>/... whose repo now sits
+elsewhere; (3) by file name among the published files: the one in the page's own repo, else the one sharing the most of
+the path. Only files git tracks count (WBSps.ca's own and each public submodule's), since only those are published.
+A relative link that already reaches its file is left alone. Found links become https://wardbecksystems.github.io/
+WBSps.ca/... (viewer links keep the viewer); a file over the site's size limit, a DXF, Rust build output, or outside a
+simulation repo's SIMULATION/ goes to GitHub (blob for a link, raw for an embedded picture). A link found nowhere is
+left as it was and counted.
 
-The pages inside WBSps.ca's public submodules (module, console, product repos: their index.html, OCR/index.html, …) were
-written with relative links (../../../viewer.html?f=…, ../../../PAGES/…). The repos then moved (into MODULES/<CAT>/,
-CONSOLE/, …: tools/nest_home.py) and media moved out of Products/, DOCUMENTS/, Consoles/ into repos, so those links went
-nowhere. Each link is found again:
+Reads:   WBSps.ca's tracked files and every checked-out submodule's (git ls-files), tools/nest_moves.json,
+         tools/submodule_moves.json, SITE_PART from tools/pages_build.py
+Writes:  the .html pages inside the submodules, in place (left for each repo to commit); logs/public_links.repos.txt
+Status:  active (first run 2026-12-04; run after repos or media move)
+Rerun:   yes; links already public and correct stay the same, so a second run changes nothing
+Needs:   git; standard library only
 
-1. where it points as written, from the page; for viewer links also from the viewer's folder, the root and 2026/;
-   with its leading ../ dropped, from the root;
-2. through the repo moves (tools/nest_moves.json, tools/submodule_moves.json) and any Github.WardBeckSystems/<repo>/…
-   whose repo now sits elsewhere;
-3. by file name among the published files: the one in the page's own repo, else the one sharing the most of the path.
+Usage:
+    python3 tools/public_links.py --help
+    python3 tools/public_links.py --dry-run [--only SUBMODULE-PATH ...]   # count the pages and links it would change
+    python3 tools/public_links.py [--only SUBMODULE-PATH ...] [--max-bytes 1000000]
 
-Only files git tracks (WBSps.ca's own, and each public submodule's) count, since only those are on the site. Found links
-are written as https://wardbecksystems.github.io/WBSps.ca/… (viewer links keep the viewer). A link to a file over the
-site's size limit goes to GitHub (blob for a link, raw for an embedded picture). A link that is found nowhere is left
-as it was and counted. Changed pages are left for each repository to commit.
+Tutorial:
+    1. Make sure the clones are where they belong (tools/nest_home.py --dry-run says 0 to move).
+    2. Run --dry-run; read the counts and the "not found" list (the top 20 missing link roots).
+    3. Run it, then commit and push each repo named in logs/public_links.repos.txt, and record the new gitlinks in
+       WBSps.ca (only once each repo is pushed).
+    4. --max-bytes must match the Pages build (.github/workflows/pages.yml uses 1000000): a bigger file is linked to
+       GitHub, not the site.
+
+Related: tools/pages_build.py, tools/nest_home.py, tools/relink_media.py, tools/audit_site.py
 """
-import json, os, re, subprocess, sys
+import argparse
+import json
+import os
+import re
+import subprocess
+import sys
 from collections import Counter, defaultdict
 from urllib.parse import quote, unquote
 
@@ -28,12 +50,12 @@ TOP = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://wardbecksystems.github.io/WBSps.ca/'
 SITES = ('https://wardbecksystems.github.io/WBSps.ca/', 'https://wbsps.ca/', 'https://WBSps.ca/', 'http://wbsps.ca/',
          'https://www.wbsps.ca/', 'https://WBSps.Kuzub.com/', 'https://wbsps.kuzub.com/')
-MAX = 2_000_000                                     # tools/pages_build.py --max-bytes
+MAX = 1_000_000                                     # tools/pages_build.py --max-bytes in .github/workflows/pages.yml
 PAGE = re.compile(r'\.(html?|js|css|webmanifest)$', re.I)
 OFF_SITE = re.compile(r'(\.dxf$|(^|/)target/(release|debug)/)', re.I)
 SAFE = "/%:@&=+$,;!*~()'"
 LINK = re.compile(r'''(?P<attr>\b(?:href|src))(?P<eq>\s*=\s*)(?P<q>["'])(?P<url>[^"'<>]*)(?P=q)''')
-DRY = '--dry-run' in sys.argv
+DRY = False                                         # set by main()
 
 
 def git(d, *a):
@@ -46,46 +68,52 @@ def norm(p):
 
 
 # ---- what is published -------------------------------------------------------------------------------------------
-subs = [l.split('\t', 1)[1] for l in git(TOP, 'ls-files', '-s').splitlines() if l.startswith('160000 ')]
-subs = [s for s in subs if os.path.isdir(os.path.join(TOP, s))]
-SITE_PART = {}
-try:
-    sys.path.insert(0, os.path.join(TOP, 'tools'))
-    import pages_build  # noqa: E402
-    SITE_PART = pages_build.SITE_PART
-except Exception:
-    pass
+subs, SITE_PART, size, repo_of, dirs, by_name, by_code, subs_sorted = [], {}, {}, {}, set(), {}, {}, []
 
-size = {}           # path from TOP -> bytes (tracked, so on the site or on GitHub)
-repo_of = {}        # submodule path -> (owner/name, branch)
-for line in git(TOP, 'ls-files', '-z').split('\0'):
-    if line and not line.startswith(('.github/', '.git')):
-        p = os.path.join(TOP, line)
-        if os.path.isfile(p):
-            size[line] = os.path.getsize(p)
-for s in subs:
-    url = git(os.path.join(TOP, s), 'remote', 'get-url', 'origin').strip()
-    m = re.search(r'github\.com[:/](.+?)(?:\.git)?$', url)
-    br = git(os.path.join(TOP, s), 'rev-parse', '--abbrev-ref', 'HEAD').strip() or 'main'
-    repo_of[s] = (m.group(1) if m else None, br)
-    for line in git(os.path.join(TOP, s), 'ls-files', '-z').split('\0'):
-        if line:
-            p = os.path.join(TOP, s, line)
+
+def load_published():
+    """What the site and GitHub have: every tracked file of WBSps.ca and of each checked-out submodule, with sizes."""
+    global subs, SITE_PART, size, repo_of, dirs, by_name, by_code, subs_sorted
+    subs = [l.split('\t', 1)[1] for l in git(TOP, 'ls-files', '-s').splitlines() if l.startswith('160000 ')]
+    subs = [s for s in subs if os.path.isdir(os.path.join(TOP, s))]
+    SITE_PART = {}
+    try:
+        sys.path.insert(0, os.path.join(TOP, 'tools'))
+        import pages_build  # noqa: E402
+        SITE_PART = pages_build.SITE_PART
+    except ImportError:
+        pass
+
+    size = {}           # path from TOP -> bytes (tracked, so on the site or on GitHub)
+    repo_of = {}        # submodule path -> (owner/name, branch)
+    for line in git(TOP, 'ls-files', '-z').split('\0'):
+        if line and not line.startswith(('.github/', '.git')):
+            p = os.path.join(TOP, line)
             if os.path.isfile(p):
-                size[s + '/' + line] = os.path.getsize(p)
-dirs = {norm(os.path.dirname(p)) for p in size}
-for d in list(dirs):
-    while d:
-        d = norm(os.path.dirname(d))
-        dirs.add(d)
-by_name = defaultdict(list)
-by_code = defaultdict(list)     # the name without its model code (files renamed "YEAR - CODE - …" in their repo)
-for p in size:
-    by_name[os.path.basename(p).lower()].append(p)
-    parts = os.path.basename(p).split(' - ')
-    if len(parts) >= 3:
-        by_code[' - '.join(parts[:1] + parts[2:]).lower()].append(p)
-subs_sorted = sorted(subs, key=len, reverse=True)
+                size[line] = os.path.getsize(p)
+    for s in subs:
+        url = git(os.path.join(TOP, s), 'remote', 'get-url', 'origin').strip()
+        m = re.search(r'github\.com[:/](.+?)(?:\.git)?$', url)
+        br = git(os.path.join(TOP, s), 'rev-parse', '--abbrev-ref', 'HEAD').strip() or 'main'
+        repo_of[s] = (m.group(1) if m else None, br)
+        for line in git(os.path.join(TOP, s), 'ls-files', '-z').split('\0'):
+            if line:
+                p = os.path.join(TOP, s, line)
+                if os.path.isfile(p):
+                    size[s + '/' + line] = os.path.getsize(p)
+    dirs = {norm(os.path.dirname(p)) for p in size}
+    for d in list(dirs):
+        while d:
+            d = norm(os.path.dirname(d))
+            dirs.add(d)
+    by_name = defaultdict(list)
+    by_code = defaultdict(list)     # the name without its model code (files renamed "YEAR - CODE - …" in their repo)
+    for p in size:
+        by_name[os.path.basename(p).lower()].append(p)
+        parts = os.path.basename(p).split(' - ')
+        if len(parts) >= 3:
+            by_code[' - '.join(parts[:1] + parts[2:]).lower()].append(p)
+    subs_sorted = sorted(subs, key=len, reverse=True)
 
 
 def sub_of(path):
@@ -100,24 +128,34 @@ def exists(path):
 
 
 # ---- moves -------------------------------------------------------------------------------------------------------
-pairs = []
-try:
-    for _name, old, new in json.load(open(os.path.join(TOP, 'tools', 'nest_moves.json')))['moves']:
-        pairs.append((old, new))
-except Exception:
-    pass
-try:
-    pairs += list(json.load(open(os.path.join(TOP, 'tools', 'submodule_moves.json'))).items())
-except Exception:
-    pass
-home = 'WBSps.ca/Github.WardBeckSystems'
-repo_home = {os.path.basename(s): s for s in subs if s.startswith(home + '/')}
-pairs.sort(key=lambda x: len(x[0]), reverse=True)
-code_home = {}      # M470A -> the module's repo (the old [2026/|Products/]Modules/<CAT>/<CODE>/… tree)
-for n, s in repo_home.items():
-    m = re.match(r'^MODULES\.[^.]+\.([^-]+)-', n)
-    if m:
-        code_home[m.group(1).upper()] = s
+pairs, repo_home, code_home = [], {}, {}
+
+
+def load_moves():
+    """The repo moves (old path -> new path) and where each repo / module code lives now."""
+    global pairs, repo_home, code_home
+    pairs = []
+    try:
+        with open(os.path.join(TOP, 'tools', 'nest_moves.json'), encoding='utf-8') as fh:
+            for _name, old, new in json.load(fh)['moves']:
+                pairs.append((old, new))
+    except (OSError, ValueError, KeyError):
+        pass
+    try:
+        with open(os.path.join(TOP, 'tools', 'submodule_moves.json'), encoding='utf-8') as fh:
+            pairs += list(json.load(fh).items())
+    except (OSError, ValueError):
+        pass
+    home = 'WBSps.ca/Github.WardBeckSystems'   # every clone's path starts here (tools/wbs_home.py HOME)
+    repo_home = {os.path.basename(s): s for s in subs if s.startswith(home + '/')}
+    pairs.sort(key=lambda x: len(x[0]), reverse=True)
+    code_home = {}      # M470A -> the module's repo (the old [2026/|Products/]Modules/<CAT>/<CODE>/… tree)
+    for n, s in repo_home.items():
+        m = re.match(r'^MODULES\.[^.]+\.([^-]+)-', n)
+        if m:
+            code_home[m.group(1).upper()] = s
+
+
 OLD_MOD = re.compile(r'^(?:2026/|Products/)?Modules/[^/]+/([^/]+)(?:/(.*))?$')
 
 
@@ -235,9 +273,7 @@ def public(path, attr, frag):
 
 
 # ---- the pages ---------------------------------------------------------------------------------------------------
-only = [norm(a) for i, a in enumerate(sys.argv) if i and sys.argv[i - 1] == '--only']
 stats, unfound, changed = Counter(), Counter(), defaultdict(int)
-
 
 def fix(page, s):
     pdir = norm(os.path.dirname(page))
@@ -318,17 +354,35 @@ def fix(page, s):
             open(p, 'w', encoding='utf-8', errors='surrogateescape').write(new)
 
 
-for s in subs:
-    if only and s not in only:
-        continue
-    for line in git(os.path.join(TOP, s), 'ls-files', '-z').split('\0'):
-        if line.lower().endswith(('.html', '.htm')):
-            fix(s + '/' + line, s)
+def main():
+    global DRY, MAX
+    ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    ap.add_argument('--dry-run', action='store_true', help='count the pages and links it would change, write nothing')
+    ap.add_argument('--only', action='append', default=[], metavar='SUBMODULE-PATH',
+                    help='only the pages of this submodule (path from the WBSps.ca root; repeatable)')
+    ap.add_argument('--max-bytes', type=int, default=MAX,
+                    help=f'largest file the site publishes (default {MAX}, as the Pages build)')
+    a = ap.parse_args()
+    DRY, MAX = a.dry_run, a.max_bytes
+    only = [norm(x) for x in a.only]
+    load_published()
+    load_moves()
+    for s in subs:
+        if only and s not in only:
+            continue
+        for line in git(os.path.join(TOP, s), 'ls-files', '-z').split('\0'):
+            if line.lower().endswith(('.html', '.htm')):
+                fix(s + '/' + line, s)
 
-print(f"{sum(changed.values())} pages in {len(changed)} repos changed{' (dry run)' if DRY else ''}; links: "
-      f"{stats['public']} made public, {stats['same']} already, {stats['unfound']} not found")
-for k, v in unfound.most_common(20):
-    print(f'  not found: {v:6}  {k}')
-if not DRY:
-    with open(os.path.join(TOP, 'logs', 'public_links.repos.txt'), 'w') as fh:
-        fh.write('\n'.join(sorted(changed)) + '\n')
+    print(f"{sum(changed.values())} pages in {len(changed)} repos changed{' (dry run)' if DRY else ''}; links: "
+          f"{stats['public']} made public, {stats['same']} already, {stats['unfound']} not found")
+    for k, v in unfound.most_common(20):
+        print(f'  not found: {v:6}  {k}')
+    if not DRY:
+        os.makedirs(os.path.join(TOP, 'logs'), exist_ok=True)
+        with open(os.path.join(TOP, 'logs', 'public_links.repos.txt'), 'w', encoding='utf-8') as fh:
+            fh.write('\n'.join(sorted(changed)) + '\n')
+
+
+if __name__ == '__main__':
+    main()

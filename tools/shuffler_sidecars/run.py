@@ -1,13 +1,41 @@
 #!/usr/bin/env python3
-"""Write a <file>.md sidecar next to every file in WBS - DATA SHUFFLER.
+# Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
+"""Write a <file>.md sidecar beside every file in WBS - DATA SHUFFLER, so each file can be searched and read as text.
 
-  python3 run.py hash                       # pass 1: SHA-256 of every file -> hashes.tsv
-  python3 run.py write                      # pass 2: write every sidecar into the archive
-  python3 run.py test --ext v,vhd --limit 30 [--out DIR]
-        # write sidecars for a sample into DIR (default preview/) mirroring the tree,
-        # never touching the archive. Prints which extractor handled each file.
+Pass 1 (hash) takes the SHA-256 of every file into hashes.tsv, so each sidecar can list the identical copies
+elsewhere. Pass 2 (write) runs, for each file, the extractor that handles its extension or name (extractors/*.py, see
+core.py for the contract; a generic text-or-binary reader otherwise, also when an extractor fails or takes over 120 s)
+and writes the sidecar: summary and keywords, file facts (type, modified date as YYYY|n, size, SHA-256, identical
+copies, the extractor used), functions with signatures, parameters and calls, the structure, and the full text. Files
+run in a pool of worker processes. It never overwrites a .md it did not write (it marks its own); a clash gets
+<file>.sidecar.md. Test mode writes a sample into a preview folder instead of the archive.
 
-Extractors live in extractors/*.py (see core.py for the contract).
+Reads:   every file under the archive folder (default: WBS - DATA SHUFFLER at the WBSps.ca root; --root to change);
+         tools/shuffler_sidecars/hashes.tsv
+Writes:  hash: tools/shuffler_sidecars/hashes.tsv; write: <file>.md beside every file in the archive, and
+         write_log.tsv (files that failed); test: <out>/<rel>.md and <out>/_test_log.tsv (default out: preview/)
+Status:  one-off (done 2026-11-12: hashed 321,742 files and wrote 321,744 sidecars in 357 s, no failures). The archive
+         folder is no longer on this machine (it was beside the repo root; the Google Drive copy is
+         "wbsPS-NOT UPLOADED/WBS - OFFICIAL data shuffler")
+Rerun:   safe: sidecars it wrote are rewritten, hand-written .md files are never touched. hash rewrites hashes.tsv.
+Needs:   python3; extractors use PyMuPDF (pdf), openpyxl / python-docx / olefile (office) when installed and fall back
+         to the generic reader without them
+
+Usage:
+    python3 tools/shuffler_sidecars/run.py --help
+    python3 tools/shuffler_sidecars/run.py write --dry-run                    # count files per extractor, write nothing
+    python3 tools/shuffler_sidecars/run.py hash                               # pass 1: hashes.tsv
+    python3 tools/shuffler_sidecars/run.py write                              # pass 2: every sidecar into the archive
+    python3 tools/shuffler_sidecars/run.py test --ext v,vhd --limit 30 [--out DIR]   # a sample into DIR (preview/)
+
+Tutorial:
+    1. Put the archive folder back (or pass --root PATH). Run write --dry-run: it lists how many files each extractor
+       takes, and any extractor that fails to load.
+    2. When changing an extractor, run test --ext <its extensions> --limit 30 and read the sidecars in preview/.
+    3. Run hash, then write (several minutes for 320,000 files on all cores). write_log.tsv lists failures.
+    4. preview/ is scratch: delete it afterwards.
+
+Related: tools/shuffler_sidecars/core.py, tools/shuffler_sidecars/extractors/
 """
 import os, sys, time, signal, hashlib, importlib, argparse, traceback, urllib.parse, datetime
 from multiprocessing import Pool
@@ -16,7 +44,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import core
 
-ROOT = os.path.join(os.path.dirname(HERE), 'WBS - DATA SHUFFLER')
+SITE = os.path.dirname(os.path.dirname(HERE))
+ROOT = os.path.join(SITE, 'WBS - DATA SHUFFLER')   # the archive (--root changes it)
 HASHES = os.path.join(HERE, 'hashes.tsv')
 AUDIT = 'WBS - DATA SHUFFLER - AUDIT.md'
 TIMEOUT = 120
@@ -322,21 +351,48 @@ def process(path):
         return path, 'runner', f'error {e!r}'[:300]
 
 
-def init(out):
-    global OUT
+def init(out, root=None):
+    global OUT, ROOT
     OUT = out
+    ROOT = root or ROOT
     load_extractors()
     load_hashes()
 
 
+def dry_run(files):
+    """Which extractor would take each file (by extension or name), counted; nothing is read or written."""
+    load_extractors()
+    if LOAD_ERR:
+        print('EXTRACTOR LOAD ERRORS:', *LOAD_ERR, sep='\n  ')
+    count = {}
+    for p in files:
+        name = os.path.basename(p).lower()
+        ext = name.rsplit('.', 1)[1] if '.' in name else ''
+        mod = REG_NAME.get(name) or REG_EXT.get(ext)
+        used = mod.__name__.split('.')[-1] if mod else 'generic'
+        count[used] = count.get(used, 0) + 1
+    for k, v in sorted(count.items(), key=lambda x: -x[1]):
+        print(f'{v:8} {k}')
+    print(f'{len(files)} files under {ROOT}; dry run, nothing written')
+
+
 def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument('cmd', choices=['hash', 'write', 'test'])
-    ap.add_argument('--ext', default='')
-    ap.add_argument('--limit', type=int, default=0)
-    ap.add_argument('--out', default=os.path.join(HERE, 'preview'))
-    ap.add_argument('--jobs', type=int, default=os.cpu_count())
+    global ROOT
+    ap = argparse.ArgumentParser(description=__doc__.split('\n\n')[0],
+                                 formatter_class=argparse.RawDescriptionHelpFormatter, epilog=__doc__)
+    ap.add_argument('cmd', choices=['hash', 'write', 'test'], help='hash: hashes.tsv; write: every sidecar; test: a sample')
+    ap.add_argument('--ext', default='', help='test: only these extensions, comma separated ((none) for no extension)')
+    ap.add_argument('--limit', type=int, default=0, help='test: at most N files, spread over the list')
+    ap.add_argument('--out', default=os.path.join(HERE, 'preview'), help='test: where the sample sidecars go')
+    ap.add_argument('--jobs', type=int, default=os.cpu_count(), help='worker processes (default: every core)')
+    ap.add_argument('--root', default=ROOT, help='the archive folder (default: WBS - DATA SHUFFLER at the WBSps.ca root)')
+    ap.add_argument('--dry-run', action='store_true', help='count the files and the extractor for each, write nothing')
     a = ap.parse_args()
+    ROOT = os.path.abspath(a.root)
+    if not os.path.isdir(ROOT):
+        ap.error(f'no archive folder at {ROOT} (pass --root)')
+    if a.dry_run:
+        return dry_run(list(all_files()))
     if a.cmd == 'hash':
         return cmd_hash()
     files = list(all_files())
@@ -355,8 +411,12 @@ def main():
         print('EXTRACTOR LOAD ERRORS:', *LOAD_ERR, sep='\n  ')
     t = time.time()
     stats = {}
-    log = open(os.path.join(HERE, f'{a.cmd}_log.tsv') if a.cmd == 'write' else os.path.join(out, '_test_log.tsv'), 'w') if (a.cmd == 'write' or os.makedirs(out, exist_ok=True) or True) else None
-    with Pool(a.jobs, initializer=init, initargs=(out,), maxtasksperchild=500) as pool:
+    if a.cmd == 'write':
+        log = open(os.path.join(HERE, 'write_log.tsv'), 'w')
+    else:
+        os.makedirs(out, exist_ok=True)
+        log = open(os.path.join(out, '_test_log.tsv'), 'w')
+    with log, Pool(a.jobs, initializer=init, initargs=(out, ROOT), maxtasksperchild=500) as pool:
         for i, (p, used, status) in enumerate(pool.imap_unordered(process, files, chunksize=8)):
             stats[(used, status.split(' ')[0])] = stats.get((used, status.split(' ')[0]), 0) + 1
             if status != 'ok' or a.cmd == 'test':

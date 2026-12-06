@@ -1,22 +1,52 @@
 #!/usr/bin/env python3
-"""Console series pages: PAGES/Series-<name>.md and .html for each console series (Renaissance, R2K, R2K Cool Grey).
+# Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
+"""Write the console series pages, PAGES/Series-<name>.md and .html, for Renaissance, R2K and R2K Cool Grey.
 
-    python3 tools/make_console_series_pages.py
+The facts of each series (what it is, read from its manuals; dated evidence; sizes; modules; specifications) are in
+SERIES below, each with where it was read. The files come from 2026/Consoles/Models/R series (Renaissance)/<folder>
+(the pipeline's working tree; the same folders are in the CONSOLE.MODEL.R-series-Renaissance clone), each series
+taking the files its 'take' rule picks; web thumbnails (<name>_small beside <name>) and traced copies are left out.
+Each page shows a large lead picture, the manuals split by section (tools/explode_manual.py, read from the clone's
+section READMEs), then every photo, drawing and manual as a Google Drive tile with its note, then the text. The .html is
+the markdown rendered into the chrome of PAGES/Project-R2K.html. The consoles index gets a "Console series" section,
+index.html rows for R2K and R2K Cool Grey after R1400, the project pages a link, and the CONSOLE.MODEL.R2K clone's
+README a "The console" block.
 
-Each page: what the series is (read from its manuals), the dated evidence, the marks or sizes, the modules (linked to
-their wiki pages), the specifications, and every manual, drawing and photo of the series (Google Drive links, the
-note of each file). Files come from 2026/Consoles/Models/<folder>; a series takes the files SERIES[...]['take'] picks.
-The consoles index (PAGES/Consoles.md/.html) gets a "Console series" section, the project pages a link.
-Web thumbnails (<name>_small.jpg beside <name>.jpg) are left out.
+Reads:   2026/Consoles/Models/R series (Renaissance)/**; 2026/_catalog/drive/*.json (Drive ids, make_drive_links.py);
+         _catalog/exploded.json; the CONSOLE.MODEL.R-series-Renaissance clone (section READMEs); PAGES/Project-R2K.html
+Writes:  PAGES/Series-Renaissance, Series-R2K, Series-R2K-Cool-Grey (.md and .html); PAGES/Consoles.md/.html (the
+         section); index.html (series rows); PAGES/Project-Renaisance.* and Project-R2K.* (a link, once);
+         README.md of the CONSOLE.MODEL.R2K clone (the block between <!-- console: --> markers)
+Status:  active
+Rerun:   safe: the pages are rewritten whole and every inserted section or row is replaced, not doubled
+Needs:   python package markdown
+
+Usage:
+    python3 tools/make_console_series_pages.py --help
+    python3 tools/make_console_series_pages.py      # write the three series pages and the links to them
+
+Tutorial:
+    1. Change a fact in SERIES (with its source in the archive), or add files to the series' folders.
+    2. If a manual was split since, run tools/explode_manual.py first so its sections show here.
+    3. Run it; it prints each page with its file count. Open PAGES/Series-R2K.html: lead picture, sections, tiles.
+    4. Check `git diff --stat` touches only the pages named above; commit WBSps.ca with explicit paths and the
+       CONSOLE.MODEL.R2K clone's README in its own repo.
+
+Related: tools/explode_manual.py, tools/make_project_repos.py, tools/pipeline/make_drive_links.py, tools/wbs_home.py
 """
+import argparse
 import glob
 import html as H
 import json
 import os
 import re
+import sys
 from urllib.parse import quote
 
 import markdown
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import wbs_home  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 Y = os.path.join(ROOT, '2026')
@@ -35,7 +65,8 @@ def yt(y):
 
 
 def ylink(y):
-    return f'[{yt(y).replace("|", "\\|")}](Year-{y}.md)'
+    bar = yt(y).replace('|', '\\|')   # the | escaped inside a markdown table
+    return f'[{bar}](Year-{y}.md)'
 
 
 SERIES = {
@@ -242,7 +273,7 @@ def label(n, d):
     return re.sub(r'^\d{4} - (?:' + re.escape(d) + r'|R2K|Renaisance) - ', '', stem) + tag
 
 
-CLONE = os.path.join(ROOT, 'WBSps.ca', 'Github.WardBeckSystems', 'CONSOLE', 'MODEL', 'CONSOLE.MODEL.R-series-Renaissance')
+CLONE_REPO = 'CONSOLE.MODEL.R-series-Renaissance'   # its clone: wbs_home.repo_dir(CLONE_REPO), looked up when used
 EXPLODED = os.path.join(ROOT, '_catalog', 'exploded.json')
 
 
@@ -250,6 +281,7 @@ def exploded(s):
     """The manuals split into a folder per section (tools/explode_manual.py), in this series' folders: [(title, folder
     rel to the clone, [(section, pages, note, first piece rel to the site)])]."""
     out = []
+    CLONE = wbs_home.repo_dir(CLONE_REPO)
     for d in s['dirs']:
         for sub in sorted(os.listdir(os.path.join(CLONE, d))) if os.path.isdir(os.path.join(CLONE, d)) else []:
             rd = os.path.join(CLONE, d, sub, 'README.md')
@@ -389,9 +421,6 @@ def link_index(made):
 
 def repo_readme():
     """CONSOLE.MODEL.R2K (the R2K's own repo, what the index's model list opens): its console page and manuals."""
-    import sys
-    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-    import wbs_home
     f = os.path.join(wbs_home.repos()['CONSOLE.MODEL.R2K'], 'README.md')
     s = open(f, encoding='utf-8').read()
     site = 'https://wardbecksystems.github.io/WBSps.ca/PAGES/'
@@ -410,6 +439,8 @@ def repo_readme():
 
 
 def main():
+    argparse.ArgumentParser(description='Write PAGES/Series-<name> for the Renaissance, R2K and R2K Cool Grey '
+                            'consoles, and the links to them.').parse_args()
     drive = load_drive()
     made = []
     for key, s in SERIES.items():

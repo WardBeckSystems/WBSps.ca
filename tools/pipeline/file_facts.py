@@ -1,8 +1,32 @@
-"""Everything the archive's extractors know about one filed file, as JSON (the extractor suite's inspector: GET /api/file).
+#!/usr/bin/env python3
+# Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
+"""Show everything the archive's extractors know about one filed file, as JSON, for the extractor suite's inspector.
 
-usage: python3 -I file_facts.py "<path inside 2026>"
+Given a path relative to 2026/ (the pipeline's working tree, as in the files table), it looks the file up and gathers,
+from every table that exists: its pages of text, title blocks, rotation verdict, dates, modules it names, viewer hover
+boxes, manual sections, parts list, Google Drive copy (with view / preview links) and the models it is filed under.
+The database is opened read-only. A path that is not filed gives {"dest": ..., "filed": false}.
+The extractor suite (2026/extractors) calls it for GET /api/file?path=.
+
+Reads:   DB (default tools/pipeline/wbs_timeline.db), read-only
+Writes:  nothing; JSON on stdout
+Status:  active (the extractor suite's /api/file; its vite.config.ts still runs it from 2026/timelines)
+Rerun:   yes, read-only
+Needs:   standard library only
+
+Usage:
+    python3 tools/pipeline/file_facts.py --help
+    python3 tools/pipeline/file_facts.py "Modules/AMPLIFIERS/M124/MANUALS/1968 - M124 - WBS_M124_Docs.pdf"
+    python3 tools/pipeline/file_facts.py PATH --db path/to/other.db
+
+Tutorial:
+    1. Copy a path from data/files.csv (the dest column) or from the site URL below 2026/.
+    2. Run it and pipe through "python3 -m json.tool"; "filed": false means build.py did not file that path.
+    3. Empty lists mean that stage found nothing for this file, or has not run yet.
+
+Related: tools/pipeline/extractors.py, tools/pipeline/build.py, tools/pipeline/scan_one.py
 """
-import json, os, sqlite3, sys
+import argparse, json, os, sqlite3
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DB = os.path.join(HERE, 'wbs_timeline.db')
@@ -15,8 +39,12 @@ def rows(con, sql, args=()):
 
 
 def main():
-    dest = sys.argv[1].strip('/')
-    con = sqlite3.connect(f'file:{DB}?mode=ro', uri=True, timeout=5)
+    ap = argparse.ArgumentParser(description=__doc__.split('\n', 1)[0])
+    ap.add_argument('path', help='a filed path relative to 2026/ (files.dest)')
+    ap.add_argument('--db', default=DB, help='the timeline database (default: %(default)s)')
+    a = ap.parse_args()
+    dest = a.path.strip('/')
+    con = sqlite3.connect(f'file:{a.db}?mode=ro', uri=True, timeout=5)
     have = {r[0] for r in con.execute("SELECT name FROM sqlite_master")}
     f = rows(con, 'SELECT dest, source, sha256, kind, item, year, year_source, project FROM files WHERE dest = ?', (dest,))
     if not f:

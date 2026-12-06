@@ -1,12 +1,37 @@
+#!/usr/bin/env python3
+# Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
 """Read a WBS drawing title block (or a document's heading) into drawing number, device, title and type.
 
-  info = title_info(text, title_block, rel, codes)
-  info['display_name']  ->  '14-302-01-003 · IKR-10A · INTERCOM KEY CONTROL & AUDIO · FUNCTIONAL'
+The OCR text of a title block (or, for a document, its best heading among the first 40 lines) is cleaned of Ward-Beck
+boilerplate (company name, address, DRN/CKD/SCALE labels), words split by OCR are joined again against a vocabulary
+(the system word list plus title-block words), and digits read as letters inside model numbers are repaired. The text
+keeps the title block's wording and capitals. It finds the drawing number (14-302-01-003, also written B 14 306 06 001),
+the device (a known code first, then anything shaped like one: M441M, IKR-10A, SA14-307, POD 7) and the document type
+(SCHEMATIC, COMPONENT LAYOUT, FRONT PANEL, ...), and makes a display name from them:
 
-Text keeps the wording and capitals of the title block; only OCR damage is repaired
-(digits read as letters inside model numbers, words split by a space, Ward-Beck boilerplate).
+    info = title_info(text, title_block, rel, codes)
+    info['display_name']  ->  '14-302-01-003 · IKR-10A · INTERCOM KEY CONTROL & AUDIO · FUNCTIONAL'
+
+Reads:   /usr/share/dict/words (once, at import, if present); the text it is given
+Writes:  nothing (run on its own, it prints what it reads from a text file)
+Status:  library (imported by tools/engineering/scan_ingest.py and convert_boards.py)
+Rerun:   safe; no side effects
+Needs:   standard library only
+
+Usage:
+    python3 tools/engineering/titles.py --help
+    python3 tools/engineering/titles.py OCR.txt [--title-block TB.txt] [--rel "path/as/filed.pdf"]   # print the fields
+
+Tutorial:
+    1. In code: `from titles import title_info, safe_filename, drawing_numbers, DWG_RE` (put tools/engineering on
+       sys.path). codes maps each upper-case or hyphen-free device code to its canonical form.
+    2. To test a reading by hand, save the OCR text to a file and run this script on it; check dwg_no, device and title.
+    3. A new OCR misreading: add the word to VOCAB, the label to BOILER or STRIP, or the prefix to PART_REFS, and
+       rerun scan_ingest.py --retag to apply it to the stored scans.
+
+Related: tools/engineering/scan_ingest.py, tools/engineering/convert_boards.py
 """
-import re
+import argparse, json, re
 
 DWG_RE = re.compile(r'(?<![\d-])([A-D])?\s?((?:14\s?-\s?)?\d{2,6})\s?-\s?(0\d)\s?-\s?(\d{3})[A-Z]?(?!\d)'
                     r'|(?<![\d-])([A-D])?\s?(14\s\d{3})\s(0\d)\s(\d{3})(?!\d)')  # title blocks also write B 14 306 06 001
@@ -185,3 +210,19 @@ def safe_filename(name, limit=120):
     """A display name made safe for a file or folder name (keeps &, #, commas)."""
     name = name.replace(' · ', ' - ').replace('/', '-')
     return re.sub(r'[\\:*?"<>|]', '', name)[:limit].strip(' .-')
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split('\n\n')[0],
+                                 formatter_class=argparse.RawDescriptionHelpFormatter, epilog=__doc__)
+    ap.add_argument('text', help='a text file: the OCR text of the drawing or document')
+    ap.add_argument('--title-block', default='', help='a text file: the OCR text of its title-block crop')
+    ap.add_argument('--rel', default='', help='the file\'s path as filed (its name helps find the device)')
+    args = ap.parse_args()
+    text = open(args.text, errors='replace').read()
+    tb = open(args.title_block, errors='replace').read() if args.title_block else ''
+    print(json.dumps(title_info(text, tb, args.rel or args.text, {}), indent=2, ensure_ascii=False))
+
+
+if __name__ == '__main__':
+    main()

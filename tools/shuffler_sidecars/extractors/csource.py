@@ -1,4 +1,8 @@
-"""C-like and high-level source extractor: C/C++ (incl. preprocessed .i), Java, C#,
+#!/usr/bin/env python3
+# Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
+"""Sidecar text for C-family and other high-level sources: each function with its signature, comment, parameters and calls.
+
+C-like and high-level source extractor: C/C++ (incl. preprocessed .i), Java, C#,
 JavaScript, IDL, Arduino/Processing sketches, Visual Basic (classic + .NET), Python.
 
 Produces a per-function breakdown (name, kind, line, signature, doc, params,
@@ -9,6 +13,25 @@ Parsing strategy (C family): comments, strings and preprocessor directives are
 masked to spaces (same length, newlines kept) so offsets line up with the
 original; braces/semicolons are then scanned scope by scope.  Doc comments and
 signatures are taken from the original text.
+
+Reads:   the one file it is given, read-only and in memory (never executed, never extracted to disk)
+Writes:  nothing (run.py writes the sidecar from the dict extract() returns; see core.py for its keys)
+Status:  library (loaded by tools/shuffler_sidecars/run.py for the extensions in EXTS; used 2026-11-12 for the
+         WBS - DATA SHUFFLER sidecars)
+Rerun:   safe; no side effects
+Needs:   standard library only
+
+Usage:
+    cd tools/shuffler_sidecars && python3 -m extractors.csource --help
+    cd tools/shuffler_sidecars && python3 -m extractors.csource FILE.c          # print what it reads, as JSON
+    python3 tools/shuffler_sidecars/run.py test --ext c --limit 30           # sample sidecars into preview/
+
+Tutorial:
+    1. To improve how a file reads, run this module on it and look at the JSON (paragraphs, functions, outline).
+    2. Change the parser, run it again, then run.py test --ext <the extensions> on a sample and read preview/.
+    3. Keep it read-only and quick (run.py falls back to the generic reader after 120 s).
+
+Related: tools/shuffler_sidecars/core.py, tools/shuffler_sidecars/run.py
 """
 import os, re, bisect, ast, html
 
@@ -1844,3 +1867,8 @@ def extract(path):
         except Exception:
             return {'kind': 'source', 'type': TYPE_NAMES.get(ext, 'Source file'),
                     'notes': [f'csource parser failed ({type(e).__name__}).']}
+
+
+if __name__ == '__main__':
+    import core as _core   # run as: python3 -m extractors.csource (from tools/shuffler_sidecars)
+    _core.cli(extract, __doc__)

@@ -2,19 +2,35 @@
 # Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
 """Each converted board linked to its sub-assembly's repo, and each sub-assembly's repo to its boards.
 
-    python3 tools/engineering/link_subassemblies.py [--dry-run]
+It reads which boards belong to which SUBASSEMBLY.SA14-nnn repo (tools/subassemblies.json, from make_subassemblies.py)
+and writes the link both ways: into each board's board.json and README.md and under its card on the boards' index, and
+into each sub-assembly repo's README "## Boards" list, as links to the boards' pages on the site. It only rewrites a
+file whose text changes, and prints each file it changes.
 
-Data: tools/subassemblies.json (make_subassemblies.py: SUBASSEMBLY.SA14-nnn repo → its boards, the folder names under
-Engineering/PCB/). Writes, and is safe to run again:
+Reads:   tools/subassemblies.json; Engineering/PCB/<board>/board.json, README.md; Engineering/PCB/index.html;
+         each SUBASSEMBLY.SA14-nnn repo's README.md (found with tools/wbs_home.py)
+Writes:  Engineering/PCB/<board>/board.json ("subassembly": {sa, title, repo, url});
+         Engineering/PCB/<board>/README.md (a "Sub-assembly:" line under the title, to the repo on GitHub);
+         Engineering/PCB/index.html (the SA14-nnn under each board's card); <SA repo>/README.md (its boards linked)
+Status:  active (written 2026-12-06; convert_boards.py runs it after it rewrites the boards)
+Rerun:   safe and idempotent: the old links are taken out and written again; unchanged files are not touched
+Needs:   standard library only
 
-- Engineering/PCB/<board>/board.json  "subassembly": {sa, title, repo, url}
-- Engineering/PCB/<board>/README.md   a "Sub-assembly:" line under the title, to the repo on GitHub
-- Engineering/PCB/index.html          the SA14-nnn under each board's card, to the repo
-- <SA repo>/README.md                 its "## Boards" list linked to each board's page on the site
+Usage:
+    python3 tools/engineering/link_subassemblies.py --help
+    python3 tools/engineering/link_subassemblies.py --dry-run     # name each file it would change
+    python3 tools/engineering/link_subassemblies.py               # write the links both ways
 
-convert_boards.py runs this after it rewrites the boards; folder_index.py shows the board.json link on the board's page.
+Tutorial:
+    1. Run it after tools/make_subassemblies.py changes tools/subassemblies.json, or after convert_boards.py (which
+       already calls it).
+    2. Run --dry-run first; "missing board folder" lines name boards in the JSON with no folder in Engineering/PCB.
+    3. Run it, then commit the site files and, in each sub-assembly repo that changed, its README.md.
+    4. tools/pipeline/folder_index.py shows the board.json link on each board's page.
+
+Related: tools/make_subassemblies.py, tools/engineering/convert_boards.py, tools/pipeline/folder_index.py, tools/wbs_home.py
 """
-import json, os, re, sys
+import argparse, json, os, re, sys
 from urllib.parse import quote
 
 TOP = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -24,7 +40,7 @@ import wbs_home   # noqa: E402
 PCB = os.path.join(TOP, 'Engineering', 'PCB')
 SITE = 'https://wardbecksystems.github.io/WBSps.ca/'
 OWNER = 'WardBeckSystems'
-DRY = '--dry-run' in sys.argv
+DRY = False
 MARK = 'Sub-assembly: '
 
 
@@ -38,6 +54,11 @@ def write(path, old, new, what):
 
 
 def main():
+    global DRY
+    ap = argparse.ArgumentParser(description=__doc__.split('\n\n')[0],
+                                 formatter_class=argparse.RawDescriptionHelpFormatter, epilog=__doc__)
+    ap.add_argument('--dry-run', action='store_true', help='name each file it would change, write nothing')
+    DRY = ap.parse_args().dry_run
     index = json.load(open(os.path.join(TOP, 'tools', 'subassemblies.json'), encoding='utf-8'))
     of = {}   # board folder → its sub-assembly
     for repo, s in index.items():

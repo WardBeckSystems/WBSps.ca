@@ -1,24 +1,43 @@
-"""Make a browser-viewable preview of every file a browser can't show by itself.
+#!/usr/bin/env python3
+# Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
+"""Make a browser-viewable preview of every archive file a browser can't show by itself.
 
-  2026/_previews/<path relative to 2026>.<pdf|png|svg|html|txt>
-  2026/_previews/manifest.js   window.PREVIEWS = {"<rel path>": "<preview rel path>", ...}  (works over file://)
+For each filed copy in the database: Word / WordPerfect / Excel / CorelDRAW / RTF -> PDF (LibreOffice headless, 40
+files per run); PSD / TIFF / EPS / BMP -> PNG (ImageMagick, at most 2400 px); DXF -> SVG (ezdxf); Tango-PCB .pcb and
+Eagle .brd -> SVG plus an interactive HTML board viewer (pcb_render.py); OrCAD .dsn -> TXT (the text strings recovered
+from the binary). A preview newer than its source is kept, so a re-run converts only what changed. One bad file is
+reported and skipped.
 
-  Word / WordPerfect / Excel / CorelDraw / RTF -> PDF   (LibreOffice, headless)
-  PSD / TIFF / EPS / BMP                       -> PNG   (ImageMagick, max 2400 px)
-  DXF                                          -> SVG   (ezdxf)
-  Tango-PCB .pcb, Eagle .brd                   -> SVG + interactive HTML viewer (pcb_render.py)
-  OrCAD .dsn (binary schematic)                -> TXT   (part names / text strings recovered from the file)
-Existing previews newer than their source are kept, so re-runs only convert what changed.
+Reads:   DB table files (dest); the files under ROOT_2026 (WBSps.ca/2026, the archive working tree; Modules/<CAT>/<M>
+         are links to the module clones in WBSps.ca/Github.WardBeckSystems)
+Writes:  ROOT_2026/_previews/<2026 path>.<pdf|png|svg|html|txt>; ROOT_2026/_previews/manifest.js
+         (window.PREVIEWS = {"<path>": "<preview path>"}, works over file://) and manifest.json (both replaced)
+Status:  active (run_all.sh, after refresh_notes.py)
+Rerun:   safe; only previews older than their source are made again; the manifests are rewritten
+Needs:   libreoffice, ImageMagick (convert), python ezdxf; pcb_render.py (here)
 
-usage: python3 make_previews.py DB_PATH ROOT_2026
+Usage:
+    python3 tools/pipeline/make_previews.py --help
+    python3 tools/pipeline/make_previews.py --dry-run               # count what would be converted, nothing written
+    python3 tools/pipeline/make_previews.py [DB_PATH] [ROOT_2026]    # convert what is new or changed
+
+Tutorial:
+    1. Run after build.py has filed new files (run_all.sh does). A first run over the whole archive takes hours
+       (LibreOffice); later runs only convert what changed.
+    2. Read the per-extension lines: "N previews, M failed". A failed file prints "skip <path>: <reason>" above.
+    3. make_html.py uses manifest.json for thumbnails; make_site.py publishes the PCB viewers, SVG and text previews
+       (not the converted scans).
+
+Related: tools/pipeline/pcb_render.py, tools/pipeline/make_html.py, tools/pipeline/make_viewer.py, tools/pipeline/make_site.py
 """
-import html, json, os, re, shutil, sqlite3, subprocess, sys, tempfile
+import argparse, html, json, os, re, shutil, sqlite3, subprocess, sys, tempfile
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import pcb_render
+HERE = os.path.dirname(os.path.abspath(__file__))
+TOP = os.path.dirname(os.path.dirname(HERE))   # the WBSps.ca repo
+sys.path.insert(0, HERE)
+import pcb_render  # noqa: E402
 
-DB, ROOT = sys.argv[1], sys.argv[2]
-PREV = os.path.join(ROOT, '_previews')
+DB = ROOT = PREV = None   # set by main() from the command line
 OFFICE = {'.doc', '.docx', '.wpd', '.wp', '.xls', '.xlsx', '.rtf', '.cdr'}
 IMAGE = {'.psd', '.tif', '.tiff', '.eps', '.bmp'}
 
@@ -165,8 +184,26 @@ def dsn(src, dst):
 
 
 def main():
-    con = sqlite3.connect(DB)
+    global DB, ROOT, PREV
+    ap = argparse.ArgumentParser(description=__doc__.split('\n', 1)[0])
+    ap.add_argument('db', nargs='?', default=os.path.join(HERE, 'wbs_timeline.db'), help='the timeline database')
+    ap.add_argument('root', nargs='?', default=os.path.join(TOP, '2026'), help='the archive working tree (default: WBSps.ca/2026)')
+    ap.add_argument('--dry-run', action='store_true', help='count what would be converted, write nothing')
+    args = ap.parse_args()
+    DB, ROOT = args.db, args.root
+    PREV = os.path.join(ROOT, '_previews')
+    con = sqlite3.connect(f'file:{DB}?mode=ro', uri=True)   # it only reads the database
     rels = [r for (r,) in con.execute('SELECT dest FROM files')]
+    if args.dry_run:
+        todo = {}
+        for rel in rels:
+            src, ext = os.path.join(ROOT, rel), os.path.splitext(rel)[1].lower()
+            out = '.pdf' if ext in OFFICE else '.png' if ext in IMAGE else '.svg' if ext == '.dxf' else \
+                '.html' if ext in ('.pcb', '.brd') else '.txt' if ext == '.dsn' else None
+            if out and os.path.exists(src) and not fresh(src, target(rel, out)):
+                todo[ext] = todo.get(ext, 0) + 1
+        print('dry run: to convert ' + (', '.join(f'{n} {e}' for e, n in sorted(todo.items())) or 'nothing') + '; nothing written')
+        return
     os.makedirs(PREV, exist_ok=True)
     manifest, office_batch, stats = {}, [], {}
     for rel in rels:

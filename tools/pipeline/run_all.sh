@@ -1,14 +1,68 @@
 #!/usr/bin/env bash
-# Rebuild the sorted 2026 tree, the timeline database, the data exports and the timeline page.
-# Run after OCR (extract_text.py / ocr_media.py) has filled wbs_timeline.db.
-# 2026/ is the master copy. WBSps.env is a drop folder, empty between runs: archive_store.py lays the archive out in it
-# (hard links to the files' homes in 2026/) for the stages below, sorts in whatever new material was dropped there, and
-# empties it again at the end. Nothing is removed from it unless its bytes are safe in 2026/.
+# Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
+#
+# Rebuild the whole archive from its files: the sorted 2026 tree, the timeline database, the data exports, the wiki
+# and every page, end to end, in the one order that works.
+#
+# Run after OCR (extract_text.py / ocr_media.py) has filled wbs_timeline.db. 2026/ is the master copy. WBSps.env is a
+# drop folder, empty between runs: archive_store.py lays the archive out in it (hard links to the files' homes in
+# 2026/) for the stages below, sorts in whatever new material was dropped there, and empties it again at the end.
+# Nothing is removed from it unless its bytes are safe in 2026/. The previous Products / Consoles / ADVERTISEMENTS /
+# DOCUMENTS / PHOTOS trees are kept aside as _old_<name>_<stamp> and removed only after archive_store.py check passes.
+# Then: extract (docs, zips, office, CAD), dates, build.py sorts the tree, notes, previews, OCR re-reads (GPU venv),
+# parts lists, registers, rotation, title blocks, the tracer, module extras, wiki, packages, HTML, timeline, folder
+# indexes, page chrome, relinking, and make_site.py's public copy in site/.
+#
+# Reads:   WBSps.env (the drop folder) and 2026/ (the archive tree); tools/pipeline/wbs_timeline.db and data/ (links
+#          into 2026/timelines); the OCR venv 2026/extractors/ocr_tool/venv-gpu; 2026/extractors (npm build:cad)
+# Writes:  2026/ (re-sorted tree, notes, wiki PAGES/, HTML, _catalog/, _traces/, Engineering/IO, CAM, ORCAD ...),
+#          wbs_timeline.db, 2026/timelines/data/*.csv|json and timeline.html, site/ (make_site.py),
+#          tools/pipeline/trace_cad.js|cjs and cam.js (copied from the build:cad output in 2026/timelines/)
+# Status:  active, but built for the 2026/ tree: the published site is now the WBSps.ca repo root, which this does
+#          not write (except tools/relink_media.py). Run it only to rebuild 2026/ and site/.
+# Rerun:   yes, it is the rebuild; it moves the old sorted trees aside, rebuilds them and deletes the old ones at the
+#          end. Hours. make_index.py rewrites 2026/index.html, so hand edits made there since are lost.
+# Needs:   python3 (with the user's markdown package for make_html.py), the OCR venv (easyocr, torch, numpy, Pillow,
+#          scikit-image, scipy), node + npm (2026/extractors), poppler (pdftoppm, pdftotext), unzip
+#
+# Usage:
+#     tools/pipeline/run_all.sh --help
+#     tools/pipeline/run_all.sh --dry-run     # check every script and folder it calls exists; run nothing
+#     tools/pipeline/run_all.sh               # the full rebuild (hours)
+#
+# Tutorial:
+#     1. Make sure no OCR pass is still running (stats.py / 2026/status.html shows "running") and that 2026/ is backed up.
+#     2. Run with --dry-run: every MISSING line is a step that would fail or be skipped; fix those first.
+#     3. Start it in the background with a log: nohup tools/pipeline/run_all.sh > tools/pipeline/logs/run_all.log 2>&1 &
+#        and follow the log; stats_loop.sh keeps 2026/status.html fresh meanwhile.
+#     4. It stops at the first failing step (set -e); the OCR steps are allowed to fail (|| true). If it stops before
+#        the end, the _old_* trees are still in 2026/ and WBSps.env is still full: fix, then run it again.
+#     5. At the end it prints "done". Check 2026/index.html, a wiki page and the timeline; then commit only your paths.
+#
+# Related: tools/pipeline/archive_store.py, tools/pipeline/build.py, tools/pipeline/make_wiki.py,
+#          tools/pipeline/page_chrome.py, tools/pipeline/make_site.py, tools/pipeline/stats_loop.sh
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
-ROOT="$(cd "$HERE/../../2026" && pwd)"   # the archive working tree (this script: tools/pipeline)                 # .../2026
+ROOT="$(cd "$HERE/../../2026" && pwd)"   # the archive working tree (this script: tools/pipeline)
 ARCHIVE="$(dirname "$ROOT")/WBSps.env"
-DB="$HERE/wbs_timeline.db"
+DB="$HERE/wbs_timeline.db"                # a link to 2026/timelines/wbs_timeline.db
+STATE="$ROOT/timelines"                   # the pipeline's state: data/, logs/, timeline.html (tools/pipeline links into it)
+TOOLS="$(cd "$HERE/.." && pwd)"           # tools/
+OCR_PY="$ROOT/extractors/ocr_tool/venv-gpu/bin/python"   # the OCR venv (2026/extractors; public/extractors links to it)
+
+case "${1:-}" in
+  -h|--help) sed -n '2,43p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+  --dry-run)
+    bad=0
+    for p in "$ROOT" "$DB" "$STATE" "$HERE/data" "$OCR_PY" "$ROOT/extractors/package.json" "$TOOLS/module_extras.py" \
+             "$TOOLS/relink_media.py" "$TOOLS/engineering/make_index.py" $(grep -o '"\$HERE/[A-Za-z_0-9]*\.py"' "$0" | tr -d '"' | sed "s|\$HERE|$HERE|" | sort -u); do
+      if [ -e "$p" ]; then echo "ok       $p"; else echo "MISSING  $p"; bad=1; fi
+    done
+    [ -d "$ARCHIVE" ] || echo "note     $ARCHIVE does not exist yet (archive_store.py view makes it)"
+    exit "$bad" ;;
+  "") ;;
+  *) echo "unknown option: $1 (try --help)" >&2; exit 2 ;;
+esac
 
 python3 -I "$HERE/archive_store.py" view "$ARCHIVE" "$ROOT" "$DB"   # the archive as it was, from 2026 (new drops are kept)
 python3 -I "$HERE/extract_docs.py" "$ARCHIVE" "$DB"
@@ -45,9 +99,9 @@ EOF
 python3 -I "$HERE/make_binders.py" "$ARCHIVE" "$ROOT" "$DB"   # the binder spines: each job on the shelf into the project list, its photos filed
 
 # RTO-144 connection sheets from the previous tree go into the matching new module folders
-python3 -I - "$ROOT" "$DB" "$stamp" <<'EOF'
+python3 -I - "$ROOT" "$DB" "$stamp" "$HERE" <<'EOF'
 import os, shutil, sqlite3, sys, glob
-root, db, stamp = sys.argv[1:4]
+root, db, stamp, here = sys.argv[1:5]
 cat = dict(sqlite3.connect(db).execute('SELECT code, category FROM modules'))
 n = 0
 old = os.path.join(root, f'_old_Modules_{stamp}')
@@ -55,7 +109,7 @@ for f in glob.glob(os.path.join(old, '*', '*', '* - RTO-144 Connections.pdf')) +
         glob.glob(os.path.join(old, '*', '*', 'PINOUTS', '* - RTO-144 Connections.pdf')):
     code = os.path.relpath(f, old).split(os.sep)[1]
     c = cat.get(code, 'UNSORTED')
-    sys.path.insert(0, os.path.join(root, 'timelines'))
+    sys.path.insert(0, here)   # build.py lives in tools/pipeline
     sys.argv = ['build.py', '', '', '']
     from build import device_folder
     dst = os.path.join(root, device_folder(code, c), 'PINOUTS')
@@ -71,24 +125,27 @@ python3 -I "$HERE/refresh_notes.py" "$DB" "$ROOT"
 python3 -I "$HERE/make_previews.py" "$DB" "$ROOT"
 [ -f "$HERE/data/drive_listing.csv" ] && python3 -I "$HERE/make_drive_links.py" "$DB" "$ARCHIVE"   # Google Drive copies to embed (data/drive_listing.csv from drive/drive_listing.gs)
 python3 -I "$HERE/make_viewer.py" "$ROOT"
-OCR_GPU=1 "$HERE/../../public/extractors/ocr_tool/venv-gpu/bin/python" "$HERE/bom_ocr.py" "$DB" "$ROOT" || true   # re-read scanned parts lists with word positions
+OCR_GPU=1 "$OCR_PY" "$HERE/bom_ocr.py" "$DB" "$ROOT" || true   # re-read scanned parts lists with word positions
 python3 -I "$HERE/make_sections.py" "$DB"   # manual sections, shared boilerplate
 python3 -I "$HERE/make_mentions.py" "$DB"   # modules named in other drawings; consoles connected to the modules they show
 python3 -I "$HERE/make_consoles.py" "$DB" "$ARCHIVE"   # console lives: re-homed consoles, user consoles from PUBLIC/Members
-OCR_GPU=1 "$HERE/../../public/extractors/ocr_tool/venv-gpu/bin/python" "$HERE/hotspots.py" "$DB" "$ROOT" || true   # word positions of module numbers -> viewer hover links
-python3 -I "$HERE/make_bom.py" "$DB" "$HERE"   # parts lists -> bom table, data/bom.csv
+OCR_GPU=1 "$OCR_PY" "$HERE/hotspots.py" "$DB" "$ROOT" || true   # word positions of module numbers -> viewer hover links
+python3 -I "$HERE/make_bom.py" "$DB" "$STATE"   # parts lists -> bom table, data/bom.csv
 python3 -I "$HERE/make_registers.py" "$DB"   # part-number registers and where-used
 python3 -I "$HERE/make_dates_infer.py" "$DB"   # date the undated: title blocks, price lists, jobs, documents, similar models, console_lives.json
-OCR_GPU=1 "$ROOT/extractors/ocr_tool/venv-gpu/bin/python" "$HERE/audit_rotation.py" "$DB" "$ROOT" || true   # which drawings are on their side (new ones only)
+OCR_GPU=1 "$OCR_PY" "$HERE/audit_rotation.py" "$DB" "$ROOT" || true   # which drawings are on their side (new ones only)
 python3 -I "$HERE/make_rotation.py" "$DB"   # show them upright: the audit plus data/rotation_overrides.json
-OCR_GPU=1 "$ROOT/extractors/ocr_tool/venv-gpu/bin/python" "$HERE/reread_turned.py" "$DB" "$ROOT" || true   # turned drawings: title blocks read again upright
+OCR_GPU=1 "$OCR_PY" "$HERE/reread_turned.py" "$DB" "$ROOT" || true   # turned drawings: title blocks read again upright
 python3 -I "$HERE/title_blocks.py" parse "$DB" "$ROOT"   # and parsed again, so the next build names them right
-OCR_GPU=1 "$ROOT/extractors/ocr_tool/venv-gpu/bin/python" "$HERE/make_training.py" "$DB" --detect || true   # SVG tracer training set (word boxes for new drawings)
+OCR_GPU=1 "$OCR_PY" "$HERE/make_training.py" "$DB" --detect || true   # SVG tracer training set (word boxes for new drawings)
 (cd "$ROOT/extractors" && npm run -s build:cad >/dev/null) || true   # the CAD converter (src/traceCad.ts) → trace_cad.js (browser), trace_cad.cjs (command line)
-"$ROOT/extractors/ocr_tool/venv-gpu/bin/python" "$HERE/trace_drawings.py" "$DB" 2>&1 | grep -v -i warning || true   # traced SVGs: overlays + centre lines, the data the CAD files are made from
-"$ROOT/extractors/ocr_tool/venv-gpu/bin/python" "$HERE/make_curve_notes.py" "$DB" "$ROOT" || true   # beside each traced drawing "<name> (traced).json": its curves, boxes, words, wire groups; a summary in its note
-python3 -I "$ROOT/../tools/module_extras.py"   # each module: (EXTRACTED).svg beside traced scans, KICAD/, PINOUTS/, MECHANICAL front panel, RTO.json
-python3 -I "$HERE/audio_catalog.py" "$ARCHIVE" "$DB" "$HERE"   # audio -> audio table, data/audio.csv
+for f in trace_cad.js trace_cad.cjs cam.js; do   # build:cad still writes to 2026/timelines/ (extractors/package.json): bring a newer build here
+  if [ -f "$STATE/$f" ] && [ "$STATE/$f" -nt "$HERE/$f" ]; then cp "$STATE/$f" "$HERE/$f"; fi
+done
+"$OCR_PY" "$HERE/trace_drawings.py" "$DB" 2>&1 | grep -v -i warning || true   # traced SVGs: overlays + centre lines, the data the CAD files are made from
+"$OCR_PY" "$HERE/make_curve_notes.py" "$DB" "$ROOT" || true   # beside each traced drawing "<name> (traced).json": its curves, boxes, words, wire groups; a summary in its note
+python3 -I "$TOOLS/module_extras.py"   # each module: (EXTRACTED).svg beside traced scans, KICAD/, PINOUTS/, MECHANICAL front panel, RTO.json
+python3 -I "$HERE/audio_catalog.py" "$ARCHIVE" "$DB" "$STATE"   # audio -> audio table, data/audio.csv
 python3 -I "$HERE/import_orcad.py" "$ARCHIVE" "$ROOT"   # OrCAD schematics, netlists, BOMs -> Engineering/ORCAD (drawn live)
 python3 -I "$HERE/import_cam.py" "$ARCHIVE" "$ROOT"   # Gerbers, drill tapes, pen plots -> Engineering/CAM, Engineering/Plots (drawn live)
 python3 -I "$HERE/make_io.py" "$DB" "$ROOT"   # inputs / outputs / power read from each device's documents (Engineering/IO)
@@ -100,14 +157,15 @@ python3 -I "$HERE/make_sim.py" "$DB" "$ROOT"        # simulator.html
 python3 -I "$HERE/make_wiki.py" "$DB" "$ROOT" "$(dirname "$ROOT")"   # again, now that packages exist
 python3 -I "$HERE/make_contents.py" "$DB" "$ROOT"   # every note and device page: its contents in order, as JSON (with the line drawing)
 python3 "$HERE/make_html.py" "$ROOT"   # HTML wiki + index.html in every model / job folder (needs the user's markdown package, so no -I)
-python3 -I "$HERE/make_timeline.py" "$DB" "$HERE"
+python3 -I "$HERE/make_timeline.py" "$DB" "$STATE"   # data/*.json and timeline.html in 2026/timelines
 python3 -I "$HERE/make_ad_timeline.py" "$ROOT"   # ADVERTISEMENTS/index.html: the ads, brochures and press as a timeline of pictures (ad_dates.json)
 python3 -I "$HERE/make_everything.py" "$DB" "$ROOT"   # everything.html: every distinct archive file
-# landing page 2026/index.html is owned by the Engineering tools (another session); refresh it if present
-[ -f "$ROOT/Engineering/_tools/make_index.py" ] && python3 -I "$ROOT/Engineering/_tools/make_index.py" "$ROOT"
+# landing page 2026/index.html (tools/engineering/make_index.py, was 2026/Engineering/_tools/): rewritten whole,
+# so hand edits made to 2026/index.html since the last run are lost
+python3 -I "$TOOLS/engineering/make_index.py" "$ROOT"
 python3 -I "$HERE/folder_index.py" "$ROOT"   # an index.html in every folder that has no page of its own
 python3 -I "$HERE/page_chrome.py" "$ROOT"   # every page: scanner bar, LIKE.AUDIO link, coffee cup (_catalog/wbs_scan.js)
-python3 "$(dirname "$ROOT")/tools/relink_media.py"   # broken links -> where the file lives now (moved media: its WardBeckSystems repo)
+python3 "$TOOLS/relink_media.py"   # broken links -> where the file lives now (moved media: its WardBeckSystems repo)
 python3 -I "$HERE/make_site.py" "$ROOT" "$(dirname "$ROOT")/site"   # the public GitHub Pages copy: pages + meta links, no scans, nothing private
 # every file in the view and every new drop has its home in 2026 (stops here if one does not), and only then are the
 # previous trees removed and WBSps.env emptied

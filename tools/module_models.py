@@ -1,30 +1,49 @@
 #!/usr/bin/env python3
 # Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
-"""A 3-D model of every module drawn in a mechanical drawing: <module>/MECHANICAL/<Mxxx>.model.json (and, made from
-it by tools/stl/make_stl.mjs, <Mxxx>.stl), and the site's copy 2026/_catalog/models/<Mxxx>.json + index.json that
-2026/stl.html views and generates STLs from.
+"""A 3-D model (JSON, then STL) of every module whose front panel or mechanics are drawn in the archive.
 
 A module is taken when its MECHANICAL folder holds a traced mechanical drawing ("(traced).json"), an AutoCAD file,
-or its front panel was drawn from one (make_panels.py kinds cad / traced / layout / drawing): 194 modules.
-
-The model (format "wbs-model/1", mm, x right / y up from the panel's lower-left corner, z out of the face):
-  size      w x h of the front panel, d behind it: the module's own TECHNICAL DATA "Dimensions" (Specifications.json)
+or its front panel was drawn from one (make_panels.py kinds cad / traced / layout / drawing). The model (format
+"wbs-model/1", mm, x right / y up from the panel's lower-left corner, z out of the face):
+    size    w x h of the front panel, d behind it: the module's TECHNICAL DATA "Dimensions" (Specifications.json)
             when it prints them, else the drawing sheet's scale (a 1:1 drawing), else 41 mm wide (1.6", the common
             module) and the drawn panel's proportions; "size_from" says which
-  panel     t (3.2 mm, 1/8" aluminium)
-  holes     what the front panel drawing draws as closed shapes, found by rendering the panel SVG
-            (<Mxxx> - front panel.svg) and taking the white regions enclosed by ink, and the solid ink dots:
-              circle  d <= 12.7 mm  -> a through hole (jack, lamp, switch, screw)
-              circle  d >  12.7 mm  -> a control: a 9.5 mm (3/8") bushing hole and a knob of the drawn size
-              rect    >= 3 mm a side -> a cut-out (meter window, key, display)
-  knobs     the controls above, {x, y, r}
-  body      "card" (a PC card 1.6 mm thick down the middle, the module's depth) or "chassis" (a box behind a panel
-            wider than 100 mm: rack units)
-A module whose front panel is not drawn anywhere (only its cover plate, brackets, ...) gets the panel blank.
-Nothing is drawn that the drawing does not draw; the panel picture (from) and what was found are kept in the JSON.
+    panel   t (3.2 mm, 1/8" aluminium)
+    holes   the closed shapes the front-panel drawing draws, found by rendering the panel SVG (<M> - front panel.svg)
+            and taking the white regions enclosed by ink, and the solid ink dots: a circle up to 12.7 mm is a through
+            hole (jack, lamp, switch, screw), a bigger one a control (a 9.5 mm bushing hole and a knob of the drawn
+            size); a rectangle 3 mm or more a side is a cut-out (meter window, key, display)
+    knobs   the controls above, {x, y, r}
+    body    "card" (a PC card down the middle, the module's depth) or "chassis" (a panel wider than 100 mm)
+A module whose front panel is not drawn anywhere gets the panel blank. Nothing is drawn that the drawing does not draw.
+tools/stl/make_stl.mjs then makes <M>.stl from each model JSON.
 
-    python3 tools/module_models.py [Mxxx ...]       then   node tools/stl/make_stl.mjs
+Reads:   every MODULES.* clone (tools/wbs_home.py): MECHANICAL/<M> - front panel.svg, *(traced).json, *.dwg,
+         Specifications.json, README.md
+Writes:  <module>/MECHANICAL/<M>.model.json and the "## 3-D model" section of <module>/README.md in each clone;
+         2026/_catalog/models/<CAT>.<M>-<Function>.json and index.json (the STL viewer's data, 2026/stl.html)
+Status:  active (first run 2026-11-27: 194 modules)
+Rerun:   safe: every output is rewritten from the drawings; with module codes given, index.json is left as it was
+Needs:   python packages cairosvg, opencv-python (cv2), numpy, Pillow; node for tools/stl/make_stl.mjs afterwards
+
+Usage:
+    python3 tools/module_models.py --help
+    python3 tools/module_models.py --dry-run                  # the size, holes and knobs found per module; nothing written
+    python3 tools/module_models.py                            # every module, then: node tools/stl/make_stl.mjs
+    python3 tools/module_models.py M124 M460A                 # only these modules (index.json kept)
+    python3 tools/module_models.py M124 --debug /tmp/models   # also a PNG per module of what was found
+
+Tutorial:
+    1. Run after new front panels (tools/make_panels.py, then module_extras.py) or new Specifications.json.
+    2. Try one module with --debug DIR and look at the PNG: red circles are holes and knobs, green boxes cut-outs,
+       the blue box the panel. Wrong finds are fixed in the drawing or the thresholds here, not in the JSON.
+    3. Run it for every module, then node tools/stl/make_stl.mjs for the STLs; open one STL in a viewer.
+    4. Commit inside the module repos (MECHANICAL/<M>.model.json, <M>.stl, README.md).
+
+Related: tools/stl/make_stl.mjs, tools/make_panels.py, tools/module_specs.py, tools/regen_module_readmes.py,
+         tools/pipeline/make_wiki.py (reads index.json)
 """
+import argparse
 import glob
 import io
 import json
@@ -369,12 +388,17 @@ def readme_section(d, m):
 
 def main():
     global DEBUG
-    if '--debug' in sys.argv:
-        DEBUG = sys.argv[sys.argv.index('--debug') + 1]
+    ap = argparse.ArgumentParser(description='A 3-D model JSON of every module drawn in a mechanical drawing.')
+    ap.add_argument('codes', nargs='*', help='module codes (M124 ...); default every module, and index.json rewritten')
+    ap.add_argument('--debug', metavar='DIR', help='write a PNG per module of the shapes found into DIR')
+    ap.add_argument('--dry-run', action='store_true', help='print what is found per module, write nothing')
+    a = ap.parse_args()
+    if a.debug and not a.dry_run:
+        DEBUG = a.debug
         os.makedirs(DEBUG, exist_ok=True)
-        sys.argv.remove(DEBUG)
-    want = set(a for a in sys.argv[1:] if not a.startswith('-'))
-    os.makedirs(SITE, exist_ok=True)
+    want = set(a.codes)
+    if not a.dry_run:
+        os.makedirs(SITE, exist_ok=True)
     index = []
     for d in [d for n, d in sorted(wbs_home.repos().items()) if n.startswith('MODULES.')]:   # wherever each clone is
         code = module_code(os.path.basename(d))
@@ -387,11 +411,14 @@ def main():
             continue
         if not m:
             continue
-        out = os.path.join(d, 'MECHANICAL', f'{code}.model.json')
-        json.dump(m, open(out, 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
-        readme_section(d, m)
         site_name = m['repo'][len('MODULES.'):] + '.json'
-        json.dump(m, open(os.path.join(SITE, site_name), 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
+        if not a.dry_run:
+            out = os.path.join(d, 'MECHANICAL', f'{code}.model.json')
+            with open(out, 'w', encoding='utf-8') as fh:
+                json.dump(m, fh, indent=1, ensure_ascii=False)
+            readme_section(d, m)
+            with open(os.path.join(SITE, site_name), 'w', encoding='utf-8') as fh:
+                json.dump(m, fh, indent=1, ensure_ascii=False)
         index.append({'module': code, 'repo': m['repo'], 'title': m['title'], 'category': m['category'],
                       'size': m['size'], 'holes': len(m['holes']), 'knobs': len(m['knobs']),
                       'kind': m['panel']['kind'], 'model': site_name,
@@ -400,10 +427,10 @@ def main():
                                 + m['panel']['drawing'].replace(' ', '%20')) if m['panel']['drawing'] else None})
         print(f'{code:8} {m["panel"]["kind"] or "-":8} {m["size"]["w"]:6.1f} x {m["size"]["h"]:6.1f} x {m["size"]["d"]:6.1f}'
               f'  holes {len(m["holes"]):3}  knobs {len(m["knobs"]):2}  {m["size_from"][:40]}')
-    if not want:
-        json.dump({'format': 'wbs-model-index/1', 'models': index}, open(os.path.join(SITE, 'index.json'), 'w',
-                  encoding='utf-8'), indent=1, ensure_ascii=False)
-    print(f'{len(index)} models')
+    if not want and not a.dry_run:
+        with open(os.path.join(SITE, 'index.json'), 'w', encoding='utf-8') as fh:
+            json.dump({'format': 'wbs-model-index/1', 'models': index}, fh, indent=1, ensure_ascii=False)
+    print(f'{len(index)} models' + (' (dry run: nothing written)' if a.dry_run else ''))
 
 
 if __name__ == '__main__':

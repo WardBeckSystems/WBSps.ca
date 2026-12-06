@@ -1,12 +1,31 @@
 /**
- * wbs_panel.js — a Ward-Beck module's front panel, drawn as a CAD line drawing, live in the page.
+ * Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
  *
- * The layouts are the simulator's own (TPL and tplFor, copied in from simulator_template.html when the pages are built),
- * so the panel here, on the index and in the simulator always agree: faceplate, screws, badge, then each control in
- * order down the strip (knobs, switches, buttons, fader, meter).
+ * wbs_panel.js: a Ward-Beck module's front panel drawn as a CAD line drawing, live in the page, from the simulator's layouts.
  *
- *   wbsPanel(svg, {m: code, n: name, cat: category})   draws into an <svg>
- *   <svg class="wbs-panel" data-m="M450B" data-n="Program Summing Amplifier" data-cat="SUMMING">   drawn by itself on load
+ * The layouts are the simulator's own (TPL and tplFor): make_html.py fills them in at the TPL marker comment below, from
+ * simulator_template.html when it copies this file into _catalog/, so the panel here, on the index and in the
+ * simulator always agree: faceplate, screws, badge, then each control in order down the strip (knobs, switches,
+ * buttons, fader, meter). It also exposes the layouts as window.WBS_TPL / window.wbsTplFor for wbs_live_panel.js.
+ * This source file is not loadable as it is: TPL is only defined once the marker is filled in.
+ *
+ * Reads:   the svg's data-m / data-n / data-cat
+ * Writes:  nothing on the server; draws into the <svg>
+ * Status:  runtime (served on the site as _catalog/wbs_panel.js, written by make_html.py with TPL filled in)
+ * Rerun:   n/a (a browser script); edit here, then make_html.py writes the _catalog/ copy
+ * Needs:   a browser
+ *
+ * Usage:
+ *     <svg class="wbs-panel" data-m="M450B" data-n="Program Summing Amplifier" data-cat="SUMMING"></svg>   drawn on load
+ *     wbsPanel(svg, {m: code, n: name, cat: category})                                                     draws into an <svg>
+ *
+ * Tutorial:
+ *     1. Edit this file, never _catalog/wbs_panel.js (make_html.py rewrites it). Keep the TPL marker comment.
+ *     2. node --check tools/pipeline/wbs_panel.js, then run make_html.py.
+ *     3. Check a module page and the index margin panels (tools/engineering/make_index.py loads it too).
+ *
+ * Related: tools/pipeline/wbs_live_panel.js, tools/pipeline/make_html.py, tools/pipeline/simulator_template.html,
+ *          tools/engineering/make_index.py
  */
 (() => {
   /*TPL*/

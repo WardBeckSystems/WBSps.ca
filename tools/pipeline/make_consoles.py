@@ -1,16 +1,45 @@
-"""Console lives: a console's story continues when it is re-homed, into the hands of the users who keep them running.
+#!/usr/bin/env python3
+# Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
+"""Console lives: carry a console's story on after it is re-homed, into the hands of the users who keep it running.
 
-From console_lives.json (what the archivist knows: WILMA …) and the archive's PUBLIC/Members/<owner>/ folders (user
-consoles: one owner per folder; the year comes from the photos' EXIF dates, the models from the file names).
-Tables consoles(name, model, owner, kind, note, modules, folders, files: [[archive path, filed copy or ""], …]) and
-       console_life(name, seq, year, what, place, source)   (seq orders a console's life; year may be NULL)
+Two sources. console_lives.json holds what the archivist knows (WILMA ...): each console's model, owner, note,
+modules, archive folders, name matches and its life as dated events; its files are the Members folders it names plus
+every archive file whose path matches. Then every archive folder PUBLIC/Members/<owner>/ not already claimed is a user
+console: one owner per folder, the models from the file names, a "re-homed" event dated by the earliest photo's
+EXIF year (from the .exif.json sidecars), and an event for each sub-folder with a year in its name ("Take down - May 9
+- 2003", "The move ..."). Each file is paired with its filed copy in 2026 where there is one.
 
-usage: python3 make_consoles.py DB_PATH ARCHIVE_DIR
+Reads:   tools/pipeline/console_lives.json; ARCHIVE_DIR/PUBLIC/Members/** (names and .exif.json sidecars); DB table files
+Writes:  DB tables consoles(name, model, owner, kind, note, modules, folders, files) and
+         console_life(name, seq, year, what, place, source) (both dropped and made again)
+Status:  active (run_all.sh); make_wiki.py and make_timeline.py read the tables
+Rerun:   safe: both tables are rebuilt from scratch
+Needs:   standard library only
+
+DB is the timeline database (tools/pipeline/wbs_timeline.db). ARCHIVE_DIR is WBSps.ca/WBSps.env, the drop folder
+archive_store.py view lays out during run_all.sh (empty or missing between runs: then only console_lives.json counts).
+
+Usage:
+    python3 tools/pipeline/make_consoles.py --help
+    python3 tools/pipeline/make_consoles.py tools/pipeline/wbs_timeline.db WBSps.env   # rebuild consoles, console_life
+
+Tutorial:
+    1. To tell a console's story, add or edit its entry in tools/pipeline/console_lives.json (name, model, owner,
+       folders, match, life: [{year, what, where, source}]).
+    2. Run it inside a run_all.sh run (WBSps.env laid out); read the count of console lives and events.
+    3. After make_wiki.py and make_timeline.py, check the console's page and its lifeline on the timeline.
+
+Related: tools/pipeline/console_lives.json, tools/pipeline/make_wiki.py, tools/pipeline/make_timeline.py,
+         tools/pipeline/make_dates_infer.py, tools/pipeline/run_all.sh
 """
-import json, os, re, sqlite3, sys
+import argparse
+import json
+import os
+import re
+import sqlite3
 from collections import Counter
 
-DB, ARCHIVE = sys.argv[1], sys.argv[2]
+ARCHIVE = ''   # set by main(): the archive drop folder
 HERE = os.path.dirname(os.path.abspath(__file__))
 MEMBERS = os.path.join('PUBLIC', 'Members')
 MODEL = re.compile(r'(?:(?<=WBS)|(?<![A-Za-z0-9]))((?:R?M|L|T|ST|RM)\s?\d{3,4}[A-Z]?|POD\s?\d{1,2}|\d{2}x\d{1,2}(?:x\d)?)(?![0-9])', re.I)
@@ -42,14 +71,21 @@ def archive_files(rels):
 
 
 def main():
-    con = sqlite3.connect(DB, timeout=120)
+    global ARCHIVE
+    ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    ap.add_argument('db', help='the timeline database (tools/pipeline/wbs_timeline.db)')
+    ap.add_argument('archive', help='the archive drop folder (WBSps.ca/WBSps.env), holding PUBLIC/Members/')
+    a = ap.parse_args()
+    ARCHIVE = a.archive
+    con = sqlite3.connect(a.db, timeout=120)
     con.executescript('''DROP TABLE IF EXISTS consoles; DROP TABLE IF EXISTS console_life;
         CREATE TABLE consoles (name TEXT PRIMARY KEY, model TEXT, owner TEXT, kind TEXT, note TEXT, modules TEXT, folders TEXT, files TEXT);
         CREATE TABLE console_life (name TEXT, seq INTEGER, year INTEGER, what TEXT, place TEXT, source TEXT);''')
     dest_of = {}
     for dest, src in con.execute('SELECT dest, source FROM files'):
         dest_of.setdefault(src, dest)
-    facts = json.load(open(os.path.join(HERE, 'console_lives.json'), encoding='utf-8'))
+    with open(os.path.join(HERE, 'console_lives.json'), encoding='utf-8') as f:
+        facts = json.load(f)
     claimed = set()
     for c in facts.get('consoles', []):
         files = [[p, dest_of.get(p, '')] for p in archive_files([f for f in c.get('folders', []) if 'Members' in f])

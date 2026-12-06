@@ -1,21 +1,52 @@
 #!/usr/bin/env python3
 # Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
-"""What the pipeline knows about a module, filed into its own folder (Products/Modules/<CATEGORY>/<Mxxx>/):
+"""What the pipeline knows about a module, filed into the module's own repo.
 
-  <drawing> (EXTRACTED).svg   beside every traced scan (and "<pdf> p<N> (EXTRACTED).svg" beside a traced PDF):
-                              the tracer's vectors (_traces/<sha16>.svg: line work, lettering, title block, centre lines)
-  KICAD/<drawing>.kicad_sch   a KiCad schematic from each extracted electrical drawing (-01- functional, -02- schematic,
-                              -09- wiring), made by timelines/trace_cad.cjs; <Mxxx>.kicad_sym, the module's symbol;
-                              PCB <board>/ the module's KiCad PCB projects from Engineering/PCB
-  MECHANICAL/<Mxxx> - front panel.svg   the front panel as vectors (_catalog/panels), where one has been drawn
-  PINOUTS/                    the RTO-144 connector and connections drawings (Engineering/RTO-144, Engineering/IO)
-  RTO.json                    the RTO-144 edge connector pin by pin: signal, kind, pair and polarity, how sure, where read
+For each module (the 2026/Modules/<CAT>/<M> links to the clones, tools/modules_home.py) it hard-links in what other
+tools made, so one set of bytes serves both:
+    <drawing> (EXTRACTED).svg   beside every traced scan ("<pdf> p<N> (EXTRACTED).svg" beside a traced PDF): the
+                                tracer's vectors (2026/_traces/<sha16>.svg), found through wbs_timeline.db by the
+                                scan's sha256, so every filed copy of the same bytes gets it
+    KICAD/<drawing>.kicad_sch   a KiCad schematic of each extracted electrical drawing (-01- functional, -02- schematic,
+                                -09- wiring), made by tools/pipeline/trace_cad.cjs in one batch at the end
+    KICAD/<M>.kicad_sym         the module symbol (Engineering/RTO-144/<M>/ or Engineering/KICAD/)
+    KICAD/PCB <board>/          the module's KiCad PCB projects (Engineering/PCB/<board> - <M>/)
+    MECHANICAL/<M> - front panel.svg   the front panel as vectors (2026/_catalog/panels, tools/make_panels.py)
+    PINOUTS/                    the RTO-144 connector and connections drawings (Engineering/RTO-144, Engineering/IO)
+    RTO.json                    the RTO-144 edge connector pin by pin: signal, kind, pair and polarity, how sure, where
+                                read (Engineering/IO/<M>.pins.json merged with Engineering/RTO-144/<M>/<M>.rto144.json)
+A module whose pinout pictures have been read (<kind>/*.pinout.json) gets neither RTO.json nor the symbol from here:
+tools/pinout_build.py makes those. Engineering/ is the Engineering repo's clone (tools/wbs_home.py).
 
-Files are hard links to the pipeline's copies (one set of bytes); run again after a rebuild, it only adds what changed.
+Reads:   2026/timelines/wbs_timeline.db (files, traces, trace_pages; read only); 2026/_traces/*.svg;
+         2026/_catalog/panels/<M>.svg; the Engineering repo clone (IO/, RTO-144/, KICAD/, PCB/); the module clones
+Writes:  in each module clone: the (EXTRACTED).svg links, KICAD/, PINOUTS/, MECHANICAL/<M> - front panel.svg, RTO.json;
+         2026/timelines/logs/kicad_pairs.json, then the KiCad schematics node trace_cad.cjs makes from it
+Status:  active (run by tools/pipeline/run_all.sh after every rebuild)
+Rerun:   safe and incremental: a link already pointing at the same file is left alone, RTO.json is written only when
+         it changes; a file of the same name that differs is REPLACED by the link (hand edits there are lost)
+Needs:   node (tools/pipeline/trace_cad.cjs, for the KiCad schematics); standard library otherwise
 
-    python3 tools/module_extras.py [2026/Modules/CAT/M ...]
+Usage:
+    python3 tools/module_extras.py --help
+    python3 tools/module_extras.py --dry-run                     # counts of what it would link and write; nothing written
+    python3 tools/module_extras.py                               # every module
+    python3 tools/module_extras.py 2026/Modules/AMPLIFIERS/M124  # one or more modules (their 2026/Modules link paths)
+
+Tutorial:
+    1. Run after the pipeline has traced new drawings or after make_panels.py / the Engineering repo changed (the
+       pipeline's run_all.sh does it for you).
+    2. Run --dry-run first: the counts per kind ({svg, kicad, pinouts, rto, panel}) say how much would change.
+    3. Pass module folders as their 2026/Modules/<CAT>/<M> link paths, not the clone paths: the database keys are
+       2026-relative.
+    4. After a run, look at a module's PINOUTS/ and RTO.json, and open one new KICAD/*.kicad_sch in KiCad; then commit
+       inside the module repos.
+
+Related: tools/modules_home.py, tools/module_layout.py, tools/make_panels.py, tools/pinout_build.py,
+         tools/symbol_synth.py, tools/pipeline/trace_cad.cjs, tools/pipeline/run_all.sh
 """
 import glob
+import argparse
 import json
 import os
 import re
@@ -25,15 +56,17 @@ import subprocess
 import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import modules_home  # noqa: E402  the module folders (2026/Modules/<CAT>/<M> -> clones)
+import wbs_home  # noqa: E402  where each repo's clone is
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 Y2026 = os.path.join(ROOT, '2026')
-ENG = os.path.join(Y2026, 'Engineering')
+ENG = wbs_home.repo_dir('Engineering')   # the Engineering repo clone: IO/, RTO-144/, KICAD/, PCB/
 DB = os.path.join(Y2026, 'timelines', 'wbs_timeline.db')
 TRACES = os.path.join(Y2026, '_traces')
 CAD = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'pipeline', 'trace_cad.cjs')
 ELECTRICAL = {'01', '02', '09'}
 DTYPE = re.compile(rb'data-dtype="(\d\d)"')
+DRY = False   # --dry-run: count, write nothing
 
 
 def link(src, dst):
@@ -41,6 +74,8 @@ def link(src, dst):
     try:
         if os.path.exists(dst) and os.path.samefile(src, dst):
             return False
+        if DRY:
+            return True
         if os.path.lexists(dst):
             os.remove(dst)
     except OSError:
@@ -119,7 +154,7 @@ def pins_doc(code):
         return (0, int(s)) if s.isdigit() else (1, s)
     doc['pins'].sort(key=order)
     doc['sources'] = sorted({p['file'] for p in doc['pins'] if p.get('file')} |
-                            ({os.path.relpath(sheet_f, Y2026)} if sheet else set()))
+                            ({'Engineering/' + os.path.relpath(sheet_f, ENG).replace(os.sep, '/')} if sheet else set()))
     return doc
 
 
@@ -134,6 +169,7 @@ def pcb_projects(code):
 
 
 def extras(moddir, traced, pairs):
+    """Link and write one module's extras; {svg, kicad, pinouts, rto, panel}: how many changed."""
     rel = os.path.relpath(moddir, Y2026).replace(os.sep, '/')
     code = os.path.basename(moddir)
     n = {'svg': 0, 'kicad': 0, 'pinouts': 0, 'rto': 0, 'panel': 0}
@@ -177,21 +213,30 @@ def extras(moddir, traced, pairs):
         t = json.dumps(doc, ensure_ascii=False, indent=1) + '\n'
         p = os.path.join(moddir, 'RTO.json')
         if not os.path.exists(p) or open(p, encoding='utf-8').read() != t:
-            with open(p, 'w', encoding='utf-8') as fh:
-                fh.write(t)
+            if not DRY:
+                with open(p, 'w', encoding='utf-8') as fh:
+                    fh.write(t)
             n['rto'] = 1
     return n
 
 
 def main():
+    global DRY
+    ap = argparse.ArgumentParser(description='File the pipeline\'s traces, KiCad files, pinouts, panel and RTO.json '
+                                             'into each module repo.')
+    ap.add_argument('modules', nargs='*', help='module folders as 2026/Modules/<CAT>/<M> (default: every module)')
+    ap.add_argument('--dry-run', action='store_true', help='count what would change, write nothing')
+    a = ap.parse_args()
+    DRY = a.dry_run
     con = sqlite3.connect(f'file:{DB}?mode=ro', uri=True)
     traced = traces_by_module(con)
-    dirs = [os.path.abspath(a) for a in sys.argv[1:]] or modules_home.module_dirs()
+    dirs = [os.path.abspath(x) for x in a.modules] or (sorted(os.path.join(modules_home.FARM, c, m) for c, m, _ in
+                                                              modules_home.modules()) if DRY else modules_home.module_dirs())
     pairs, tot = [], {}
     for d in dirs:
         for k, v in extras(d, traced, pairs).items():
             tot[k] = tot.get(k, 0) + v
-    if pairs:
+    if pairs and not DRY:
         for _, out in pairs:
             os.makedirs(os.path.dirname(out), exist_ok=True)
         pf = os.path.join(Y2026, 'timelines', 'logs', 'kicad_pairs.json')
@@ -200,7 +245,7 @@ def main():
             json.dump(pairs, fh)
         r = subprocess.run(['node', CAD, '--pairs', pf], capture_output=True, text=True)
         print(r.stdout.strip() or r.stderr.strip())
-    print(f'{len(dirs)} modules: {tot}; {len(pairs)} electrical drawings for KiCad')
+    print(f'{len(dirs)} modules: {tot}; {len(pairs)} electrical drawings for KiCad' + (' (dry run: nothing written)' if DRY else ''))
 
 
 if __name__ == '__main__':

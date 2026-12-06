@@ -1,6 +1,30 @@
 #!/usr/bin/env python3
-"""Lean production smoke test for wbsps.ca, xtm.wbsps.ca, and GitHub Pages mirror."""
+# Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
+"""Check that the live sites answer after a deploy: WBSps.ca, XTM.WBSps.ca and the GitHub Pages mirror.
 
+It looks up the three host names, then fetches a fixed list of pages and files (ENDPOINTS) eight at a time, with a
+6 s timeout each, and prints one line per URL: pass or fail, HTTP status, time and size. A summary line (and every
+failure) is appended to logs/smoke_test.log. The exit code is 1 if anything failed, so a deploy script can stop on it.
+
+Reads:   the network: DNS and HTTPS/HTTP of the ENDPOINTS below
+Writes:  logs/smoke_test.log (appended; git-ignored)
+Status:  active (run by tools/deploy.sh after the XTM deploy)
+Rerun:   safe; read-only apart from the log line
+Needs:   standard library only; network access
+
+Usage:
+    python3 tools/smoke_test.py --help
+    python3 tools/smoke_test.py                    # check every endpoint, print the report, append to the log
+
+Tutorial:
+    1. Run it after a deploy (tools/deploy.sh does), or when the site seems down.
+    2. Read the first line: OK (n/n passed) or FAIL. Each failing URL has its error in [ ].
+    3. GitHub Pages may answer 429 when hit fast; run again before chasing a single 429.
+    4. When a page moves or goes, update ENDPOINTS here (they must exist at the site root: check the file in the repo).
+
+Related: tools/deploy.sh, tools/audit_site.py
+"""
+import argparse
 import sys
 import time
 import socket
@@ -20,7 +44,7 @@ ENDPOINTS = [
     ("wbsps.ca /search.html",      "https://wbsps.ca/search.html"),
     ("wbsps.ca /viewer.html",      "https://wbsps.ca/viewer.html"),
     ("wbsps.ca /rotation_audit",   "https://wbsps.ca/rotation_audit.html"),
-    ("wbsps.ca /PARTS",            "https://wbsps.ca/PARTS/index.html"),
+    ("wbsps.ca /PARTS",            "https://wbsps.ca/PARTS.html"),
     ("wbsps.ca WBS_Logo.svg",      "https://wbsps.ca/WBS_Logo.svg"),
     ("wbsps.ca wbs_panel.js",      "https://wbsps.ca/_catalog/wbs_panel.js"),
     ("wbsps.ca wbs_scan.js",       "https://wbsps.ca/_catalog/wbs_scan.js?v=7792b3a7"),
@@ -32,6 +56,7 @@ ENDPOINTS = [
     ("gh-pages McCurdy Style",     "https://wardbecksystems.github.io/WBSps.ca/styleguide-mccurdy-meter-logo.html"),
     ("gh-pages Search",            "https://wardbecksystems.github.io/WBSps.ca/search.html"),
 ]
+
 
 def check(item, ctx):
     name, url = item
@@ -45,11 +70,13 @@ def check(item, ctx):
     except urllib.error.HTTPError as e:
         ms = (time.perf_counter() - t0) * 1000
         return (e.code in (200, 301, 302), name, url, e.code, ms, 0, f"HTTP {e.code}")
-    except Exception as e:
+    except Exception as e:   # any failure is a failed check, never a crash
         ms = (time.perf_counter() - t0) * 1000
         return (False, name, url, 0, ms, 0, str(e))
 
+
 def main():
+    argparse.ArgumentParser(description=__doc__.split('\n')[0]).parse_args()
     ts = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
     ctx = ssl.create_default_context()
     t_start = time.perf_counter()
@@ -59,7 +86,7 @@ def main():
     for h in ("wbsps.ca", "xtm.wbsps.ca", "wardbecksystems.github.io"):
         try:
             dns[h] = socket.gethostbyname(h)
-        except Exception as e:
+        except OSError as e:
             dns[h] = f"ERR: {e}"
 
     # Concurrent HTTP checks
@@ -88,6 +115,7 @@ def main():
                 f.write(f"   FAIL: {name} ({url}) -> status={status} err={err}\n")
 
     sys.exit(1 if fails else 0)
+
 
 if __name__ == "__main__":
     main()

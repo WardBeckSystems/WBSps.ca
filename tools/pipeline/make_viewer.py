@@ -1,14 +1,40 @@
-"""Write 2026/viewer.html (universal file viewer), 2026/FILE-TYPES.md (which application opens what) and
-2026/_catalog/folders/<fnv1a of folder>.js (the files in each folder, for the viewer's first / previous / next / last and its
-ribbon of thumbnails; the thumbnails are make_catalog.py's _catalog/thumbs/<sha1 of path>.jpg).
+#!/usr/bin/env python3
+# Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
+"""Write the universal file viewer and its folder lists, so every archive file opens in the browser with its neighbours.
 
-usage: python3 make_viewer.py ROOT_2026
+viewer.html is viewer_template.html with the table of file types filled in (what each extension is and which desktop
+application opens it). FILE-TYPES.md counts the files of each type in Modules, Products, Consoles, ADVERTISEMENTS,
+PARTS and Engineering (following the Modules/<CAT>/<M> links into the clones; .git and build output left out).
+For every folder of those sections (and DOCUMENTS, PHOTOS) a small script lists its files, so
+the viewer can step first / previous / next / last and show a ribbon of thumbnails (make_catalog.py's
+_catalog/thumbs/<sha1 of path>.jpg, used when present). Old folder lists are removed first.
+
+Reads:   tools/pipeline/viewer_template.html; ROOT_2026 (WBSps.ca/2026, the archive working tree; Modules/<CAT>/<M>
+         are links to the module clones in WBSps.ca/Github.WardBeckSystems); ROOT_2026/_catalog/thumbs
+Writes:  ROOT_2026/viewer.html, ROOT_2026/FILE-TYPES.md, ROOT_2026/_catalog/folders/<fnv1a of folder>.js (all replaced)
+Status:  active (run_all.sh, after make_previews.py)
+Rerun:   safe; everything it writes is rebuilt from the tree each time
+Needs:   standard library only
+
+Usage:
+    python3 tools/pipeline/make_viewer.py --help
+    python3 tools/pipeline/make_viewer.py --dry-run       # count file types and folders, nothing written
+    python3 tools/pipeline/make_viewer.py [ROOT_2026]     # write the viewer, FILE-TYPES.md and the folder lists
+
+Tutorial:
+    1. Change the viewer itself in viewer_template.html (the FNV-1a hash there must match fnv() here), or add a file
+       type to APPS below.
+    2. Run this; it prints the number of file types and folder lists.
+    3. Open ROOT_2026/viewer.html?f=<a 2026 path> and step through a folder; make_html.py renders FILE-TYPES.md.
+
+Related: tools/pipeline/viewer_template.html, tools/pipeline/make_previews.py, tools/pipeline/make_html.py
 """
-import glob, hashlib, json, os, re, sys
+import argparse, glob, hashlib, json, os, re
 from collections import Counter
 
-ROOT = sys.argv[1]
 HERE = os.path.dirname(os.path.abspath(__file__))
+TOP = os.path.dirname(os.path.dirname(HERE))   # the WBSps.ca repo
+ROOT = None   # the archive working tree, set by main()
 
 # ext: (what it is, desktop application(s) on this machine, browser preview)
 APPS = {
@@ -43,6 +69,7 @@ APPS = {
 }
 
 
+SKIP = ('node_modules', '__pycache__', 'target')   # build output, never archive files
 SECTIONS = ('Modules', 'Products', 'Consoles', 'ADVERTISEMENTS', 'PARTS', 'Engineering', 'DOCUMENTS', 'PHOTOS')
 
 
@@ -57,18 +84,22 @@ def natural(n):
     return [int(p) if p.isdigit() else p.lower() for p in re.split(r'(\d+)', n)]
 
 
-def folders():
+def folders(dry_run=False):
     out = os.path.join(ROOT, '_catalog', 'folders')
-    os.makedirs(out, exist_ok=True)
-    for f in glob.glob(os.path.join(out, '*.js')):
-        os.remove(f)
+    if not dry_run:
+        os.makedirs(out, exist_ok=True)
+        for f in glob.glob(os.path.join(out, '*.js')):
+            os.remove(f)
     thumbs = os.path.join(ROOT, '_catalog', 'thumbs')
     n = 0
     for sec in SECTIONS:
-        for d, dirs, fs in os.walk(os.path.join(ROOT, sec)):
-            dirs[:] = [x for x in dirs if not x.startswith(('.', '_')) and x not in ('node_modules', '__pycache__')]
+        for d, dirs, fs in os.walk(os.path.join(ROOT, sec), followlinks=True):   # Modules/<CAT>/<M> are links to the clones
+            dirs[:] = [x for x in dirs if not x.startswith(('.', '_')) and x not in SKIP]
             fs = sorted((f for f in fs if not f.startswith('.') and not f.endswith(('.md', '.json', '.html'))), key=natural)
             if not fs:
+                continue
+            n += 1
+            if dry_run:
                 continue
             rel = os.path.relpath(d, ROOT).replace(os.sep, '/')
             items = []
@@ -77,19 +108,29 @@ def folders():
                 items.append([f, t if os.path.exists(os.path.join(thumbs, t + '.jpg')) else ''])
             with open(os.path.join(out, fnv(rel) + '.js'), 'w', encoding='utf-8') as fh:
                 fh.write('window.WBS_FOLDER=' + json.dumps({'d': rel, 'f': items}, ensure_ascii=False, separators=(',', ':')) + ';')
-            n += 1
     return n
 
 
 def main():
+    global ROOT
+    ap = argparse.ArgumentParser(description=__doc__.split('\n', 1)[0])
+    ap.add_argument('root', nargs='?', default=os.path.join(TOP, '2026'), help='the archive working tree (default: WBSps.ca/2026)')
+    ap.add_argument('--dry-run', action='store_true', help='count file types and folders, write nothing')
+    args = ap.parse_args()
+    ROOT = os.path.abspath(args.root)
     counts = Counter()
     for d in ('Modules', 'Products', 'Consoles', 'ADVERTISEMENTS', 'PARTS', 'Engineering'):
-        for _, _, fs in os.walk(os.path.join(ROOT, d)):
+        for _, dirs, fs in os.walk(os.path.join(ROOT, d), followlinks=True):
+            dirs[:] = [x for x in dirs if not x.startswith('.') and x not in SKIP]   # not a clone's .git or build output
             for f in fs:
                 e = os.path.splitext(f)[1].lower().lstrip('.')
                 if e and not f.endswith(('.json',)):
                     counts[e] += 1
-    page = open(os.path.join(HERE, 'viewer_template.html'), encoding='utf-8').read()
+    if args.dry_run:
+        print(f'dry run: {len(counts)} file types, {folders(dry_run=True)} folder lists; nothing written')
+        return
+    with open(os.path.join(HERE, 'viewer_template.html'), encoding='utf-8') as f:
+        page = f.read()
     page = page.replace('/*APPS*/null', json.dumps({k: {'what': v[0], 'apps': v[1]} for k, v in APPS.items()}))
     with open(os.path.join(ROOT, 'viewer.html'), 'w', encoding='utf-8') as f:
         f.write(page)

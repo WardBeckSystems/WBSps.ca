@@ -1,24 +1,45 @@
-"""OCR, tag, plot and propose a home for every file in an unsorted folder.
+#!/usr/bin/env python3
+# Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
+"""OCR, tag, plot and propose a home for every file in an unsorted folder, with a contact sheet to review it.
 
-Usage (with the EasyOCR venv):
-  public/extractors/ocr_tool/venv/bin/python scan_ingest.py <source folder> <out folder>
-      --archive <path to 2026> [--workers 2] [--limit N]
+It reads every file of a source folder (read-only) and gets its text by type: images by EasyOCR (grey, at most 2200 px,
+plus the bottom-right title-block crop on drawings); PDFs from their text layer or OCR at 150 dpi; .docx from its XML;
+WordPerfect through LibreOffice; EPS/PS through Ghostscript then OCR; WPG/CDR through LibreOffice PDF then OCR; HPGL
+.plt through its own renderer then OCR; DXF from its TEXT/MTEXT entities; listings and sources as text; DWG, OrCAD and
+other binaries as printable strings. It reads each title block (titles.py) and tags the file with device codes, drawing
+numbers, jobs, years and a kind, then proposes a home: a module code from the pipeline database's `modules` table or a
+job number from `jobs`, helped by a drawing-number register learned from the files already filed in the archive tree.
+Confidence: manual > high > medium > low > none. OCR runs in a pool of worker processes at nice 19.
 
-Reads the source read-only. Writes into <out>:
-  scans.db            table `scans`: one row per file - text, tags, kind, proposed home, confidence, reasons
-  ocr/<rel>.ocr.json  full OCR result with boxes (EasyOCR detail=1), for re-parsing price lists
-  render/<rel>.svg    HPGL plots drawn as SVG (and .png used for OCR)
-  thumbs/             320 px thumbnails
-  index.html          contact sheet grouped by proposed home; assign homes by hand and export them
-  assignments.json    (you save it here from index.html) manual homes, applied on the next run
-Re-running skips files whose SHA-256 is unchanged, so it can be stopped and resumed.
+Reads:   <source folder> (read-only); the archive tree given by --archive (default 2026/): its
+         timelines/wbs_timeline.db (modules, jobs), timelines/projects.json, and Modules/, Products/, Consoles/ for the
+         drawing-number register; <out>/assignments.json (homes set by hand on the contact sheet)
+Writes:  <out>/scans.db (table scans: text, tags, kind, proposed home, confidence, reasons; table meta);
+         <out>/ocr/<rel>.ocr.json (OCR with boxes); <out>/render/<rel>.svg (HPGL plots); <out>/thumbs/ (320 px);
+         <out>/index.html (contact sheet grouped by proposed home; assign homes by hand there and export
+         assignments.json). The one run kept is the Engineering repo's Scans/wbsPS-NOT-UPLOADED (1,047 files, source
+         "wbsPS-NOT UPLOADED", now the RECOVERY.WBSPS-Not-Uploaded repo).
+Status:  active (convert_boards.py reads its scans.db title blocks)
+Rerun:   safe and resumable: files whose SHA-256 is unchanged are skipped (unless assigned by hand); --retag rebuilds
+         tags, titles and index.html from the stored text without OCR.
+Needs:   the EasyOCR venv (public/extractors/ocr_tool/venv/bin/python), Pillow, PyMuPDF; LibreOffice (soffice),
+         Ghostscript (gs) for those types
 
-Text by type: images -> EasyOCR (grey, <= 2200 px, plus the bottom-right title-block crop on drawings);
-pdf -> text layer or OCR at 150 dpi; docx -> XML text; WordPerfect -> LibreOffice text;
-eps/ps -> Ghostscript then OCR; wpg/cdr -> LibreOffice PDF then OCR; HPGL .plt -> own renderer then OCR;
-dxf -> TEXT/MTEXT entities; listings and sources -> plain text; dwg, OrCAD and other binaries -> printable strings.
-Homes are canonical codes from the timeline database's `modules` table or job numbers from `jobs`.
-Confidence: manual > high > medium > low > none.
+Usage:
+    python3 tools/engineering/scan_ingest.py --help
+    public/extractors/ocr_tool/venv/bin/python -I tools/engineering/scan_ingest.py SRC OUT --dry-run   # count, write nothing
+    public/extractors/ocr_tool/venv/bin/python -I tools/engineering/scan_ingest.py SRC OUT [--archive 2026] [--workers 2] [--limit N]
+    python3 tools/engineering/scan_ingest.py SRC OUT --retag                                            # no OCR: tags and index
+
+Tutorial:
+    1. Put OUT inside the Engineering repo: WBSps.ca/Github.WardBeckSystems/Engineering/Scans/<name> (convert_boards.py
+       looks there for title blocks).
+    2. Run with --dry-run to see how many files go to OCR; try --limit 20 first on a new folder.
+    3. Run it with the EasyOCR venv; it can be stopped and run again, it resumes.
+    4. Open OUT/index.html, assign homes by hand, save assignments.json into OUT, and run again (or --retag).
+    5. File the scans into their repos; then make_catalog.py takes them into the search.
+
+Related: tools/engineering/titles.py, tools/engineering/convert_boards.py, tools/engineering/make_catalog.py
 """
 import argparse, collections, hashlib, html, json, math, multiprocessing, os, re, sqlite3, subprocess, sys, tempfile, time, zipfile
 
@@ -546,15 +567,22 @@ TITLE_COLS = ['dwg_no', 'device', 'title', 'doc_type', 'display_name', 'title_so
 
 
 def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument('src')
-    ap.add_argument('out')
-    ap.add_argument('--archive', required=True)
-    ap.add_argument('--workers', type=int, default=2)
-    ap.add_argument('--limit', type=int, default=0)
+    site = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    ap = argparse.ArgumentParser(description=__doc__.split('\n\n')[0],
+                                 formatter_class=argparse.RawDescriptionHelpFormatter, epilog=__doc__)
+    ap.add_argument('src', help='the unsorted folder (read-only)')
+    ap.add_argument('out', help='where scans.db, ocr/, render/, thumbs/ and index.html go')
+    ap.add_argument('--archive', default=os.path.join(site, '2026'),
+                    help='archive tree with timelines/wbs_timeline.db and the filed Modules/ (default: 2026/)')
+    ap.add_argument('--workers', type=int, default=2, help='OCR worker processes (default 2)')
+    ap.add_argument('--limit', type=int, default=0, help='only the first N files')
     ap.add_argument('--retag', action='store_true', help='recompute tags and titles from stored text, no OCR')
+    ap.add_argument('--dry-run', action='store_true', help='count the files to OCR, read and skip; write nothing')
     a = ap.parse_args()
     src, out = os.path.abspath(a.src), os.path.abspath(a.out)
+    if a.dry_run:
+        dry_run(src, out, a.limit)
+        return
     for d in ('ocr', 'render', 'thumbs'):
         os.makedirs(os.path.join(out, d), exist_ok=True)
     codes, jobs, register = load_vocab(os.path.abspath(a.archive))
@@ -661,6 +689,38 @@ def main():
             print(f'[{k}/{len(heavy)}] {res["rel"]} {res["error"] or ""}', flush=True)
     write_index(con, out, codes, jobs)
     con.close()
+
+
+def dry_run(src, out, limit):
+    """What a run would do: the files it would OCR, read as text, or skip as unchanged. Opens nothing for writing."""
+    known, manual = {}, {}
+    db = os.path.join(out, 'scans.db')
+    if os.path.exists(db):
+        con = sqlite3.connect(f'file:{db}?mode=ro', uri=True)
+        known = dict(con.execute('select rel, sha256 from scans'))
+        con.close()
+    try:
+        manual = json.load(open(os.path.join(out, 'assignments.json')))
+    except (OSError, ValueError):
+        pass
+    files = []
+    for r, ds, fs in os.walk(src):   # the same order as a run, so --limit picks the same files
+        ds.sort()
+        files += [(os.path.relpath(os.path.join(r, f), src).replace(os.sep, '/'), os.path.join(r, f), os.path.splitext(f)[1].lower())
+                  for f in sorted(fs) if not f.endswith('.json')]
+    if limit:
+        files = files[:limit]
+    heavy = wp = quick = same = 0
+    for rel, p, ext in files:
+        if known.get(rel) == sha256(p) and rel not in manual:
+            same += 1
+        elif ext in IMAGE or ext in GS or ext in OFFICE_VECTOR or ext in ('.pdf', '.plt'):
+            heavy += 1
+        elif ext in WP:
+            wp += 1
+        else:
+            quick += 1
+    print(f'{len(files)} files: {heavy} to OCR, {wp} WordPerfect, {quick} text/strings, {same} unchanged; dry run, nothing written')
 
 
 def ensure_title_cols(con):

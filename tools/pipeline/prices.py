@@ -1,14 +1,47 @@
-"""Collect prices per model and year into the `prices` table.
+#!/usr/bin/env python3
+# Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
+"""Collect prices per model and year into the `prices` table, so each device page can show what it cost.
 
-  list price         original Ward-Beck price schedules found by OCR ("PRICE SCHEDULE", "UNIT PRICE" …).
-                     Those pages are re-read with word positions so table rows stay intact.
-  used market value  the WBSps.ca website price guide (priceguide.htm), one row per website snapshot.
+Two kinds. List price: original Ward-Beck price schedules found in the OCR'd pages ("PRICE SCHEDULE", "UNIT PRICE"
+and at least five money amounts) are re-read with EasyOCR word positions (cached in table ocr_boxes) so table rows
+stay intact; rows are split at the model-number columns (two pages scanned side by side work), OCR'd model numbers
+are corrected against the known models, and the year comes from "EFFECTIVE <month> <year>". Price lists already
+OCR'd by the Engineering/Scans tools (scans.db, kind 'price list') are parsed from their saved boxes. Used market
+value: the WBSps.ca website price guide (priceguide.htm), one row per website snapshot and its year.
 
-usage: <ocr venv python> prices.py DB_PATH ARCHIVE_DIR
+Reads:   wbs_timeline.db (pages, documents, files, modules, ocr_boxes); the price-list scans in ARCHIVE_DIR;
+         2026/Engineering/Scans/*/scans.db and their box files; ARCHIVE_DIR/wbsps - website ARCHIVE/**/priceguide.htm
+Writes:  wbs_timeline.db table prices (dropped and rebuilt) and ocr_boxes (word boxes added for pages not cached)
+Status:  active (ocr_queue*.sh / final_queue*.sh ran it after the OCR passes; not in run_all.sh)
+Rerun:   safe: prices is rebuilt each run; cached ocr_boxes make a second run fast. No --dry-run: it rebuilds a table.
+Needs:   the OCR venv (easyocr) for pages not yet cached; pdftoppm (poppler)
+
+Usage:
+    python3 tools/pipeline/prices.py --help
+    2026/extractors/ocr_tool/venv-gpu/bin/python tools/pipeline/prices.py tools/pipeline/wbs_timeline.db WBSps.env
+
+Tutorial:
+    1. Run after the OCR passes have filled pages (extract_text.py, ocr_media.py), with WBSps.env laid out
+       (archive_store.py view) so the scans can be re-read.
+    2. It prints, per kind, how many prices, models and the year range: check the range looks like 1967|0 onward.
+    3. A wrong model number in a price row: look at the raw column of prices; fix_code() does the correcting.
+    4. make_wiki.py and the timeline read the prices table on the next build.
+
+Related: tools/pipeline/ocr_queue.sh, tools/pipeline/make_wiki.py, tools/pipeline/make_dates_infer.py
 """
-import hashlib, html, os, re, sqlite3, subprocess, sys, tempfile
+import argparse
+import ast
+import glob
+import hashlib
+import html
+import json
+import os
+import re
+import sqlite3
+import subprocess
+import tempfile
 
-DB, ARCHIVE = sys.argv[1], sys.argv[2]
+DB = ARCHIVE = None   # set by main()
 MONEY = re.compile(r'(\d{1,3}(?:,\d{3})*|\d+)[.,](\d\d)$')
 MONTHS = 'JANUARY|FEBRUARY|MARCH|APRIL|MAY|JUNE|JULY|AUGUST|SEPTEMBER|OCTOBER|NOVEMBER|DECEMBER|JAN|FEB|MAR|APR|JUN|JUL|AUG|SEP|SEPT|OCT|NOV|DEC'
 # website snapshots and the year each one reflects
@@ -110,6 +143,12 @@ def effective(text, fallback):
 
 
 def main():
+    global DB, ARCHIVE
+    ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    ap.add_argument('db', help='the archive database (tools/pipeline/wbs_timeline.db)')
+    ap.add_argument('archive', help='the archive drop folder the files table points into (WBSps.env)')
+    a = ap.parse_args()
+    DB, ARCHIVE = a.db, a.archive
     con = sqlite3.connect(DB)
     con.executescript('''
     CREATE TABLE IF NOT EXISTS ocr_boxes (sha256 TEXT, page INTEGER, data TEXT, PRIMARY KEY (sha256, page));
@@ -135,7 +174,7 @@ def main():
         for page, _ in pages:
             row = con.execute('SELECT data FROM ocr_boxes WHERE sha256=? AND page=?', (h, page)).fetchone()
             if row:
-                boxes = eval(row[0])   # stored by this script as repr() of plain lists/tuples
+                boxes = ast.literal_eval(row[0])   # stored by this script as repr() of plain lists/tuples
             else:
                 if reader is None:
                     import easyocr
@@ -152,8 +191,7 @@ def main():
                 con.execute('INSERT INTO prices VALUES (?,?,?,?,?,?,?,?,?,?)',
                             (code, desc.replace(']', 'l'), value, currency, 'list price', year, eff, src_of.get(h, path), h, raw))
     # ---------------- price lists OCR'd by the Engineering/Scans tools (boxes already saved, no second OCR)
-    import glob, json
-    root_2026 = os.path.dirname(os.path.dirname(os.path.abspath(DB)))
+    root_2026 = os.path.dirname(os.path.dirname(os.path.realpath(DB)))   # the db is a link into 2026/timelines
     for sdb in glob.glob(os.path.join(root_2026, 'Engineering', 'Scans', '*', 'scans.db')):
         try:
             pc = sqlite3.connect(f'file:{sdb}?mode=ro', uri=True)

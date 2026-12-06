@@ -1,38 +1,61 @@
 #!/usr/bin/env python3
-"""Render a PDF beside every CAD file in the WBS archive, so each one can be read without the CAD tool.
+# Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
+"""Render a PDF beside every CAD file in the archive, so each one can be read without the CAD program.
 
   FOO.DWG               -> FOO.pdf             AutoCAD DWG (R12..2010)  : LibreDWG dwg2dxf -> ezdxf -> PDF
   FOO.SchDoc            -> FOO.pdf             Altium / Protel DXP schematic (own renderer)
   FOO.sch  (Eagle XML)  -> FOO.pdf             Eagle 6+ schematic, one page per sheet (own renderer)
   FOO.cdr               -> FOO.pdf             CorelDRAW artwork (LibreOffice / libcdr, headless)
-  <board>.GTL/.GBL/...  -> <board> GERBERS.pdf one PDF per Gerber job: top view, bottom view, then every layer
-                                               and drill file on its own page (gerbonara)
+  <board>.GTL/.GBL/...  -> <board> GERBERS.pdf one PDF per Gerber job: top view, bottom view, then every layer and
+                                               drill file on its own page (gerbonara)
 
-Rules
-  * A PDF that already sits beside the source and was NOT made by this script is never touched (those are the
-    original plots). Our PDFs carry Creator = "WBS render_cad_pdfs", so re-runs can tell them apart.
-  * Re-runs only redo files whose source is newer than its PDF (use --force to redo everything).
-  * If two sources in one folder share a name (FOO.dwg + FOO.sch) the PDFs become FOO.dwg.pdf / FOO.sch.pdf.
-  * Each PDF gets a FOO.pdf.md sidecar (beside it; in a 2026 module folder, in <M>/OCR/) (what it is, how it was made, parts / layers / text), and the source's
-    existing .md gets a "Rendered PDF" link line.
-  * Every result is logged to render_cad_pdfs.log.tsv next to this script (status, source, pdf, note).
+Each item renders in its own worker process (--jobs at once, --timeout each). A PDF beside the source that this script
+did NOT make is never touched (those are original plots); ours carry Creator "WBS render_cad_pdfs". Only sources
+newer than their PDF are redone (--force: all). Two sources sharing a name in one folder give FOO.dwg.pdf /
+FOO.sch.pdf. Each PDF gets a FOO.pdf.md sidecar (what it is, how it was made, parts / layers / text) where
+tools/module_layout.py note_for() puts notes (beside the file; in a module repo's kind folder, in <M>/OCR/), and the
+source's own .md gets a "Rendered PDF" line. Not rendered (no open-source reader): P-CAD 2002 / ACCEL binary .sch,
+OrCAD Capture .DSN, OrCAD SDT .sch; kicad-cli 9 opens only native .kicad_sch and GerbView has no command line.
 
-Not rendered (no open-source reader exists): P-CAD 2002 / ACCEL binary .sch, OrCAD Capture .DSN, OrCAD SDT .sch.
-KiCad's command line was checked: kicad-cli 9 only opens native .kicad_sch, and GerbView has no command line.
+Reads:   every .dwg / .SchDoc / .sch / .cdr / Gerber + drill file under ROOT
+Writes:  FOO.pdf (or <job> GERBERS.pdf) beside each source, FOO.pdf.md sidecars, a line in the source's .md;
+         one row per item appended to render_cad_pdfs.log.tsv at the WBSps.ca root
+Status:  active
+Rerun:   yes; skips PDFs that are up to date and never overwrites a PDF it did not make (--force redoes its own)
+Needs:   LibreDWG dwg2dxf, LibreOffice (cdr), a venv with ezdxf>=1.3, gerbonara, olefile, PyMuPDF (made by --setup;
+         the script re-runs itself under it); network once for --setup
 
-usage
-  python3 tools/render_cad_pdfs.py --setup                      # once: build LibreDWG into ~/.local, make the venv
-  python3 tools/render_cad_pdfs.py "WBS - DATA SHUFFLER"        # everything
-  python3 tools/render_cad_pdfs.py ROOT --only dwg,gerber,sch --jobs 8 --force --dry-run --limit 20
-  python3 tools/render_cad_pdfs.py --one FILE_OR_GERBER_DIR     # render one item (for testing)
+Usage:
+    python3 tools/render_cad_pdfs.py --help
+    python3 tools/render_cad_pdfs.py --setup                      # once: build LibreDWG into ~/.local, make the venv
+    python3 tools/render_cad_pdfs.py ROOT --dry-run               # list what it would render, nothing written
+    python3 tools/render_cad_pdfs.py ROOT [--only dwg,gerber,sch,cdr] [--jobs 8] [--force] [--limit 20]
+    python3 tools/render_cad_pdfs.py --one FILE_OR_GERBER_DIR     # render one item (for testing)
 
-Anthony Peter Kuzub — WBSps.ca
+Tutorial:
+    1. Run --setup once on a new machine (it downloads and builds LibreDWG 0.13.4).
+    2. Run with --dry-run on a clone or folder (e.g. a module repo's SCHEMATICS/) and read the counts per kind.
+    3. Try --one on a single file and open the PDF: compare it with the source (a rendering, not an original plot).
+    4. Run the folder; "FAIL" lines and the log's note column say what went wrong. Then commit in each repo.
+
+Related: tools/module_layout.py (note_for), tools/kicad_checks.py, tools/engineering/ (KiCad conversions)
 """
-import argparse, html, math, os, re, shutil, struct, subprocess, sys, tempfile, time, warnings
+import argparse
+import html
+import math
+import os
+import re
+import shutil
+import struct
+import subprocess
+import sys
+import tempfile
+import time
+import warnings
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
-HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # the archive root (this script: tools/)
+HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # the WBSps.ca root (this script is in tools/)
 sys.path.insert(0, os.path.join(HERE, 'tools'))
 from module_layout import note_for   # module files: note in <M>/OCR/, files in kind folders; elsewhere beside the file
 VENV = os.path.expanduser('~/.local/share/wbs-cad-venv')
@@ -40,7 +63,7 @@ VPY = os.path.join(VENV, 'bin', 'python')
 DWG2DXF = shutil.which('dwg2dxf') or os.path.expanduser('~/.local/bin/dwg2dxf')
 LIBREDWG = '0.13.4'
 CREATOR = 'WBS render_cad_pdfs'
-LOG = os.path.join(HERE, 'render_cad_pdfs.log.tsv')
+LOG = os.path.join(HERE, 'render_cad_pdfs.log.tsv')   # at the root, where the script lived until 2026-12-06
 PAGE_L, PAGE_P = (17 * 72, 11 * 72), (11 * 72, 17 * 72)      # 11x17 sheet, landscape / portrait (points)
 
 GERBER_EXT = re.compile(r'\.(gtl|gbl|gto|gbo|gts|gbs|gtp|gbp|gko|gm\d+|gd\d+|gg\d+|g\d+|gp\d+|gpt|gpb|gbr|ger|pho|art|'
@@ -1044,13 +1067,13 @@ def existing_pdf_case_insensitive(out):
 # ============================================================================================ main
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('root', nargs='?')
+    ap.add_argument('root', nargs='?', help='folder searched for CAD files')
     ap.add_argument('--setup', action='store_true', help='build LibreDWG and the Python venv, then exit')
     ap.add_argument('--only', default='dwg,gerber,sch,cdr', help='comma list of dwg, gerber, sch, cdr')
-    ap.add_argument('--jobs', type=int, default=max(1, (os.cpu_count() or 2) - 1))
+    ap.add_argument('--jobs', type=int, default=max(1, (os.cpu_count() or 2) - 1), help='items rendered at once')
     ap.add_argument('--force', action='store_true', help='re-render even if our PDF is newer than the source')
-    ap.add_argument('--dry-run', action='store_true')
-    ap.add_argument('--limit', type=int, default=0)
+    ap.add_argument('--dry-run', action='store_true', help='list what would be rendered, write nothing')
+    ap.add_argument('--limit', type=int, default=0, help='stop after this many items (0: all)')
     ap.add_argument('--timeout', type=int, default=600, help='seconds per item')
     ap.add_argument('--one', help='render a single file (or a folder of Gerbers) and exit')
     ap.add_argument('--worker', nargs=4, metavar=('KIND', 'SRC', 'OUT', 'PATHS'), help=argparse.SUPPRESS)
@@ -1084,7 +1107,8 @@ def main():
         if have:
             if not ours(have):
                 skipped['original PDF kept'] += 1
-                log_row('kept-original', src, have, 'a PDF not made by this script already exists')
+                if not a.dry_run:   # a dry run writes nothing, not even the log
+                    log_row('kept-original', src, have, 'a PDF not made by this script already exists')
                 continue
             out = have
             if not a.force and os.path.getmtime(have) >= max(os.path.getmtime(p) for p in paths):

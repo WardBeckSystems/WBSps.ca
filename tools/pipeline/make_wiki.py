@@ -1,73 +1,103 @@
-"""Stage 6: turn 2026/ into a Markdown wiki.
+#!/usr/bin/env python3
+# Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
+"""Turn the timeline database and the archive tree into a Markdown wiki: one page per device, job, year, person and register.
 
-  2026/Home.md                     start page
-  2026/PAGES/Timeline.md           every dated item, decade by decade
-  2026/PAGES/Year-YYYY.md          one page per year
-  2026/PAGES/<code>.md             one page per module / product / console model (M450.md, POD7.md …)
-  2026/PAGES/Job-<number>.md       one page per job / serial number
-  2026/PAGES/Category-<name>.md    modules by category;  Series-<name>.md  products by series
-  2026/PAGES/Modules.md, Products.md, Consoles.md, Advertisements.md, About-the-data.md
+Writes, in the archive working tree: Home.md (start page); PAGES/Timeline.md (every dated item, decade by decade);
+PAGES/Year-YYYY.md; PAGES/<code>.md for every module, product and console model (dates and their evidence, prices,
+documents, drawings with their traces, connections and pinout, manual sections, parts lists, sub-items, simulations,
+footnotes, package link); PAGES/Job-<number>.md; Category-, Series-, Person-, Project-, Register-, Console- pages;
+the Modules / Products / Consoles / Advertisements / About-the-data indexes. Pages carry YAML front matter (type, year,
+category, tags) for Obsidian / Dataview; links are plain relative Markdown links. It also stores modules.name (the
+cleaned device names), parses the software listings into data/software.json, and saves the pinout drawings
+(wbs_pinout.py) into Engineering/IO. make_html.py turns the pages into the typed-paper HTML sheets.
 
-Pages carry YAML front matter (type, year, category, tags) so Obsidian / Dataview / wiki engines can query them.
-Links are plain relative Markdown links, so the wiki works in Obsidian, Gitea/GitHub, VS Code or any viewer.
+Reads:   DB (modules, jobs, job_modules, files, prices, title_blocks, dates, bom, sections, registers, mentions, io …);
+         ROOT_2026 (WBSps.ca/2026, the archive working tree: Engineering/RTO-144, Engineering/IO, Engineering/PCB/boards.json,
+         _packages, siumulation-plugins/_manifest.json and plugins.js, _catalog/models/index.json); tools/pipeline/data
+         (sim_links.json, device_links.json, names.json, inferred_years.json, software.json), projects.json;
+         PROJECT_DIR/manual_inventory.json (PROJECT_DIR = the WBSps.ca repo)
+Writes:  ROOT_2026/Home.md, ROOT_2026/PAGES/*.md and PAGES/wbs_spice.js (overwritten); Engineering/IO pinout SVGs;
+         DB column modules.name; tools/pipeline/data/software.json
+Status:  active (run_all.sh runs it twice: before and after make_packages.py)
+Rerun:   safe; every page is written again from the data. Never edit the .md pages by hand: fix the data, run it again
+Needs:   standard library; openpyxl / xlrd for the software listings (without them, as under python3 -I, the last
+         data/software.json is used)
 
-usage: python3 make_wiki.py DB_PATH ROOT_2026 PROJECT_DIR
+Usage:
+    python3 tools/pipeline/make_wiki.py --help
+    python3 tools/pipeline/make_wiki.py [DB_PATH] [ROOT_2026] [PROJECT_DIR]   # defaults: wbs_timeline.db, WBSps.ca/2026, WBSps.ca
+    (no --dry-run: the pages are written as the data is gathered)
+
+Tutorial:
+    1. Run after every data step of run_all.sh (dates, sections, mentions, registers, IO, simulations).
+    2. Read the last line: how many pages are in PAGES/. A device with no page has no row in modules.
+    3. Run make_packages.py and this again (so the package links appear), then make_contents.py and make_html.py.
+    4. Open a device page in 2026/PAGES/ as HTML (after make_html.py): typed paper, never a dark panel skin.
+
+Related: tools/pipeline/make_html.py, tools/pipeline/make_contents.py, tools/pipeline/wbs_pinout.py,
+         tools/pipeline/software_listings.py, tools/pipeline/sim_links.py, tools/pipeline/make_packages.py
 """
-import html as html_mod, json, os, re, sqlite3, sys
+import argparse, html as html_mod, json, os, re, sqlite3, sys
 from collections import Counter, defaultdict
 from urllib.parse import quote
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'tools'))
-from module_layout import module_dir_of, note_for   # module files: note in <M>/OCR/; everywhere else beside the file
+HERE = os.path.dirname(os.path.abspath(__file__))
+TOP = os.path.dirname(os.path.dirname(HERE))   # the WBSps.ca repo
+sys.path.insert(0, os.path.join(TOP, 'tools'))
+from module_layout import module_dir_of, note_for  # noqa: E402  module files: note in <M>/OCR/; elsewhere beside the file
+
+# Set by main() from the command line, before build() runs (nothing is read at import).
+DB = ROOT = PROJECT = PAGES = None
+SIM_PAGES, SIM_NAMES, MODELS, DEVICE_LINKS, SIM_FOOTNOTES = {}, {}, set(), {}, {}
+
 
 def _sim_links():
     """timelines/data/sim_links.json (sim_links.py): device page -> its simulations in siumulation-plugins/, and their names."""
-    here = os.path.dirname(os.path.abspath(__file__))
     try:
-        pages = json.load(open(os.path.join(here, 'data', 'sim_links.json'), encoding='utf-8'))['pages']
+        pages = _json(os.path.join(HERE, 'data', 'sim_links.json'))['pages']
     except (OSError, ValueError, KeyError):
         return {}, {}
     names = {}
     try:
-        for e in json.load(open(os.path.join(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '2026'), 'siumulation-plugins', '_manifest.json'), encoding='utf-8')):
+        for e in _json(os.path.join(ROOT, 'siumulation-plugins', '_manifest.json')):
             names[e['id']] = re.sub(r'\s*#.*', '', e.get('product') or e['id']).strip()
     except (OSError, ValueError):
         pass
     return pages, names
 
 
-SIM_PAGES, SIM_NAMES = _sim_links()
-try:   # the modules with a 3-D model (2026/stl.html, from tools/module_models.py)
-    MODELS = {x['module'] for x in json.load(open(os.path.join(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '2026'), '_catalog',
-                                                               'models', 'index.json'), encoding='utf-8'))['models']}
-except (OSError, ValueError):
-    MODELS = set()
+def _json(path):
+    with open(path, encoding='utf-8') as f:
+        return json.load(f)
+
+
+def _models():
+    """The modules with a 3-D model (2026/stl.html, from tools/module_models.py)."""
+    try:
+        return {x['module'] for x in _json(os.path.join(ROOT, '_catalog', 'models', 'index.json'))['models']}
+    except (OSError, ValueError, KeyError):
+        return set()
 
 
 def _device_links():
     """timelines/data/device_links.json: device page -> extra links under its title (a manual, a web remote)."""
     try:
-        here = os.path.dirname(os.path.abspath(__file__))
-        return json.load(open(os.path.join(here, 'data', 'device_links.json'), encoding='utf-8'))['pages']
+        return _json(os.path.join(HERE, 'data', 'device_links.json'))['pages']
     except (OSError, ValueError, KeyError):
         return {}
-
-
-DEVICE_LINKS = _device_links()
 
 
 def _sim_footnotes():
     """siumulation-plugins/plugins.js: each plugin's `footnotes` [{text, src}], the small details its artwork reveals."""
     try:
-        body = open(os.path.join(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '2026'), 'siumulation-plugins', 'plugins.js'),
-                    encoding='utf-8').read()
+        with open(os.path.join(ROOT, 'siumulation-plugins', 'plugins.js'), encoding='utf-8') as f:
+            body = f.read()
         cat, _ = json.JSONDecoder().raw_decode(body[body.index('=', body.index('window.SIM_CATALOG')) + 1:].lstrip())
         return {e['id']: e['footnotes'] for e in cat if e.get('footnotes')}
     except (OSError, ValueError):
         return {}
 
 
-SIM_FOOTNOTES = _sim_footnotes()
 _md = lambda h: re.sub(r'\s+', ' ', re.sub(r'<(b|strong)>(.*?)</\1>', r'**\2**', re.sub(r'<(i|em)>(.*?)</\1>', r'*\2*',
                  re.sub(r'<span class="mono">(.*?)</span>', r'`\1`', str(h)))).replace('<br>', ' ')).strip()   # as sim_pages.py
 md_strip = lambda h: re.sub(r'<[^>]+>', '', _md(h))
@@ -82,8 +112,6 @@ def footnotes_block(code):
     return ['## Footnotes', ''] + [f'{i}. ' + (f'**{who}:** ' if who else '') + md_strip(n.get('text', ''))
                                    + (f' — `{n["src"]}`' if n.get('src') else '') for i, (who, n) in enumerate(items, 1)] + ['']
 
-DB, ROOT, PROJECT = sys.argv[1:4]
-PAGES = os.path.join(ROOT, 'PAGES')
 PRODUCT_SERIES = {'OPENGEAR', '8200 SERIES', 'MICRO SERIES', 'PODS', 'METERING', 'BUDDIES', 'RTO', 'OTHER SOLUTIONS'}
 DOC_EXT = {'.pdf', '.doc', '.docx', '.wpd', '.wp', '.txt', '.rtf', '.xls', '.xlsx'}
 IMG_EXT = {'.jpg', '.jpeg', '.png', '.gif', '.tif', '.tiff', '.bmp'}
@@ -210,6 +238,21 @@ def write(name, text):
 
 
 def main():
+    global DB, ROOT, PROJECT, PAGES, SIM_PAGES, SIM_NAMES, MODELS, DEVICE_LINKS, SIM_FOOTNOTES
+    ap = argparse.ArgumentParser(description=__doc__.split('\n', 1)[0])
+    ap.add_argument('db', nargs='?', default=os.path.join(HERE, 'wbs_timeline.db'), help='the timeline database')
+    ap.add_argument('root', nargs='?', default=os.path.join(TOP, '2026'), help='the archive working tree (default: WBSps.ca/2026)')
+    ap.add_argument('project', nargs='?', default=TOP, help='the folder with manual_inventory.json (default: the WBSps.ca repo)')
+    args = ap.parse_args()
+    DB, ROOT, PROJECT = args.db, os.path.abspath(args.root), args.project
+    PAGES = os.path.join(ROOT, 'PAGES')
+    # was read from TOP/2026 at import whatever ROOT was; now from the ROOT given
+    SIM_PAGES, SIM_NAMES = _sim_links()
+    MODELS, DEVICE_LINKS, SIM_FOOTNOTES = _models(), _device_links(), _sim_footnotes()
+    build()
+
+
+def build():
     con = sqlite3.connect(DB)
     os.makedirs(PAGES, exist_ok=True)
     mods = {r[0]: dict(zip(('code', 'category', 'year', 'source', 'detail', 'confidence', 'years'), r))
@@ -267,16 +310,17 @@ def main():
     # and what it is made of / part of
     rto_dir = os.path.join(ROOT, 'Engineering', 'RTO-144')
     with open(os.path.join(PAGES, 'wbs_spice.js'), 'w', encoding='utf-8') as f:
-        f.write(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'wbs_spice.js'), encoding='utf-8').read())
+        with open(os.path.join(HERE, 'wbs_spice.js'), encoding='utf-8') as src:
+            f.write(src.read())
 
     items_of_file = [set(x.strip() for x in (it or '').split(',') if x.strip()) for (it,) in con.execute("SELECT item FROM files WHERE item LIKE '%,%'")]
 
     def spice_block(code):
         p = os.path.join(rto_dir, code, f'{code}.rto144.json')
-        rto = json.load(open(p, encoding='utf-8')) if os.path.exists(p) else None
+        rto = _json(p) if os.path.exists(p) else None
         if not (rto and rto.get('audio')):   # no RTO-144 sheet: the connections its own documents name (make_io.py)
             q = os.path.join(ROOT, 'Engineering', 'IO', re.sub(r'[^A-Za-z0-9.-]+', '_', code) + '.io.json')
-            rto = json.load(open(q, encoding='utf-8')) if os.path.exists(q) else rto
+            rto = _json(q) if os.path.exists(q) else rto
         slug_ = lambda t: re.sub(r'[^A-Za-z0-9]+', '-', t).strip('-')
         parts = [{'item': it, 'title': reg_items[it]['title'], 'label': it + (f' {reg_items[it]["title"][:26]}' if reg_items[it]['title'] else ''),
                   'href': ('Transformers.html#' if re.match(r'(60|70|80)-', it) else f'Register-{slug_(reg_items[it]["family"])}.html#') + slug_(it).lower(),
@@ -317,17 +361,17 @@ def main():
     # ---- pinout & connections: the connector, each contact as its documents name it, and the module as a block with what
     # it connects to (wbs_pinout.py, plain SVG). From Engineering/IO/<code>.pins.json (make_io.py); the drawings are also
     # saved there as <code>.pinout.svg / <code>.connections.svg to download.
-    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    sys.path.insert(0, HERE)
     import wbs_pinout
     import software_listings   # the engineering software listings (WBS - DATA SHUFFLER/*SOFTWARE LISTINGS*)
-    sw_json = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'software.json')
+    sw_json = os.path.join(HERE, 'data', 'software.json')
     try:
         software = software_listings.parse()
         with open(sw_json, 'w', encoding='utf-8') as f_:
             json.dump(software, f_, indent=1, ensure_ascii=False)
     except (OSError, ImportError) as e:   # python3 -I has no openpyxl / xlrd, or the workbooks moved: the last parse
         try:
-            software = json.load(open(sw_json, encoding='utf-8'))
+            software = _json(sw_json)
             print('software listings: using data/software.json —', e)
         except (OSError, ValueError):
             print('software listings skipped:', e)
@@ -343,7 +387,7 @@ def main():
     def pinout_block(code):
         fn = re.sub(r'[^A-Za-z0-9.-]+', '_', code)
         p = os.path.join(io_dir, fn + '.pins.json')
-        pins = json.load(open(p, encoding='utf-8')) if os.path.exists(p) else None
+        pins = _json(p) if os.path.exists(p) else None
         js = sorted({j for (j, c) in conn_ev if c == code} | set(mod_jobs.get(code, ())), key=lambda j: (jobs.get(j, {}).get('year') or 9999, j))
         jl = [(j, page_name('job', j) + '.md' if j in jobs else '#',
                ' · '.join(x for x in ((jobs.get(j) or {}).get('name') or 'console / job', wbs_pinout.wy((jobs.get(j) or {}).get('year'))) if x))
@@ -424,7 +468,7 @@ def main():
     traced = {}   # 2026 path -> [sha16, "svg dxf kicad_sch"]
     for sh in sorted(os.listdir(os.path.join(ROOT, '_catalog', 'traces'))) if os.path.isdir(os.path.join(ROOT, '_catalog', 'traces')) else []:
         if sh.endswith('.json'):
-            traced.update(json.load(open(os.path.join(ROOT, '_catalog', 'traces', sh), encoding='utf-8')))
+            traced.update(_json(os.path.join(ROOT, '_catalog', 'traces', sh)))
     try:   # make_rotation.py: pictures shown turned (degrees counter-clockwise)
         turned = json.loads(open(os.path.join(ROOT, '_catalog', 'rotation.js'), encoding='utf-8').read().split('=', 1)[1].strip().rstrip(';'))
     except (OSError, ValueError, IndexError):
@@ -484,14 +528,14 @@ def main():
         n_tr = sum(1 for c in cards if 'data-t=' in c[4])
         return [f'<div class="wbs-dw" data-n="{len(cards)}" data-traced="{n_tr}">' + ''.join(c[4] for c in cards[:80]) + '</div>', ''], len(cards)
 
-    reg_file = os.path.join(os.path.dirname(os.path.abspath(sys.argv[0])), 'projects.json')
-    reg = json.load(open(reg_file, encoding='utf-8')) if os.path.exists(reg_file) else {}
+    reg_file = os.path.join(HERE, 'projects.json')   # was beside sys.argv[0]: the same file when run as a script
+    reg = _json(reg_file) if os.path.exists(reg_file) else {}
     register, events = reg.get('projects', {}), reg.get('events', {})
 
     boards_by_sha = {}   # KiCad conversions by the Engineering tools (Engineering/PCB/boards.json)
     bj = os.path.join(ROOT, 'Engineering', 'PCB', 'boards.json')
     if os.path.exists(bj):
-        for b in json.load(open(bj, encoding='utf-8')):
+        for b in _json(bj):
             if b.get('sha256'):
                 boards_by_sha[b['sha256']] = b
     sha_of = dict(con.execute('SELECT dest, sha256 FROM files'))
@@ -522,7 +566,7 @@ def main():
     inv = defaultdict(list)
     inv_path = os.path.join(PROJECT, 'manual_inventory.json')
     if os.path.exists(inv_path):
-        for r in json.load(open(inv_path, encoding='utf-8')):
+        for r in _json(inv_path):
             for k in set(re.findall(r'\b(?:R?M\d{3,4}[A-Z]{0,3}|[6-9]\d{4,5}|POD\d+[A-Z]?)\b', r['item'] + ' ' + r['project'])):
                 inv[k.upper()].append(r)
 
@@ -631,9 +675,9 @@ def main():
                 titles[code] = d
     titles = {c: clean_name(t) or '' for c, t in titles.items()}
     # names read by eye where no text layer has them (CorelDRAW text): data/names.json {code: {name, source}}
-    names_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'names.json')
+    names_path = os.path.join(HERE, 'data', 'names.json')
     if os.path.exists(names_path):
-        for c, v in json.load(open(names_path, encoding='utf-8')).items():
+        for c, v in _json(names_path).items():
             if c in titles:
                 titles[c] = v['name']
     # a product variant with nothing of its own takes its family's name (POD6B <- POD6, POD5A <- POD5, POD22 <- POD22A)
@@ -1002,8 +1046,8 @@ def main():
     und = defaultdict(int)
     for dest, kind, item, year in con.execute("SELECT dest, kind, item, year FROM files WHERE kind='console'"):
         und['/'.join(dest.split('/')[:3])] += 1
-    inf_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'inferred_years.json')
-    inferred = json.load(open(inf_path, encoding='utf-8')).get('console_folders', {}) if os.path.exists(inf_path) else {}
+    inf_path = os.path.join(HERE, 'data', 'inferred_years.json')
+    inferred = _json(inf_path).get('console_folders', {}) if os.path.exists(inf_path) else {}
     out = [front(type='index', title='Consoles'), '# Consoles & jobs', '',
            'Custom consoles and projects are known by their job / serial number; the first two digits are the year.', '']
     for dec in sorted({decade(j['year']) for j in jobs.values()}):

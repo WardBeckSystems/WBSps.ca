@@ -1,19 +1,38 @@
-"""Read the text of every non-PDF document in the archive into the timeline database (no OCR needed).
+#!/usr/bin/env python3
+# Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
+"""Read the text of every non-PDF document in the archive (WordPerfect, Word, spreadsheets, web pages, email, code) into the database.
 
-  WordPerfect .wp/.wpd, Word .doc, .rtf, Excel .xls  -> text via LibreOffice (headless, batched)
-  .xlsx                                               -> all sheets via xlsx_read
-  .txt/.csv                                           -> as is;  .htm/.html -> tags stripped;  .eml -> headers + body
-One `pages` row per file (method 'office'); identical files are read once. Resumable.
+No OCR is needed for these. WordPerfect .wp/.wpd, Word .doc, .rtf and Excel .xls go through LibreOffice (headless,
+batches of 40; spreadsheets to CSV). The rest is read directly: .xlsx (all sheets, via xlsx_read.py), .txt .csv .md
+(the notes beside archive files) and engineering text (PIC / 8051 assembler, listings, configs, netlists, reports,
+BASIC / C source) as is, binary-looking files skipped; .htm/.html with tags stripped; .svg/.xml the text between tags;
+.eml its From / To / Date / Subject and body. One `pages` row per file (method 'office'); identical files read once.
 
-usage: python3 extract_office.py ARCHIVE_DIR DB_PATH   (also run on timelines/data/unzipped)
+Reads:   ARCHIVE_DIR (WBSps.ca/WBSps.env, and tools/pipeline/data/unzipped for zip contents; run_all.sh runs both)
+Writes:  DB tables documents (category 'office') and pages (method 'office'); new files only
+Status:  active (run_all.sh, after unzip_all.py)
+Rerun:   yes, resumable: a file already stored (same SHA-256) is skipped
+Needs:   LibreOffice (libreoffice --headless) for .wp/.wpd/.doc/.rtf/.xls; tools/pipeline/xlsx_read.py
+
+Usage:
+    python3 tools/pipeline/extract_office.py --help
+    python3 tools/pipeline/extract_office.py ARCHIVE_DIR DB --dry-run   # how many new files, nothing written
+    python3 tools/pipeline/extract_office.py WBSps.env tools/pipeline/wbs_timeline.db
+    python3 tools/pipeline/extract_office.py tools/pipeline/data/unzipped tools/pipeline/wbs_timeline.db
+
+Tutorial:
+    1. Lay the archive view out first (archive_store.py view) and unpack the zips (unzip_all.py); run_all.sh does both.
+    2. Close any LibreOffice window first: a running instance can make the headless conversion return nothing.
+    3. It prints "N documents read (M through LibreOffice)"; "[LibreOffice could not read this file]" marks a failure.
+
+Related: tools/pipeline/extract_docs.py, tools/pipeline/extract_cad.py, tools/pipeline/xlsx_read.py, tools/pipeline/unzip_all.py
 """
-import email, hashlib, html, os, re, shutil, sqlite3, subprocess, sys, tempfile
+import argparse, email, hashlib, html, os, re, shutil, sqlite3, subprocess, sys, tempfile
 from email import policy
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import xlsx_read
+import xlsx_read  # noqa: E402  (beside this script)
 
-ARCHIVE, DB = sys.argv[1], sys.argv[2]
 SKIP = re.compile(r'/forum/|/attachments/|/gallery|/compiled/', re.I)
 LO = {'.wp', '.wpd', '.doc', '.rtf', '.xls'}
 # plain text, plus engineering text files: PIC/8051 assembler, listings, configs, netlists, reports, BASIC/C source
@@ -31,7 +50,8 @@ def sha(path):
 
 
 def read_text(path):
-    raw = open(path, 'rb').read()
+    with open(path, 'rb') as f:
+        raw = f.read()
     for enc in ('utf-8', 'cp1252', 'latin-1'):
         try:
             return raw.decode(enc)
@@ -51,7 +71,8 @@ def direct(path, ext):
         t = re.sub(r'(?i)<br\s*/?>|</p>|</tr>|</h\d>|</li>', '\n', t)
         return re.sub(r'[ \t]+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', t)))
     if ext == '.eml':
-        m = email.message_from_bytes(open(path, 'rb').read(), policy=policy.default)
+        with open(path, 'rb') as f:
+            m = email.message_from_bytes(f.read(), policy=policy.default)
         body = m.get_body(preferencelist=('plain', 'html'))
         text = body.get_content() if body else ''
         if body and body.get_content_type() == 'text/html':
@@ -88,7 +109,13 @@ def libreoffice(batch):
 
 
 def main():
-    con = sqlite3.connect(DB, timeout=60)
+    ap = argparse.ArgumentParser(description=__doc__.split('\n', 1)[0])
+    ap.add_argument('archive', help='the folder to read: WBSps.ca/WBSps.env or tools/pipeline/data/unzipped')
+    ap.add_argument('db', help='the timeline database, tools/pipeline/wbs_timeline.db')
+    ap.add_argument('--dry-run', action='store_true', help='count the new files, write nothing')
+    a = ap.parse_args()
+    ARCHIVE, DB = a.archive, a.db
+    con = sqlite3.connect(f'file:{DB}?mode=ro', uri=True, timeout=60) if a.dry_run else sqlite3.connect(DB, timeout=60)
     todo_lo, n = [], 0
     meta = {}
     for root, _, files in os.walk(ARCHIVE):
@@ -103,6 +130,10 @@ def main():
             if h in meta or con.execute('SELECT 1 FROM documents WHERE sha256=?', (h,)).fetchone():
                 continue
             meta[h] = (p, ext)
+    if a.dry_run:
+        lo = sum(1 for p, ext in meta.values() if ext not in DIRECT)
+        print(f'{len(meta)} new documents would be read ({lo} through LibreOffice; nothing written)')
+        return
     store = []
     for h, (p, ext) in meta.items():
         if ext in DIRECT:

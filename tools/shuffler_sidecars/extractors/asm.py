@@ -1,4 +1,8 @@
-"""Assembly, compiler/assembler listings, linker scripts/maps and firmware images.
+#!/usr/bin/env python3
+# Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
+"""Sidecar text for assembly sources, compiler and assembler listings, linker scripts and maps, and firmware images.
+
+Assembly, compiler/assembler listings, linker scripts/maps and firmware images.
 
 Handles: PIC MPASM, Atmel AVR (Atmel asm + ImageCraft ICCAVR compiler output),
 8051, ADI SHARC / ADSP-21xx / Blackfin, GNU as / ARM / XMOS, IAR; listings
@@ -8,6 +12,25 @@ Xilinx/Quartus text reports that share the .map extension; linker scripts
 non-assembly look-alikes that share these extensions in the archive (Altera
 AHDL .inc prototypes, Xilinx/Altera .sym schematic symbols, ImageCraft .src
 project lists, IAR C-SPY .mac macro files).
+
+Reads:   the one file it is given, read-only and in memory (never executed, never extracted to disk)
+Writes:  nothing (run.py writes the sidecar from the dict extract() returns; see core.py for its keys)
+Status:  library (loaded by tools/shuffler_sidecars/run.py for the extensions in EXTS; used 2026-11-12 for the
+         WBS - DATA SHUFFLER sidecars)
+Rerun:   safe; no side effects
+Needs:   standard library only
+
+Usage:
+    cd tools/shuffler_sidecars && python3 -m extractors.asm --help
+    cd tools/shuffler_sidecars && python3 -m extractors.asm FILE.asm          # print what it reads, as JSON
+    python3 tools/shuffler_sidecars/run.py test --ext asm --limit 30           # sample sidecars into preview/
+
+Tutorial:
+    1. To improve how a file reads, run this module on it and look at the JSON (paragraphs, functions, outline).
+    2. Change the parser, run it again, then run.py test --ext <the extensions> on a sample and read preview/.
+    3. Keep it read-only and quick (run.py falls back to the generic reader after 120 s).
+
+Related: tools/shuffler_sidecars/core.py, tools/shuffler_sidecars/run.py
 """
 import os, re, collections
 
@@ -1833,3 +1856,8 @@ def _cspy_mac(path, text, notes):
         f'. {len(funcs)} macro function{"s" if len(funcs) != 1 else ""}: ' + ', '.join(f['name'] for f in funcs[:20]) + '.'
     return {'kind': 'source', 'type': 'IAR C-SPY macro file', 'summary': summ, 'functions': funcs, 'outline': outline,
             'paragraphs': _cap_pars(pars, notes), 'code_lang': 'c', 'notes': notes, 'keywords': [f['name'] for f in funcs[:8]]}
+
+
+if __name__ == '__main__':
+    import core as _core   # run as: python3 -m extractors.asm (from tools/shuffler_sidecars)
+    _core.cli(extract, __doc__)

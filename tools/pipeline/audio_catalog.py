@@ -1,13 +1,32 @@
-"""Catalogue the archive's audio files: table `audio` and data/audio.csv.
+#!/usr/bin/env python3
+# Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
+"""Catalogue the archive's audio recordings so the wiki can list them: table `audio` and data/audio.csv.
 
-WAV / BWF: duration, sample rate, bit depth, channels, and Broadcast-WAV `bext` description / originator / origination
-date when present. MP3: duration estimate from size and bitrate, ID3v1/ID3v2 title / artist when present.
+Walks the archive for .wav and .mp3 files (each distinct file once, by SHA-256) and reads their headers, no decoding:
+WAV / BWF gives duration, sample rate, bit depth, channels and the Broadcast-WAV `bext` description, originator and
+origination date; MP3 gives a duration estimate from size and bitrate and the ID3v1 / ID3v2 title and artist.
+The table is dropped and written again on every run.
 
-usage: python3 audio_catalog.py ARCHIVE_DIR DB_PATH OUT_DIR
+Reads:   ARCHIVE_DIR (WBSps.ca/WBSps.env during run_all.sh), skipping /compiled/ folders
+Writes:  DB table audio (replaced), OUT_DIR/data/audio.csv (OUT_DIR is tools/pipeline, so 2026/timelines/data/audio.csv)
+Status:  active (run_all.sh, after the curve notes)
+Rerun:   yes; the table and the CSV are rebuilt from scratch each time
+Needs:   standard library only
+
+Usage:
+    python3 tools/pipeline/audio_catalog.py --help
+    python3 tools/pipeline/audio_catalog.py ARCHIVE_DIR DB OUT_DIR --dry-run   # count the recordings, nothing written
+    python3 tools/pipeline/audio_catalog.py WBSps.env tools/pipeline/wbs_timeline.db tools/pipeline   # rebuild it
+
+Tutorial:
+    1. run_all.sh runs it with the drop folder laid out (archive_store.py view); by hand, lay the view out first.
+    2. Check the printed line: N distinct audio files, H hours. A big drop means the archive view is incomplete.
+    3. make_wiki.py turns the table into the Recordings wiki page; open data/audio.csv to see each file's facts.
+
+Related: tools/pipeline/run_all.sh, tools/pipeline/archive_store.py, tools/pipeline/make_wiki.py
 """
-import csv, hashlib, os, re, sqlite3, struct, sys
+import argparse, csv, hashlib, os, re, sqlite3, struct
 
-ARCHIVE, DB, OUT = sys.argv[1:4]
 SKIP = re.compile(r'/compiled/', re.I)
 
 
@@ -43,7 +62,8 @@ def wav_info(path):
 
 def mp3_info(path):
     info = {}
-    data = open(path, 'rb').read()
+    with open(path, 'rb') as f:
+        data = f.read()
     if data[-128:-125] == b'TAG':
         info['title'] = data[-125:-95].split(b'\0')[0].decode('latin-1').strip()
         info['artist'] = data[-95:-65].split(b'\0')[0].decode('latin-1').strip()
@@ -59,13 +79,10 @@ def mp3_info(path):
     return info
 
 
-def main():
-    con = sqlite3.connect(DB, timeout=60)
-    con.executescript('''DROP TABLE IF EXISTS audio;
-        CREATE TABLE audio (path TEXT, sha256 TEXT, format TEXT, seconds REAL, rate INTEGER, bits INTEGER, channels INTEGER,
-                            kbps INTEGER, title TEXT, artist TEXT, description TEXT, originator TEXT, origination TEXT, folder TEXT);''')
+def audio_files(archive):
+    """(path, folder, ext, sha256) of each distinct .wav / .mp3 in the archive."""
     seen = set()
-    for root, _, files in os.walk(ARCHIVE):
+    for root, _, files in os.walk(archive):
         if SKIP.search(root):
             continue
         for fn in sorted(files):
@@ -73,15 +90,43 @@ def main():
             if ext not in ('.wav', '.mp3'):
                 continue
             p = os.path.join(root, fn)
-            h = hashlib.sha256(open(p, 'rb').read()).hexdigest()
+            h = sha(p)
             if h in seen:
                 continue
             seen.add(h)
-            i = wav_info(p) if ext == '.wav' else mp3_info(p)
-            con.execute('INSERT INTO audio VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)',
-                        (os.path.relpath(p, ARCHIVE), h, ext[1:].upper(), i.get('seconds'), i.get('rate'), i.get('bits'), i.get('channels'),
-                         i.get('kbps'), i.get('title'), i.get('artist'), i.get('description'), i.get('originator'), i.get('origination'),
-                         os.path.relpath(root, ARCHIVE)))
+            yield p, root, ext, h
+
+
+def sha(path):
+    h = hashlib.sha256()
+    with open(path, 'rb') as f:
+        for chunk in iter(lambda: f.read(1 << 20), b''):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split('\n', 1)[0])
+    ap.add_argument('archive', help='the archive view, WBSps.ca/WBSps.env')
+    ap.add_argument('db', help='the timeline database, tools/pipeline/wbs_timeline.db')
+    ap.add_argument('out', help='where data/audio.csv goes (tools/pipeline)')
+    ap.add_argument('--dry-run', action='store_true', help='count the recordings, write nothing')
+    a = ap.parse_args()
+    ARCHIVE, DB, OUT = a.archive, a.db, a.out
+    if a.dry_run:
+        n = sum(1 for _ in audio_files(ARCHIVE))
+        print(f'{n} distinct audio files would be catalogued (nothing written)')
+        return
+    con = sqlite3.connect(DB, timeout=60)
+    con.executescript('''DROP TABLE IF EXISTS audio;
+        CREATE TABLE audio (path TEXT, sha256 TEXT, format TEXT, seconds REAL, rate INTEGER, bits INTEGER, channels INTEGER,
+                            kbps INTEGER, title TEXT, artist TEXT, description TEXT, originator TEXT, origination TEXT, folder TEXT);''')
+    for p, root, ext, h in audio_files(ARCHIVE):
+        i = wav_info(p) if ext == '.wav' else mp3_info(p)
+        con.execute('INSERT INTO audio VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)',
+                    (os.path.relpath(p, ARCHIVE), h, ext[1:].upper(), i.get('seconds'), i.get('rate'), i.get('bits'), i.get('channels'),
+                     i.get('kbps'), i.get('title'), i.get('artist'), i.get('description'), i.get('originator'), i.get('origination'),
+                     os.path.relpath(root, ARCHIVE)))
     con.commit()
     os.makedirs(os.path.join(OUT, 'data'), exist_ok=True)
     cur = con.execute('SELECT * FROM audio ORDER BY folder, path')

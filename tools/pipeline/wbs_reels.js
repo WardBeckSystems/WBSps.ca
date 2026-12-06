@@ -1,14 +1,30 @@
 /**
- * wbs_reels.js — a wiki page's pictures as two slide shows, one in each margin beside the sheet (wide screens only).
+ * Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
  *
- * The pictures are the page's Pictures grid (.thumbs, make_html.py): alternately into the left and the right reel.
- * Each reel plays by itself; ⏮ back to the first, ◀ back one, ⏸ / ▶ stop and play, ▶▶ on one; the strip of small
- * pictures under it picks any one. Clicking the picture opens it in the viewer. A picture that is not on the website
- * is fetched from the archive's Google Drive (drive_lookup.js), and one the rotation audit turns is shown upright.
+ * wbs_reels.js: a wiki page's pictures as two slide shows in the margins, so a page's photos play beside its text.
  *
- * In the grid itself: resting the pointer on a picture fetches its neighbours (from Google) ahead of time, and after a
- * long rest (2.5 s) opens it full screen; ◀ ▶ or the arrow keys go through them; moving off the picture, Esc or a click
- * beside it closes it.
+ * The pictures are the page's Pictures grid (.thumbs, make_html.py): alternately into the left and the right reel
+ * (wide screens only). Each reel plays by itself; back to the first, back one, stop / play, on one; the strip of
+ * small pictures under it picks any one. Clicking the picture opens it in the viewer. A picture that is not on the
+ * website is fetched from the archive's Google Drive (drive_lookup.js), and one the rotation audit turns is shown
+ * upright. In the grid itself: resting the pointer on a picture fetches its neighbours ahead of time, and after a long
+ * rest (2.5 s) opens it full screen; the arrow keys go through them; moving off, Esc or a click beside it closes it.
+ *
+ * Reads:   the page's .thumbs grid; each picture's note (.md) by URL; drive_lookup.js
+ * Writes:  nothing on the server; the page's DOM
+ * Status:  runtime (served on the site as _catalog/wbs_reels.js; copied there by make_html.py)
+ * Rerun:   n/a (a browser script); edit here, then make_html.py copies it into _catalog/
+ * Needs:   a browser; drive_lookup.js loaded before it
+ *
+ * Usage:
+ *     <script src="../_catalog/drive_lookup.js"></script><script src="../_catalog/wbs_reels.js"></script>
+ *
+ * Tutorial:
+ *     1. Edit this file, never the copy in _catalog/; node --check it.
+ *     2. Run make_html.py and open a wiki page with pictures on a wide screen.
+ *     3. Check both reels play, the strip picks, and the 2.5 s rest opens full screen.
+ *
+ * Related: tools/pipeline/make_html.py, tools/pipeline/drive_lookup.js, tools/pipeline/wbs_drawings.js
  */
 (() => {
   const grid = document.querySelector('.thumbs');

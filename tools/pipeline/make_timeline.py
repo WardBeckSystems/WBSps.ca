@@ -1,14 +1,49 @@
-"""Stage 4: export the timeline database as data files and a self-contained timeline page.
+#!/usr/bin/env python3
+# Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
+"""Export the timeline database as data files and build the self-contained timeline page.
 
-  timelines/data/modules.csv, jobs.csv, job_modules.csv, files.csv, dates.csv, timeline.json
-  timelines/timeline.html  (open in a browser; links point into ../Modules and ../Consoles)
+Dumps modules, jobs, job_modules, files and the dates found in documents as CSV. Then gathers every dated thing into
+one list: modules and console models, jobs, projects (table projects and projects.json), company events
+(projects.json), console lives (make_consoles.py), firmware releases (data/software.json, software_listings.py) and the
+device simulations (siumulation-plugins/plugins.js: a mark on the devices that have one, a chip of their own for
+the rest). Each item gets the page it opens (its folder's index.html, else its wiki page). The list is written as
+timeline.json and baked into timeline_template.html.
 
-usage: python3 make_timeline.py DB_PATH OUT_DIR
+Reads:   DB tables modules, jobs, job_modules, files, dates, documents, projects, consoles, console_life;
+         tools/pipeline/projects.json, timeline_template.html; OUT_DIR/data/software.json;
+         ROOT_2026/siumulation-plugins/plugins.js and the pages under ROOT_2026 (ROOT_2026 = WBSps.ca/2026)
+Writes:  OUT_DIR/data/modules.csv, jobs.csv, job_modules.csv, files.csv, dates.csv, timeline.json and
+         OUT_DIR/timeline.html (all replaced). OUT_DIR is 2026/timelines: given tools/pipeline (as run_all.sh does), it
+         follows the data/ link there, so the page lands in 2026/timelines/timeline.html where make_site.py looks
+Status:  active (run_all.sh, after make_html.py)
+Rerun:   safe; everything is rewritten from the database
+Needs:   standard library only
+
+Usage:
+    python3 tools/pipeline/make_timeline.py --help
+    python3 tools/pipeline/make_timeline.py --dry-run                 # count the items, nothing written
+    python3 tools/pipeline/make_timeline.py [DB_PATH] [OUT_DIR]        # default OUT_DIR: tools/pipeline (-> 2026/timelines)
+
+Tutorial:
+    1. Add a company event or a project without a job number to projects.json if needed.
+    2. Run this; it prints items (dated), firmware releases and simulations.
+    3. Open 2026/timelines/timeline.html in a browser; make_site.py publishes it as timelines/timeline.html.
+
+Related: tools/pipeline/timeline_template.html, tools/pipeline/make_consoles.py, tools/pipeline/software_listings.py,
+         tools/pipeline/make_site.py
 """
-import csv, json, os, re, sqlite3, sys
+import argparse, csv, json, os, re, sqlite3
 from collections import defaultdict
 
-DB, OUT = sys.argv[1], sys.argv[2]
+HERE = os.path.dirname(os.path.abspath(__file__))
+DB = OUT = None   # set by main() from the command line
+
+
+def state_dir(out):
+    """The real folder behind OUT: tools/pipeline's data/ is a link into 2026/timelines (the pipeline's state since the
+    2026-12-06 move), so OUT = tools/pipeline means 2026/timelines; any other folder is itself."""
+    data = os.path.join(out, 'data')
+    return os.path.dirname(os.path.realpath(data)) if os.path.islink(data) else os.path.abspath(out)
 
 
 def dump(con, name, sql):
@@ -23,14 +58,23 @@ def dump(con, name, sql):
 
 
 def main():
-    con = sqlite3.connect(DB)
-    os.makedirs(os.path.join(OUT, 'data'), exist_ok=True)
-    dump(con, 'modules.csv', 'SELECT * FROM modules ORDER BY category, code')
-    dump(con, 'jobs.csv', 'SELECT * FROM jobs ORDER BY year, job')
-    dump(con, 'job_modules.csv', 'SELECT * FROM job_modules ORDER BY job, code')
-    dump(con, 'files.csv', 'SELECT * FROM files ORDER BY dest')
-    dump(con, 'dates.csv', '''SELECT d.path AS document, t.page, t.kind, t.score, t.year, t.month, t.raw, t.context
-                              FROM dates t JOIN documents d ON d.id = t.doc_id ORDER BY t.year, d.path''')
+    global DB, OUT
+    ap = argparse.ArgumentParser(description=__doc__.split('\n', 1)[0])
+    ap.add_argument('db', nargs='?', default=os.path.join(HERE, 'wbs_timeline.db'), help='the timeline database')
+    ap.add_argument('out', nargs='?', default=HERE, help='where data/ and timeline.html go (default: tools/pipeline, '
+                    'which is 2026/timelines through its data/ link)')
+    ap.add_argument('--dry-run', action='store_true', help='count the items, write nothing')
+    args = ap.parse_args()
+    DB, OUT = args.db, state_dir(args.out)
+    con = sqlite3.connect(f'file:{DB}?mode=ro', uri=True)   # it only reads the database
+    if not args.dry_run:
+        os.makedirs(os.path.join(OUT, 'data'), exist_ok=True)
+        dump(con, 'modules.csv', 'SELECT * FROM modules ORDER BY category, code')
+        dump(con, 'jobs.csv', 'SELECT * FROM jobs ORDER BY year, job')
+        dump(con, 'job_modules.csv', 'SELECT * FROM job_modules ORDER BY job, code')
+        dump(con, 'files.csv', 'SELECT * FROM files ORDER BY dest')
+        dump(con, 'dates.csv', '''SELECT d.path AS document, t.page, t.kind, t.score, t.year, t.month, t.raw, t.context
+                                  FROM dates t JOIN documents d ON d.id = t.doc_id ORDER BY t.year, d.path''')
 
     files_by = defaultdict(list)
     for dest, kind, item, year in con.execute('SELECT dest, kind, item, year FROM files'):
@@ -73,9 +117,11 @@ def main():
                           'category': 'CONSOLES & JOBS', 'year': y0, 'confidence': 'medium' if y0 else '',
                           'source': 'dated files in the project', 'detail': f'{n} files', 'years': [y for y in (y0, y1) if y],
                           'jobs': [], 'modules': [m for m in (mods_s or '').split(', ') if m], 'files': n, 'folder': '', 'ads': []})
-    reg = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'projects.json')
+    reg = os.path.join(HERE, 'projects.json')
     if os.path.exists(reg):
-        for y, evs in json.load(open(reg, encoding='utf-8')).get('events', {}).items():
+        with open(reg, encoding='utf-8') as f:
+            events = json.load(f).get('events', {})
+        for y, evs in events.items():
             for i, ev in enumerate(evs):
                 items.append({'id': f'E:{y}:{i}', 'type': 'event', 'label': ev['what'], 'name': '', 'category': 'EVENTS',
                               'year': int(y), 'confidence': 'certain', 'source': ev.get('source', ''), 'detail': '',
@@ -99,7 +145,8 @@ def main():
     releases = []
     swp = os.path.join(OUT, 'data', 'software.json')
     if os.path.exists(swp):
-        sw, seen = json.load(open(swp, encoding='utf-8')), set()
+        with open(swp, encoding='utf-8') as f:
+            sw, seen = json.load(f), set()
         for code, v in sw['devices'].items():
             rows = [(p['date'], p['version'] or p['unreleased'] or p['label'], p['label'] + (f" · {p['chip']}" if p['chip'] else ''), p['note'])
                     for p in v['parts']]
@@ -114,7 +161,8 @@ def main():
     sims = {}
     cat_js = os.path.join(root2026, 'siumulation-plugins', 'plugins.js')
     if os.path.exists(cat_js):
-        body = open(cat_js, encoding='utf-8').read()
+        with open(cat_js, encoding='utf-8') as f:
+            body = f.read()
         start = body.index('=', body.index('window.SIM_CATALOG'))
         cat, _ = json.JSONDecoder().raw_decode(body[start + 1:].lstrip())   # the array; SIM_PLUGIN_FILES follows it
         norm = lambda s: re.sub(r'[^A-Z0-9]', '', (s or '').upper())
@@ -140,10 +188,14 @@ def main():
                               'detail': e.get('family', ''), 'years': [e['year']], 'jobs': [], 'files': 0, 'folder': '', 'ads': [],
                               'page': '', 'sims': [e['id']]})
     data = {'items': items, 'releases': releases, 'sims': sims, 'generated_from': os.path.basename(DB)}
+    if args.dry_run:
+        print(f'dry run: {len(items)} items ({sum(1 for i in items if i["year"])} dated), {len(releases)} firmware releases, '
+              f'{len(sims)} simulations -> {OUT}/timeline.html + data/; nothing written')
+        return
     with open(os.path.join(OUT, 'data', 'timeline.json'), 'w', encoding='utf-8') as f:
         json.dump(data, f, indent=1)
 
-    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'timeline_template.html'), encoding='utf-8') as f:
+    with open(os.path.join(HERE, 'timeline_template.html'), encoding='utf-8') as f:
         page = f.read()
     page = page.replace('/*DATA*/null', json.dumps(data).replace('</', '<\\/'))
     with open(os.path.join(OUT, 'timeline.html'), 'w', encoding='utf-8') as f:

@@ -1,17 +1,41 @@
-"""Pinout and connections drawings for a device page, as plain SVG (no script): make_wiki.py puts them on the page and
-writes the same drawings to Engineering/IO/<CODE>.pinout.svg and <CODE>.connections.svg to download.
+#!/usr/bin/env python3
+# Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
+"""Draw a device's pinout and connections as plain SVG (no script), so every device page can show how to wire it.
 
-  pinout       the connector as Ward-Beck drew it in its rear views: a column of contacts per side, lettered A–Z
-               (no G I O Q) on the left, numbered 1–22 on the right, each with the signal its documents give it,
-               coloured by kind. A contact no page names is an empty dotted slot: drawn, never labelled.
-  connections  the module as a block: inputs on the left, outputs and buses on the right, power above, ground and
-               control below; then the jobs / consoles, sub-assemblies and modules it is drawn with, linked.
+pinout: the connector as Ward-Beck drew it in its rear views, a column of contacts per side, lettered A-Z (no G I O
+Q) on the left, numbered 1-22 on the right, each with the signal its documents give it, coloured by kind; a contact
+no page names is an empty dotted slot, drawn but never labelled. connections: the module as a block, inputs on the
+left, outputs and buses on the right, power above, ground and control below; then the jobs / consoles,
+sub-assemblies and modules it is drawn with, linked. Confidence is drawn on every contact: high (RTO-144 sheet, a
+connector-layout page) solid; medium (rear-view drawing rows, a sentence of the manual) half-filled; low (a schematic
+call-out) dashed; variant (a sibling model's pins) faded and dashed. make_wiki.py calls pinout_parts(), compose(),
+connections_svg(), evidence_rows() and wy(), and writes the drawings to Engineering/IO/<CODE>.pinout.svg and
+<CODE>.connections.svg.
 
-Data: Engineering/IO/<CODE>.pins.json (make_io.py). Confidence is drawn on every contact: high (RTO-144 sheet, a
-connector-layout page) solid; medium (rear-view drawing rows, a sentence of the manual) half-filled mark;
-low (a schematic call-out) dashed; variant (a sibling model's pins) faded and dashed.
+Reads:   Engineering/IO/<CODE>.pins.json (made by make_io.py), passed in by the caller
+Writes:  nothing when imported (returns SVG text); run on its own, the pinout SVG of one pins.json
+Status:  library (imported by make_wiki.py); also a command-line preview
+Rerun:   safe: pure functions.
+Needs:   standard library only
+
+Usage:
+    python3 tools/pipeline/wbs_pinout.py --help
+    python3 tools/pipeline/wbs_pinout.py 2026/Engineering/IO/M463.pins.json --dry-run   # count the contacts, no SVG
+    python3 tools/pipeline/wbs_pinout.py 2026/Engineering/IO/M463.pins.json OUT.svg     # draw the pinout
+
+Tutorial:
+    1. To check how one device's pinout will look, run it on its pins.json and open the SVG in a browser.
+    2. Wrong signals are a data problem: fix the readings (make_io.py, the RTO-144 sheets), not the drawing.
+    3. Colours follow KIND (the wbs_spice.js palette); keep them in step with the site's other drawings.
+    4. make_wiki.py draws every device's pinout and connections on its next run.
+
+Related: tools/pipeline/make_wiki.py, tools/pipeline/make_io.py, tools/pipeline/wbs_spice.js
 """
-import html, re
+import argparse
+import html
+import json
+import re
+
 
 INK, FAINT, RULE, PAPER, LINK = '#1f1e1c', '#6d6a63', '#cfcabc', '#fbfaf4', '#1f3f6b'
 KIND = {   # colour, tint, short tag, legend — wbs_spice.js's palette
@@ -314,3 +338,26 @@ def evidence_rows(data, file_href):
         out.append((f'{p["conn"] + "-" if p["conn"] else ""}{p["pin"]}', esc(p['signal'] or '—') + also,
                     esc(KIND.get(p['kind'], KIND['other'])[3]), esc(p['conf']), esc(p['how']), link + q))
     return out
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    ap.add_argument('pins', help='a <CODE>.pins.json made by make_io.py')
+    ap.add_argument('out', nargs='?', help='the pinout SVG to write')
+    ap.add_argument('--dry-run', action='store_true', help='count the contacts and connectors; write nothing')
+    a = ap.parse_args()
+    with open(a.pins, encoding='utf-8') as f:
+        data = json.load(f)
+    pins = data.get('pins', [])
+    print(f'{a.pins}: {len(pins)} contacts, {sum(1 for p in pins if p.get("signal"))} named')
+    if a.dry_run:
+        return
+    if not a.out:
+        ap.error('give OUT.svg, or --dry-run')
+    with open(a.out, 'w', encoding='utf-8') as f:
+        f.write(compose(pinout_parts(data)))
+    print('wrote', a.out)
+
+
+if __name__ == '__main__':
+    main()

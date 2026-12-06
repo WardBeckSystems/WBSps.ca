@@ -2,24 +2,44 @@
 # Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
 """Point the site's broken links at where the files live now.
 
-    python3 tools/relink_media.py [--dry-run] [--report OUT.json]
-
-The media of WBSps.ca (photos, scans, drawings, PDFs, zips) was moved into the WardBeckSystems repos
-(clones in WBSps.ca/Github.WardBeckSystems); the pages still link the old local paths, which GitHub Pages
-does not have. For every published page (git ls-files *.html) and every link tools/audit_site.py finds broken:
+The media of WBSps.ca (photos, scans, drawings, PDFs, zips) was moved into the WardBeckSystems repos (clones in
+WBSps.ca/Github.WardBeckSystems); the pages still linked the old local paths, which GitHub Pages does not have. For
+every link tools/audit_site.py finds broken in the published pages:
 
   case         the file is published in another letter case      -> the published spelling (relative link)
-  missing /    the file is in a public WardBeckSystems repo       -> that repo: pictures, scripts, styles and
-  unpublished                                                        frames by raw.githubusercontent.com (Git LFS
-                                                                     files by media.githubusercontent.com), links
-                                                                     to the file's page on github.com
-  _previews/<path>.jpg  a generated thumbnail of a moved picture  -> the picture itself, as above
+  site path    the site has it under another path (too many ../)   -> that path, relative
+  missing /    the file is in a public WardBeckSystems repo        -> that repo: pictures, scripts, styles and frames
+  unpublished                                                         by raw.githubusercontent.com (Git LFS files by
+                                                                      media.githubusercontent.com), links to the
+                                                                      file's page on github.com
+  _previews/<path>.jpg  a generated thumbnail of a moved picture   -> the picture itself, as above
 
-A file is found in the repos by its name (exact, then any letter case) and then by the longest run of folder
-names it shares with the old path; a tie between repos, or a match on the name alone when the name is common,
-is left as it is and listed. Private repos are never linked (visitors would get a 404); those links are listed.
-Run after the pages are made (tools/pipeline/run_all.sh, after page_chrome.py); it changes only links that are
-broken, so running it again changes nothing.
+A file is found in the repos by its name (exact, then any letter case), then by the longest run of folder names it
+shares with the old path; then by its drawing number or its name without date / model prefixes (renamed files). A tie
+between repos, or a match on a common name alone, is left and listed. Private repos are never linked (visitors would
+get a 404); those links are listed. viewer.html?f=<old path> links keep their path: the old path -> repo path map is
+written to _catalog/moved/ (16 shards), and the viewer draws the file from GitHub. It changes only broken links, so a
+second run changes nothing.
+
+Reads:   the published pages (tools/audit_site.py), every clone's origin tree (git ls-tree), repo visibility from
+         GitHub (gh repo list), _catalog/exploded.json (tools/explode_manual.py)
+Writes:  the pages with broken links, in place; _catalog/moved/<0-f>.json; with --report, a JSON of fixed / left links
+Status:  active (run by tools/pipeline/run_all.sh after page_chrome.py)
+Rerun:   yes; idempotent (only broken links change; the moved map is merged)
+Needs:   git, gh (logged in, network: repo visibility)
+
+Usage:
+    python3 tools/relink_media.py --help
+    python3 tools/relink_media.py --dry-run --report /tmp/relink.json   # what it would fix, nothing written to the site
+    python3 tools/relink_media.py                                       # fix the links, write _catalog/moved/
+
+Tutorial:
+    1. Push the repos first: only what GitHub has (origin/<branch>) counts, so unpushed files are not found.
+    2. Run --dry-run with --report and read the reasons ("ambiguous", "name only", "private repo", "not in any repo").
+    3. Run it, then commit the changed pages and _catalog/moved/ (git commit -- <paths>).
+    4. Check the rest with tools/audit_site.py (politely: Pages answers 429 when hit too fast).
+
+Related: tools/audit_site.py, tools/move_relink.py, tools/public_links.py, tools/explode_manual.py, viewer.html
 """
 import argparse
 import fnmatch
@@ -34,11 +54,12 @@ from urllib.parse import quote, urlsplit
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-CLONES = os.path.join(ROOT, 'WBSps.ca', 'Github.WardBeckSystems')
 OWNER = 'WardBeckSystems'
 sys.path.insert(0, HERE)
 import audit_site  # noqa: E402
 import wbs_home  # noqa: E402
+
+CLONES = wbs_home.HOME   # the clones (kept as a name)
 
 SELF = {'wbsps.ca', 'site'}
 EMBED = {'img', 'source', 'script', 'link', 'iframe', 'video', 'audio', 'embed', 'object'}
@@ -210,8 +231,19 @@ def rel_link(page, target, frag=''):
 
 VIEWER = re.compile(r'(viewer\.html\?f=)((?:[^"\'&#<>\s]|&(?!\w+=))+)')   # a bare & inside a file name is part of it
 MOVED = os.path.join(ROOT, '_catalog', 'moved')
-_ex = os.path.join(ROOT, '_catalog', 'exploded.json')   # tools/explode_manual.py
-EXPLODED = json.load(open(_ex, encoding='utf-8')) if os.path.exists(_ex) else {}
+EXPLODED_JSON = os.path.join(ROOT, '_catalog', 'exploded.json')   # tools/explode_manual.py
+_exploded = None
+
+
+def exploded():
+    """{package file name: its first section}, read once."""
+    global _exploded
+    if _exploded is None:
+        _exploded = {}
+        if os.path.exists(EXPLODED_JSON):
+            with open(EXPLODED_JSON, encoding='utf-8') as fh:
+                _exploded = json.load(fh)
+    return _exploded
 
 
 def fnv(t):
@@ -247,8 +279,8 @@ def viewer_links(files, by_name, by_lower, dry):
                 entry, reason = locate(t.lstrip('./'), by_name, by_lower)
                 if entry and entry[3] and entry[0] in CLONE_OF:
                     hit = f'{CLONE_OF[entry[0]]}/{entry[2]}'
-                elif os.path.basename(t) in EXPLODED:   # a package split into sections: its first section
-                    hit, entry = EXPLODED[os.path.basename(t)], None
+                elif os.path.basename(t) in exploded():   # a package split into sections: its first section
+                    hit, entry = exploded()[os.path.basename(t)], None
                 moved[t] = hit
                 if not hit:
                     left['private repo' if entry else reason.split(':')[0].split(',')[0]] += 1
@@ -257,22 +289,23 @@ def viewer_links(files, by_name, by_lower, dry):
         shards = defaultdict(dict)
         for old_name in os.listdir(MOVED):
             if old_name.endswith('.json'):
-                shards[old_name[:-5]] = json.load(open(os.path.join(MOVED, old_name), encoding='utf-8'))
+                with open(os.path.join(MOVED, old_name), encoding='utf-8') as fh:
+                    shards[old_name[:-5]] = json.load(fh)
         for t, hit in moved.items():
             if hit:
                 shards[fnv(t)[0]][t] = hit
         for k, v in shards.items():
-            json.dump(dict(sorted(v.items())), open(os.path.join(MOVED, k + '.json'), 'w', encoding='utf-8'),
-                      ensure_ascii=False, separators=(',', ':'))
+            with open(os.path.join(MOVED, k + '.json'), 'w', encoding='utf-8') as fh:
+                json.dump(dict(sorted(v.items())), fh, ensure_ascii=False, separators=(',', ':'))
     found = sum(1 for v in moved.values() if v)
     print(f'viewer: {found} of {len(moved)} moved files found in their repos (_catalog/moved/); '
           f'not found: {dict(left)}')
 
 
 def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument('--dry-run', action='store_true')
-    ap.add_argument('--report', default=None)
+    ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    ap.add_argument('--dry-run', action='store_true', help='find and count, write nothing to the site')
+    ap.add_argument('--report', default=None, metavar='OUT.json', help='write the fixed and left links here')
     a = ap.parse_args()
     findings, counts, _ = audit_site.audit_offline()
     files, _subs = audit_site.published()
@@ -336,8 +369,9 @@ def main():
     print(f'{sum(len(v) for v in plan.values())} links fixed in {changed} pages ({dict(why)})')
     print(f'{len(left)} left as they are; private repos linked to: {len({l["why"] for l in left if l["why"].startswith("private")})}')
     if a.report:
-        json.dump({'fixed': {k: v for k, v in plan.items()}, 'left': left, 'why': why, 'private_repos': sorted(private)},
-                  open(a.report, 'w'), indent=1, ensure_ascii=False)
+        with open(a.report, 'w', encoding='utf-8') as fh:
+            json.dump({'fixed': dict(plan), 'left': left, 'why': why, 'private_repos': sorted(private)},
+                      fh, indent=1, ensure_ascii=False)
 
 
 if __name__ == '__main__':

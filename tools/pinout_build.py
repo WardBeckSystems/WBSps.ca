@@ -1,23 +1,38 @@
 #!/usr/bin/env python3
-"""RTO.json and the KiCad symbol of a module, from its pinout pictures.
+# Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
+"""Build each module's RTO.json (its pinout) and KiCad symbol from the readings of its pinout pictures.
 
-Every pinout picture has a reading beside it, `<picture>.pinout.json` (tools/pinout_schema.md).
-For each module this merges:
+Every pinout picture has a reading beside it, `<picture>.pinout.json` (format: tools/pinout_schema.md). For each
+module this merges: (1) the readings of its own pictures (PINOUTS/, then the other kind folders), (2) the readings of
+other modules' pictures whose title names it (`applies_to`: a variant), and (3) the RTO-144 sheet
+(Engineering repo, RTO-144/<code>/<code>.rto144.json) as a check only. The result is `RTO.json`: every contact
+(connector, pin, signal, kind, port, polarity, which pictures read it, whether the sheet agrees), the ports, the
+inserts as send / return pairs, the straps and every disagreement. The README's "RTO-144 pinout" section is rewritten,
+and the symbol family is synthesized from RTO.json by tools/symbol_synth.py (inputs left, outputs right, inserts as
+send / return blocks, power on top, grounds at the bottom). A full run (no CODE given) also writes the decision tree
+page: how a picture becomes RTO.json, the rules, and everything to check.
 
-  1. the readings of its own pictures (PINOUTS/, then any other kind folder),
-  2. the readings of other modules' pictures whose title names it (`applies_to`: a variant),
-  3. the RTO-144 sheet (2026/Engineering/RTO-144/<code>/<code>.rto144.json), as a check only,
+Reads:   <module clone>/{PINOUTS,MANUALS,SCHEMATICS,MECHANICAL,PHOTOS}/*.pinout.json, the Engineering repo's RTO-144/
+Writes:  per module: RTO.json, README.md (pinout section), KICAD/ (via symbol_synth); full run: Engineering/PINOUTS.md
+         and Engineering/PINOUTS.html at the site root
+Status:  active (rerun after reading new pinout pictures)
+Rerun:   yes; overwrites RTO.json, the README section, the symbol family and the PINOUTS pages
+Needs:   python packages that tools/symbol_synth.py needs for its outputs (python-pptx, ezdxf ...); KiCad to check symbols
 
-into `RTO.json` (every contact: connector, pin, signal, kind, port, polarity, which pictures
-read it, whether the sheet agrees; the ports, the inserts as send / return pairs, the straps,
-every disagreement); then the symbol, always synthesized from RTO.json by tools/symbol_synth.py: inputs on the left, outputs on the right,
-each insert a block of its own (send, then return, together), power on top, grounds at the
-bottom. The symbol keeps the header (title, category, year …) of the one it replaces.
+Usage:
+    python3 tools/pinout_build.py --help
+    python3 tools/pinout_build.py --dry-run          # (= --check) read and merge, print each module, write nothing
+    python3 tools/pinout_build.py M462 M466          # rebuild these modules only (no PINOUTS pages)
+    python3 tools/pinout_build.py                    # every module with readings, and the PINOUTS pages
 
-    python3 tools/pinout_build.py [--root DIR] [--check] [CODE ...]
+Tutorial:
+    1. Read a new pinout picture into <picture>.pinout.json beside it (schema "wbs-pinout/1", tools/pinout_schema.md).
+    2. Run `--check M462` and read its line: pins, ports, inserts, conflicts, and whether the RTO-144 sheet agrees.
+    3. Run `M462` to write it, then look at RTO.json's to_check list and open the symbol (KICAD/M462.kicad_sym, the SVG).
+    4. Check the symbols with tools/kicad_checks.py, then commit inside the module's repo.
+    5. Now and then run with no codes to refresh Engineering/PINOUTS.html (the list of everything to check).
 
---root: the folder holding the module repos (default: WBSps.ca/Github.WardBeckSystems, the
-MODULES.<CAT>.<M>-<Function> clones); 2026/Modules/<CAT>/<M> (links to the clones) works too. --check: report only.
+Related: tools/symbol_synth.py, tools/pinout_schema.md, tools/make_module_readmes.py, tools/kicad_checks.py, tools/wbs_home.py
 """
 
 import argparse
@@ -31,7 +46,8 @@ import wbs_home
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
-ENG = os.path.join(REPO, '2026', 'Engineering')
+ENG = os.path.join(wbs_home.HOME, 'Engineering')  # the Engineering repo: RTO-144 sheets (data), as tools/symbol_synth.py reads
+SITE_ENG = os.path.join(REPO, 'Engineering')  # the site's Engineering/ folder: the PINOUTS pages (was 2026/Engineering)
 CLONES = wbs_home.HOME
 KINDS = ('PINOUTS', 'MANUALS', 'SCHEMATICS', 'MECHANICAL', 'PHOTOS')
 CONF = {'high': 3, 'medium': 2, 'low': 1}
@@ -410,9 +426,9 @@ def guesses(r):
     return out
 
 
-DOC_MD = os.path.join(ENG, 'PINOUTS.md')
-DOC_HTML = os.path.join(ENG, 'PINOUTS.html')
-DOC_URL = 'https://github.com/WardBeckSystems/WBSps.ca/blob/main/2026/Engineering/PINOUTS.md'
+DOC_MD = os.path.join(SITE_ENG, 'PINOUTS.md')
+DOC_HTML = os.path.join(SITE_ENG, 'PINOUTS.html')
+DOC_URL = 'https://github.com/WardBeckSystems/WBSps.ca/blob/main/Engineering/PINOUTS.md'
 
 TREE = """flowchart TD
   P[Pinout picture in a module folder] --> R[Read by eye into its own .pinout.json]
@@ -464,7 +480,7 @@ RULES = [
 
 
 def write_docs(docs, all_reads, mods):
-    """2026/Engineering/PINOUTS.md (+ .html): how a picture becomes RTO.json and the symbol, and what to check."""
+    """Engineering/PINOUTS.md (+ .html) at the site root: how a picture becomes RTO.json and the symbol, and what to check."""
     names = lambda r: {x.strip().upper() for x in (r.get('applies_to') or [])}
     notp, misfiled, unbuilt = [], [], []
     for code, rs in sorted(all_reads.items()):
@@ -477,8 +493,8 @@ def write_docs(docs, all_reads, mods):
             unbuilt.append((code, ', '.join(sorted({n for r in rs for n in names(r)} - {code})) or '-'))
     md = ['# Pinouts: from the pictures to RTO.json and the KiCad symbol', '',
           'Every pinout picture of a module (connector layouts, rear views, pin-out pages, plug connections, strapping) is read '
-          'by eye into `<picture>.pinout.json` beside it (format: [`tools/pinout_schema.md`](../../tools/pinout_schema.md)). '
-          '[`tools/pinout_build.py`](../../tools/pinout_build.py) merges them into each module\'s `RTO.json` and '
+          'by eye into `<picture>.pinout.json` beside it (format: [`tools/pinout_schema.md`](../tools/pinout_schema.md)). '
+          '[`tools/pinout_build.py`](../tools/pinout_build.py) merges them into each module\'s `RTO.json` and '
           '`KICAD/<code>.kicad_sym`, and writes this page.', '',
           f'**{sum(len(v) for v in all_reads.values())} pictures read · {len(docs)} modules built · '
           f'{sum(len(d["pins"]) for d in docs.values())} contacts · {sum(len(d["inserts"]) for d in docs.values())} inserts · '
@@ -592,10 +608,11 @@ def readme_section(moddir):
 
 
 def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument('--root', default=CLONES)
-    ap.add_argument('--check', action='store_true')
-    ap.add_argument('codes', nargs='*')
+    ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    ap.add_argument('--root', default=CLONES,
+                    help='folder holding the module repos (default: the clones in WBSps.ca/Github.WardBeckSystems)')
+    ap.add_argument('--check', '--dry-run', dest='check', action='store_true', help='report only, write nothing')
+    ap.add_argument('codes', nargs='*', metavar='CODE', help='only these modules (e.g. M462); none = all, plus the pages')
     a = ap.parse_args()
     mods = module_dirs(a.root)
     all_reads = {}

@@ -1,25 +1,44 @@
-"""Inputs, outputs, power and control of every device, read from its own documents: RTO-style connections for
-the devices that are not in the RTO-144 jumper calculator.
+#!/usr/bin/env python3
+# Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
+"""Read every device's inputs, outputs, power and control from its own documents, for devices without an RTO-144 sheet.
 
 Ward-Beck's manuals and connector-layout sheets name every pin's signal ("600 OHM INPUT", "AUX 'A' DIRECT OUT +",
-"+24V", "SOLO TALLY OUTPUT", "AUDIO COMMON"). On the pages of each device's documents that are about its connections
-(they say connector, pin, terminal, edge, wiring, layout…), every short label-like line is sorted by its words:
-  power    +24V, -24 V, +48V, VCC, VEE …          ground   GND, GROUND, AUDIO / CTL COMMON, CHASSIS
-  input    INPUT, IN, I/P, RETURN                 output   OUTPUT, OUT, O/P, SEND
-  control  TALLY, CTL, CONTROL, ENABLE, RESET, CLK, MUTE, REMOTE, START, STOP …
-A balanced pair ("… OUTPUT +" and "… OUTPUT -") is one port. A pin number in front of the label is kept.
+"+24V", "SOLO TALLY OUTPUT", "AUDIO COMMON"). Ports: on the pages about connections (connector, pin, terminal, edge,
+wiring, layout …) every short label-like line is sorted by its words into power, ground, input, output or control; a
+balanced pair ("… OUTPUT +" and "… OUTPUT -") is one port; supply rails are also read from prose ("±24 Volts DC").
+Pins: every contact a page gives a number and a signal, with how sure the reading is: high (the RTO-144 sheet, or a
+connector-layout page listing "pin  signal"), medium (the rows of a rear-view drawing fitted by word positions, or a
+sentence of the manual), low (a P2-7 / J1-3 call-out on a schematic), variant (none of its own: a variant's pins,
+drawn faded). A pin no page names is not listed.
 
-Out: table io_ports (code, kind, signal, pin, sha256, page) and Engineering/IO/<CODE>.io.json in the RTO-144 sheet's
-shape ({code, type, audio: [{port, signal, dir, pos, neg}], power: [{rail, volts, supply}], logic: [{signal, pin}],
-derived: true, sources: [...]}), which make_wiki.py draws (wbs_spice.js) where there is no RTO-144 sheet.
+Reads:   DB tables modules, files, documents, pages, pages_spell (ocr_spell.py), training_boxes (make_training.py);
+         ROOT_2026/Engineering/RTO-144/<code>/<code>.rto144.json (ROOT_2026 = WBSps.ca/2026, the archive working tree)
+Writes:  DB tables io_ports and io_pins (dropped and rebuilt); ROOT_2026/Engineering/IO/<CODE>.io.json (RTO-144 sheet
+         shape, derived: true) and <CODE>.pins.json; the old *.io.json / *.pins.json there are removed first
+Status:  active (run_all.sh, after import_cam.py; make_wiki.py draws the results with wbs_spice.js and wbs_pinout.py)
+Rerun:   safe; tables and files are rebuilt from the documents each time
+Needs:   standard library only
 
-usage: python3 -I make_io.py DB_PATH ROOT_2026
+Usage:
+    python3 tools/pipeline/make_io.py --help
+    python3 -I tools/pipeline/make_io.py [DB_PATH] [ROOT_2026]    # rebuild Engineering/IO and the two tables
+    (no --dry-run: reading and writing are interleaved; run it on a copy of the database to try a change)
+
+Tutorial:
+    1. Run after OCR, ocr_spell.py and make_training.py --detect (the rear-view word boxes), as run_all.sh does.
+    2. Read the two lines: devices that name connections (ports), and devices with pins of their own / from a variant.
+    3. Check one device: Engineering/IO/<CODE>.pins.json lists each pin with the file, page and quote it came from.
+    4. A wrong pin is a wrong reading; fix the OCR or the vocabulary here (VOCAB, OCR_FIX), never the JSON by hand.
+    5. Then make_wiki.py and make_html.py draw the connections on the device pages.
+
+Related: tools/pipeline/wbs_pinout.py, tools/pipeline/make_wiki.py, tools/pipeline/make_contents.py, tools/pipeline/ocr_spell.py
 """
-import json, os, re, sqlite3, sys
+import argparse, json, os, re, sqlite3
 from collections import defaultdict
 
-DB, ROOT = sys.argv[1], os.path.abspath(sys.argv[2])
-OUT = os.path.join(ROOT, 'Engineering', 'IO')
+HERE = os.path.dirname(os.path.abspath(__file__))
+TOP = os.path.dirname(os.path.dirname(HERE))   # the WBSps.ca repo
+DB = ROOT = OUT = None   # set by main() from the command line
 ABOUT_PINS = re.compile(r'(?i)connector|\bpins?\b|terminal|edge|wiring|connections?|layout|\bP\d\b|\bJ\d\b|pin.?out|rear panel')
 POWER = re.compile(r'^([+-])\s?(\d{1,2}(?:\.\d)?)\s?V(?:DC|OLTS?)?\b|\b(VCC|VEE|VDD|VSS)\b', re.I)
 GROUND = re.compile(r'\b(GND|GROUND|COMMON|CHASSIS|EARTH)\b', re.I)
@@ -69,7 +88,28 @@ def kind_of(s):
     return None
 
 
+def _json(path):
+    with open(path, encoding='utf-8') as f:
+        return json.load(f)
+
+
+def _write_json(path, data):
+    with open(path, 'w', encoding='utf-8') as f:
+        json.dump(data, f, indent=1)
+
+
 def main():
+    global DB, ROOT, OUT
+    ap = argparse.ArgumentParser(description=__doc__.split('\n', 1)[0])
+    ap.add_argument('db', nargs='?', default=os.path.join(HERE, 'wbs_timeline.db'), help='the timeline database')
+    ap.add_argument('root', nargs='?', default=os.path.join(TOP, '2026'), help='the archive working tree (default: WBSps.ca/2026)')
+    args = ap.parse_args()
+    DB, ROOT = args.db, os.path.abspath(args.root)
+    OUT = os.path.join(ROOT, 'Engineering', 'IO')
+    ports_main()
+
+
+def ports_main():
     con = sqlite3.connect(DB, timeout=120)
     con.executescript('DROP TABLE IF EXISTS io_ports; CREATE TABLE io_ports (code TEXT, kind TEXT, signal TEXT, pin TEXT, sha256 TEXT, page INTEGER);')
     mods = {c for c, in con.execute('SELECT code FROM modules')}
@@ -114,7 +154,7 @@ def main():
             os.remove(os.path.join(OUT, f))
     rto_dir = os.path.join(ROOT, 'Engineering', 'RTO-144')
     have_rto = {c for c in os.listdir(rto_dir) if os.path.exists(os.path.join(rto_dir, c, f'{c}.rto144.json'))
-                and json.load(open(os.path.join(rto_dir, c, f'{c}.rto144.json'))).get('audio')} if os.path.isdir(rto_dir) else set()
+                and _json(os.path.join(rto_dir, c, f'{c}.rto144.json')).get('audio')} if os.path.isdir(rto_dir) else set()
     cols = [c[1] for c in con.execute('PRAGMA table_info(modules)')]   # "name" arrives with make_wiki.py, later in a fresh build
     names = dict(con.execute('SELECT code, name FROM modules')) if 'name' in cols else {}
     rows, written = [], 0
@@ -139,7 +179,7 @@ def main():
                 'sources': sorted({h for k in kinds.values() for (_, h, _) in k.values()}),
                 'note': 'Read from the signal names in its own documents; pin numbers where the page gives them. '
                         'The RTO-144 sheet wins wherever there is one.' + (' (this device has one)' if code in have_rto else '')}
-        json.dump(data, open(os.path.join(OUT, f'{re.sub(r"[^A-Za-z0-9.-]+", "_", code)}.io.json'), 'w', encoding='utf-8'), indent=1)
+        _write_json(os.path.join(OUT, f'{re.sub(r"[^A-Za-z0-9.-]+", "_", code)}.io.json'), data)
         written += 1
     con.executemany('INSERT INTO io_ports VALUES (?,?,?,?,?,?)', rows)
     con.commit()
@@ -467,7 +507,7 @@ def pins_main(con, mods, names, rto_dir):
         f = os.path.join(rto_dir, code, f'{code}.rto144.json')
         if code not in mods or not os.path.exists(f):
             continue
-        d = json.load(open(f, encoding='utf-8'))
+        d = _json(f)
         src = {'sha': None, 'file': rto_pdf.get(code) or os.path.relpath(f, ROOT).replace(os.sep, '/'), 'page': 1}
 
         def put(pin, sig, kind, pair=None, pol=None, code=code, src=src):
@@ -534,7 +574,7 @@ def pins_main(con, mods, names, rto_dir):
                 'note': 'Each pin as a page of its own documents gives it (conf high: RTO-144 sheet or a connector-layout page; '
                         'medium: rows of a rear-view drawing or a sentence of the manual; low: a schematic call-out; '
                         'variant: none of its own, read from the variant named). Pins no page names are not listed.'}
-        json.dump(data, open(os.path.join(OUT, f'{re.sub(r"[^A-Za-z0-9.-]+", "_", code)}.pins.json'), 'w', encoding='utf-8'), indent=1)
+        _write_json(os.path.join(OUT, f'{re.sub(r"[^A-Za-z0-9.-]+", "_", code)}.pins.json'), data)
         rows += [(code, x['conn'], x['pin'], x['signal'], x['kind'], x['conf'], x['how'], x['src'].get('sha'), x['src'].get('page'),
                   variant.get(code) if code not in own else None) for x in pins]
     con.executemany('INSERT INTO io_pins VALUES (?,?,?,?,?,?,?,?,?,?)', rows)

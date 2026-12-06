@@ -1,24 +1,58 @@
-"""Match the Google Drive copy of every archive file, so the site can embed it from Drive.
+#!/usr/bin/env python3
+# Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
+"""Find the Google Drive copy of every archive file, so the site can show a file from Drive when it is not on the site.
 
-In:  data/drive_listing.csv: the "files" tab of the sheet that drive/drive_listing.gs writes (path, name, id,
-     resource_key, size, md5, mime, modified).
-Match, strongest first: the MD5 of the archive file (byte for byte; computed once and cached in table file_md5), then the
-     same folder path and name, then the same name and size.
-Out: table drive_links(source, dest, id, resource_key, how) and _catalog/drive.js
-     window.DRIVE = {"<2026 path or ../WBSps.env/archive path>": ["<id>", "<resource key>", 1 if public], …}
-Public: the Drive's PUBLIC/ folder is shared with anyone who has the link (checked: its thumbnails load signed out),
-     so those copies show for every visitor; a file with a public and a private copy uses the public one.
-     which the viewer and the picture grids use for files that are not on the website.
+The Drive listing (data/drive_listing.csv, the "files" tab of the sheet drive/drive_listing.gs writes in Google Apps
+Script: path, name, id, resource_key, size, md5, mime, modified) is matched to every file in the archive, strongest
+first: the MD5 of the archive file (byte for byte; computed once and cached in table file_md5 by size and mtime),
+then the same folder path and name (the Drive folder may sit at the archive root or a level inside it), then the same
+name and size when only one Drive file has them. The Drive's PUBLIC/ folder is shared with anyone who has the link,
+so those copies show for every visitor; a file with a public and a private copy uses the public one. The map is keyed
+by the filed 2026 path and by "../WBSps.env/<archive path>", and also split into 256 small slices (FNV-1a of the key,
+low byte, as drive_lookup.js computes it) so a page fetches only the slice it needs, when an image needs it.
 
-usage: python3 -I make_drive_links.py DB_PATH ARCHIVE_DIR
+Reads:   tools/pipeline/data/drive_listing.csv; every file under ARCHIVE_DIR (hashed); DB tables files, file_md5
+Writes:  DB tables file_md5 (cache, added to) and drive_links (dropped and made again); ROOT/_catalog/drive.js
+         (window.DRIVE = {...}), ROOT/_catalog/drive/xx.json (the 256 slices, the folder emptied first) and
+         ROOT/_catalog/drive_lookup.js (a copy of tools/pipeline/drive_lookup.js)
+Status:  active (run_all.sh, when data/drive_listing.csv exists)
+Rerun:   safe: the table and the files are rebuilt; only new or changed archive files are hashed again
+Needs:   standard library only; a fresh drive_listing.csv downloaded by hand from the Apps Script sheet
+
+DB is the timeline database (tools/pipeline/wbs_timeline.db). ARCHIVE_DIR is WBSps.ca/WBSps.env, the drop folder
+archive_store.py view lays out during run_all.sh (empty or missing between runs). ROOT is the archive working tree
+that gets _catalog/: by default WBSps.ca/2026 (tools/pipeline/../../2026, the same root run_all.sh uses). Until
+2026-12-06 it was the folder above this script's own (2026/timelines/..); after the move to tools/pipeline that
+would have been tools/, so --root now names it.
+
+Usage:
+    python3 tools/pipeline/make_drive_links.py --help
+    python3 tools/pipeline/make_drive_links.py tools/pipeline/wbs_timeline.db WBSps.env             # ROOT: 2026
+    python3 tools/pipeline/make_drive_links.py tools/pipeline/wbs_timeline.db WBSps.env --root 2026
+
+Tutorial:
+    1. In Google Apps Script run drive/drive_listing.gs over the archive's Drive folder; download its "files" tab
+       as CSV to tools/pipeline/data/drive_listing.csv.
+    2. Run it inside a run_all.sh run (WBSps.env laid out). The first run hashes every file (it prints every 500).
+    3. Read the last line: how many matched, by MD5 / path / name and size, how many public.
+    4. Open a picture that is not on the website in viewer.html: it should load from Drive.
+
+Related: tools/pipeline/drive_lookup.js, tools/pipeline/drive/drive_listing.gs, tools/make_module_readmes.py,
+         tools/pipeline/trace_drawings.py (same 256-slice hash), tools/pipeline/run_all.sh
 """
-import csv, hashlib, json, os, sqlite3, sys
+import argparse
+import csv
+import hashlib
+import json
+import os
+import sqlite3
+import sys
 from collections import defaultdict
 
-DB, ARCHIVE = sys.argv[1], os.path.abspath(sys.argv[2])
 HERE = os.path.dirname(os.path.abspath(__file__))
 LISTING = os.path.join(HERE, 'data', 'drive_listing.csv')
-OUT_JS = os.path.join(os.path.dirname(HERE), '_catalog', 'drive.js')
+ROOT_2026 = os.path.normpath(os.path.join(HERE, '..', '..', '2026'))   # the archive working tree (as run_all.sh)
+OUT_JS = os.path.join(ROOT_2026, '_catalog', 'drive.js')   # main() follows --root
 SKIP = ('.json', 'Thumbs.db')   # sidecars are not on the Drive
 
 
@@ -57,12 +91,21 @@ def md5(path):
 
 
 def main():
+    global OUT_JS
+    ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    ap.add_argument('db', help='the timeline database (tools/pipeline/wbs_timeline.db)')
+    ap.add_argument('archive', help='the archive drop folder (WBSps.ca/WBSps.env, laid out by archive_store.py view)')
+    ap.add_argument('--root', default=ROOT_2026, help=f'the tree whose _catalog/ gets drive.js (default {ROOT_2026})')
+    a = ap.parse_args()
+    DB, ARCHIVE = a.db, os.path.abspath(a.archive)
+    OUT_JS = os.path.join(os.path.abspath(a.root), '_catalog', 'drive.js')
     if not os.path.exists(LISTING):
         sys.exit(f'no {LISTING}: run drive/drive_listing.gs in Google Apps Script and download its "files" tab as CSV')
     con = sqlite3.connect(DB, timeout=120)
     con.execute('CREATE TABLE IF NOT EXISTS file_md5 (source TEXT PRIMARY KEY, size INTEGER, mtime REAL, md5 TEXT)')
     cached = {s: (z, t, m) for s, z, t, m in con.execute('SELECT source, size, mtime, md5 FROM file_md5')}
-    drive = list(csv.DictReader(open(LISTING, encoding='utf-8')))
+    with open(LISTING, encoding='utf-8') as f:
+        drive = list(csv.DictReader(f))
     by_md5, by_path, by_name = {}, {}, defaultdict(list)
     drive.sort(key=lambda r: not is_public(r))   # public copies first, so they win every match
     for r in drive:
@@ -121,8 +164,9 @@ def main():
     with open(OUT_JS, 'w', encoding='utf-8') as f:
         f.write('window.DRIVE = ' + json.dumps(js, separators=(',', ':')) + ';\n')
     write_shards(js)
-    with open(os.path.join(os.path.dirname(OUT_JS), 'drive_lookup.js'), 'w', encoding='utf-8') as f:
-        f.write(open(os.path.join(HERE, 'drive_lookup.js'), encoding='utf-8').read())
+    with open(os.path.join(HERE, 'drive_lookup.js'), encoding='utf-8') as src, \
+            open(os.path.join(os.path.dirname(OUT_JS), 'drive_lookup.js'), 'w', encoding='utf-8') as f:
+        f.write(src.read())
     hows = defaultdict(int)
     for *_, how, pub in links:
         hows[how] += 1

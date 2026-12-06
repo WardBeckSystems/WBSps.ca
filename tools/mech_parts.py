@@ -1,18 +1,49 @@
 #!/usr/bin/env python3
-"""Mechanical (Metal Shop) parts → each product's repo.
+# Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
+"""Mechanical (Metal Shop) parts filed into each product's repo, and its parts table synthesized from them.
 
-Data:   <repo>/MECHANICAL/parts.json  — one entry per WBS-CUSTOM / Metal Shop part the product uses
-Output: <repo>/MECHANICAL/README.md   — the parts table, by product, synthesized from parts.json
-        and a <!-- mechanical --> block in the repo README pointing at it.
+The data is <repo>/MECHANICAL/parts.json: one entry per WBS-CUSTOM / Metal Shop part the product uses (part number,
+name, catalogue name, RoHS, shop group, product). --import reads a Metal Shop catalogue list (path / part / catalogue
+name / description, columns 3+ spaces or a tab apart), finds the owning repo and product of each part from its part
+number (RULES, first match wins) and merges it into that repo's parts.json. Then, for every repo holding a parts.json,
+it writes MECHANICAL/README.md (the parts table, by product) and a <!-- mechanical --> block in the repo README
+pointing at it. Parts whose owner can't be told from the part number are reported, not filed.
 
-  python3 tools/mech_parts.py --import LIST   file a Metal Shop catalogue list (path / part / catalogue name / description,
-                                             columns 3+ spaces apart) into the owning repos' parts.json, then synthesize
-  python3 tools/mech_parts.py                 synthesize every repo that has MECHANICAL/parts.json
-Parts whose owner can't be told from the part number are reported, not filed.
+Reads:   every clone under Github.WardBeckSystems (tools/wbs_home.py) and its MECHANICAL/parts.json; with --import, a
+         Metal Shop catalogue list (text)
+Writes:  <repo>/MECHANICAL/parts.json (--import only), <repo>/MECHANICAL/README.md, the <!-- mechanical --> block of
+         <repo>/README.md (added before "Part of the Ward-Beck..." or the closing ---, else at the end)
+Status:  active (first run 2026-12-05: the Metal Shop catalogue filed into the PRODUCTS.*, CONSOLE.MODEL.R2K and
+         M7000 repos)
+Rerun:   safe: the READMEs are rewritten from parts.json each time; --import merges by part number (a part already
+         filed is replaced by the new line, nothing else is lost)
+Needs:   standard library
+
+Usage:
+    python3 tools/mech_parts.py --help
+    python3 tools/mech_parts.py --dry-run                     # repos it would rewrite; nothing written
+    python3 tools/mech_parts.py --import LIST --dry-run       # where each listed part would be filed; nothing written
+    python3 tools/mech_parts.py --import LIST                 # file the list into the repos' parts.json, then synthesize
+    python3 tools/mech_parts.py                               # synthesize every repo that has MECHANICAL/parts.json
+
+Tutorial:
+    1. Export the Metal Shop catalogue list as text (one part a line, columns 3+ spaces or a tab apart).
+    2. Run --import LIST --dry-run and read the "NO OWNER" lines: add a rule to RULES (and product_of when the product
+       comes from the number) for each family that should have a home.
+    3. Run --import LIST; then look at one repo's MECHANICAL/README.md and the "Mechanical parts" section of its README.
+    4. To correct a part, edit its repo's MECHANICAL/parts.json and run without --import: never edit the README.
+    5. Commit inside each changed repo (MECHANICAL/parts.json, MECHANICAL/README.md, README.md).
+
+Related: tools/wbs_home.py, tools/make_subassemblies.py
 """
-import json, os, re, sys
+import argparse
+import json
+import os
+import re
+import sys
+
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import wbs_home
+import wbs_home  # noqa: E402
 
 SOURCE = 'WBS-CUSTOM / Metal Shop catalogue'
 # part number → (repo, product); first match wins. Products are the repo's own folder names where it has them.
@@ -78,8 +109,11 @@ def product_of(pn, repo):
     return None
 
 def parse(path):
+    """The WBS-CUSTOM lines of a Metal Shop catalogue list: [{part, name, catalogue, rohs, shop}]."""
     out = []
-    for line in open(path, encoding='utf-8'):
+    with open(path, encoding='utf-8') as fh:
+        lines = fh.readlines()
+    for line in lines:
         f = [x.strip() for x in re.split(r'\s{3,}|\t+', line.rstrip()) if x.strip()]
         if len(f) < 3 or not f[0].startswith('WBS-CUSTOM'):
             continue
@@ -92,21 +126,28 @@ def parse(path):
     return out
 
 def owner(pn):
+    """(repo, product) of a part number from RULES, or (None, None)."""
     for pat, repo, prod in RULES:
         if re.search(pat, pn):
             return repo, prod or product_of(pn, repo)
     return None, None
 
 def kind(p):
+    """Front / rear panels, Front panels, Rear panels or Parts, from the shop group and name."""
     s = (p['shop'] + ' ' + p['name']).upper()
-    if 'FRONT' in s and 'REAR' in s: return 'Front / rear panels'
-    if 'FRONT' in s: return 'Front panels'
-    if 'REAR' in s: return 'Rear panels'
+    if 'FRONT' in s and 'REAR' in s:
+        return 'Front / rear panels'
+    if 'FRONT' in s:
+        return 'Front panels'
+    if 'REAR' in s:
+        return 'Rear panels'
     return 'Parts'
 
 def synth(repo_dir, name):
+    """MECHANICAL/README.md and the README's mechanical block of one repo, from its MECHANICAL/parts.json."""
     d = os.path.join(repo_dir, 'MECHANICAL')
-    data = json.load(open(os.path.join(d, 'parts.json'), encoding='utf-8'))
+    with open(os.path.join(d, 'parts.json'), encoding='utf-8') as fh:
+        data = json.load(fh)
     parts = data['parts']
     L = [f'# {name} — mechanical parts', '',
          f'The custom metal, plastic and lens parts made for these products ({data["source"]}). '
@@ -118,42 +159,70 @@ def synth(repo_dir, name):
             L.append(f'| `{p["part"]}` | {p["name"]} | {kind(p)} | {"yes" if p["rohs"] else ""} |')
         L.append('')
     L += ['---', f'Synthesized by `tools/mech_parts.py` from `MECHANICAL/parts.json` ({len(parts)} parts).', '']
-    open(os.path.join(d, 'README.md'), 'w', encoding='utf-8').write('\n'.join(L))
+    with open(os.path.join(d, 'README.md'), 'w', encoding='utf-8') as fh:
+        fh.write('\n'.join(L))
     rd = os.path.join(repo_dir, 'README.md')
     blk = (f'<!-- mechanical: tools/mech_parts.py -->\n## Mechanical parts\n\n'
            f'{len(parts)} custom Metal Shop parts (panels, covers, brackets, lenses, standoffs): '
            f'[MECHANICAL/README.md](MECHANICAL/README.md).\n<!-- /mechanical -->')
-    t = open(rd, encoding='utf-8').read() if os.path.exists(rd) else f'# {name}\n'
+    if os.path.exists(rd):
+        with open(rd, encoding='utf-8') as fh:
+            t = fh.read()
+    else:
+        t = f'# {name}\n'
     if '<!-- mechanical' in t:
         t = re.sub(r'<!-- mechanical.*?<!-- /mechanical -->', blk, t, flags=re.S)
     else:
         m = re.search(r'\n(Part of the Ward-Beck|---\n)', t)
         t = t[:m.start()] + '\n' + blk + '\n' + t[m.start():] if m else t.rstrip() + '\n\n' + blk + '\n'
-    open(rd, 'w', encoding='utf-8').write(t)
+    with open(rd, 'w', encoding='utf-8') as fh:
+        fh.write(t)
     return ['MECHANICAL/parts.json', 'MECHANICAL/README.md', 'README.md']
 
 def main():
+    ap = argparse.ArgumentParser(description='Metal Shop parts -> each repo\'s MECHANICAL/parts.json and README.')
+    ap.add_argument('--import', dest='source', metavar='LIST', help='a Metal Shop catalogue list to file first')
+    ap.add_argument('--dry-run', action='store_true', help='print what would be filed and synthesized, write nothing')
+    a = ap.parse_args()
     repos = wbs_home.repos()
-    if '--import' in sys.argv:
-        src = sys.argv[sys.argv.index('--import') + 1]
+    if a.source:
         filed, lost = {}, []
-        for p in parse(src):
+        for p in parse(a.source):
             repo, prod = owner(p['part'])
             if not repo:
-                lost.append(p); continue
+                lost.append(p)
+                continue
             filed.setdefault(repo, []).append({**p, 'product': prod})
         for repo, ps in filed.items():
-            d = os.path.join(repos[repo], 'MECHANICAL'); os.makedirs(d, exist_ok=True)
+            if repo not in repos:
+                print(f'NO CLONE {repo}: {len(ps)} parts not filed (clone it under Github.WardBeckSystems first)')
+                continue
+            if a.dry_run:
+                print(f'would file {len(ps):4} parts in {repo}')
+                continue
+            d = os.path.join(repos[repo], 'MECHANICAL')
+            os.makedirs(d, exist_ok=True)
             f = os.path.join(d, 'parts.json')
-            old = json.load(open(f, encoding='utf-8'))['parts'] if os.path.exists(f) else []
-            byp = {p['part']: p for p in old}; byp.update({p['part']: p for p in ps})
-            json.dump({'source': SOURCE, 'parts': sorted(byp.values(), key=lambda p: p['part'])},
-                      open(f, 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
-        print('filed', sum(map(len, filed.values())), 'parts in', len(filed), 'repos')
-        for p in lost: print('NO OWNER', p['part'], '—', p['name'])
+            old = []
+            if os.path.exists(f):
+                with open(f, encoding='utf-8') as fh:
+                    old = json.load(fh)['parts']
+            byp = {p['part']: p for p in old}
+            byp.update({p['part']: p for p in ps})
+            with open(f, 'w', encoding='utf-8') as fh:
+                json.dump({'source': SOURCE, 'parts': sorted(byp.values(), key=lambda p: p['part'])},
+                          fh, indent=1, ensure_ascii=False)
+        print('filed' if not a.dry_run else 'would file', sum(map(len, filed.values())), 'parts in', len(filed), 'repos')
+        for p in lost:
+            print('NO OWNER', p['part'], '—', p['name'])
     for name, d in sorted(repos.items()):
         if os.path.exists(os.path.join(d, 'MECHANICAL', 'parts.json')):
-            synth(d, name); print('synth', name)
+            if a.dry_run:
+                print('would synth', name)
+            else:
+                synth(d, name)
+                print('synth', name)
+
 
 if __name__ == '__main__':
     main()

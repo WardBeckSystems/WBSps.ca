@@ -1,40 +1,75 @@
-"""What each traced drawing's vectors are: a sidecar beside the drawing, read from its trace (trace_drawings.py).
+#!/usr/bin/env python3
+# Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
+"""Explain each traced drawing's vectors in a machine-readable sidecar beside the drawing, and in brief in its note.
 
-For every trace in _catalog/traces/xx.json (_traces/<sha16>.svg), beside each filed copy of the drawing:
-  "<name> (traced).json"   (a PDF page: "<name> p3 (traced).json") the curves explained, machine-readable:
-      sheet        number, title, type, size letter A–D (B when unknown, as the CAD files), mm per pixel, sheet in mm
-      bbox         the ink's extent
-      outlines     the traced ink outlines per layer (line, text, tb): rings, straight vs curved (Q) segments, lengths
-      centre_lines the centre-line paths per layer, straight vs curved segments, horizontal / vertical / diagonal runs
-      circles      fitted circles and arcs (symbols, holes, pins): centre, radius, span; from centre lines and outlines
-      boxes        closed boxes (a functional diagram's blocks, rectangles ringed by ink) with the words inside
-      dots         filled dots (an electrical drawing's junctions) and the wires that meet there
-      text         OCR word lines (<text class="ocr">) with their boxes; title_block its region and words; scale
-      nets         electrical drawings (01 functional, 02 schematic, 09 wiring): a first pass at connectivity: the
-                   straight horizontal / vertical wire runs joined where they meet (crossings without a dot are kept
-                   apart), each group's length, ends and the words its ends touch
-  and a short summary of the same, the section "## Vectors (traced)" of the drawing's note (<file>.md; in a module folder <M>/OCR/<file>.md), put before
-  "## Full text" (refresh_notes.py rewrites from there) or "## Contents (JSON)"; the rest of the note is left alone.
-Positions are millimetres in the CAD files' frame (x right, y up from the sheet's lower-left corner), to 0.1 mm.
-Drawings and PDF pages with no trace (training set, extractors/training/drawings.json, pages.json) are traced first
-(trace_drawings.py --only, or one run over everything when there are many; --no-trace only counts them); drawings in
-the tree that are not in the training set are counted (make_training.py takes them in).
-Incremental: a sidecar newer than its trace (and of this VERSION) is kept.
+For every trace listed in _catalog/traces/xx.json (the SVG _traces/<sha16>.svg, from trace_drawings.py), beside each
+filed copy of the drawing it writes "<name> (traced).json" (a PDF page: "<name> p3 (traced).json"):
+  sheet        number, title, type, size letter A-D (B when unknown, as the CAD files), mm per pixel, sheet in mm
+  bbox         the ink's extent
+  outlines     the traced ink outlines per layer (line, text, tb): rings, straight vs curved (Q) segments, lengths
+  centre_lines the centre-line paths per layer, straight vs curved segments, horizontal / vertical / diagonal runs
+  circles      fitted circles and arcs (symbols, holes, pins): centre, radius, span; from centre lines and outlines
+  boxes        closed boxes (a functional diagram's blocks, rectangles ringed by ink) with the words inside
+  dots         filled dots (an electrical drawing's junctions) and the wires that meet there
+  text         OCR word lines (<text class="ocr">) with their boxes; title_block its region and words; scale
+  nets         electrical drawings (01 functional, 02 schematic, 09 wiring): a first pass at connectivity: the
+               straight horizontal / vertical wire runs joined where they meet (crossings without a dot are kept
+               apart), each group's length, ends and the words its ends touch
+and the section "## Vectors (traced)" of the drawing's note (<file>.md; in a module folder <M>/OCR/<file>.md), put
+before "## Full text" (refresh_notes.py rewrites from there) or "## Contents (JSON)"; the rest of the note is left
+alone. Positions are millimetres in the CAD files' frame (x right, y up from the sheet's lower-left corner), to
+0.1 mm. Drawings and PDF pages in the training set (extractors/training/drawings.json, pages.json) with no trace are
+traced first by running trace_drawings.py (--only per file when ten or fewer, else one run over everything); drawings
+in the tree that are not in the training set are only counted (make_training.py takes them in). Sidecars are written
+in parallel (TRACE_JOBS processes, default 6).
 
-usage: <ocr venv python> make_curve_notes.py DB_PATH ROOT_2026 [--only PATH-SUBSTRING] [--force] [--no-trace]
+Reads:   ROOT/_catalog/traces/*.json, ROOT/_traces/*.svg, ROOT/extractors/training/drawings.json and pages.json;
+         DB tables traces, trace_pages, files
+Writes:  "<name> (traced).json" beside each traced drawing under ROOT; the drawings' notes (their Vectors section);
+         through trace_drawings.py: new traces
+Status:  active (run_all.sh, with the OCR venv's python)
+Rerun:   incremental: a sidecar newer than its trace and of this VERSION is kept (--force writes all again); notes are
+         rewritten only when their section changes
+Needs:   numpy; trace_drawings.py's own needs when something is left to trace (use the OCR venv:
+         2026/extractors/ocr_tool/venv-gpu/bin/python, as run_all.sh does)
+
+DB is the timeline database (tools/pipeline/wbs_timeline.db). ROOT is the archive working tree, WBSps.ca/2026
+(run_all.sh: tools/pipeline/../../2026): the trace keys and dest paths are relative to it.
+
+Usage:
+    python3 tools/pipeline/make_curve_notes.py --help
+    2026/extractors/ocr_tool/venv-gpu/bin/python tools/pipeline/make_curve_notes.py tools/pipeline/wbs_timeline.db 2026
+    ... make_curve_notes.py DB 2026 --only "M751"     # only drawings whose path holds M751
+    ... make_curve_notes.py DB 2026 --no-trace        # do not start trace_drawings.py, only count what is untraced
+    ... make_curve_notes.py DB 2026 --force           # write every sidecar again
+
+Tutorial:
+    1. Run trace_drawings.py first (run_all.sh does); this then traces only what is still missing.
+    2. Try one drawing with --only <part of its path> and look at its "(traced).json" and its note's Vectors section.
+    3. After changing what a sidecar holds, bump VERSION in this file so every sidecar is written again.
+    4. Read the last line: traces explained, failures, sidecars, notes updated, seconds.
+
+Related: tools/pipeline/trace_drawings.py, tools/pipeline/make_training.py, tools/pipeline/refresh_notes.py,
+         tools/pipeline/make_contents.py, tools/module_layout.py, tools/pipeline/run_all.sh
 """
-import glob, json, math, os, re, sqlite3, subprocess, sys
+import argparse
+import glob
+import json
+import math
+import os
+import re
+import sqlite3
+import subprocess
+import sys
+import time
 from multiprocessing import Pool
 from urllib.parse import quote
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'tools'))
 from module_layout import note_for   # module files: note in <M>/OCR/, files in kind folders; elsewhere beside the file
 
-DB, ROOT = sys.argv[1], os.path.abspath(sys.argv[2])
 HERE = os.path.dirname(os.path.abspath(__file__))
-TRACES = os.path.join(ROOT, '_traces')
-TRAIN = os.path.join(ROOT, 'extractors', 'training', 'drawings.json')
-PAGES = os.path.join(ROOT, 'extractors', 'training', 'pages.json')   # PDF pages (make_training.py)
+ROOT = TRACES = ''   # set by setup(): the archive working tree and its _traces/
 VERSION = 1            # bump to write every sidecar again
 HEAD = '## Vectors (traced)'
 SECTION = re.compile(r'\n## Vectors \(traced\)\n.*?(?=\n## |\Z)', re.S)
@@ -45,7 +80,13 @@ ELECTRICAL = {'01', '02', '09'}
 DRAW = re.compile(r'(?<![\dA-Z])([A-D] ?)?((?:\d{1,2}-)?\d{2,6})[-_ .](0[1-9])[-_ .](\d{3})(?!\d)')   # make_training.py
 SHEETS = ('.jpg', '.jpeg', '.png', '.tif', '.tiff', '.bmp', '.pdf')
 PAGE = re.compile(r'#p(\d+)$')
-arg = lambda k, d=None: sys.argv[sys.argv.index(k) + 1] if k in sys.argv else d
+
+
+def setup(root):
+    """Point the module at the archive working tree (also run in each worker process)."""
+    global ROOT, TRACES
+    ROOT = root
+    TRACES = os.path.join(ROOT, '_traces')
 
 
 def split_key(key):
@@ -527,7 +568,7 @@ def summary(d):
         named = [b for b in d['boxes'] if b.get('words') and not b.get('in_title_block')]
         ntb = sum(1 for b in d['boxes'] if b.get('in_title_block'))
         out.append(f"- **Closed boxes:** {len(d['boxes'])}" + (f" ({ntb} in the title block)" if ntb else '') +
-                   (f"; named: " + '; '.join(' '.join(b['words'])[:40] for b in named[:12]) if named else ''))
+                   ("; named: " + '; '.join(' '.join(b['words'])[:40] for b in named[:12]) if named else ''))
     if d['dots']:
         out.append(f"- **Dots (junctions):** {len(d['dots'])}")
     t = d['text']
@@ -563,7 +604,7 @@ def job(a):
     sha16, keys, rec = a
     try:
         data = explain(os.path.join(TRACES, sha16 + '.svg'), rec)
-    except Exception as e:
+    except Exception as e:   # one bad trace: reported and skipped, the rest go on
         return sha16, keys, None, f'{type(e).__name__}: {e}'
     for key in keys:
         path, page = split_key(key)
@@ -626,9 +667,19 @@ def fresh(key, sha16):
 
 
 def main():
-    import time
+    ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    ap.add_argument('db', help='the timeline database (tools/pipeline/wbs_timeline.db)')
+    ap.add_argument('root', help='the archive working tree (WBSps.ca/2026)')
+    ap.add_argument('--only', metavar='PATH-SUBSTRING', help='only drawings whose path holds this text')
+    ap.add_argument('--force', action='store_true', help='write every sidecar again, fresh or not')
+    ap.add_argument('--no-trace', action='store_true', help='do not run trace_drawings.py; only count what is untraced')
+    a = ap.parse_args()
+    DB = a.db
+    setup(os.path.abspath(a.root))
+    TRAIN = os.path.join(ROOT, 'extractors', 'training', 'drawings.json')
+    PAGES = os.path.join(ROOT, 'extractors', 'training', 'pages.json')   # PDF pages (make_training.py)
     t0 = time.time()
-    only, force = arg('--only'), '--force' in sys.argv
+    only, force = a.only, a.force
     rec_of = {}   # "<path>" or "<path>#p<N>" → its training record
     for f in (TRAIN, PAGES):
         for r in json.load(open(f, encoding='utf-8')) if os.path.exists(f) else []:
@@ -644,7 +695,7 @@ def main():
     retry = [k for k in missing if k not in failed]
     if len(missing) > len(retry):
         print(f'{len(missing) - len(retry)} untraceable (trace_drawings.py failed), e.g.', next(k for k in missing if k in failed))
-    if retry and '--no-trace' in sys.argv:
+    if retry and a.no_trace:
         print(f'{len(retry)} drawings / PDF pages with no trace yet (--no-trace: left for trace_drawings.py)', flush=True)
     elif retry:
         files = sorted({split_key(k)[0] for k in retry})
@@ -673,7 +724,7 @@ def main():
             todo.append((sha16, sorted(keys), r))
     print(f'{len(by_sha)} traces, {len(todo)} sidecars to write', flush=True)
     bad = 0
-    with Pool(int(os.environ.get('TRACE_JOBS', '6'))) as pool:
+    with Pool(int(os.environ.get('TRACE_JOBS', '6')), initializer=setup, initargs=(ROOT,)) as pool:
         for i, (sha16, keys, ok, err) in enumerate(pool.imap_unordered(job, todo, chunksize=4), 1):
             if err:
                 bad += 1

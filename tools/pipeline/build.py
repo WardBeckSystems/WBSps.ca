@@ -1,22 +1,51 @@
-"""Stage 3: sort the archive into /2026 (hard links to the view archive_store.py lays out in WBSps.env) and record
-everything in the timeline database.
+#!/usr/bin/env python3
+# Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
+"""File every archive copy under its module, product, console or job, named YEAR - CODE - title, and record it all.
 
+Stage 3 of the pipeline. It walks the archive view (WBSps.env, laid out by archive_store.py) and classifies each kept
+file by its folder and name: a job number (73065, 790236: the first two digits are the year), a module code (M460,
+RM405), a product (AMS2-N, POD16, microCOM ...), an advertisement, a console folder, a placed WBS Photos-1-001 drawing,
+or an OCR'd scan whose text names a known device. Years come from the dates found in each file (find_dates.py), the
+original file dates (file_dates.py), job numbers, the title blocks and make_dates_infer.py; undated variants borrow
+their family's year. With --apply each file is hard-linked into OUT_ROOT with a .md note beside it (module notes in
+OCR/), and the database tables are rebuilt. OUT_ROOT is the pipeline's working tree WBSps.ca/2026 (untracked; not the
+site root):
   2026/Modules/<CATEGORY>/<Mxxx>/<KIND>/<YEAR - Mxxx - title.ext> + OCR/<same name>.md   (KIND: tools/module_layout.py)
+  2026/Products/<SERIES>/<model>/...,  2026/Consoles/Models/<model>/...
   2026/Consoles/<decade>/<job# - name>/<YEAR - job# - title.ext> + <same name>.md
-  2026/Consoles/<decade>/<console name>/...  (no job number: dated by make_dates_infer.py; _undated/ until it is)
+  2026/Consoles/<decade or _undated>/<console name>/...,  2026/ADVERTISEMENTS/...,  2026/DOCUMENTS/...
+2026/Modules/<CAT>/<M> are links to the module repos in Github.WardBeckSystems/MODULES/..., so module files land in
+their repo; a code with no repo gets a plain folder there.
 
-Job numbers (e.g. 73065, 76045, 790236) start with the two-digit year, so their year is certain.
-Module years come from dates found in their documents (find_dates.py), else from the earliest job
-that used the module.
+Reads:   ARCHIVE_DIR (WBSps.ca/WBSps.env), DB tables documents, pages, dates, file_mtimes, prices, title_blocks,
+         2026/Engineering/Scans/*/scans.db, data/inferred_years.json, data/wbs_photos_1_001_titleblocks.json,
+         projects.json (here), manual_inventory.json beside WBSps.env
+Writes:  with --apply: files + .md notes under OUT_ROOT; DB tables modules, jobs, job_modules, files, projects (dropped
+         and rebuilt), documents.path for PDFs. --db-only: the tables, no files. Neither: a plan printed, nothing written
+Status:  active (run_all.sh; scan_one.py imports products_in, codes_in, device_folder, category, safe)
+Rerun:   yes, run_all.sh moves the old Products/Consoles/ADVERTISEMENTS/DOCUMENTS/PHOTOS trees aside first; existing
+         names get " (2)"; notes are overwritten
+Needs:   standard library; tools/module_layout.py
 
-usage: python3 build.py ARCHIVE_DIR OUT_ROOT DB_PATH [--apply]
+Usage:
+    python3 tools/pipeline/build.py --help
+    python3 tools/pipeline/build.py WBSps.env 2026 tools/pipeline/wbs_timeline.db --dry-run   # the plan only (hashes the whole view)
+    python3 tools/pipeline/build.py WBSps.env 2026 tools/pipeline/wbs_timeline.db --apply     # file everything, rebuild tables
+
+Tutorial:
+    1. Do not run --apply by hand on a live tree: run_all.sh lays out the view, sets the old trees aside, runs this,
+       then carries module repos and RTO-144 sheets over and settles every original (archive_store.py).
+    2. Run without --apply first: read "files to copy", "modules dated" and "by top folder" against the last run_all.log.
+    3. A file in the wrong place: fix the rule here (CATEGORIES, PRODUCT_SERIES, PLACED data, projects.json), not the tree.
+
+Related: tools/pipeline/run_all.sh, tools/pipeline/archive_store.py, tools/pipeline/find_dates.py, tools/module_layout.py
 """
-import hashlib, json, os, re, shutil, sqlite3, sys
+import argparse, glob, hashlib, json, os, re, shutil, sqlite3, sys
 from collections import defaultdict, Counter
 
-ARCHIVE, ROOT, DB = sys.argv[1], sys.argv[2], sys.argv[3]
-APPLY = '--apply' in sys.argv
-DB_ONLY = '--db-only' in sys.argv   # fill the database tables without copying files
+HERE = os.path.dirname(os.path.abspath(__file__))
+ARCHIVE = ROOT = DB = ''   # set by main() from the command line
+APPLY = DB_ONLY = False    # DB_ONLY: fill the database tables without copying files
 
 KEEP_EXT = {'.pdf', '.jpg', '.jpeg', '.png', '.gif', '.tif', '.tiff', '.bmp', '.doc', '.docx', '.wpd', '.wp',
             '.xls', '.xlsx', '.dwg', '.dxf', '.cdr', '.psd', '.pcb', '.brd', '.dsn', '.txt', '.rtf', '.ai', '.eps'}
@@ -51,8 +80,7 @@ CATEGORIES = {
 CONSOLE_MODEL = re.compile(r'R?M1[0-1]\d\d\w*|M1204\w*|M2\d\d\d\w*|RM450|L\d{4}[A-Z]?|ST\d{3,4}[A-Z]?|T1202[A-Z]?|R2K|R[12]\d00')
 # later product lines (1990s-2026), filed under 2026/Products/<SERIES>/<model>/
 # console folders with no job number, dated by make_dates_infer.py (data/inferred_years.json) on the previous run
-_inf = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'inferred_years.json')
-INFERRED = json.load(open(_inf, encoding='utf-8')).get('console_folders', {}) if os.path.exists(_inf) else {}
+INFERRED = {}   # filled by load_data()
 
 PRODUCT_SERIES = [
     ('OPENGEAR', r'(?:D|M|AV|AA)62\d\d[A-Z]{0,2}(?:-3G)?'),
@@ -107,6 +135,20 @@ HINT_FOLDERS = {'INPUT-PRE-AMPS': 'INPUT-PRE-AMPS', 'FILTERS': 'FILTERS', 'DYNAM
                 'ROUTING': 'ROUTING', 'SUMMING': 'SUMMING', 'COMMUNICATION': 'COMMUNICATION',
                 'COMMUNICATION-SOLUTIONS': 'COMMUNICATION', 'AMPLIFIERS': 'AMPLIFIERS'}
 HINTS = {}   # code -> category, filled from PUBLIC/RAW Photos by load_hints()
+
+
+def load_data():
+    """The console folders make_dates_infer.py dated, and the WBS Photos-1-001 drawings placed by their title blocks."""
+    inf = os.path.join(HERE, 'data', 'inferred_years.json')
+    if os.path.exists(inf):
+        with open(inf, encoding='utf-8') as f:
+            INFERRED.update(json.load(f).get('console_folders', {}))
+    pj = os.path.join(HERE, 'data', 'wbs_photos_1_001_titleblocks.json')
+    if os.path.exists(pj):
+        with open(pj, encoding='utf-8') as f:
+            for r in json.load(f):
+                if r.get('sha') and r.get('folder') and r.get('name') and not r.get('in2026'):
+                    PLACED[r['sha']] = r
 
 
 def load_hints():
@@ -191,12 +233,7 @@ def job_name(folder, job):
 # ---------------------------------------------------------------- classify every archive file
 OCR_PATHS, PEER_SCANS, PEER_TITLES = set(), {}, {}
 # WBS Photos-1-001: title blocks found by software and read by eye (another session); placements keyed by sha256
-PLACED = {}
-_pj = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'wbs_photos_1_001_titleblocks.json')
-if os.path.exists(_pj):
-    for _r in json.load(open(_pj, encoding='utf-8')):
-        if _r.get('sha') and _r.get('folder') and _r.get('name') and not _r.get('in2026'):
-            PLACED[_r['sha']] = _r   # filled in main(): OCR'd scans in this DB / in Engineering/Scans/scans.db
+PLACED = {}   # filled by load_data()
 DRAWING_JOB = re.compile(r'(?<![\d])((?:6[89]|[789]\d)\d{3,4})\s?[-_.]\s?0[1-9]\s?[-_.]\s?\d{3}(?!\d)')
 
 
@@ -299,10 +336,21 @@ def doc_years(con):
 
 
 def main():
+    global ARCHIVE, ROOT, DB, APPLY, DB_ONLY
+    ap = argparse.ArgumentParser(description=__doc__.split('\n', 1)[0])
+    ap.add_argument('archive', help='the archive view, WBSps.ca/WBSps.env')
+    ap.add_argument('root', help='the pipeline working tree to file into, WBSps.ca/2026')
+    ap.add_argument('db', help='the timeline database, tools/pipeline/wbs_timeline.db')
+    ap.add_argument('--apply', action='store_true', help='link the files, write the notes, rebuild the tables')
+    ap.add_argument('--db-only', action='store_true', help='rebuild the tables only, no files')
+    ap.add_argument('--dry-run', action='store_true', help='print the plan only (the default without --apply)')
+    a = ap.parse_args()
+    ARCHIVE, ROOT, DB = a.archive, a.root, a.db
+    APPLY, DB_ONLY = a.apply and not a.dry_run, a.db_only and not a.dry_run
     con = sqlite3.connect(DB)
+    load_data()
     load_hints()
     OCR_PATHS.update(p for (p,) in con.execute("SELECT path FROM documents WHERE category = 'media'"))
-    import glob
     for peer in glob.glob(os.path.join(ROOT, 'Engineering', 'Scans', '*', 'scans.db')):
         # wbsPS-NOT UPLOADED etc., OCR'd by the Engineering/Scans tools; meta.source = folder relative to WBSps.env
         try:
@@ -363,7 +411,9 @@ def main():
     # job numbers listed in the physical manual inventory (manual_inventory.json next to WBSps.env)
     inv_path = os.path.join(os.path.dirname(os.path.abspath(ARCHIVE)), 'manual_inventory.json')
     if os.path.exists(inv_path):
-        for r in json.load(open(inv_path, encoding='utf-8')):
+        with open(inv_path, encoding='utf-8') as fh:
+            inventory = json.load(fh)
+        for r in inventory:
             item = r.get('item', '')
             for m in re.finditer(r'(?<!\d)((?:6[89]|[789]\d)\d{3,4})(?!\d)', item):
                 j = m.group(1)
@@ -374,9 +424,10 @@ def main():
 
     # curated project register (projects.json): client names, plus which files document which jobs
     register = {}
-    reg_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'projects.json')
+    reg_path = os.path.join(HERE, 'projects.json')
     if os.path.exists(reg_path):
-        register = json.load(open(reg_path, encoding='utf-8')).get('projects', {})
+        with open(reg_path, encoding='utf-8') as fh:
+            register = json.load(fh).get('projects', {})
     reg_sources = defaultdict(set)
     for j, r in register.items():
         jj = jobs.setdefault(j, {'job': j, 'year': job_year(j), 'names': Counter(), 'refs': Counter(), 'files': 0, 'name': ''})
@@ -572,7 +623,7 @@ def main():
     for h, y, k, raw, ctx in con.execute('SELECT d.sha256, t.year, t.kind, t.raw, t.context FROM dates t '
                                          'JOIN documents d ON d.id = t.doc_id WHERE t.score >= 2 ORDER BY t.year'):
         mentions[h].append((y, k, raw, ctx))
-    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'tools'))
+    sys.path.insert(0, os.path.dirname(HERE))   # tools/
     from module_layout import kind_of, note_for   # module folders: SCHEMATICS/ MECHANICAL/ … and every note in OCR/
     for p in plan:
         d = os.path.join(ROOT, p['folder'])

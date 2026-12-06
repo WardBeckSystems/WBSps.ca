@@ -1,23 +1,52 @@
-"""Put the full recovered text of each file into its .md note (section "## Full text").
-OCR pages that ocr_spell.py corrected show the spell-checked text, with the text as read folded beneath it.
+#!/usr/bin/env python3
+# Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
+"""Put the full recovered text of each archive file into its .md note, so the note can be read and searched.
 
-Uses only the database and 2026/ (not WBSps.env). Re-runnable: the section is replaced, never duplicated.
-Pages are listed in order, marked with how the text was obtained (PDF text layer, Word, or OCR).
+For every file in the database that has recovered pages and a note, the note's "## Full text" section is replaced:
+its pages in order, each marked with how the text was obtained (PDF text layer, Word document, OCR). OCR pages that
+ocr_spell.py corrected show the spell-checked text, with the text as read folded beneath it. A note whose pages are
+not all read yet says so. Module files keep their note in <M>/OCR/ (tools/module_layout.py note_for); others sit
+beside the file. Uses only the database and the archive tree, not WBSps.env.
 
-usage: python3 refresh_notes.py DB_PATH ROOT_2026
+Reads:   wbs_timeline.db (files, documents, pages, pages_spell); the .md notes under ROOT
+Writes:  the "## Full text" section of each note (everything before it is kept)
+Status:  active (run_all.sh, after ingest_json.py)
+Rerun:   safe and idempotent: the section is replaced, never duplicated.
+Needs:   standard library only (tools/module_layout.py)
+
+Usage:
+    python3 tools/pipeline/refresh_notes.py --help
+    python3 tools/pipeline/refresh_notes.py tools/pipeline/wbs_timeline.db 2026 --dry-run   # count, nothing written
+    python3 tools/pipeline/refresh_notes.py tools/pipeline/wbs_timeline.db 2026             # rewrite the sections
+
+Tutorial:
+    1. Run after OCR (extract_text.py, ocr_media.py, ocr_spell.py) has added pages to the database.
+    2. --dry-run prints how many notes would get their full text; nothing is written.
+    3. Run it; it prints how many notes carry their full text and how many are still partial.
+    4. Open a note and check the "## Full text" section is at the end and the part above it is untouched.
+
+Related: tools/pipeline/ocr_spell.py, tools/module_layout.py, tools/pipeline/make_curve_notes.py
 """
-import os, sqlite3, sys
+import argparse
+import os
+import sqlite3
+import sys
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'tools'))
-from module_layout import note_for   # module files: note in <M>/OCR/, files in kind folders; elsewhere beside the file
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))   # tools/
+from module_layout import note_for  # noqa: E402  module files: note in <M>/OCR/, files in kind folders; else beside it
 
-DB, ROOT = sys.argv[1], sys.argv[2]
 MARK = '\n## Full text\n'
 METHOD = {'text': 'PDF text layer', 'docx': 'Word document', 'ocr': 'OCR'}
 
 
 def main():
-    con = sqlite3.connect(DB)
+    ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    ap.add_argument('db', help='the archive database (tools/pipeline/wbs_timeline.db)')
+    ap.add_argument('root', help='the archive tree the files table is relative to (2026)')
+    ap.add_argument('--dry-run', action='store_true', help='count the notes it would rewrite; write nothing')
+    a = ap.parse_args()
+    root = a.root
+    con = sqlite3.connect(f'file:{a.db}?mode=ro', uri=True)
     spell = {}   # ocr_spell.py: the OCR spell-checked, beside the text as read
     if con.execute("SELECT 1 FROM sqlite_master WHERE name = 'pages_spell'").fetchone():
         spell = {(d, pg): (t, n) for d, pg, t, n in con.execute('SELECT doc_id, page, text, fixes FROM pages_spell')}
@@ -28,7 +57,7 @@ def main():
         pages_of.setdefault(h, (pages, []))[1].append((page, method, text or '', spell.get((doc, page))))
     done = partial = 0
     for dest, h in con.execute('SELECT dest, sha256 FROM files').fetchall():
-        note = note_for(os.path.join(ROOT, dest))
+        note = note_for(os.path.join(root, dest))
         if h not in pages_of or not os.path.exists(note):
             continue
         total, pages = pages_of[h]
@@ -45,10 +74,11 @@ def main():
                           '<details><summary>As read by the OCR</summary>', '', '```text', text.strip(), '```', '', '</details>', '']
             else:
                 lines += [f'### Page {page} ({METHOD.get(method, method)})', '', '```text', text.strip() or '(no text found)', '```', '']
-        with open(note, 'w', encoding='utf-8') as f:
-            f.write(body + '\n\n' + '\n'.join(lines))
+        if not a.dry_run:
+            with open(note, 'w', encoding='utf-8') as f:
+                f.write(body + '\n\n' + '\n'.join(lines))
         done += 1
-    print(f'{done} notes now carry their full text ({partial} still partial)')
+    print(f'{done} notes {"would carry" if a.dry_run else "now carry"} their full text ({partial} still partial)')
 
 
 if __name__ == '__main__':

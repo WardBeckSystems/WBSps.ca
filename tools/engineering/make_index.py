@@ -1,22 +1,64 @@
-"""Build 2026/index.html, the landing page for the WBSps.ca 2026 archive.
+#!/usr/bin/env python3
+# Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
+"""The archive's front page, index.html: a typed index of every model, styled as a 1970s Ward-Beck manual.
 
-Usage: python3 make_index.py <path to 2026>
+A black vinyl binder with a typed spine card; inside, typewritten letter pages on paper (the "binder" family that
+tools/pipeline/page_chrome.py tags and wbs_skin.css leaves on its own typed paper). Page 1 is the contents and the
+category index with page numbers, page 2 the about sheet, then one sheet per category (28 typed lines a sheet, long
+categories run on to "continued" sheets; the console models first). Each row: model number (a link to the model's
+page, or <span class="mn"> in its own cell when the model has no page), name (or its family's), its PDF, the
+sub-assemblies, boards and transformers it uses, the consoles and jobs it was built into, its year as YYYY|n, its file
+count and notes marks. A find box searches the rows. Checked traced front panels are cropped into _catalog/panels/.
 
-Styled as a 1970s Ward-Beck manual: black vinyl binder with a typed spine card,
-typewritten letter pages inside. Reads only the 2026/ tree (and
-timelines/wbs_timeline.db read-only when it has a `modules` table), so it can be
-re-run after every build. No imports outside the standard library.
+Reads:   <tree>/Modules/<CAT>/<code>/, Products/<SERIES>/<code>/, Consoles/Models/<code>/ (the 2026/ layout; these
+         folders are gone from the site root, they remain in the pipeline's 2026/ tree), PAGES/, Engineering/,
+         WBS_Logo.svg, THANKS.md, _catalog/traces/*.json, _traces/*.svg, timelines/simulator_template.html,
+         tools/engineering/panel_tpl.js; the pipeline database (<tree>/timelines/wbs_timeline.db, else
+         tools/pipeline/wbs_timeline.db; read-only: modules, reg_items, reg_used, job_modules, mentions, files)
+Writes:  <tree>/index.html; <tree>/_catalog/panels/<code>.svg (the checked traced panels)
+Status:  active, but the live index.html at the site root has moved past it: since its last generated copy it was
+         edited by hand (2026-12-03 no Files or Notes columns; 2026-12-06 the Potentiometers contents entry, the R2K
+         console, the wbs_scan.js version stamp; see `git log -- index.html`). On 2026-12-06 this script was taught to
+         write <span class="mn"> for a model with no link and a 12ch model column, matching the root page.
+Rerun:   overwrites <tree>/index.html entirely. Run on the site root it would drop those hand edits (and, with no
+         Modules/ folder there, most of the models): do not write the root index.html with it without comparing.
+         The default tree is 2026/, so a plain run only writes 2026/index.html.
+Needs:   standard library only
+
+Usage:
+    python3 tools/engineering/make_index.py --help
+    python3 tools/engineering/make_index.py --dry-run           # build the page from 2026/, report its counts, write nothing
+    python3 tools/engineering/make_index.py [TREE]              # write TREE/index.html (default TREE: 2026/)
+
+Tutorial:
+    1. Run it after the pipeline rebuilds 2026/ (the models, PAGES and the database). Use --dry-run to see the model,
+       category and file counts.
+    2. Run it: it writes 2026/index.html. Compare with the site's page: `diff 2026/index.html index.html`.
+    3. Carry wanted changes into the root index.html by hand (or bring the hand edits into this script first, then copy
+       the generated page over). The index stays typed paper: keep the binder look and data-skin="binder".
+    4. Run tools/pipeline/page_chrome.py on the page to give it the skin link and the wbs_scan.js version stamp.
+
+Related: tools/engineering/panel_tpl.js, tools/pipeline/page_chrome.py, tools/engineering/make_catalog.py (search.html)
 """
-import datetime, html, json, os, re, sys, sqlite3
+import argparse, datetime, html, json, os, re, sqlite3
 from urllib.parse import quote
 
-ROOT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else '.')
+SITE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+ROOT = os.path.join(SITE, '2026')   # the tree read and written (set in main)
+DB = os.path.join(SITE, 'tools', 'pipeline', 'wbs_timeline.db')
+DRY = False
 DOC_EXT = {'.pdf', '.docx', '.doc', '.xlsx', '.xls'}
 e = html.escape
 
 
 def href(*parts):
     return '/'.join(quote(p) for p in parts)
+
+
+def timeline_db():
+    """The pipeline database: the tree's own timelines/wbs_timeline.db (2026/), else tools/pipeline's."""
+    db = os.path.join(ROOT, 'timelines', 'wbs_timeline.db')
+    return db if os.path.exists(db) else DB
 
 
 def exists(*parts):
@@ -36,7 +78,7 @@ def count_files(path):
 
 def module_info():
     """{code: (year, name)} from the timeline database; `name` exists only in newer builds"""
-    db = os.path.join(ROOT, 'timelines', 'wbs_timeline.db')
+    db = timeline_db()
     try:
         con = sqlite3.connect(f'file:{db}?mode=ro', uri=True)
         cols = [r[1] for r in con.execute('pragma table_info(modules)')]
@@ -50,7 +92,7 @@ def module_info():
 
 def sub_items():
     """{code: [(item, title, family)]} from timelines/make_registers.py (sub-assemblies, boards, transformers used)."""
-    db = os.path.join(ROOT, 'timelines', 'wbs_timeline.db')
+    db = timeline_db()
     out = {}
     try:
         con = sqlite3.connect(f'file:{db}?mode=ro', uri=True)
@@ -65,7 +107,7 @@ def sub_items():
 
 def context_info():
     """{code: ([jobs / consoles it is part of], files naming it)} from make_mentions.py and the job lists."""
-    db = os.path.join(ROOT, 'timelines', 'wbs_timeline.db')
+    db = timeline_db()
     out = {}
     try:
         con = sqlite3.connect(f'file:{db}?mode=ro', uri=True)
@@ -109,15 +151,6 @@ def wy(y):
 def register_href(item, fam):
     slug = lambda t: re.sub(r'[^A-Za-z0-9]+', '-', t).strip('-')
     return href('PAGES', f'Register-{slug(fam)}.html') + '#' + slug(item).lower()
-
-
-subs = sub_items()
-context = context_info()
-info = module_info()
-years = {c: y for c, (y, _) in info.items() if y}
-names = {c: n for c, (_, n) in info.items() if n and n.lower() != 'price list'}
-MODEL_NAMES = dict(names)   # kept apart: "names" is used again further down for the thanks list
-design = {d for d in os.listdir(os.path.join(ROOT, 'Engineering')) if not d.startswith('_')} if exists('Engineering') else set()
 
 def natkey(s):
     """Model numbers in number order: POD2 < POD10 < POD10A < POD12, M402 < M1026."""
@@ -169,16 +202,9 @@ def grouped(base):
             for cat in visible_dirs(base)]
 
 
-# (page title, categories); Consoles/Models/<code>/ is one flat category
-groups = [('Modules by Category', grouped('Modules')),
-          ('Products by Series', grouped('Products')),
-          ('Console Models', [{'name': 'Consoles', 'models': sorted([model_entry('Consoles', 'Models', m)   # by year, oldest first
-                                                               for m in visible_dirs('Consoles', 'Models')], key=lambda m: (m['year'] or 9999, m['code']))}])]
-
-
 def transformer_cats():
     """Ward-Beck transformer types (60-n input, 70-n output, 80-n power) from the registers, with the modules using them."""
-    db = os.path.join(ROOT, 'timelines', 'wbs_timeline.db')
+    db = timeline_db()
     try:
         con = sqlite3.connect(f'file:{db}?mode=ro', uri=True)
         items = con.execute("SELECT item, family, title, year, files FROM reg_items WHERE family LIKE '%transformers%'").fetchall()
@@ -199,54 +225,6 @@ def transformer_cats():
     return cats
 
 
-groups.insert(1, ('Transformers', transformer_cats()))   # its own tab: the transformers are Ward-Beck folklore
-groups = [(t, [c for c in cats if c['models']]) for t, cats in groups]
-groups = [(t, cats) for t, cats in groups if cats]
-model_page = {m['code']: m['href'] for t, cats in groups if t != 'Transformers' for c in cats for m in c['models']}
-categories = [c for _, cats in groups for c in cats]
-
-n_models = sum(len(c['models']) for c in categories)
-n_files = sum(m['files'] for c in categories for m in c['models'])
-
-# contents entries: (title, what it is, path, ready?)
-entries = [
-    ('Build status', 'live progress of the OCR and rebuild jobs, refreshed every minute',
-     'status.html', exists('status.html')),
-    ('Search', 'every file in the archive by name, model, year, note and OCR text, with thumbnails',
-     'search.html', exists('search.html')),
-    ('Timeline', 'every module, job and console placed by year, with the source of each date',
-     'timelines/timeline.html', exists('timelines', 'timeline.html')),
-    ('Wiki', 'one page per device, job, year and category', 'Home.html' if exists('Home.html') else 'Home.md', exists('Home.md')),
-    ('Parts', 'part naming, shelf locations, parts by device and full inventory', 'PARTS.html' if exists('PARTS.html') else 'PARTS.md',
-     exists('PARTS.md')),
-    ('Transformers', 'Ward-Beck\'s own transformers: 60-n input, 70-n output, 80-n power types, their drawings and the modules built with them',
-     'PAGES/Transformers.html', exists('PAGES', 'Transformers.html')),
-    ('Registers', 'transformers (60/70/80-n), circuit boards, sub-assemblies and mechanical parts, and where each is used',
-     'PAGES/Registers.html', exists('PAGES', 'Registers.html')),
-    ('Test Procedures', 'the factory test procedures, set-up sheets and calibration tables, each in its own module\'s folder',
-     'PAGES/Test-Procedures.html', exists('PAGES', 'Test-Procedures.html')),
-    ('Device Simulations', 'one second of each product in slow motion: front panel, operator tutorial, block diagram, schematics and how each button drives the firmware',
-     'siumulation-index.html', exists('siumulation-index.html')),
-    ('RTO-144 Connections', 'rear connector, inputs and outputs, and pin tables for every module on the RTO-144 jumper board',
-     'Engineering/RTO-144/index.html', exists('Engineering', 'RTO-144', 'index.html')),
-    ('Boards in KiCad', 'the original Tango-PCB board files converted to KiCad, with top and bottom renders',
-     'Engineering/PCB/index.html', exists('Engineering', 'PCB', 'index.html')),
-    ('Symbols', 'every module\'s symbol synthesized from its data, with its front and back panels: KiCad, PowerPoint, Visio, DXF',
-     'PAGES/Symbols.html', exists('PAGES', 'Symbols.html')),
-    ('KiCad Checks', 'KiCad\'s own rule checks on every schematic (ERC) and board (DRC), each file drawn with its findings beside it',
-     'PAGES/KiCad-Checks.html', exists('PAGES', 'KiCad-Checks.html')),
-    ('Gerbers and Plots', 'the photoplots, drill tapes and pen plots sent out to be made, drawn live from the original files',
-     'Engineering/CAM/index.html', exists('Engineering', 'CAM', 'index.html')),
-    ('OrCAD Schematics', 'the OrCAD schematics, netlists and bills of materials, read live from the original files',
-     'Engineering/ORCAD/index.html', exists('Engineering', 'ORCAD', 'index.html')),
-    ('Engineering', 'schematics redrawn in KiCad, SPICE models and parts lists', 'Engineering/', bool(design - {'RTO-144', 'PCB', 'CAM', 'Plots', 'ORCAD'})),
-]
-entries += [(name.title(), f'{count_files(os.path.join(ROOT, name))[0]} files', name + '/', True)
-            for name in ('Products', 'Consoles', 'ADVERTISEMENTS') if exists(name)]
-
-today = datetime.date.today()
-
-
 def logo_svg():
     """WBS_Logo.svg inlined in the text colour, so CSS can tint it."""
     if not exists('WBS_Logo.svg'):
@@ -261,13 +239,6 @@ def thanks():
     if not exists('THANKS.md'):
         return []
     return [l[2:].strip() for l in open(os.path.join(ROOT, 'THANKS.md')) if l.startswith('- ')]
-
-
-LOGO = logo_svg()
-names = thanks()
-THANKS = (f'''<h3 class="sect"><u>Special Thanks:</u></h3>
-    <p class="para">This archive is kept online with help from these people:</p>
-    <ul class="thanks">{"".join(f"<li>{e(n)}</li>" for n in names)}</ul>''' if names else '')
 
 
 def contents_item(i, title, text, path, ready):
@@ -333,49 +304,7 @@ ROWS_PER_PAGE = 28  # what fits on a typed 8.5 x 11 sheet
 
 def spaced(text):
     return "&nbsp;&nbsp;".join(e(w) for w in text.split())
-
-
-# one letter page per category; long categories run on to "(continued)" sheets
-sheets = []  # (group title, category, models, continued?)
-for title, cats in groups:
-    for c in cats:
-        # a model with sub-items or a long name (about 22 characters to a line) takes extra typed lines; fill each sheet by lines, not by models
-        lines = lambda m: 1 + max(0, len(m['name']) - 1) // 22 + (1 if context.get(m['code'], ([], 0))[0] and context.get(m['code'], ([], 0))[1] and not m.get('subs') else 0) + (min(4, len(m.get('subs', []))) + 1) // 2 + (1 if m.get('subs') else 0) + (1 if m.get('used') else 0)
-        chunk, used, start = [], 0, 0
-        models = c['models']
-        for i, m in enumerate(models):
-            if chunk and used + lines(m) > ROWS_PER_PAGE:
-                sheets.append((title, c['name'], chunk, start > 0, len(models), True))
-                chunk, used, start = [], 0, i
-            chunk.append(m)
-            used += lines(m)
-        if chunk:
-            sheets.append((title, c['name'], chunk, start > 0, len(models), False))
-# the console models come first, before the modules (the binder's order), in the sheets and in the contents
-_con = [x for x in sheets if x[0].lower().startswith('console')]
-sheets = _con + [x for x in sheets if x not in _con]
-groups = [g for g in groups if g[0].lower().startswith('console')] + [g for g in groups if not g[0].lower().startswith('console')]
 FIRST = 3  # 1 menu, 2 about
-first_page = {}
-for n, (title, cat, *_) in enumerate(sheets):
-    first_page.setdefault((title, cat), FIRST + n)
-
-index_rows = []
-for title, cats in groups:
-    index_rows.append(f'<li class="grp">{e(title)}</li>')
-    for c in cats:
-        index_rows.append(f'<li class="lead" data-cat-link="{e(c["name"])}"><a href="#p{first_page[(title, c["name"])]}">'
-                          f'{e(re.sub(r"(?<=\d)-X", "-x", spaced_name(c["name"]).title()))}</a><span class="dots" aria-hidden="true"></span>'
-                          f'<span class="cnt">{len(c["models"])}</span><span class="pg">{first_page[(title, c["name"])]}</span></li>')
-sheet_index = (f'<ol class="leaders">{"".join(index_rows)}</ol>')
-
-
-PANEL_TPL = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'panel_tpl.js'), encoding='utf-8').read()
-SIM = os.path.join(ROOT, 'timelines', 'simulator_template.html')
-if os.path.exists(SIM):   # the simulator's panel layouts, kept in step with it
-    _s = open(SIM, encoding='utf-8').read()
-    if 'const TPL =' in _s and 'function freqFromSlider' in _s:
-        PANEL_TPL = _s[_s.index('const TPL ='):_s.index('function freqFromSlider')].strip()
 
 
 def panel_crop(svg_text):
@@ -416,7 +345,8 @@ def traced_panels():
         if f.endswith('.json'):
             traces.update(json.load(open(os.path.join(tdir, f))))
     out_dir = os.path.join(ROOT, '_catalog', 'panels')
-    os.makedirs(out_dir, exist_ok=True)
+    if not DRY:
+        os.makedirs(out_dir, exist_ok=True)
     found = {}
     for path, (sha, _) in sorted(traces.items()):
         parts = path.split('/')
@@ -439,8 +369,9 @@ def traced_panels():
             w, h = h, w
         else:
             body = f'<g transform="translate({-x:.0f} {-y:.0f})">{line} fill="#1c1c1c"/></g>'
-        with open(os.path.join(out_dir, code + '.svg'), 'w', encoding='utf-8') as f:
-            f.write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w:.0f} {h:.0f}" data-from="{e(path)}">{body}</svg>')
+        if not DRY:
+            with open(os.path.join(out_dir, code + '.svg'), 'w', encoding='utf-8') as f:
+                f.write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w:.0f} {h:.0f}" data-from="{e(path)}">{body}</svg>')
         found[code] = (href('_catalog', 'panels', code + '.svg'), round(w), round(h))
     return found
 
@@ -448,7 +379,6 @@ def traced_panels():
 # Traced panels checked by eye against their drawings. The crop finds the panel by shape, and on a sheet that is mostly
 # dimensions or a title block it can land on the wrong outline, so only these replace the simulator's drawing. Add codes as they are checked.
 PANELS_CHECKED = {'M405', 'M445', 'M460M', 'M490', 'M924'}
-TRACED = {c: v for c, v in traced_panels().items() if c in PANELS_CHECKED}
 
 
 def sheet(n, title, cat, models, cont, total, more):
@@ -471,10 +401,127 @@ def sheet(n, title, cat, models, cont, total, more):
   </article>'''
 
 
-listing_pages = '\n'.join(sheet(FIRST + n, *s) for n, s in enumerate(sheets))
-contents = ''.join(contents_item(i, *x) for i, x in enumerate(entries))
+def main():
+    global ROOT, DRY, LOGO, MODEL_NAMES, TRACED, context, design, model_page, names, subs, years
+    ap = argparse.ArgumentParser(description=__doc__.split('\n\n')[0],
+                                 formatter_class=argparse.RawDescriptionHelpFormatter, epilog=__doc__)
+    ap.add_argument('tree', nargs='?', default=ROOT, help='the archive tree to index and write index.html into (default: 2026/)')
+    ap.add_argument('--dry-run', action='store_true', help='build the page and report its counts, write nothing')
+    args = ap.parse_args()
+    ROOT, DRY = os.path.abspath(args.tree), args.dry_run
 
-page = f'''<!doctype html>
+    subs = sub_items()
+    context = context_info()
+    info = module_info()
+    years = {c: y for c, (y, _) in info.items() if y}
+    names = {c: n for c, (_, n) in info.items() if n and n.lower() != 'price list'}
+    MODEL_NAMES = dict(names)   # kept apart: "names" is used again further down for the thanks list
+    design = {d for d in os.listdir(os.path.join(ROOT, 'Engineering')) if not d.startswith('_')} if exists('Engineering') else set()
+
+    # (page title, categories); Consoles/Models/<code>/ is one flat category
+    groups = [('Modules by Category', grouped('Modules')),
+              ('Products by Series', grouped('Products')),
+              ('Console Models', [{'name': 'Consoles', 'models': sorted([model_entry('Consoles', 'Models', m)   # by year, oldest first
+                                                                   for m in visible_dirs('Consoles', 'Models')], key=lambda m: (m['year'] or 9999, m['code']))}])]
+
+    groups.insert(1, ('Transformers', transformer_cats()))   # its own tab: the transformers are Ward-Beck folklore
+    groups = [(t, [c for c in cats if c['models']]) for t, cats in groups]
+    groups = [(t, cats) for t, cats in groups if cats]
+    model_page = {m['code']: m['href'] for t, cats in groups if t != 'Transformers' for c in cats for m in c['models']}
+    categories = [c for _, cats in groups for c in cats]
+
+    n_models = sum(len(c['models']) for c in categories)
+    n_files = sum(m['files'] for c in categories for m in c['models'])
+
+    # contents entries: (title, what it is, path, ready?)
+    entries = [
+        ('Build status', 'live progress of the OCR and rebuild jobs, refreshed every minute',
+         'status.html', exists('status.html')),
+        ('Search', 'every file in the archive by name, model, year, note and OCR text, with thumbnails',
+         'search.html', exists('search.html')),
+        ('Timeline', 'every module, job and console placed by year, with the source of each date',
+         'timelines/timeline.html', exists('timelines', 'timeline.html')),
+        ('Wiki', 'one page per device, job, year and category', 'Home.html' if exists('Home.html') else 'Home.md', exists('Home.md')),
+        ('Parts', 'part naming, shelf locations, parts by device and full inventory', 'PARTS.html' if exists('PARTS.html') else 'PARTS.md',
+         exists('PARTS.md')),
+        ('Transformers', 'Ward-Beck\'s own transformers: 60-n input, 70-n output, 80-n power types, their drawings and the modules built with them',
+         'PAGES/Transformers.html', exists('PAGES', 'Transformers.html')),
+        ('Registers', 'transformers (60/70/80-n), circuit boards, sub-assemblies and mechanical parts, and where each is used',
+         'PAGES/Registers.html', exists('PAGES', 'Registers.html')),
+        ('Test Procedures', 'the factory test procedures, set-up sheets and calibration tables, each in its own module\'s folder',
+         'PAGES/Test-Procedures.html', exists('PAGES', 'Test-Procedures.html')),
+        ('Device Simulations', 'one second of each product in slow motion: front panel, operator tutorial, block diagram, schematics and how each button drives the firmware',
+         'siumulation-index.html', exists('siumulation-index.html')),
+        ('RTO-144 Connections', 'rear connector, inputs and outputs, and pin tables for every module on the RTO-144 jumper board',
+         'Engineering/RTO-144/index.html', exists('Engineering', 'RTO-144', 'index.html')),
+        ('Boards in KiCad', 'the original Tango-PCB board files converted to KiCad, with top and bottom renders',
+         'Engineering/PCB/index.html', exists('Engineering', 'PCB', 'index.html')),
+        ('Symbols', 'every module\'s symbol synthesized from its data, with its front and back panels: KiCad, PowerPoint, Visio, DXF',
+         'PAGES/Symbols.html', exists('PAGES', 'Symbols.html')),
+        ('KiCad Checks', 'KiCad\'s own rule checks on every schematic (ERC) and board (DRC), each file drawn with its findings beside it',
+         'PAGES/KiCad-Checks.html', exists('PAGES', 'KiCad-Checks.html')),
+        ('Gerbers and Plots', 'the photoplots, drill tapes and pen plots sent out to be made, drawn live from the original files',
+         'Engineering/CAM/index.html', exists('Engineering', 'CAM', 'index.html')),
+        ('OrCAD Schematics', 'the OrCAD schematics, netlists and bills of materials, read live from the original files',
+         'Engineering/ORCAD/index.html', exists('Engineering', 'ORCAD', 'index.html')),
+        ('Engineering', 'schematics redrawn in KiCad, SPICE models and parts lists', 'Engineering/', bool(design - {'RTO-144', 'PCB', 'CAM', 'Plots', 'ORCAD'})),
+    ]
+    entries += [(name.title(), f'{count_files(os.path.join(ROOT, name))[0]} files', name + '/', True)
+                for name in ('Products', 'Consoles', 'ADVERTISEMENTS') if exists(name)]
+
+    today = datetime.date.today()
+
+    LOGO = logo_svg()
+    names = thanks()
+    THANKS = (f'''<h3 class="sect"><u>Special Thanks:</u></h3>
+    <p class="para">This archive is kept online with help from these people:</p>
+    <ul class="thanks">{"".join(f"<li>{e(n)}</li>" for n in names)}</ul>''' if names else '')
+
+    # one letter page per category; long categories run on to "(continued)" sheets
+    sheets = []  # (group title, category, models, continued?)
+    for title, cats in groups:
+        for c in cats:
+            # a model with sub-items or a long name (about 22 characters to a line) takes extra typed lines; fill each sheet by lines, not by models
+            lines = lambda m: 1 + max(0, len(m['name']) - 1) // 22 + (1 if context.get(m['code'], ([], 0))[0] and context.get(m['code'], ([], 0))[1] and not m.get('subs') else 0) + (min(4, len(m.get('subs', []))) + 1) // 2 + (1 if m.get('subs') else 0) + (1 if m.get('used') else 0)
+            chunk, used, start = [], 0, 0
+            models = c['models']
+            for i, m in enumerate(models):
+                if chunk and used + lines(m) > ROWS_PER_PAGE:
+                    sheets.append((title, c['name'], chunk, start > 0, len(models), True))
+                    chunk, used, start = [], 0, i
+                chunk.append(m)
+                used += lines(m)
+            if chunk:
+                sheets.append((title, c['name'], chunk, start > 0, len(models), False))
+    # the console models come first, before the modules (the binder's order), in the sheets and in the contents
+    _con = [x for x in sheets if x[0].lower().startswith('console')]
+    sheets = _con + [x for x in sheets if x not in _con]
+    groups = [g for g in groups if g[0].lower().startswith('console')] + [g for g in groups if not g[0].lower().startswith('console')]
+    first_page = {}
+    for n, (title, cat, *_) in enumerate(sheets):
+        first_page.setdefault((title, cat), FIRST + n)
+
+    index_rows = []
+    for title, cats in groups:
+        index_rows.append(f'<li class="grp">{e(title)}</li>')
+        for c in cats:
+            index_rows.append(f'<li class="lead" data-cat-link="{e(c["name"])}"><a href="#p{first_page[(title, c["name"])]}">'
+                              f'{e(re.sub(r"(?<=\d)-X", "-x", spaced_name(c["name"]).title()))}</a><span class="dots" aria-hidden="true"></span>'
+                              f'<span class="cnt">{len(c["models"])}</span><span class="pg">{first_page[(title, c["name"])]}</span></li>')
+    sheet_index = (f'<ol class="leaders">{"".join(index_rows)}</ol>')
+
+    PANEL_TPL = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'panel_tpl.js'), encoding='utf-8').read()
+    SIM = os.path.join(ROOT, 'timelines', 'simulator_template.html')
+    if os.path.exists(SIM):   # the simulator's panel layouts, kept in step with it
+        _s = open(SIM, encoding='utf-8').read()
+        if 'const TPL =' in _s and 'function freqFromSlider' in _s:
+            PANEL_TPL = _s[_s.index('const TPL ='):_s.index('function freqFromSlider')].strip()
+    TRACED = {c: v for c, v in traced_panels().items() if c in PANELS_CHECKED}
+
+    listing_pages = '\n'.join(sheet(FIRST + n, *s) for n, s in enumerate(sheets))
+    contents = ''.join(contents_item(i, *x) for i, x in enumerate(entries))
+
+    page = f'''<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -818,7 +865,14 @@ try {{
 </html>
 '''
 
-out = os.path.join(ROOT, 'index.html')
-with open(out, 'w') as f:
-    f.write(page)
-print(f'wrote {out}: {n_models} models in {len(categories)} categories, {n_files} files')
+    out = os.path.join(ROOT, 'index.html')
+    if DRY:
+        print(f'would write {out} ({len(page):,} chars): {n_models} models in {len(categories)} categories, {n_files} files')
+        return
+    with open(out, 'w') as f:
+        f.write(page)
+    print(f'wrote {out}: {n_models} models in {len(categories)} categories, {n_files} files')
+
+
+if __name__ == '__main__':
+    main()

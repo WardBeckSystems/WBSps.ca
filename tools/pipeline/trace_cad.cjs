@@ -1,3 +1,34 @@
+#!/usr/bin/env node
+/**
+ * Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
+ *
+ * trace_cad.cjs: turns the tracer's SVGs into CAD files on the command line (DXF, KiCad schematic, DWG).
+ *
+ * GENERATED: an esbuild bundle of 2026/extractors/scripts/traceCadCli.ts + src/traceCad.ts (`npm run build:cad` in
+ * 2026/extractors). Edit the TypeScript, not this file; a rebuild replaces this header. Note: build:cad writes to
+ * 2026/timelines/, not here; run_all.sh copies the result into tools/pipeline/.
+ * For one traced .svg or a folder of them it writes, beside them or in --out DIR, a DXF (--dxf, R12, millimetres by
+ * the sheet size letter), a KiCad schematic (--kicad), or by default whichever suits the drawing type (mechanical ->
+ * DXF, electrical -> KiCad); with ODAFileConverter on the PATH each DXF also becomes a DWG. --pairs FILE.json takes
+ * [[svg, out], ...] and writes each out file (DXF or .kicad_sch by its extension) when the SVG is newer.
+ *
+ * Reads:   traced SVGs (2026/_traces/*.svg); --pairs JSON
+ * Writes:  .dxf / .kicad_sch / .dwg files (beside the SVGs, in --out DIR, or at each pair's path)
+ * Status:  library (run by trace_drawings.py with --pairs --dxf; used by tools/module_extras.py)
+ * Rerun:   safe: --pairs skips outputs newer than their SVG; otherwise files are overwritten.
+ * Needs:   node; ODAFileConverter (optional, for DWG)
+ *
+ * Usage:
+ *     node tools/pipeline/trace_cad.cjs 2026/_traces/abcd1234abcd1234.svg --out /tmp/cad --dxf --kicad
+ *     node tools/pipeline/trace_cad.cjs --pairs pairs.json --dxf
+ *
+ * Tutorial:
+ *     1. To change the CAD output, edit 2026/extractors/src/traceCad.ts and run `npm run build:cad` there.
+ *     2. Copy 2026/timelines/trace_cad.cjs (and trace_cad.js) into tools/pipeline/ (run_all.sh does this).
+ *     3. Try one SVG with --out into a scratch folder and open the DXF / .kicad_sch.
+ *
+ * Related: tools/pipeline/trace_drawings.py, tools/pipeline/trace_cad.js, tools/pipeline/trace_svg.cjs, tools/module_extras.py
+ */
 "use strict";
 var __create = Object.create;
 var __defProp = Object.defineProperty;

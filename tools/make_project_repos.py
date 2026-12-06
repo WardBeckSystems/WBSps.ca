@@ -2,20 +2,45 @@
 # Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
 """Every console and intercom project in 2026/Consoles as its own repository, like the MODULES.<CAT>.<M> repos.
 
-    CONSOLE.<job>-<client>      a console job (YY####, as tools/make_job_repos.py numbers and merges them)
-    INTERCOM.<job>-<client>     an intercom job (MicroCOM, MiniCOM, matrices, IFB)
-    CONSOLE.MODEL.<model>       a console model (2026/Consoles/Models/<model>)
-    CONSOLE.<name>              a project with no job number (WSVN, Red Deer WBS, 1968 - Little Green Giant...)
+The projects come from tools/make_job_repos.py (job numbers YY####, merged): CONSOLE.<job>-<client> for a console job,
+INTERCOM.<job>-<client> for an intercom job (MicroCOM, MiniCOM, matrices, IFB), CONSOLE.MODEL.<model> for a console
+model (2026/Consoles/Models/<model>), CONSOLE.<name> for a project with no job number, and one per project folder of
+the photo piles (1967-1969, 1970-1979, 1980-1989, 1989-1999). What may be public is what the site published: a note
+(.md) is taken from the site's scrubbed copy, a picture, PDF or drawing goes in when its note is on the site. Files
+are staged as hard links (STAGE_DIR, default /tmp/project-stage), the repo is created on GitHub (backing off under
+GitHub's creation limit) and cloned blobless into its family folder, and tools/distribute_to_repo.py commits and
+pushes. --index then makes WardBeckSystems/Console and WardBeckSystems/Intercom list every project as a submodule
+(gitlinks only) with a README and jobs.csv, and commits and pushes them. --unpublished puts every file not on the site
+into the private CONSOLES.UNPUBLISHED repo.
 
-The photo piles (1960-1969/1967-1969, 1970-1979/1970-1979, 1980-1989/1980-1989, 1980-1989/1989-1999) were grouped into
-project folders by camera metadata and by looking; each of those folders is a project too.
+Reads:   2026/Consoles (make_job_repos.SRC); the site's scrubbed copy make_job_repos.PUBLISHED (Products/Consoles,
+         removed 2026-12-04: see Status); tools/project_repos.json and project_repos_extra.json; GitHub (gh)
+Writes:  GitHub repos CONSOLE.* / INTERCOM.* / CONSOLE.MODEL.* (created, committed, pushed) and their clones under
+         Github.WardBeckSystems; tools/project_repos.json (repo -> kind, title, folders, files, sha); with --index the
+         Console and Intercom clones (README.md, jobs.csv, .gitmodules, gitlinks: committed and pushed)
+Status:  one-off (done 2026-11-27: 337 project repos made and indexed). --index still works from
+         tools/project_repos.json; making new project repos does not: the scrubbed copy it checks against
+         (Products/Consoles) was removed 2026-12-04, so every file now counts as "not on the site" and is left out
+Rerun:   projects already in project_repos.json are skipped; --index rewrites the Console/Intercom READMEs, jobs.csv and
+         gitlinks, then commits and PUSHES them (it ignores --dry-run); --dry-run stages and counts only (no GitHub, no
+         clone, no state)
+Needs:   gh (logged in as WardBeckSystems), git, tools/distribute_to_repo.py; network
 
-What may be public is what the site publishes: a note (.md) is taken from the site's scrubbed copy (WBSps.ca/Consoles), a
-picture, PDF or drawing goes in when its note is on the site. Files are staged as hard links (no extra disk) and moved
-into the clone in WBSps.ca/Github.WardBeckSystems by tools/distribute_to_repo.py (commit, push, blobless .git).
-WardBeckSystems/Console and WardBeckSystems/Intercom then list every project as a submodule (gitlinks, nothing cloned).
+Usage:
+    python3 tools/make_project_repos.py --help
+    python3 tools/make_project_repos.py --dry-run                 # files each project would get; stages in STAGE_DIR, then removes
+    python3 tools/make_project_repos.py --only CONSOLE.940238-X   # make one project's repo
+    python3 tools/make_project_repos.py --index                   # rebuild the Console/Intercom submodule indexes (commit + push)
+    python3 tools/make_project_repos.py --unpublished --dry-run   # count the files not on the site
 
-usage: make_project_repos.py [--dry-run] [--only REPO ...] [--index]
+Tutorial:
+    1. A new project started as a repo (not from 2026/Consoles): add it to tools/project_repos_extra.json with its
+       kind, title, job, year, folders, files and sha, then run --index.
+    2. Before --index, check `gh auth status` is WardBeckSystems (RULEBOOK 6.5): it commits and pushes the indexes.
+    3. After --index, open github.com/WardBeckSystems/Console: every project is a submodule; jobs.csv lists them.
+    4. To make new project repos again, first give make_job_repos.PUBLISHED a published copy to check against.
+
+Related: tools/make_job_repos.py, tools/distribute_to_repo.py, tools/wbs_home.py, tools/project_repos.json
 """
 import argparse
 import csv
@@ -304,9 +329,9 @@ def unpublished(dry):
 
 
 def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument('--dry-run', action='store_true')
-    ap.add_argument('--only', nargs='*')
+    ap = argparse.ArgumentParser(description='Every console and intercom project its own repository (GitHub).')
+    ap.add_argument('--dry-run', action='store_true', help='stage and count only: no GitHub, no clone, no state written')
+    ap.add_argument('--only', nargs='*', metavar='REPO', help='only these project repos (by name)')
     ap.add_argument('--index', action='store_true', help='only rebuild the Console/Intercom submodule indexes')
     ap.add_argument('--unpublished', action='store_true', help='the files not on the site -> private CONSOLES.UNPUBLISHED')
     a = ap.parse_args()

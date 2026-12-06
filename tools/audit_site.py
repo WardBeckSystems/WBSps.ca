@@ -1,26 +1,45 @@
 #!/usr/bin/env python3
 # Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
-"""Site audits: are the links and the sub-links of WBSps.ca working?
+"""Check that the links and sub-links of WBSps.ca work, offline on disk and politely on the live site.
 
-    python3 tools/audit_site.py [--out DIR] [--depth 2] [--pages 300] [--external 60] [--only a,b,...] [--seed N]
-
-Audits (each one passes or fails, with every finding listed):
-
-  doors     the front doors answer: wbsps.ca, www.wbsps.ca, the GitHub Pages site,
-            xtm.wbsps.ca, ward-beck.ca; and wbsps.ca keeps the path when it redirects (wbsps.ca/X -> Pages/X)
-  build     the last GitHub Pages build succeeded and was built from what is on main now
+Five audits, each passes or fails with every finding listed:
+  doors     the front doors answer: wbsps.ca, www.wbsps.ca, the GitHub Pages site, xtm.wbsps.ca, ward-beck.ca; and
+            wbsps.ca keeps the path when it redirects (wbsps.ca/X -> Pages/X)
+  build     the last GitHub Pages build succeeded and was built from origin/main (gh api)
   offline   every published page (git ls-files *.html) and every link in it, checked on disk, no network:
               missing      the target is not in the repo at all
-              unpublished  the target is on disk but git does not publish it (ignored / untracked; Pages never sees it)
+              unpublished  the target is on disk but git does not publish it (ignored / untracked)
               case         the target exists only in another letter case (Pages is case-sensitive)
-              anchor       #name points at no id / name on the target page
-              submodule    the target is inside a submodule (served only if that repo is public), counted, not failed
+              anchor       #name points at no id / name on the target page (a warning: scripts make some)
+              submodule    the target is inside a submodule (served only if that repo is public): counted, not failed
   crawl     a live sample: from the home page, every internal link N levels deep (--depth, at most --pages pages),
             and every link, picture, script and stylesheet on those pages requested from the live site
   external  a live sample (--external) of the links that leave the site: GitHub repos, Google Drive, others
+Requests are paced per host and a 429 waits and tries again (GitHub Pages turns away a crawler in a hurry).
+tools/relink_media.py imports published() and audit_offline() from here.
 
-Out (default logs/site_audit/): audit.json (everything), report.html (the report), and a one-line summary per audit.
-Exit status: 0 when every audit passes, 1 otherwise.
+Reads:   the WBSps.ca git index (git ls-files) and its pages on disk; the live sites and external links (network);
+         GitHub's Pages builds (gh api)
+Writes:  OUT/audit.json (everything), OUT/report.html (the report); default OUT is logs/site_audit/
+Status:  active (also a library: imported by tools/relink_media.py)
+Rerun:   yes; read-only for the site, overwrites the two report files. Exit status 0 only when every audit passes
+Needs:   standard library; git; gh (logged in) for the build audit; network for doors, crawl and external
+
+Usage:
+    python3 tools/audit_site.py --help
+    python3 tools/audit_site.py --only offline                   # the on-disk check only, no network
+    python3 tools/audit_site.py                                  # all five audits
+    python3 tools/audit_site.py --depth 3 --pages 600 --external 120 --seed 2
+
+Tutorial:
+    1. After moving files or rebuilding pages, run --only offline first: it needs no network and finds every
+       missing, unpublished or wrong-case link. Fix them (tools/relink_media.py for moved media), then run it again.
+    2. After a push, wait for the Pages build, then run the full audit. "rate-limited" lines are not failures:
+       GitHub answered 429; run again later.
+    3. Open logs/site_audit/report.html: each audit's findings, and for offline a table by part of the site.
+    4. "refused" external links turn robots away (401/403/429): check those by hand in a browser.
+
+Related: tools/relink_media.py, tools/smoke_test.py, tools/pages_build.py
 """
 import argparse
 import html
@@ -48,7 +67,7 @@ DOORS = [
     ('https://xtm.wbsps.ca/', None),
     ('https://ward-beck.ca/', None),
 ]
-PATH_KEPT = ['PAGES/M450A.html', '2026/STATUS.html', '2026/Engineering/PINOUTS.html']
+PATH_KEPT = ['PAGES/M450A.html', 'STATUS.html', 'Engineering/index.html']   # pages at the site root (2026/ is no longer the site)
 UA = 'Mozilla/5.0 (compatible; WBSps-site-audit/1.0)'
 LINK_ATTRS = {('a', 'href'), ('link', 'href'), ('img', 'src'), ('script', 'src'), ('iframe', 'src'), ('source', 'src'),
               ('video', 'src'), ('audio', 'src'), ('embed', 'src'), ('object', 'data'), ('area', 'href')}
@@ -83,7 +102,7 @@ def parse(text):
     p = Links()
     try:
         p.feed(text)
-    except Exception:
+    except Exception:   # a page the parser chokes on: keep the links read so far
         pass
     return p
 
@@ -276,7 +295,8 @@ def audit_offline(sample=None, seed=1):
 
 
 def section(page):
-    """The part of the site a page belongs to: 2026/PAGES, Consoles/1980-1989, WEBSITE HISTORY ..."""
+    """The part of the site a page belongs to: PAGES, Engineering/CAM, WBSps.ca/Github.WardBeckSystems ...
+    (pages of the old 2026/ site, if any are still published, by their second or third folder)."""
     parts = page.split('/')
     if parts[0] == '2026' and len(parts) > 2:
         return '/'.join(parts[:2]) if parts[1] not in ('Consoles', 'Modules', 'DOCUMENTS', 'PHOTOS') else '/'.join(parts[:3])[:40]
@@ -391,13 +411,13 @@ tr.b td {{ background:var(--hl) }}
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
-    ap.add_argument('--out', default=os.path.join(ROOT, 'logs', 'site_audit'))
-    ap.add_argument('--depth', type=int, default=2)
-    ap.add_argument('--pages', type=int, default=300)
-    ap.add_argument('--external', type=int, default=60)
+    ap.add_argument('--out', default=os.path.join(ROOT, 'logs', 'site_audit'), help='report folder (default: logs/site_audit)')
+    ap.add_argument('--depth', type=int, default=2, help='crawl: link levels below the home page (default 2)')
+    ap.add_argument('--pages', type=int, default=300, help='crawl: at most this many pages (default 300)')
+    ap.add_argument('--external', type=int, default=60, help='external: links to sample (default 60)')
     ap.add_argument('--offline-sample', type=int, default=0, help='check only N random pages offline (0: all)')
-    ap.add_argument('--only', default='doors,build,offline,crawl,external')
-    ap.add_argument('--seed', type=int, default=1)
+    ap.add_argument('--only', default='doors,build,offline,crawl,external', help='comma list of audits to run')
+    ap.add_argument('--seed', type=int, default=1, help='random seed for the samples')
     a = ap.parse_args()
     only = set(a.only.split(','))
     os.makedirs(a.out, exist_ok=True)

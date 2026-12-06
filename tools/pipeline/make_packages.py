@@ -1,19 +1,42 @@
-"""Build a downloadable package per model: 2026/_packages/<code>.zip
+#!/usr/bin/env python3
+# Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
+"""Build one downloadable zip per model, so a visitor can take a device's documents and drawings home in one file.
 
-Each zip holds the model's manuals and documents, title-block drawings, PCB / CAD files, the RTO-144 connection sheet,
-the KiCad board (Engineering/PCB) when one exists, one front photo, every included file's .md note, and a generated
-README.md (name, dates, prices, drawings, file index). Photo sets are left out; they stay browsable in the folder.
-JPEG / PDF / zip members are stored (already compressed), text is deflated. A zip whose file list is unchanged is kept.
+For every model filed under Modules/, Products/ or Consoles/Models/ in the archive working tree, picks its manuals and
+documents, title-block drawings, PCB / CAD files, the RTO-144 connection sheet, the KiCad board (Engineering/PCB) when
+one exists, one front photo, every picked file's .md note (module files: <M>/OCR/<name>.md, tools/module_layout.py),
+the model's Engineering/<code>/ design folder, and a generated README.md (name, dates, prices, drawings, file index).
+Photo sets are left out. JPEG / PDF / zip members are stored, text is deflated. The list of what goes in (names and
+SHA-256) is kept in the zip comment; a zip whose list is unchanged is not rebuilt.
 
-usage: python3 make_packages.py DB_PATH ROOT_2026
+Reads:   DB tables files, modules, prices, title_blocks; ROOT_2026 (WBSps.ca/2026: Modules/<CAT>/<M> are links to the
+         module clones in WBSps.ca/Github.WardBeckSystems), ROOT_2026/Engineering/PCB/boards.json
+Writes:  ROOT_2026/_packages/<code>.zip (written as .zip.part, then moved into place)
+Status:  active (run_all.sh, after make_wiki.py; make_wiki.py runs again after it to link the packages)
+Rerun:   safe; only zips whose contents changed are rebuilt
+Needs:   standard library only
+
+Usage:
+    python3 tools/pipeline/make_packages.py --help
+    python3 tools/pipeline/make_packages.py --dry-run               # how many zips would be built or kept, nothing written
+    python3 tools/pipeline/make_packages.py [DB_PATH] [ROOT_2026]    # build the zips
+
+Tutorial:
+    1. Run after build.py / module_extras.py have filed the files and make_wiki.py has stored modules.name.
+    2. Check the line "N packages built, K up to date". A model with no documents or drawings gets no zip.
+    3. Open one zip and read its README.md; then run make_wiki.py again so the device page links its package.
+    4. The zips are not published on GitHub Pages (make_site.py skips _packages/); they stay in the working tree.
+
+Related: tools/pipeline/make_wiki.py, tools/pipeline/make_site.py, tools/module_layout.py
 """
-import datetime, hashlib, json, os, re, sqlite3, sys, zipfile
+import argparse, datetime, hashlib, json, os, re, sqlite3, sys, zipfile
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'tools'))
-from module_layout import note_for   # module files: note in <M>/OCR/; everywhere else beside the file
+HERE = os.path.dirname(os.path.abspath(__file__))
+TOP = os.path.dirname(os.path.dirname(HERE))   # the WBSps.ca repo
+sys.path.insert(0, os.path.join(TOP, 'tools'))
+from module_layout import note_for   # noqa: E402  module files: note in <M>/OCR/; everywhere else beside the file
 
-DB, ROOT = sys.argv[1], os.path.abspath(sys.argv[2])
-OUT = os.path.join(ROOT, '_packages')
+DB = ROOT = OUT = None   # set by main() from the command line
 DOC = {'.pdf', '.docx', '.doc', '.wpd', '.wp', '.xlsx', '.xls', '.txt', '.rtf'}
 CAD = {'.pcb', '.brd', '.dsn', '.sch', '.dwg', '.dxf', '.plt', '.net', '.cdr', '.eps', '.lib'}
 STORED = {'.jpg', '.jpeg', '.png', '.gif', '.pdf', '.zip', '.docx', '.xlsx', '.tif', '.tiff', '.psd'}
@@ -21,8 +44,17 @@ DRAW = re.compile(r'\d{3,6}[-_ .]0[1-9][-_ .]\d{3}')
 
 
 def main():
+    global DB, ROOT, OUT
+    ap = argparse.ArgumentParser(description=__doc__.split('\n', 1)[0])
+    ap.add_argument('db', nargs='?', default=os.path.join(HERE, 'wbs_timeline.db'), help='the timeline database')
+    ap.add_argument('root', nargs='?', default=os.path.join(TOP, '2026'), help='the archive working tree (default: WBSps.ca/2026)')
+    ap.add_argument('--dry-run', action='store_true', help='count the zips that would be built, write nothing')
+    args = ap.parse_args()
+    DB, ROOT = args.db, os.path.abspath(args.root)
+    OUT = os.path.join(ROOT, '_packages')
     con = sqlite3.connect(f'file:{DB}?mode=ro', uri=True)
-    os.makedirs(OUT, exist_ok=True)
+    if not args.dry_run:
+        os.makedirs(OUT, exist_ok=True)
     mods = {r[0]: r for r in con.execute('SELECT code, category, year, year_source, year_detail, confidence, '
                                           'COALESCE(name, "") FROM modules')} if 'name' in [
         c[1] for c in con.execute('PRAGMA table_info(modules)')] else {}
@@ -37,7 +69,8 @@ def main():
     boards = {}
     bj = os.path.join(ROOT, 'Engineering', 'PCB', 'boards.json')
     if os.path.exists(bj):
-        boards = {b['sha256']: b for b in json.load(open(bj, encoding='utf-8')) if b.get('sha256')}
+        with open(bj, encoding='utf-8') as f:
+            boards = {b['sha256']: b for b in json.load(f) if b.get('sha256')}
 
     by_code = {}
     for dest, sha in con.execute('SELECT dest, sha256 FROM files'):
@@ -67,11 +100,16 @@ def main():
         sig = hashlib.sha256('\n'.join(sorted(f'{d}|{h}' for d, h in pick)).encode()).hexdigest()
         if os.path.exists(out):
             try:
-                if zipfile.ZipFile(out).comment.decode() == sig:
-                    kept += 1
-                    continue
+                with zipfile.ZipFile(out) as old:
+                    same = old.comment.decode() == sig
             except (zipfile.BadZipFile, UnicodeDecodeError):
-                pass
+                same = False
+            if same:
+                kept += 1
+                continue
+        if args.dry_run:
+            made += 1
+            continue
         m = mods.get(code)
         lines = [f'# {code}' + (f' — {m[6]}' if m and m[6] else ''), '',
                  f'Ward-Beck Systems archive package, built {datetime.date.today().isoformat()} from WBSps.ca 2026.', '']
@@ -107,7 +145,8 @@ def main():
             z.comment = sig.encode()
         os.replace(out + '.part', out)
         made += 1
-    print(f'{made} packages built, {kept} up to date, in _packages/')
+    print(f'{"dry run: " if args.dry_run else ""}{made} packages {"to build" if args.dry_run else "built"}, '
+          f'{kept} up to date, in {OUT}')
 
 
 if __name__ == '__main__':

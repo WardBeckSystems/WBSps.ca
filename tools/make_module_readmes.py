@@ -1,10 +1,42 @@
 #!/usr/bin/env python3
-"""Write README.md in each module folder (Products/Modules/<CATEGORY>/<Mxxx>): every image shown, each one linked
-to its Google Drive copy (from 2026/_catalog/drive, made by make_drive_links.py).
+# Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
+"""Write the README.md of each module repo: its folders, its data, and every picture shown from Google Drive.
 
-    python3 tools/make_module_readmes.py                      # every module
-    python3 tools/make_module_readmes.py 2026/Modules/AMPLIFIERS/M124 ...
+For a module folder (2026/Modules/<CAT>/<M>, a link into the module's clone; a clone path is turned into that link):
+the title (module_repo_names.title), the first year in its file names, a link to its wiki page, a table of the kind
+folders that hold something (tools/module_layout.py), the forum, Specifications and Circuit description block
+(between <!-- module data --> markers), then a section per kind: every picture and PDF as a Drive thumbnail linked to
+its Drive copy (from 2026/_catalog/drive, made by make_drive_links.py; files shared privately listed as links, files
+not on Drive left out), the RTO-144 pin table from RTO.json, the KiCad and SOFTWARE files. Web thumbnails (<x>_small
+beside <x>) and traced copies are not shown. With --insert, only the data block is put into a README already in a
+clone. readme(), load_drive() and pin_table() are also used by regen_module_readmes.py and pinout_build.py.
+
+Reads:   the module folders (tools/modules_home.py) and their files: RTO.json, Specifications.json,
+         CircuitDescription.json, FORUM.md, OCR/; 2026/_catalog/drive/*.json (Drive ids)
+Writes:  <module>/README.md (whole; with --insert only the block between the module-data markers)
+Status:  active (also a library: imported by tools/regen_module_readmes.py and tools/pinout_build.py)
+Rerun:   safe: each README is rewritten from the module's files; --insert replaces its own block
+Needs:   standard library only
+
+Usage:
+    python3 tools/make_module_readmes.py --help
+    python3 tools/make_module_readmes.py 2026/Modules/AMPLIFIERS/M124        # one module's README
+    python3 tools/make_module_readmes.py --insert <clone> ...               # only the forum/specs/circuit block
+    python3 tools/make_module_readmes.py                                    # every module's README
+
+Tutorial:
+    1. Refresh what the README shows first: the Drive map (tools/pipeline/make_drive_links.py), RTO.json
+       (tools/pinout_build.py), Specifications.json / CircuitDescription.json (tools/module_specs.py), FORUM.md
+       (tools/forum_quotes.py).
+    2. Run it for one module and read the README on GitHub's preview or a markdown viewer: thumbnails load, the
+       counts in the folder table match the folders.
+    3. For every module use tools/regen_module_readmes.py (it also commits and pushes each clone).
+    4. Otherwise commit and push in each clone, then record its gitlink in WBSps.ca with an explicit path.
+
+Related: tools/regen_module_readmes.py, tools/module_layout.py, tools/modules_home.py, tools/pinout_build.py,
+         tools/forum_quotes.py, tools/module_specs.py
 """
+import argparse
 import glob
 import json
 import os
@@ -13,11 +45,10 @@ import sys
 from urllib.parse import quote
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import module_repo_names
+import module_repo_names  # noqa: E402
 from module_layout import KINDS, module_files  # noqa: E402
 from sort_module_folders import ABOUT  # noqa: E402
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import modules_home  # noqa: E402  the module folders (2026/Modules/<CAT>/<M> -> clones)
+import modules_home  # noqa: E402  the module folders (2026/Modules/<CAT>/<M> links -> the clones)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 Y2026 = os.path.join(ROOT, '2026')
@@ -274,13 +305,29 @@ def insert_data(moddir):
     return bool(block)
 
 
+def module_link(d):
+    """A module folder as readme() wants it, 2026/Modules/<CAT>/<M>: a clone path (…/MODULES.<CAT>.<M>-<Function>)
+    becomes its link there; anything else is returned as given."""
+    d = os.path.abspath(d)
+    m = modules_home.NAME.match(os.path.basename(d))
+    if m and not d.startswith(os.path.join(Y2026, 'Modules') + os.sep):
+        return modules_home.module_dir(m.group(2)) or d
+    return d
+
+
 def main():
-    if sys.argv[1:2] == ['--insert']:   # tools/make_module_readmes.py --insert <clone> ...
-        n = sum(insert_data(os.path.abspath(d)) for d in sys.argv[2:])
+    ap = argparse.ArgumentParser(description="Write each module repo's README (folders, data, Drive pictures).")
+    ap.add_argument('--insert', action='store_true',
+                    help='only put the forum / specifications / circuit block into the READMEs of the clones given')
+    ap.add_argument('dirs', nargs='*', metavar='DIR',
+                    help='module folders (2026/Modules/<CAT>/<M> or a clone); default every module')
+    a = ap.parse_args()
+    if a.insert:   # tools/make_module_readmes.py --insert <clone> ...
+        n = sum(insert_data(os.path.abspath(d)) for d in a.dirs)
         print(f'{n} READMEs given their data')
         return
     drive = load_drive()
-    dirs = [os.path.abspath(a) for a in sys.argv[1:]] or modules_home.module_dirs()
+    dirs = [module_link(d) for d in a.dirs] or modules_home.module_dirs()
     for d in dirs:
         n, miss = readme(d, drive)
         print(f'{os.path.relpath(d, ROOT)}: {n} images, {miss} not on Drive')

@@ -1,13 +1,34 @@
-"""The archive's extractors, in run_all.sh order, with what each one does and what it has found so far (JSON).
+#!/usr/bin/env python3
+# Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
+"""List the archive's extractors in run_all.sh order, with what each does and what it has found so far, as JSON.
 
-The extractor suite (2026/extractors) shows this as its Extractors panel: GET /api/extractors.
+Each step has its script, a plain description and a count query against the timeline database (pages of text, date
+mentions, files filed, title blocks read ...). The database is opened read-only; a table that is missing gives a
+null count. The extractor suite (2026/extractors, a local Vite app) shows this as its Extractors panel:
+GET /api/extractors runs "python3 -I extractors.py".
 
-usage: python3 -I extractors.py [DB_PATH]
+Reads:   DB (default tools/pipeline/wbs_timeline.db, a link to 2026/timelines/wbs_timeline.db), read-only
+Writes:  nothing; JSON on stdout: [{step, script, what, count, unit}, ...]
+Status:  active (the extractor suite's /api/extractors; its vite.config.ts still runs it from 2026/timelines)
+Rerun:   yes, read-only
+Needs:   standard library only
+
+Usage:
+    python3 tools/pipeline/extractors.py --help
+    python3 tools/pipeline/extractors.py                 # JSON for the default database
+    python3 tools/pipeline/extractors.py path/to/other.db
+
+Tutorial:
+    1. Run it any time; it is quick and changes nothing. Pipe it through "python3 -m json.tool" to read it.
+    2. A count of null means that table does not exist yet: that stage has not run on this database.
+    3. When a stage is added to run_all.sh, add its row to STEPS here too.
+
+Related: tools/pipeline/run_all.sh, tools/pipeline/file_facts.py, tools/pipeline/scan_one.py
 """
-import json, os, sqlite3, sys
+import argparse, json, os, sqlite3
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-DB = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, 'wbs_timeline.db')
+DB = os.path.join(HERE, 'wbs_timeline.db')
 
 # (step, script, what it does, count query, what the count is)
 STEPS = [
@@ -34,8 +55,11 @@ STEPS = [
 
 
 def main():
+    ap = argparse.ArgumentParser(description=__doc__.split('\n', 1)[0])
+    ap.add_argument('db', nargs='?', default=DB, help='the timeline database (default: %(default)s)')
+    db = ap.parse_args().db
     try:
-        con = sqlite3.connect(f'file:{DB}?mode=ro', uri=True, timeout=5)
+        con = sqlite3.connect(f'file:{db}?mode=ro', uri=True, timeout=5)
     except sqlite3.Error:
         con = None
     out = []

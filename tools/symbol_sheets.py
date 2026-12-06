@@ -1,16 +1,45 @@
 #!/usr/bin/env python3
 # Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
-"""The pages of a module's drawings (symbol, front panel, back panel) and the writers that draw any of them: SVG, a
-PowerPoint deck and a Visio document. Used by tools/symbol_synth.py.
+"""Draw a module's pages (symbol, front panel, back panel) as SVG, a PowerPoint deck and a Visio document.
 
-A page is a list of primitives in millimetres, y up (KiCad's sense):
+tools/symbol_synth.py builds each page as a list of primitives in millimetres, y up (KiCad's sense), and hands the
+pages here; one set of writers draws any of them, so the three formats always agree:
     ('rect', x0, y0, x1, y1, fill, line, width, name)      fill / line: '#rrggbb' or None
     ('line', x0, y0, x1, y1, colour, width, name)
     ('circle', cx, cy, r, fill, line, width)
     ('text', x, y, text, size, colour, anchor, rot, bold)  size: the em in mm; anchor start / middle / end; rot: degrees, ccw
     ('image', png, x0, y0, x1, y1, name)                   a picture (PNG file) filling the box
+svg(page, title) returns the SVG text (a PNG is embedded as base64); pptx(pages, path, title, footer) writes one 16:9
+slide per page, every part an editable shape, upright when most pages are tall; vsdx(pages, path, title) writes the
+Visio package by hand (the parts Visio and LibreOffice read), a picture as a PNG in visio/media/.
+
+Reads:   only what it is given (the primitives; the PNG files named by image primitives)
+Writes:  the .pptx / .vsdx at the path it is given (svg() returns text; the caller writes it)
+Status:  library (imported by tools/symbol_synth.py)
+Rerun:   safe; the same pages give the same files (zip entries dated 2026-01-01)
+Needs:   python-pptx (pptx only); everything else standard library
+
+Usage:
+    python3 tools/symbol_sheets.py --help       # this text; the drawing is done through tools/symbol_synth.py
+
+    import symbol_sheets as sh
+    open('x.svg', 'w').write(sh.svg(prims, 'title'))
+    sh.pptx([('heading', prims)], 'x.pptx', 'title', 'footer line')
+    sh.vsdx([('heading', prims)], 'x.vsdx', 'title')
+
+Tutorial:
+    1. To change how every module's drawings look, change the writer here, then run tools/symbol_synth.py on one module
+       (python3 tools/symbol_synth.py M124) and look at all three outputs (RULEBOOK 4: PowerPoint and Visio through
+       LibreOffice to PDF; the SVG in Chrome).
+    2. A new kind of primitive needs a branch in bbox(), svg(), pptx() and vsdx(), or the formats will disagree.
+    3. Say what was not checked: LibreOffice opens the .vsdx, Microsoft Visio may not have been tried.
+
+Related: tools/symbol_synth.py, tools/make_symbol_showcase.py
 """
-import base64, math, os, re, zipfile
+import argparse
+import base64
+import math
+import zipfile
 from xml.sax.saxutils import escape as xesc
 
 CW = 0.6                     # a monospace character's width, in ems
@@ -69,8 +98,10 @@ def svg(page, title=''):
                      + f'>{xesc(s)}</text>')
         elif p[0] == 'image':
             _, png, x0, y0, x1, y1, _ = p
+            with open(png, 'rb') as fh:
+                b64 = base64.b64encode(fh.read()).decode()
             o.append(f'<image x="{X(x0):.1f}" y="{Y(y1):.1f}" width="{(x1 - x0) * k:.1f}" height="{(y1 - y0) * k:.1f}" '
-                     f'href="data:image/png;base64,{base64.b64encode(open(png, "rb").read()).decode()}"/>')
+                     f'href="data:image/png;base64,{b64}"/>')
     o.append('</svg>')
     return '\n'.join(o)
 
@@ -251,3 +282,13 @@ def vsdx(pages, path, title):
             z.writestr(zipfile.ZipInfo(name, (2026, 1, 1, 0, 0, 0)), data)
         for i, png in enumerate(media, 1):
             z.write(png, f'visio/media/image{i}.png')
+
+
+def main():
+    argparse.ArgumentParser(description=__doc__.split('\n')[0], epilog='A library: run tools/symbol_synth.py to draw.',
+                            formatter_class=argparse.RawDescriptionHelpFormatter).parse_args()
+    print('symbol_sheets is a library (imported by tools/symbol_synth.py); see --help')
+
+
+if __name__ == '__main__':
+    main()

@@ -1,48 +1,78 @@
-"""Trace every Ward-Beck drawing into vectors, upright, using the training set (make_training.py).
+#!/usr/bin/env python3
+# Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
+"""Trace every Ward-Beck drawing into vectors, upright, so the scans can be laid over, searched and turned into CAD.
 
-For each drawing in extractors/training/drawings.json, one file, _traces/<sha16>.svg, holds everything about its vectors:
-  the ink traced as filled outlines (trace_svg.cjs, the suite's line-art preset), sorted into class "line" (line work),
-  "text" (lettering, inside the OCR word boxes) and "tb" (title block): what the viewer lays over the drawing;
-  <g class="cl">  for mechanical (-03-) and electrical (-01- functional, -02- schematic, -09- wiring) drawings, the ink's
-                  centre lines (one-pixel skeleton, walked and simplified) as paths "cl-line", "cl-text", "cl-tb";
-  data-*          on <svg>: number, title, dtype, size letter (A–D) and turn: the sheet's facts.
-Beside each drawing, "<name> (traced).dxf": the same trace as CAD data (DXF R12, millimetres, small: LINEs and
-polylines to 0.01 mm), so it sits in the drawing's folder. Every CAD file is made from this SVG by TypeScript (extractors/src/traceCad.ts): in the browser (viewer "Save", the
-suite) or on the command line (node tools/pipeline/trace_cad.cjs): DXF for mechanical drawings, a KiCad schematic for
-electrical ones, DWG through the ODA File Converter when it is installed.
-Functional diagrams (-01-) are block diagrams: simplified drawings whose boxes and names carry the meaning, so they get
-special care. Their closed boxes are found (paper fully ringed by ink, near-rectangular) and kept whole: a "block" rect
-in the SVG, a KiCad rectangle with the words read inside it, instead of four loose edges.
-Words: where the sheet was read the right way up (not turned), the OCR words go in as real text, <text class="ocr">
-(the converters make KiCad text and DXF TEXT of them).
-PDFs, page by page (extractors/training/pages.json, make_training.py): every page drawn by pdftoppm with its long side
-at 2 × LONG px (as a picture is read at twice the traced size, then reduced) and traced the same way, never turned:
-  _traces/<sha16>-p<N>.svg   page N; the same SVG, and on <svg> also data-page (N) and data-pages (how many)
-  "<name> p<N> (traced).dxf" beside the PDF
-Out also: table traces (pictures), trace_pages (PDF pages, by sha256 and page), and _catalog/traces/xx.json in the 256
-          slices drive_lookup.js uses, read by _catalog/trace_overlay.js (copied there from here, with pdf.js for the viewer):
-            "<2026 path>":        [sha16, "svg dxf kicad_sch …"]          a picture
-            "<2026 path>#p<N>":   ["<sha16>-p<N>", "svg …"]                page N of a PDF
-            "<2026 path>#pages":  [pages, [N, …]]                          a PDF: how many pages, which are traced
-Only drawings whose picture or turn changed, and PDFs that changed, are traced again.
+For each drawing in extractors/training/drawings.json (make_training.py), one file, _traces/<sha16>.svg, holds its
+vectors: the ink traced as filled outlines (trace_svg.cjs, the suite's line-art preset), sorted into class "line"
+(line work), "text" (lettering, inside the OCR word boxes) and "tb" (title block); for mechanical (-03-) and
+electrical (-01- functional, -02- schematic, -09- wiring) drawings also <g class="cl">, the ink's centre lines
+(one-pixel skeleton, walked and simplified); data-* on <svg>: number, title, dtype, size letter (A-D) and turn.
+Functional diagrams (-01-) are block diagrams: their closed boxes are found and kept whole ("block" rects). Where the
+sheet was read upright, the OCR words go in as <text class="ocr">. PDFs (extractors/training/pages.json) are drawn
+page by page with pdftoppm and traced the same way, never turned: _traces/<sha16>-p<N>.svg. Beside each drawing goes
+"<name> (traced).dxf" (a PDF's pages: "<name> p<N> (traced).dxf"), made from the SVG by trace_cad.cjs (DXF R12, mm,
+LINEs and polylines to 0.01 mm), hard-linked into the folders of its other copies. Only drawings whose picture or
+turn changed (or VERSION was bumped), and PDFs that changed, are traced again.
 
-usage: <ocr venv python> trace_drawings.py DB_PATH [--limit N] [--only PATH-SUBSTRING] [--no-pdf]
+Reads:   wbs_timeline.db (files, traces, trace_pages); 2026/extractors/training/drawings.json and pages.json;
+         the drawings under 2026/; trace_svg.cjs, trace_cad.cjs, trace_overlay.js, trace_cad.js (this folder);
+         2026/extractors/node_modules/pdfjs-dist
+Writes:  2026/_traces/<sha16>[-p<N>].svg; "<name> (traced).dxf" beside each drawing in 2026/; wbs_timeline.db tables
+         traces and trace_pages; 2026/_catalog/traces/xx.json (256 slices, rewritten whole) read by trace_overlay.js;
+         copies of trace_overlay.js, trace_cad.js and pdf.js into 2026/_catalog/
+Status:  active (run_all.sh, with the OCR venv python)
+Rerun:   safe: incremental (traced drawings are skipped); the _catalog/traces slices and the DXFs are rewritten.
+Needs:   the OCR venv (numpy, Pillow, scikit-image, scipy); node; pdftoppm (poppler);
+         TRACE_JOBS (default 6) worker processes
+
+Usage:
+    python3 tools/pipeline/trace_drawings.py --help
+    python3 tools/pipeline/trace_drawings.py tools/pipeline/wbs_timeline.db --dry-run     # how many to trace, nothing written
+    2026/extractors/ocr_tool/venv-gpu/bin/python tools/pipeline/trace_drawings.py tools/pipeline/wbs_timeline.db
+    ... --limit 20 --only "M463"      # a few drawings whose path contains M463, to try a change
+    ... --no-pdf                      # pictures only
+
+Tutorial:
+    1. make_training.py --detect first (run_all.sh does), so drawings.json / pages.json list the new drawings.
+    2. --dry-run prints how many drawings and PDF pages are waiting (it only reads the database and the lists).
+    3. To try a change to the tracer, bump nothing: run with --only <path part> --limit 5 and look at the SVGs in
+       2026/_traces/ in the viewer. Bump VERSION only to trace everything again (hours).
+    4. A full run prints "traced i/n" every 50, then how many filed copies and PDF pages have traces.
+    5. make_curve_notes.py reads the traces next (run_all.sh does).
+
+Related: tools/pipeline/make_training.py, tools/pipeline/trace_svg.cjs, tools/pipeline/trace_cad.cjs,
+         tools/pipeline/trace_overlay.js, tools/pipeline/make_curve_notes.py
 """
-import json, math, os, shutil, sqlite3, subprocess, sys, tempfile, uuid
+import argparse
+import json
+import os
+import re
+import shutil
+import sqlite3
+import subprocess
+import tempfile
 from multiprocessing import Pool
 
-DB = sys.argv[1]
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.dirname(HERE)
-OUT = os.path.join(ROOT, '_traces')
-TRAIN = os.path.join(ROOT, 'extractors', 'training', 'drawings.json')
-PAGES = os.path.join(ROOT, 'extractors', 'training', 'pages.json')
-PDFJS = os.path.join(ROOT, 'extractors', 'node_modules', 'pdfjs-dist', 'build')   # the viewer draws PDF pages with it
+ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '2026'))   # the archive tree (this script: tools/pipeline)
+DB = None   # set by main()
+
+
+def _paths(root):
+    """The folders that hang off the archive tree."""
+    global ROOT, OUT, TRAIN, PAGES, PDFJS
+    ROOT = root
+    OUT = os.path.join(ROOT, '_traces')
+    TRAIN = os.path.join(ROOT, 'extractors', 'training', 'drawings.json')
+    PAGES = os.path.join(ROOT, 'extractors', 'training', 'pages.json')
+    PDFJS = os.path.join(ROOT, 'extractors', 'node_modules', 'pdfjs-dist', 'build')   # the viewer draws PDF pages with it
+
+
+_paths(ROOT)
 LONG = 2000            # pixels on the long side of the traced sheet
 ELECTRICAL = {'01', '02', '09'}
 MECHANICAL = {'03'}
 VERSION = 5            # bump to trace everything again
-arg = lambda k, d=None: sys.argv[sys.argv.index(k) + 1] if k in sys.argv else d
 
 _node = None
 
@@ -273,30 +303,48 @@ def shard_of(key):
 
 
 def main():
-    con = sqlite3.connect(DB, timeout=120)
-    con.execute('CREATE TABLE IF NOT EXISTS traces (sha256 TEXT PRIMARY KEY, dest TEXT, rotate INTEGER, version INTEGER, made TEXT, info TEXT)')
+    global DB
+    ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    ap.add_argument('db', help='the archive database (tools/pipeline/wbs_timeline.db)')
+    ap.add_argument('--root', default=ROOT, help='the archive tree (default 2026/ beside tools/)')
+    ap.add_argument('--limit', type=int, help='trace at most N drawings / pages')
+    ap.add_argument('--only', metavar='PATH-SUBSTRING', help='only drawings whose path contains this')
+    ap.add_argument('--no-pdf', action='store_true', help='pictures only, no PDF pages')
+    ap.add_argument('--dry-run', action='store_true', help='count what would be traced; write nothing')
+    a = ap.parse_args()
+    DB = a.db
+    _paths(os.path.abspath(a.root))
+    con = sqlite3.connect(f'file:{DB}?mode=ro', uri=True, timeout=120) if a.dry_run else sqlite3.connect(DB, timeout=120)
+    have = {r[0] for r in con.execute("SELECT name FROM sqlite_master WHERE type = 'table'")}
+    if not a.dry_run:
+        con.execute('CREATE TABLE IF NOT EXISTS traces (sha256 TEXT PRIMARY KEY, dest TEXT, rotate INTEGER, version INTEGER, made TEXT, info TEXT)')
     sha_of = dict(con.execute('SELECT dest, sha256 FROM files'))
     recs = json.load(open(TRAIN, encoding='utf-8'))
     for r in recs:
-        m = __import__('re').match(r'([A-D]) ?\d', r['number'] or '') or __import__('re').match(r'([A-D]) ?\d', os.path.basename(r['path']))
+        m = re.match(r'([A-D]) ?\d', r['number'] or '') or re.match(r'([A-D]) ?\d', os.path.basename(r['path']))
         r['size'] = m.group(1) if m else None   # Ward-Beck's sheet size letter, "B 72032-02-001"
-    done = {h: (rot, v) for h, rot, v in con.execute('SELECT sha256, rotate, version FROM traces WHERE made != ""')}
-    only = arg('--only')
+    done = {h: (rot, v) for h, rot, v in con.execute('SELECT sha256, rotate, version FROM traces WHERE made != ""')} \
+        if 'traces' in have or not a.dry_run else {}
+    only = a.only
     todo = [(r, sha_of[r['path']]) for r in recs if r['path'] in sha_of and (not only or only in r['path'])
             and done.get(sha_of[r['path']]) != (r['rotate'], VERSION) and os.path.exists(os.path.join(ROOT, r['path']))]
     # PDF pages: by sha256 and page, traced again when the PDF changes
-    con.execute('CREATE TABLE IF NOT EXISTS trace_pages (sha256 TEXT, page INTEGER, dest TEXT, version INTEGER, made TEXT, info TEXT,'
-                ' PRIMARY KEY (sha256, page))')
-    pages = json.load(open(PAGES, encoding='utf-8')) if os.path.exists(PAGES) and '--no-pdf' not in sys.argv else []
+    if not a.dry_run:
+        con.execute('CREATE TABLE IF NOT EXISTS trace_pages (sha256 TEXT, page INTEGER, dest TEXT, version INTEGER, made TEXT, info TEXT,'
+                    ' PRIMARY KEY (sha256, page))')
+    pages = json.load(open(PAGES, encoding='utf-8')) if os.path.exists(PAGES) and not a.no_pdf else []
     for r in pages:
-        m = __import__('re').match(r'([A-D]) ?\d', r['number'] or '')
+        m = re.match(r'([A-D]) ?\d', r['number'] or '')
         r['size'] = m.group(1) if m else None
-    done_p = {(h, p) for h, p, v in con.execute('SELECT sha256, page, version FROM trace_pages WHERE made != ""') if v == VERSION}
+    done_p = {(h, p) for h, p, v in con.execute('SELECT sha256, page, version FROM trace_pages WHERE made != ""')
+              if v == VERSION} if 'trace_pages' in have or not a.dry_run else set()
     todo += [(r, sha_of[r['path']]) for r in pages if r['path'] in sha_of and (not only or only in r['path'])
              and (sha_of[r['path']], r['page']) not in done_p and os.path.exists(os.path.join(ROOT, r['path']))]
-    if arg('--limit'):
-        todo = todo[:int(arg('--limit'))]
+    if a.limit:
+        todo = todo[:a.limit]
     print(f'{len(todo)} drawings and PDF pages to trace', flush=True)
+    if a.dry_run:
+        return
     os.makedirs(OUT, exist_ok=True)
     with Pool(int(os.environ.get('TRACE_JOBS', '6'))) as pool:
         for i, (sha, rec, res, err) in enumerate(pool.imap_unordered(job, todo, chunksize=2), 1):

@@ -2,19 +2,39 @@
 # Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
 """Move a local folder's files into its repo clone in WBSps.ca/Github.WardBeckSystems, commit, push, slim .git.
 
-    distribute_to_repo.py SRC CLONE [--sub PATH] [--untracked-only] [--dry-run] [--no-slim]
+Files are MOVED (same disk, no extra space); a file already in the clone with the same size is just removed from
+SRC, a different one is a conflict and stays in SRC. PSDs in SRC are first turned into JPEGs (tools/psd_to_jpg.py).
+OS clutter and build output (Thumbs.db, .pyc, .o, SOFTWARE/plugin/target/ ...) are skipped. Media (PDFs, images,
+scans) is committed: the clone's .gitignore is replaced by a junk-only one; files over 100 MB go through Git LFS
+(or are zipped first with --zip-big). Commits are cut at about 1.5 GB so each push stays under GitHub's 2 GB limit.
+After a verified push the clone's .git is swapped for a blobless clone of the remote (history stays on GitHub, files
+stay on disk), because committed media would otherwise sit on the disk twice.
 
-SRC             the local folder whose files go to the repo (e.g. 2026/Modules/INPUT-PRE-AMPS/M460M)
-CLONE           the repo clone (e.g. WBSps.ca/Github.WardBeckSystems/MODULES/INPUT-PRE-AMPS/MODULES.INPUT-PRE-AMPS.M460M-Input-Module),
-                or just the repo's name (MODULES.INPUT-PRE-AMPS.M460M-Input-Module): its clone, wherever it is
---sub PATH      put the files under PATH inside the clone (default: the clone's root)
---untracked-only  move only files SRC's own git doesn't track (SRC is a checkout of the same repo)
+Reads:   SRC (its files, or with --untracked-only what SRC's own git does not track), the clone (CLONE, a path or a
+         repo name found with tools/wbs_home.py repo_dir), its origin remote
+Writes:  the files moved from SRC into the clone (SRC's emptied folders removed), the clone's .gitignore and
+         .gitattributes, its commits and pushes, a new blobless .git (unless --no-slim)
+Status:  active
+Rerun:   yes; what is already in the clone is skipped (and removed from SRC when the same size). Refuses a clone
+         with uncommitted changes
+Needs:   git, git-lfs (for files over 100 MB), zip (--zip-big), push rights to the repo; tools/psd_to_jpg.py (Pillow)
 
-Files are MOVED (same disk, no extra space); a file already in the clone with the same size is just removed
-from SRC. Media (PDFs, images, scans) is committed: the clone's media .gitignore is replaced by a junk-only one;
-files over 100 MB go through Git LFS. Commits are cut at ~1.5 GB so each push stays under GitHub's 2 GB limit.
-After a verified push the clone's .git is swapped for a blobless one (history stays on GitHub, files stay on
-disk), because committed media would otherwise sit on the disk twice.
+Usage:
+    python3 tools/distribute_to_repo.py --help
+    python3 tools/distribute_to_repo.py SRC CLONE --dry-run     # counts: to move, already there, junk, conflicts
+    python3 tools/distribute_to_repo.py SRC CLONE               # move, commit, push, slim
+    python3 tools/distribute_to_repo.py SRC MODULES.INPUT-PRE-AMPS.M460M-Input-Module --sub PHOTOS
+
+Tutorial:
+    1. Make sure the repo exists on GitHub and is cloned where tools/wbs_home.py says (nest / repo_dir), with
+       nothing uncommitted in it.
+    2. Run with --dry-run: read the counts and the conflicts (a file of the same name and another size in the clone).
+    3. Decide on the big files: --max-mb leaves the biggest in SRC (LFS quota), --zip-big zips what zips well,
+       --local-only keeps third-party installers on disk only (gitignored).
+    4. Run it. Check the last line (the new HEAD and the size of .git) and that SRC is empty or holds only what
+       was meant to stay. Then fix the links that named SRC (tools/relink_media.py).
+
+Related: tools/wbs_home.py, tools/psd_to_jpg.py, tools/relink_media.py, tools/make_project_repos.py
 """
 import argparse
 import os
@@ -23,6 +43,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 
 import wbs_home
 
@@ -72,7 +93,8 @@ def zip_big(src, rel):
     z = p + '.zip'
     r = subprocess.run(['zip', '-q', '-9', '-j', z, p])
     if r.returncode or not os.path.isfile(z) or os.path.getsize(z) >= os.path.getsize(p):
-        os.path.exists(z) and os.remove(z)
+        if os.path.exists(z):
+            os.remove(z)
         return rel
     print(f'  zipped {rel}: {os.path.getsize(p) / 1e6:.0f} -> {os.path.getsize(z) / 1e6:.0f} MB', flush=True)
     os.remove(p)
@@ -140,14 +162,15 @@ def slim(clone):
 
 
 def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument('src')
-    ap.add_argument('clone')
-    ap.add_argument('--sub', default='')
-    ap.add_argument('--untracked-only', action='store_true')
-    ap.add_argument('--dry-run', action='store_true')
-    ap.add_argument('--no-slim', action='store_true')
-    ap.add_argument('--message', default='')
+    ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    ap.add_argument('src', help='the local folder whose files go to the repo')
+    ap.add_argument('clone', help='the repo clone, as a path or as the repo name (its clone, wherever it is)')
+    ap.add_argument('--sub', default='', help='put the files under this path inside the clone (default: its root)')
+    ap.add_argument('--untracked-only', action='store_true',
+                    help="move only files SRC's own git does not track (SRC is a checkout of the same repo)")
+    ap.add_argument('--dry-run', action='store_true', help='print the counts; nothing moved, zipped or committed')
+    ap.add_argument('--no-slim', action='store_true', help='keep the full .git after the push')
+    ap.add_argument('--message', default='', help='commit message (default: "Archive: every photo, scan, ...")')
     ap.add_argument('--max-mb', type=float, default=0, help='leave files bigger than this in SRC (LFS quota)')
     ap.add_argument('--keep-junk', action='store_true', help='move and commit build output too (only OS clutter skipped)')
     ap.add_argument('--zip-big', action='store_true', help='zip (lossless) each file over 100 MB that is not already '
@@ -166,7 +189,7 @@ def main():
         # no PSDs in the archive repos: each becomes a JPEG of its flattened image (tools/psd_to_jpg.py)
         subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'psd_to_jpg.py'), src])
         rels = source_files(src, a.untracked_only)
-    if a.zip_big:
+    if a.zip_big and not a.dry_run:   # zipping replaces the file: never on a dry run
         rels = [zip_big(src, r) for r in rels]
     moves, dupes, conflicts, junk = [], 0, [], 0
     for rel in rels:
@@ -197,7 +220,10 @@ def main():
 
     gi = os.path.join(clone, '.gitignore')
     local = [r for _, _, r in moves if any(x in r for x in a.local_only)]
-    prev = open(gi).read() if os.path.isfile(gi) else ''
+    prev = ''
+    if os.path.isfile(gi):
+        with open(gi) as fh:
+            prev = fh.read()
     keep_local = [l for l in prev.splitlines() if l.startswith('/') and 'local only' not in l]
     with open(gi, 'w') as f:
         f.write(GITIGNORE.replace('*.o\n*.obj\n', '') if a.keep_junk else GITIGNORE)
@@ -235,7 +261,6 @@ def main():
         if total > BATCH_BYTES and not a.no_slim:
             slim(clone)   # drop the pushed blobs now, or a big repo piles its whole size up in .git
     def wait_for_disk():
-        import time
         while shutil.disk_usage(clone).free < 3 * 1024 ** 3:
             print(f'  {clone}: under 3 GB free, waiting', flush=True)
             time.sleep(60)

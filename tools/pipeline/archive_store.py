@@ -1,30 +1,53 @@
-"""2026/ is the master copy of the archive. WBSps.env is only a drop folder, empty between runs.
+#!/usr/bin/env python3
+# Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
+"""Keep 2026/ the master copy of the archive, with WBSps.env only a drop folder that is empty between runs.
 
 Every original file the archive ever held keeps its archive path (the key the database, the Drive links and the notes
-use) and has one home in 2026/: the copy build.py filed, the same bytes filed elsewhere, or, for what the filing rules
-do not place, a sorted folder (Engineering/H drive, WEBSITE HISTORY, _inbox, _private, ...). Table `originals`:
-  src (archive path, relative to WBSps.env), sha256, size, home (relative to 2026/), how
-Their sidecars (.meta.json, .exif.json, .ocr.json, .md beside an original) are kept in 2026/_sidecars/<archive path>.
+use) and one home in 2026/: the copy build.py filed, the same bytes filed elsewhere, or, for what the filing rules do
+not place, a sorted folder (Engineering/H drive, WEBSITE HISTORY, DOCUMENTS/Members, _inbox, _private ...). The table
+`originals` (src relative to WBSps.env, sha256, size, home relative to 2026/, how) records it, and sidecars
+(.meta.json, .exif.json, .ocr.json, .md beside an original) are kept in 2026/_sidecars/<archive path>. Four commands:
+  view    lay the archive out in WBSps.env again as hard links to the homes (no disk space), so every stage of
+          run_all.sh reads it as before; files already there (new material) are left alone.
+  settle  every file in WBSps.env gets a home: new material is sorted in, filed copies become the home, a home a
+          rebuild removed is linked again. Stops (exit 1) if any original is left without a home.
+  clear   empty WBSps.env: only files whose bytes are safe in their home are removed; anything else stops it.
+  check   every original's home exists with its size (with --hash, also its SHA-256).
+ROOT is the pipeline's working tree WBSps.ca/2026 (untracked; not the site root), ENV is WBSps.ca/WBSps.env, DB is
+tools/pipeline/wbs_timeline.db (a link to 2026/timelines/wbs_timeline.db). 2026/Modules/<CAT>/<M> are links into the
+module repos in Github.WardBeckSystems/, so a home there is inside the module's repo.
 
-  view   ENV ROOT DB   lay the archive out in WBSps.env again, as hard links to the homes (no disk space), so every
-                       stage of run_all.sh reads it as before. Files already there (new material) are left alone.
-  settle ENV ROOT DB   every file in WBSps.env gets a home: new material is sorted in (moved), filed copies become the
-                       home, and a home that a rebuild removed is linked again from the view. Stops if any is left out.
-  clear  ENV ROOT DB   empty WBSps.env: only files whose bytes are safe in their home are removed; anything else stops it.
-  check  ENV ROOT DB   every original's home exists with its size (and, with --hash, its SHA-256).
+Reads:   ENV (the drop folder), ROOT (2026/), DB tables originals and files
+Writes:  view: hard links in ENV; settle: new homes in ROOT, ROOT/_sidecars, table originals, 2026/timelines/data/originals.csv;
+         clear: deletes files (and empty folders) from ENV; check: nothing
+Status:  active (run_all.sh: view first, settle twice, check, clear last)
+Rerun:   yes, idempotent; view and settle never overwrite a home, clear removes only what is safe elsewhere
+Needs:   standard library only
 
-usage: python3 archive_store.py view|settle|clear|check ENV ROOT DB [--dry-run] [--hash]
+Usage:
+    python3 tools/pipeline/archive_store.py --help
+    python3 tools/pipeline/archive_store.py settle ENV ROOT DB --dry-run   # what it would sort in, nothing written
+    python3 tools/pipeline/archive_store.py check ENV ROOT DB --hash       # every home there, bytes compared
+
+Tutorial:
+    1. run_all.sh calls it; by hand use the same three paths: WBSps.ca/WBSps.env, WBSps.ca/2026, tools/pipeline/wbs_timeline.db.
+    2. To add new material, drop it in WBSps.env and run run_all.sh; settle sorts what build.py did not file into _inbox/ etc.
+    3. Before trusting a clear, run "check" (add --hash after a disk move): it must report "problems: none".
+    4. If settle or clear stops, read the files it lists, give them a home (or fix the rule in RULES/PRIVATE), run again.
+    5. data/originals.csv is the readable list of every original and where it lives.
+
+Related: tools/pipeline/run_all.sh, tools/pipeline/build.py, tools/pipeline/make_everything.py
 """
-import collections, csv, hashlib, os, re, shutil, sqlite3, sys
+import argparse, collections, csv, hashlib, os, re, shutil, sqlite3, sys
 
-CMD, ENV, ROOT, DB = sys.argv[1], os.path.abspath(sys.argv[2]), os.path.abspath(sys.argv[3]), sys.argv[4]
-DRY = '--dry-run' in sys.argv
+ENV = ROOT = DB = ''   # set by main() from the command line
+DRY = HASH = False
 SIDE = re.compile(r'\.(meta|exif|ocr)\.json$|\.md$')
 JUNK = {'Thumbs.db', '.DS_Store', 'desktop.ini', '.ftpquota'}
 OUT_OF_ARCHIVE = ('wbsPS-NOT UPLOADED/Microcom software/',)   # its own project now: WBSps.ca/microcom
 SIDECARS = '_sidecars'
 
-# where the filing rules' leftovers go, first match wins: (archive path pattern, 2026 folder, how many leading parts to drop)
+# where the filing rules' leftovers go, first match wins: (archive path pattern, folder in 2026/)
 PRIVATE = [r'^wbsPS-NOT UPLOADED/Broadcaster magazine/', r'^wbsPS-NOT UPLOADED/ward-beck \.html$',
            r'^wbsPS-NOT UPLOADED/knit dwgs psd\.zip$', r'^WBSps Engineering from H drive[^/]*/(?:WBSps Engineering from H drive/)?DO NOT UPLOAD',
            r'^wbsps - website ARCHIVE/FORUM/', r'(?i)/forum/', r'(?i)\.sql(\.gz)?$', r'(?i)config[^/]*\.php$|/conf/|Settings(_bak)?\.php$',
@@ -46,6 +69,11 @@ def sha(p):
         for b in iter(lambda: f.read(1 << 20), b''):
             h.update(b)
     return h.hexdigest()
+
+
+def same_bytes(a, b):
+    with open(a, 'rb') as fa, open(b, 'rb') as fb:
+        return fa.read() == fb.read()
 
 
 def fallback_home(src):
@@ -140,7 +168,7 @@ def settle():
         if SIDE.search(name):   # a sidecar: kept under _sidecars/
             keep = os.path.join(ROOT, SIDECARS, src)
             if not (os.path.exists(keep) and os.path.samefile(keep, p)):
-                if os.path.exists(keep) and open(keep, 'rb').read() == open(p, 'rb').read():
+                if os.path.exists(keep) and same_bytes(keep, p):
                     pass
                 elif not DRY:
                     os.makedirs(os.path.dirname(keep), exist_ok=True)
@@ -212,7 +240,7 @@ def clear():
             ok = True
         elif SIDE.search(name):
             keep = os.path.join(ROOT, SIDECARS, src)
-            ok = os.path.exists(keep) and (os.path.samefile(keep, p) or open(keep, 'rb').read() == open(p, 'rb').read())
+            ok = os.path.exists(keep) and (os.path.samefile(keep, p) or same_bytes(keep, p))
         else:
             o = orig.get(src)
             hp = o and os.path.join(ROOT, o[1])
@@ -245,7 +273,7 @@ def check():
         elif os.path.getsize(hp) != z:
             bad['size differs'] += 1
             print('size differs:', src, '->', home)
-        elif '--hash' in sys.argv and sha(hp) != h:
+        elif HASH and sha(hp) != h:
             bad['bytes differ'] += 1
             print('bytes differ:', src, '->', home)
     n = con.execute('SELECT COUNT(*) FROM originals').fetchone()[0]
@@ -254,4 +282,19 @@ def check():
         sys.exit(1)
 
 
-{'view': view, 'settle': settle, 'clear': clear, 'check': check}[CMD]()
+def main():
+    global ENV, ROOT, DB, DRY, HASH
+    ap = argparse.ArgumentParser(description=__doc__.split('\n', 1)[0])
+    ap.add_argument('cmd', choices=('view', 'settle', 'clear', 'check'))
+    ap.add_argument('env', help='the drop folder, WBSps.ca/WBSps.env')
+    ap.add_argument('root', help='the pipeline working tree, WBSps.ca/2026')
+    ap.add_argument('db', help='the timeline database, tools/pipeline/wbs_timeline.db')
+    ap.add_argument('--dry-run', action='store_true', help='report what would change, write nothing')
+    ap.add_argument('--hash', action='store_true', help='check: compare SHA-256 too (slow)')
+    a = ap.parse_args()
+    ENV, ROOT, DB, DRY, HASH = os.path.abspath(a.env), os.path.abspath(a.root), a.db, a.dry_run, a.hash
+    {'view': view, 'settle': settle, 'clear': clear, 'check': check}[a.cmd]()
+
+
+if __name__ == '__main__':
+    main()

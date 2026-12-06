@@ -1,20 +1,52 @@
-"""Ward-Beck's board manufacturing files (Gerber photoplots, NC drill tapes, aperture lists) and HPGL pen plots, brought
-out of the archive (copied: WBSps.env stays as it is) and drawn live in the browser (cam.js, from extractors/src/camDraw.ts).
+#!/usr/bin/env python3
+# Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
+"""Bring Ward-Beck's board manufacturing files out of the archive so they can be drawn live in the browser.
 
-Found by what they hold, not by name: a Gerber layer (%FS…, G54D…, X…Y…D0n*), an Excellon tape (M48, or T1 and
-X…Y… lines), an aperture list (Tango "Aperture Information", CADSTAR "PHOTOPLOTTER DEFINITION"), in folders and inside
-ZIP files. Files in "wbsPS-NOT UPLOADED" are left out. A set is the files of one board, side by side.
-Out: Engineering/CAM/<board>/  (the files, and cam.json: layers with their role, the aperture list, the unit)
-     Engineering/Plots/<folder>/ (the .PLT files)  and  Engineering/CAM/index.html  (every board and plot, live)
+Gerber photoplots, NC drill tapes, aperture lists and HPGL pen plots are found by what they hold, not by name: a
+Gerber layer (%FS..., G54D..., X...Y...D0n*), an Excellon tape (M48, or T1 and X...Y... lines), an aperture list
+(Tango "Aperture Information", CADSTAR "PHOTOPLOTTER DEFINITION"), in folders and inside ZIP files (1990s DOS
+"implode" members through unzip). Folders named "wbsPS-NOT UPLOADED" are left out. A set is the files of one board
+side by side; the same layers seen again (a ZIP of the folder, a second drive copy) are one board, and a part copy
+adds only the layers it alone kept. Each board gets its layers in drawing order with their role (copper, mask, silk,
+drill), the photoplotter's aperture table and the coordinate unit. The archive is only copied from, never changed.
 
-usage: python3 -I import_cam.py ARCHIVE_DIR ROOT_2026
+Reads:   every file under ARCHIVE_DIR (and inside its ZIPs); tools/pipeline/cam_template.html and cam.js
+Writes:  ROOT/Engineering/CAM/<board>/ (the files and cam.json), ROOT/Engineering/CAM/cam_index.json and index.html,
+         ROOT/Engineering/Plots/<folder>/ (the .PLT files), ROOT/_catalog/cam.js
+Status:  active (run_all.sh)
+Rerun:   rebuilds from scratch: every board folder under Engineering/CAM/ and all of Engineering/Plots/ are deleted
+         and written again (anything added there by hand is lost)
+Needs:   standard library only; unzip (for imploded ZIP members)
+
+ARCHIVE_DIR is WBSps.ca/WBSps.env, the drop folder that archive_store.py view lays out (hard links into 2026/) at the
+start of run_all.sh and empties at the end: between runs it is empty or missing, so run this inside a run_all.sh run
+or after `archive_store.py view`. ROOT is the archive working tree, WBSps.ca/2026 (run_all.sh: tools/pipeline/../../2026).
+The drawing code is cam.js, built from extractors/src/camDraw.ts.
+
+Usage:
+    python3 tools/pipeline/import_cam.py --help
+    python3 tools/pipeline/import_cam.py WBSps.env 2026 --dry-run   # the boards and plots it finds, nothing written
+    python3 tools/pipeline/import_cam.py WBSps.env 2026             # rebuild Engineering/CAM and Engineering/Plots
+
+Tutorial:
+    1. Make sure WBSps.env holds the archive (archive_store.py view, as run_all.sh does).
+    2. --dry-run lists the boards it would write and counts the pen plots; check a new board is there.
+    3. Run it, then open 2026/Engineering/CAM/index.html: every board and plot drawn live.
+
+Related: tools/pipeline/import_orcad.py, tools/pipeline/cam.js, tools/pipeline/cam_template.html,
+         tools/pipeline/archive_store.py, tools/pipeline/run_all.sh
 """
-import hashlib, json, os, re, shutil, sys, zipfile
+import argparse
+import hashlib
+import json
+import os
+import re
+import shutil
+import subprocess
+import zipfile
 from collections import defaultdict
 
-ARCHIVE, ROOT = os.path.abspath(sys.argv[1]), os.path.abspath(sys.argv[2])
 HERE = os.path.dirname(os.path.abspath(__file__))
-CAM, PLOTS = os.path.join(ROOT, 'Engineering', 'CAM'), os.path.join(ROOT, 'Engineering', 'Plots')
 PRIVATE = re.compile(r'(?i)wbsPS-NOT UPLOADED')
 ROLE = {'TOP': 'copper top', 'CMP': 'copper top', 'GTL': 'copper top', 'BOT': 'copper bottom', 'SLD': 'copper bottom', 'GBL': 'copper bottom',
         'SLK': 'silkscreen', 'SCR': 'silkscreen', 'GTO': 'silkscreen', 'SMK': 'solder mask', 'GTS': 'solder mask', 'CMK': 'component mask',
@@ -41,6 +73,13 @@ def kind(name, data):
 
 
 def main():
+    ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    ap.add_argument('archive', help='the archive drop folder (WBSps.ca/WBSps.env, laid out by archive_store.py view)')
+    ap.add_argument('root', help='the archive working tree (WBSps.ca/2026)')
+    ap.add_argument('--dry-run', action='store_true', help='list the boards and count the plots found, write nothing')
+    a = ap.parse_args()
+    ARCHIVE, ROOT = os.path.abspath(a.archive), os.path.abspath(a.root)
+    CAM, PLOTS = os.path.join(ROOT, 'Engineering', 'CAM'), os.path.join(ROOT, 'Engineering', 'Plots')
     sets = defaultdict(dict)   # (where) → {name: (bytes, kind, date)}
     plots = {}
     for root, dirs, files in os.walk(ARCHIVE):
@@ -66,7 +105,6 @@ def main():
                     try:
                         data = z.read(zi)
                     except (NotImplementedError, zipfile.BadZipFile, OSError):   # 1990s DOS "implode": unzip still reads it
-                        import subprocess
                         data = subprocess.run(['unzip', '-p', p, zi.filename], capture_output=True).stdout
                         if not data:
                             continue
@@ -107,6 +145,9 @@ def main():
              'date': max((dt for _, _, dt in members.values() if dt), default=''), 'members': members}
         seen[sig] = b
         boards.append(b)
+    if a.dry_run:
+        print(f'CAM (dry run): {len(boards)} boards ({", ".join(b["name"] for b in boards)}), {len(plots)} pen plots')
+        return
     if os.path.isdir(CAM):
         for d in os.listdir(CAM):
             if os.path.isdir(os.path.join(CAM, d)):
@@ -138,7 +179,8 @@ def main():
         layers.sort(key=lambda l: DRAW_ORDER.index(l['role']) if l['role'] in DRAW_ORDER else 9)
         meta = {'name': b['name'], 'folder': folder, 'source': b['source'], 'copies': b['copies'], 'date': b['date'],
                 'layers': layers, 'apertures': aper[1] if aper else None, 'unit': unit or 1e-4, 'documents': docs}
-        json.dump(meta, open(os.path.join(CAM, folder, 'cam.json'), 'w'), indent=1)
+        with open(os.path.join(CAM, folder, 'cam.json'), 'w') as f:
+            json.dump(meta, f, indent=1)
         out.append(meta)
     if os.path.isdir(PLOTS):
         shutil.rmtree(PLOTS)
@@ -150,7 +192,8 @@ def main():
         os.makedirs(os.path.dirname(dst), exist_ok=True)
         shutil.copyfile(os.path.join(ARCHIVE, rel), dst)
         plist.append({'file': sub, 'source': rel, 'sha256': sha, 'bytes': os.path.getsize(dst)})
-    json.dump({'boards': out, 'plots': plist}, open(os.path.join(CAM, 'cam_index.json'), 'w'), indent=1)
+    with open(os.path.join(CAM, 'cam_index.json'), 'w') as f:
+        json.dump({'boards': out, 'plots': plist}, f, indent=1)
     page = open(os.path.join(HERE, 'cam_template.html'), encoding='utf-8').read()
     open(os.path.join(CAM, 'index.html'), 'w', encoding='utf-8').write(page)
     shutil.copy(os.path.join(HERE, 'cam.js'), os.path.join(ROOT, '_catalog', 'cam.js'))

@@ -1,24 +1,40 @@
 #!/usr/bin/env python3
 # Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
-"""What the WBSps.ca forum (Simple Machines, 2006|39 - 2014|47) said about each module, filed in the module's folder:
+"""File what the WBSps.ca forum (Simple Machines, 2006|39 - 2014|47) said about each module in the module's repo.
 
-  <module>/FORUM.md              every topic that names the module: the posts, as quotes, oldest first
-  <module>/PHOTOS/FORUM/<file>   the pictures and papers posted with them (only those not already in the archive)
+The forum's MySQL dumps are parsed without a database (newest dump first; an older one adds the posts the newer one
+lost): boards, topics, posts, attachments. A topic belongs to a module when its subject names the module (the whole
+topic) or a post does (that post); M470s and M470AS find M470. Only what the forum showed its readers is kept: subject,
+board, date, poster's forum name, post. E-mail addresses, IPs and member records never leave the dump; e-mail
+addresses and phone numbers written in a post are taken out; [quote] replies are dropped. Each attachment is compared
+(SHA-256) with every file of the archive (wbs_timeline.db): one the archive has is linked to that copy; the rest are
+copied into the module's PHOTOS/FORUM/ and OCR'd by tools/pipeline/ocr_media.py, their text folded under the picture.
 
-Sources: the forum's database dumps in 2026/_private/wbsps - website ARCHIVE (tandapho_WBSPS004-complete_*.sql.gz,
-newest first; an older dump adds the posts the newer one lost) and its attachments/ folders.
+Reads:   2026/_private/wbsps - website ARCHIVE/**/tandapho_WBSPS*.sql.gz and its attachments/ folders (private, never
+         published); 2026/timelines/wbs_timeline.db (files, documents, pages); tools/module_names.tsv; the module
+         folders (tools/modules_home.py: 2026/Modules/<CAT>/<M> links into the clones)
+Writes:  <module>/FORUM.md (whole, every run) and <module>/PHOTOS/FORUM/<year> - forum <id> - <name> (new attachments,
+         kept when already there); the OCR rows ocr_media.py adds to wbs_timeline.db
+Status:  active
+Rerun:   safe: FORUM.md is rewritten from the dumps; attachments already copied are kept, OCR reads each file once
+Needs:   standard library; for OCR the archive's OCR venv (public/extractors/ocr_tool/venv-gpu, easyocr + torch) or
+         --no-ocr
 
-Only what the forum showed its readers is kept: subject, board, date, the poster's forum name and the post. E-mail
-addresses, IPs and member records never leave the dump; e-mail addresses and phone numbers written in a post are
-taken out. Quoted replies ([quote]) are dropped (the post they quote is there already).
+Usage:
+    python3 tools/forum_quotes.py --help
+    python3 tools/forum_quotes.py --no-ocr M470          # one module, attachments copied but not read
+    python3 tools/forum_quotes.py                        # every module the forum names, with OCR
 
-Attachments: each is compared first (SHA-256) with every file the archive holds (wbs_timeline.db files / documents);
-one the archive has already links to that copy. The rest are copied into the module's PHOTOS/FORUM/ and OCR'd
-(tools/pipeline/ocr_media.py, the archive's OCR, which reads each distinct file once); their text goes under the
-picture in FORUM.md.
+Tutorial:
+    1. Check the private dump folder and wbs_timeline.db are there (the pipeline's working tree, 2026/).
+    2. Run it for one module with --no-ocr and read its FORUM.md: no e-mail address or phone number should be left.
+    3. Run it for all modules (OCR takes a while on new attachments).
+    4. Run tools/make_module_readmes.py --insert <clone> so each README links its FORUM.md; then commit and push
+       each module clone and record the gitlinks with explicit paths.
 
-    python3 tools/forum_quotes.py [--no-ocr] [M470 ...]
+Related: tools/make_module_readmes.py, tools/module_specs.py, tools/pipeline/ocr_media.py, tools/modules_home.py
 """
+import argparse
 import datetime
 import glob
 import gzip
@@ -32,7 +48,7 @@ import subprocess
 import sys
 from collections import defaultdict
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import modules_home  # noqa: E402  the module folders (2026/Modules/<CAT>/<M> -> clones)
+import modules_home  # noqa: E402  the module folders (2026/Modules/<CAT>/<M> links -> the clones)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 Y2026 = os.path.join(ROOT, '2026')
@@ -215,7 +231,11 @@ def safe(name):
 
 # ---- the pages -----------------------------------------------------------------------------------------------------
 def main():
-    args = [a for a in sys.argv[1:] if not a.startswith('--')]
+    ap = argparse.ArgumentParser(description="FORUM.md in each module's repo from the WBSps forum backups.")
+    ap.add_argument('codes', nargs='*', metavar='CODE', help='only these modules (e.g. M470); default every one')
+    ap.add_argument('--no-ocr', action='store_true', help='copy new attachments but do not OCR them')
+    opt = ap.parse_args()
+    args = opt.codes
     mods, db, on = module_dirs(), load(), attachment_files()
     boards = {b['ID_BOARD']: html.unescape(b['name']).strip() for b in db['smf_boards'].values()}
     msgs = sorted(db['smf_messages'].values(), key=lambda m: (int(m['posterTime']), int(m['ID_MSG'])))
@@ -265,7 +285,7 @@ def main():
                         copied.append(dst)
                     placed[(code, mid)].append((label, os.path.relpath(dst, d).replace(os.sep, '/'), dst, ''))
     # OCR what was copied (after the comparison: only files the archive did not have)
-    if copied and '--no-ocr' not in sys.argv:
+    if copied and not opt.no_ocr:
         py = OCR_PY if os.path.exists(OCR_PY) else sys.executable
         dirs = sorted({os.path.dirname(p) for p in copied})
         env = dict(os.environ, OCR_GPU='1' if 'venv-gpu' in py else '0')
