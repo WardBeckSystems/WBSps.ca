@@ -24,3 +24,5 @@ wbs-m404 = { path = "2026/Modules/FILTERS/M404/SOFTWARE/plugin" }
 [env]
 PKG_CONFIG_PATH = { value = "Ward-Beck-Plugin-Core/build-shims/linux", relative = true }
 LIBRARY_PATH = { value = "Ward-Beck-Plugin-Core/build-shims/linux/lib", relative = true }
+[patch."https://github.com/WardBeckSystems/MODULES.FILTERS.M402B-Effects-Equalizer"]
+wbs-m402b = { path = "2026/Modules/FILTERS/M402B/SOFTWARE/plugin" }
