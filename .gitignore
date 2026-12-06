@@ -27,6 +27,7 @@ docker/ftp-passwd/
 *.[sS][vV][gG]
 # ...except the site's own logo, on every page's header (site chrome, not archive media)
 !/WBS_Logo.svg
+!/WBSps.ca/WBS_Logo.svg
 !/2026/WBS_Logo.svg
 *.[iI][cC][oO]
 *.[pP][sS][dD]
@@ -127,6 +128,10 @@ site/
 !/WBSps.ca/Github.WardBeckSystems/Transformers
 !/WBSps.ca/Github.WardBeckSystems/Potentiometers
 !/WBSps.ca/Github.WardBeckSystems/Ward-Beck-VST-Plugins
+!/WBSps.ca/Github.WardBeckSystems/DOCUMENTS
+!/WBSps.ca/Github.WardBeckSystems/Metering
+!/WBSps.ca/Github.WardBeckSystems/PHOTOS
+!/WBSps.ca/Github.WardBeckSystems/WBSps
 
 
 # 7 GB of recovered drives, distributed to repos by hand
