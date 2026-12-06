@@ -28,4 +28,4 @@ tags: ["person"]
 | — | Booster Amplifier Schematic |  | [GEB (Gerry E. Bell)](Person-GEB.md) | [RK](Person-RK.md) | 8 | [file](../Modules/SUMMING/M473A/1977%20-%20M473A%20-%20BOOSTER%20AMPLIFIER%20SCHEMATIC.jpg) |
 | 494-01-001 | Line Listen Out Cue |  | [MRW](Person-MRW.md) | [RK](Person-RK.md) |  | [file](../Modules/COMMUNICATION/M494/19xx%20-%20M494%20-%20Remote%20Line%20Tb%20Module%20%282%29.pdf) p.9 |
 | 5_101-02-001 | Black Com Issmodickd Usedon |  | [DM](Person-DM.md) | [RK](Person-RK.md) |  | [file](../Modules/ROUTING/M456B/1975%20-%20M456B%20-%205_101-02-001%20-%20BLACK%20COM%20ISSMODICKD%20USEDON.jpg) |
-| 77038-04-002 | Console Audio Console Outline |  | [RK](Person-RK.md) |  |  | [file](../Consoles/1970-1979/77038%20-%2004-001%20L3242%20layout%20iss%201/1977%20-%2077038%20-%2077038-04-002%20-%20CONSOLE%20AUDIO%20CONSOLE%20OUTLINE.jpg) |
+| 77038-04-002 | Console Audio Console Outline |  | [RK](Person-RK.md) |  |  | [file](../WBSps.ca/Github.WardBeckSystems/CONSOLE/Console/770038%20-%2004-001%20L3242%20layout%20iss%201/1977%20-%2077038%20-%2077038-04-002%20-%20CONSOLE%20AUDIO%20CONSOLE%20OUTLINE.jpg) |

@@ -65,7 +65,7 @@ Site, wiki, repo and archive tools: each reads the data (catalogues, the repos, 
 | [`make_job_repos.py`](#t-tools-make-job-repos-py) | library | Sort every Ward-Beck console and intercom job in 2026/Consoles by job number, into the Console and Intercom repos. | (old layout) Console/ and Intercom/ at the WBSps.ca root: every job folder, README.md, jobs.csv, .gitignore, after emptying them (only .git, .gitignore, .gitmodules are kept) | 4 commits, 2026-11-26 – 2026-12-06 |
 | [`make_module_readmes.py`](#t-tools-make-module-readmes-py) | active | Write the README.md of each module repo: its folders, its data, and every picture shown from Google Drive. | <module>/README.md (whole; with --insert only the block between the module-data markers) | 11 commits, 2026-11-25 – 2026-12-06 |
 | [`make_module_svg_gallery.py`](#t-tools-make-module-svg-gallery-py) | broken | svg.html: every module and its SVGs on one page, with the PODs and R2K modules from their simulator art. | the page, by default Products/Modules/svg.html (or --out PATH) | 8 commits, 2026-11-25 – 2026-12-06 |
-| [`make_panels.py`](#t-tools-make-panels-py) | active | A front panel as vectors for every module: 2026/_catalog/panels/<M>.svg (module_extras.py links each one into the module repo as MECHANICAL/<M> - front panel.svg). | 2026/_catalog/panels/<M>.svg (only when it changed); --report a TSV; --sheet contact-sheet PNGs; --propose numbered candidate PNGs and a JSON of boxes for tools/panels.json | 6 commits, 2026-11-25 – 2026-12-06 |
+| [`make_panels.py`](#t-tools-make-panels-py) | active | A front panel as vectors for every module: 2026/_catalog/panels/<M>.svg (module_extras.py links each one into the module repo as MECHANICAL/<M> - front panel.svg). | 2026/_catalog/panels/<M>.svg (only when it changed); --report a TSV; --sheet contact-sheet PNGs; --propose numbered candidate PNGs and a JSON of boxes for tools/panels.json | 7 commits, 2026-11-25 – 2026-12-06 |
 | [`make_project_repos.py`](#t-tools-make-project-repos-py) | active | Every console and intercom project in 2026/Consoles as its own repository, homed in its family's index repo. | GitHub repos CONSOLE.* / INTERCOM.* / CONSOLE.MODEL.* (created, committed, pushed) and their clones inside CONSOLE/Console or INTERCOM/Intercom; tools/project_repos.json; with --index the Console and Intercom repos (README.md, jobs.csv, .gitmodules, gitlinks: committed and pushed) and _catalog/index_homes.js (for 404.html) | 6 commits, 2026-11-26 – 2026-12-06 |
 | [`make_subassemblies.py`](#t-tools-make-subassemblies-py) | active | Sub-assemblies: every SA14-nnn board assembly its own repo, SUBASSEMBLY.SA14-nnn-<Title>, with a README. | each SUBASSEMBLY.SA14-nnn-<Title> clone: README.md, .gitignore (when missing), the clone folder renamed when the title changed; tools/subassemblies.json (repo -> sa, title, used, boards, orcad: read by tools/engineering/link_subassemblies.py); with --copy-drawings the copied files and tools/subassembly_copies.tsv | 8 commits, 2026-11-27 – 2026-12-06 |
 | [`make_symbol_showcase.py`](#t-tools-make-symbol-showcase-py) | active | PAGES/Symbols.html: the showcase of every module's synthesized drawings (tools/symbol_synth.py). | PAGES/Symbols.html | 2 commits, 2026-11-28 – 2026-12-06 |
@@ -207,11 +207,11 @@ Engineering tools (was _tools/ in the Engineering repo): the archive index, the 
 | Tool | Status | Purpose | Result | History |
 |---|---|---|---|---|
 | [`build_kicad_libraries.py`](#t-tools-engineering-build-kicad-libraries-py) | active | KiCad symbol libraries for every Ward-Beck module, laid out to the KiCad Library Convention, for the site. | Engineering/KICAD/<CODE>.kicad_sym, WBS_<CATEGORY>.kicad_sym, WBS_RTO144_Modules.kicad_sym, WBS_All_Modules.kicad_sym, index.html; Engineering/WBS_All_Modules.kicad_sym; Engineering/RTO-144/WBS_Modules.kicad_sym and <CODE>/<CODE>.kicad_sym (where that folder exists); _catalog/wbs_symbols.js | 7 commits, 2026-11-18 – 2026-12-06 |
-| [`convert_boards.py`](#t-tools-engineering-convert-boards-py) | active | Every PCB in an archive folder converted to KiCad, with top and bottom renders and a summary per board. | <output>/<board>/ (<stem>.kicad_pcb, <stem>-top.svg, <stem>-bottom.svg, README.md, board.json, <stem>.convert.json), <output>/boards.json, <output>/index.html; then link_subassemblies.py's edits. Default output: Engineering/PCB at the site root. | 6 commits, 2026-11-18 – 2026-12-06 |
+| [`convert_boards.py`](#t-tools-engineering-convert-boards-py) | active | Every PCB in an archive folder converted to KiCad, with top and bottom renders and a summary per board. | <output>/<board>/ (<stem>.kicad_pcb, <stem>-top.svg, <stem>-bottom.svg, README.md, board.json, <stem>.convert.json), <output>/boards.json, <output>/index.html; then link_subassemblies.py's edits. Default output: Engineering/PCB at the site root. | 7 commits, 2026-11-18 – 2026-12-06 |
 | [`link_subassemblies.py`](#t-tools-engineering-link-subassemblies-py) | active | Each converted board linked to its sub-assembly's repo, and each sub-assembly's repo to its boards. | Engineering/PCB/<board>/board.json ("subassembly": {sa, title, repo, url}); Engineering/PCB/<board>/README.md (a "Sub-assembly:" line under the title, to the repo on GitHub); Engineering/PCB/index.html (the SA14-nnn under each board's card); <SA repo>/README.md (its boards linked) | 2 commits, 2026-12-06 – 2026-12-06 |
 | [`make_catalog.py`](#t-tools-engineering-make-catalog-py) | active | The site's search: a catalogue of every archive file, and search.html that searches it in the browser. | _catalog/catalog.json (every record with its text); _catalog/catalog.js (the records without text, as window.WBS_CATALOG); _catalog/text/NN.js (the text in 32 slices, loaded once someone types); _catalog/thumbs/*.jpg; search.html | 7 commits, 2026-11-18 – 2026-12-06 |
-| [`make_index.py`](#t-tools-engineering-make-index-py) | active | The archive's front page, index.html: a typed index of every model, styled as a 1970s Ward-Beck manual. | <tree>/index.html; <tree>/_catalog/panels/<code>.svg (the checked traced panels) | 11 commits, 2026-11-18 – 2026-12-06 |
-| [`make_rto144.py`](#t-tools-engineering-make-rto144-py) | active | RTO-144 connection sheets for every module in the RTO-144 jumper calculator workbook. | <output>/<CODE>/: "<CODE> - RTO-144 Connections.html" (and .pdf with --pdf), connector.svg, io.svg, <CODE>.rto144.json / .yaml / .md, <CODE>.kicad_sym; <output>/WBS_Modules.kicad_sym; <output>/index.html. Default output: Engineering/RTO-144 at the site root. | 6 commits, 2026-11-18 – 2026-12-06 |
+| [`make_index.py`](#t-tools-engineering-make-index-py) | active | The archive's front page, index.html: a typed index of every model, styled as a 1970s Ward-Beck manual. | index.html at the site root (or --out); only when it changed. Nothing with --dry-run or --check | 11 commits, 2026-11-18 – 2026-12-06 |
+| [`make_rto144.py`](#t-tools-engineering-make-rto144-py) | active | RTO-144 connection sheets for every module in the RTO-144 jumper calculator workbook. | <output>/<CODE>/: "<CODE> - RTO-144 Connections.html" (and .pdf with --pdf), connector.svg, io.svg, <CODE>.rto144.json / .yaml / .md, <CODE>.kicad_sym; <output>/WBS_Modules.kicad_sym; <output>/index.html. Default output: Engineering/RTO-144 at the site root. | 7 commits, 2026-11-18 – 2026-12-06 |
 | [`panel_tpl.js`](#t-tools-engineering-panel-tpl-js) | library | Module panel layouts for the index's margin simulator: the controls each kind of Ward-Beck module shows. | nothing | 6 commits, 2026-11-18 – 2026-12-06 |
 | [`scan_ingest.py`](#t-tools-engineering-scan-ingest-py) | active | OCR, tag, plot and propose a home for every file in an unsorted folder, with a contact sheet to review it. | <out>/scans.db (table scans: text, tags, kind, proposed home, confidence, reasons; table meta); <out>/ocr/<rel>.ocr.json (OCR with boxes); <out>/render/<rel>.svg (HPGL plots); <out>/thumbs/ (320 px); <out>/index.html (contact sheet grouped by proposed home; assign homes by hand there and export assignments.json). The one run kept is the Engineering repo's Scans/wbsPS-NOT-UPLOADED (1,047 files, source "wbsPS-NOT UPLOADED", now the RECOVERY.WBSPS-Not-Uploaded repo). | 6 commits, 2026-11-18 – 2026-12-06 |
 | [`tango2kicad.py`](#t-tools-engineering-tango2kicad-py) | active | Convert one Tango-PCB Plus V2.02 ASCII board (.PCB) to KiCad (.kicad_pcb). | <out folder>/<board>.kicad_pcb and <board>.convert.json (source, layers used, counts, net match); prints the summary | 6 commits, 2026-11-18 – 2026-12-06 |
@@ -225,7 +225,7 @@ Device simulator tools (was siumulation-plugins/tools/): the plugin catalogue, t
 |---|---|---|---|---|
 | [`abs1_panel_extract.py`](#t-tools-simulation-abs1-panel-extract-py) | one-off | ABS-1 panel artwork for the device simulator (abs1.js), lifted from the line art in the ABS-1 manual. | OUTDIR/abs1-front-black.png, abs1-front-white.png, abs1-rear-black.png, abs1-rear-white.png (default OUTDIR: PRODUCTS.BITBUDDY/SIMULATION/assets/); SCRATCH/man600-1.png (the 600 dpi render, reused if present) | 3 commits, 2026-12-04 – 2026-12-06 |
 | [`build_catalog.js`](#t-tools-simulation-build-catalog-js) | active | The device simulator's plugin catalogue, siumulation-plugins/plugins.js, rebuilt from _manifest.json and the plugins. | siumulation-plugins/plugins.js (window.SIM_CATALOG and window.SIM_PLUGIN_FILES) | 3 commits, 2026-12-04 – 2026-12-06 |
-| [`dms-mpasm.py`](#t-tools-simulation-dms-mpasm-py) | one-off | A minimal MPASM-compatible assembler for the DMS-1 front-panel PIC sources (PIC16C73B / PIC16F73). | nothing (prints the word count, last address, RAM use, and the differences against the hex) | 3 commits, 2026-12-04 – 2026-12-06 |
+| [`dms-mpasm.py`](#t-tools-simulation-dms-mpasm-py) | one-off | A minimal MPASM-compatible assembler for the DMS-1 front-panel PIC sources (PIC16C73B / PIC16F73). | nothing (prints the word count, last address, RAM use, and the differences against the hex) | 4 commits, 2026-12-04 – 2026-12-06 |
 | [`make_previews.js`](#t-tools-simulation-make-previews-js) | active | Preview pictures for siumulation-index.html: one PNG per ready plugin, its front panel as the simulator draws it. | <repo>/SIMULATION/<id>.png beside each plugin, in its device's repository | 3 commits, 2026-12-04 – 2026-12-06 |
 | [`silk_extract.py`](#t-tools-simulation-silk-extract-py) | active | Cut real panel silkscreen out of a Ward-Beck "... SILK (CURVE).pdf" for the device simulator. | OUTDIR/<name>.png for each NAME:BOX:COLOUR given (the device repo's SIMULATION/assets/); --marks writes nothing | 3 commits, 2026-12-04 – 2026-12-06 |
 
@@ -239,17 +239,17 @@ The Data Shuffler collation: a `.md` sidecar beside every file of WBS - DATA SHU
 |---|---|---|---|---|
 | [`core.py`](#t-tools-shuffler-sidecars-core-py) | library | Shared helpers for the WBS - DATA SHUFFLER sidecar generator (run.py) and its extractors. | nothing | 3 commits, 2026-11-18 – 2026-12-06 |
 | [`extractors/__init__.py`](#t-tools-shuffler-sidecars-extractors-init-py) | — | The sidecar extractors, one module per file family; run.py loads each and core.py states their contract. | — | 3 commits, 2026-11-18 – 2026-12-06 |
-| [`extractors/asm.py`](#t-tools-shuffler-sidecars-extractors-asm-py) | one-off | Sidecar text for assembly sources, compiler and assembler listings, linker scripts and maps, and firmware images. | nothing (run.py writes the sidecar from the dict extract() returns; see core.py for its keys) | 3 commits, 2026-11-18 – 2026-12-06 |
-| [`extractors/csource.py`](#t-tools-shuffler-sidecars-extractors-csource-py) | one-off | Sidecar text for C-family and other high-level sources: each function with its signature, comment, parameters and calls. | nothing (run.py writes the sidecar from the dict extract() returns; see core.py for its keys) | 3 commits, 2026-11-18 – 2026-12-06 |
-| [`extractors/eda_cad.py`](#t-tools-shuffler-sidecars-extractors-eda-cad-py) | one-off | Sidecar text for PCB, schematic and mechanical-CAD files: the design's parts, nets, layers and labels, not raw dumps. | nothing (run.py writes the sidecar from the dict extract() returns; see core.py for its keys) | 3 commits, 2026-11-18 – 2026-12-06 |
-| [`extractors/fpga_project.py`](#t-tools-shuffler-sidecars-extractors-fpga-project-py) | one-off | Sidecar text for FPGA project, constraint, script and schematic-symbol files: devices, pins, sources, settings. | nothing (run.py writes the sidecar from the dict extract() returns; see core.py for its keys) | 3 commits, 2026-11-18 – 2026-12-06 |
-| [`extractors/misc.py`](#t-tools-shuffler-sidecars-extractors-misc-py) | one-off | Sidecar text for archives, Java bytecode, images, audio and video, build and shell scripts, and files with no extension. | nothing (run.py writes the sidecar from the dict extract() returns; see core.py for its keys) | 3 commits, 2026-11-18 – 2026-12-06 |
-| [`extractors/office.py`](#t-tools-shuffler-sidecars-extractors-office-py) | one-off | Sidecar text for office documents and spreadsheets: Word, RTF, WordPerfect, PowerPoint, Excel, CSV, Access and more. | nothing (run.py writes the sidecar from the dict extract() returns; see core.py for its keys) | 3 commits, 2026-11-18 – 2026-12-06 |
-| [`extractors/pdf.py`](#t-tools-shuffler-sidecars-extractors-pdf-py) | one-off | Sidecar text for PDFs: every page's text in reading order, running headers and footers dropped. | nothing (run.py writes the sidecar from the dict extract() returns; see core.py for its keys) | 3 commits, 2026-11-18 – 2026-12-06 |
-| [`extractors/textdocs.py`](#t-tools-shuffler-sidecars-extractors-textdocs-py) | one-off | Sidecar text for plain text, markup, logs, reports and config files, typed by their content. | nothing (run.py writes the sidecar from the dict extract() returns; see core.py for its keys) | 3 commits, 2026-11-18 – 2026-12-06 |
-| [`extractors/verilog.py`](#t-tools-shuffler-sidecars-extractors-verilog-py) | one-off | Sidecar text for Verilog and SystemVerilog: modules with ports and parameters, functions, tasks, blocks, instances. | nothing (run.py writes the sidecar from the dict extract() returns; see core.py for its keys) | 3 commits, 2026-11-18 – 2026-12-06 |
-| [`extractors/vhdl.py`](#t-tools-shuffler-sidecars-extractors-vhdl-py) | one-off | Sidecar text for VHDL: entities, architectures, processes, functions, components, packages, signals, instances. | nothing (run.py writes the sidecar from the dict extract() returns; see core.py for its keys) | 3 commits, 2026-11-18 – 2026-12-06 |
-| [`run.py`](#t-tools-shuffler-sidecars-run-py) | one-off | Write a <file>.md sidecar beside every file in WBS - DATA SHUFFLER, so each file can be searched and read as text. | hash: tools/shuffler_sidecars/hashes.tsv; write: <file>.md beside every file in the archive, and write_log.tsv (files that failed); test: <out>/<rel>.md and <out>/_test_log.tsv (default out: preview/) | 3 commits, 2026-11-18 – 2026-12-06 |
+| [`extractors/asm.py`](#t-tools-shuffler-sidecars-extractors-asm-py) | one-off | Sidecar text for assembly sources, compiler and assembler listings, linker scripts and maps, and firmware images. | nothing (run.py writes the sidecar from the dict extract() returns; see core.py for its keys) | 4 commits, 2026-11-18 – 2026-12-06 |
+| [`extractors/csource.py`](#t-tools-shuffler-sidecars-extractors-csource-py) | one-off | Sidecar text for C-family and other high-level sources: each function with its signature, comment, parameters and calls. | nothing (run.py writes the sidecar from the dict extract() returns; see core.py for its keys) | 4 commits, 2026-11-18 – 2026-12-06 |
+| [`extractors/eda_cad.py`](#t-tools-shuffler-sidecars-extractors-eda-cad-py) | one-off | Sidecar text for PCB, schematic and mechanical-CAD files: the design's parts, nets, layers and labels, not raw dumps. | nothing (run.py writes the sidecar from the dict extract() returns; see core.py for its keys) | 4 commits, 2026-11-18 – 2026-12-06 |
+| [`extractors/fpga_project.py`](#t-tools-shuffler-sidecars-extractors-fpga-project-py) | one-off | Sidecar text for FPGA project, constraint, script and schematic-symbol files: devices, pins, sources, settings. | nothing (run.py writes the sidecar from the dict extract() returns; see core.py for its keys) | 4 commits, 2026-11-18 – 2026-12-06 |
+| [`extractors/misc.py`](#t-tools-shuffler-sidecars-extractors-misc-py) | one-off | Sidecar text for archives, Java bytecode, images, audio and video, build and shell scripts, and files with no extension. | nothing (run.py writes the sidecar from the dict extract() returns; see core.py for its keys) | 4 commits, 2026-11-18 – 2026-12-06 |
+| [`extractors/office.py`](#t-tools-shuffler-sidecars-extractors-office-py) | one-off | Sidecar text for office documents and spreadsheets: Word, RTF, WordPerfect, PowerPoint, Excel, CSV, Access and more. | nothing (run.py writes the sidecar from the dict extract() returns; see core.py for its keys) | 4 commits, 2026-11-18 – 2026-12-06 |
+| [`extractors/pdf.py`](#t-tools-shuffler-sidecars-extractors-pdf-py) | one-off | Sidecar text for PDFs: every page's text in reading order, running headers and footers dropped. | nothing (run.py writes the sidecar from the dict extract() returns; see core.py for its keys) | 4 commits, 2026-11-18 – 2026-12-06 |
+| [`extractors/textdocs.py`](#t-tools-shuffler-sidecars-extractors-textdocs-py) | one-off | Sidecar text for plain text, markup, logs, reports and config files, typed by their content. | nothing (run.py writes the sidecar from the dict extract() returns; see core.py for its keys) | 4 commits, 2026-11-18 – 2026-12-06 |
+| [`extractors/verilog.py`](#t-tools-shuffler-sidecars-extractors-verilog-py) | one-off | Sidecar text for Verilog and SystemVerilog: modules with ports and parameters, functions, tasks, blocks, instances. | nothing (run.py writes the sidecar from the dict extract() returns; see core.py for its keys) | 4 commits, 2026-11-18 – 2026-12-06 |
+| [`extractors/vhdl.py`](#t-tools-shuffler-sidecars-extractors-vhdl-py) | one-off | Sidecar text for VHDL: entities, architectures, processes, functions, components, packages, signals, instances. | nothing (run.py writes the sidecar from the dict extract() returns; see core.py for its keys) | 4 commits, 2026-11-18 – 2026-12-06 |
+| [`run.py`](#t-tools-shuffler-sidecars-run-py) | one-off | Write a <file>.md sidecar beside every file in WBS - DATA SHUFFLER, so each file can be searched and read as text. | hash: tools/shuffler_sidecars/hashes.tsv; write: <file>.md beside every file in the archive, and write_log.tsv (files that failed); test: <out>/<rel>.md and <out>/_test_log.tsv (default out: preview/) | 4 commits, 2026-11-18 – 2026-12-06 |
 
 ## tools/stl/
 
@@ -257,8 +257,8 @@ The Data Shuffler collation: a `.md` sidecar beside every file of WBS - DATA SHU
 
 | Tool | Status | Purpose | Result | History |
 |---|---|---|---|---|
-| [`make_stl.mjs`](#t-tools-stl-make-stl-mjs) | active | STL files of the modules: <module repo>/MECHANICAL/<Mxxx>.stl from its <Mxxx>.model.json. | <module repo>/MECHANICAL/<Mxxx>.stl | 2 commits, 2026-11-27 – 2026-12-06 |
-| [`module_model.js`](#t-tools-stl-module-model-js) | — | A module as a 3-D model from its wbs-model/1 JSON (tools/module_models.py): the front panel with the holes and cut-outs its drawing draws, the knobs of its controls, and the PC card (or rack chassis) behind it. The same code makes the STL files (tools/stl/make_stl.mjs, under node) and the STL viewer (2026/stl.html, which imports this file from tools/stl/): three.js is passed in, so neither needs the other's way of loading it. | — | not in git history |
+| [`make_stl.mjs`](#t-tools-stl-make-stl-mjs) | active | STL files of the modules: <module repo>/MECHANICAL/<Mxxx>.stl from its <Mxxx>.model.json. | <module repo>/MECHANICAL/<Mxxx>.stl | 3 commits, 2026-11-27 – 2026-12-06 |
+| [`module_model.js`](#t-tools-stl-module-model-js) | — | A module as a 3-D model from its wbs-model/1 JSON (tools/module_models.py): the front panel with the holes and cut-outs its drawing draws, the knobs of its controls, and the PC card (or rack chassis) behind it. The same code makes the STL files (tools/stl/make_stl.mjs, under node) and the STL viewer (2026/stl.html, which imports this file from tools/stl/): three.js is passed in, so neither needs the other's way of loading it. | — | 1 commit, 2026-12-06 – 2026-12-06 |
 
 ## Tutorials
 
@@ -1176,7 +1176,7 @@ Each panel comes from the best thing in the archive that shows the module's face
 - **Needs:** numpy, opencv-python (cv2), Pillow, cairosvg (--sheet); node (tools/pipeline/trace_svg.cjs, for untraced drawings)
 - **Related:** tools/wbs_home.py, tools/module_extras.py, tools/module_models.py, tools/symbol_synth.py, tools/panels.json, tools/m900_series.json, tools/pipeline/trace_svg.cjs, tools/make_module_svg_gallery.py
 
-- **Did:** 6 commits, 2026-11-25 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
+- **Did:** 7 commits, 2026-11-25 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools read their inputs from the repos, not from 2026/ or gone paths
 
 Usage:
 
@@ -5285,7 +5285,7 @@ It walks a source folder (read-only) for .PCB and .BRD files and groups identica
 - **Needs:** KiCad 9 (kicad-cli, and its pcbnew Python module for Eagle boards); tools/engineering/tango2kicad.py, titles.py
 - **Related:** tools/engineering/tango2kicad.py, tools/engineering/titles.py, tools/engineering/link_subassemblies.py, tools/engineering/scan_ingest.py, tools/make_subassemblies.py
 
-- **Did:** 6 commits, 2026-11-18 to 2026-12-06. Latest — 2026-12-06: _tools moved to the site's tools/engineering (WBSps.ca): everything that builds the site lives in tools/; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 7 commits, 2026-11-18 to 2026-12-06. Latest — 2026-12-06: _tools moved to the site's tools/engineering (WBSps.ca): everything that builds the site lives in tools/; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
 
 Usage:
 
@@ -5377,14 +5377,14 @@ Source: [engineering/make_catalog.py](engineering/make_catalog.py)
 
 <details id="t-tools-engineering-make-index-py"><summary><code>engineering/make_index.py</code> — The archive's front page, index.html: a typed index of every model, styled as a 1970s Ward-Beck manual.</summary>
 
-A black vinyl binder with a typed spine card; inside, typewritten letter pages on paper (the "binder" family that tools/pipeline/page_chrome.py tags and wbs_skin.css leaves on its own typed paper). Page 1 is the contents and the category index with page numbers, page 2 the about sheet, then one sheet per category (28 typed lines a sheet, long categories run on to "continued" sheets; the console models first). Each row: model number (a link to the model's page, or <span class="mn"> in its own cell when the model has no page), name (or its family's), its PDF, the sub-assemblies, boards and transformers it uses, the consoles and jobs it was built into, its year as YYYY|n, its file count and notes marks. A find box searches the rows. Checked traced front panels are cropped into _catalog/panels/.
+A black vinyl binder with a typed spine card; inside, typewritten letter pages on paper (the "binder" family that tools/pipeline/page_chrome.py tags and wbs_skin.css leaves on its own typed paper). Page 1 is the contents and the category index with page numbers, page 2 the about sheet, then one sheet per category (28 typed lines a sheet, long categories run on to "continued" sheets): the console models first, then the modules by category, the transformers and the products by series. Each row: the model number (a link to its home, or <span class="mn"> when it has none), its name (or its family's) and its PDF, the sub-assemblies, boards and transformers it uses, the consoles and jobs it was built into, and its year as YYYY|n (n = YYYY - 1967). A find box searches the rows. Every fact comes from data: modules one row per module repo (MODULES.<CAT>.<M>-<Function>, found by tools/wbs_home.py), in its repo's category; linked to the repo's page; its PDF the best one in the clone (manual, then data sheet) products the database's models of the product series (8200 SERIES, METERING, PODS …), linked to a page of their own under Engineering/ if the site has one, else to their folder <code>/ in a PRODUCTS.* repo consoles the database's CONSOLE models, linked to their CONSOLE.MODEL.<code> repo on GitHub, plus the hand-listed consoles of index_extra.json (R2K) transformers the registers' 60-n / 70-n / 80-n items and the modules each was built into every row name and year (modules), parts used (reg_used), consoles / jobs and documents naming it (job_modules, mentions) from the pipeline database; checked traced front panels from _catalog/panels/ about sheet the counts of models and categories; Files: the database's files catalogued under the listed models
 
-- **Reads:** <tree>/Modules/<CAT>/<code>/, Products/<SERIES>/<code>/, Consoles/Models/<code>/ (the 2026/ layout; these folders are gone from the site root, they remain in the pipeline's 2026/ tree), PAGES/, Engineering/, WBS_Logo.svg, THANKS.md, _catalog/traces/*.json, _traces/*.svg, timelines/simulator_template.html, tools/engineering/panel_tpl.js; the pipeline database (<tree>/timelines/wbs_timeline.db, else tools/pipeline/wbs_timeline.db; read-only: modules, reg_items, reg_used, job_modules, mentions, files)
-- **Writes:** <tree>/index.html; <tree>/_catalog/panels/<code>.svg (the checked traced panels)
-- **Status:** active, but the live index.html at the site root has moved past it: since its last generated copy it was edited by hand (2026-12-03 no Files or Notes columns; 2026-12-06 the Potentiometers contents entry, the R2K console, the wbs_scan.js version stamp; see `git log -- index.html`). On 2026-12-06 this script was taught to write <span class="mn"> for a model with no link and a 12ch model column, matching the root page.
-- **Rerun:** overwrites <tree>/index.html entirely. Run on the site root it would drop those hand edits (and, with no Modules/ folder there, most of the models): do not write the root index.html with it without comparing. The default tree is 2026/, so a plain run only writes 2026/index.html.
-- **Needs:** standard library only
-- **Related:** tools/engineering/panel_tpl.js, tools/pipeline/page_chrome.py, tools/engineering/make_catalog.py (search.html)
+- **Reads:** tools/pipeline/wbs_timeline.db (read-only: modules, reg_items, reg_used, job_modules, mentions, files); the clones in WBSps.ca/Github.WardBeckSystems (tools/wbs_home.py: MODULES.* repos, the top folders of the PRODUCTS.* repos at HEAD, every PDF in them); git ls-files Engineering/; PAGES/ (which pages exist); _catalog/panels/<code>.svg; tools/engineering/index_extra.json (the contents list, the about text, the R2K consoles and the few facts no other data holds); WBS_Logo.svg; THANKS.md; tools/pipeline/wbs_scan.js and wbs_skin.css (their version stamps, as tools/pipeline/page_chrome.py writes them)
+- **Writes:** index.html at the site root (or --out); only when it changed. Nothing with --dry-run or --check
+- **Status:** active; reproduces the root index.html (2026-12-06) from data. Not run by tools/pipeline/run_all.sh
+- **Rerun:** safe: the page is written fresh from the data each time, and left alone when nothing but the date would change. "Issued" is the day the page last changed, so --check stays quiet from one day to the next
+- **Needs:** standard library only; git (the PRODUCTS.* folders, the Engineering pages)
+- **Related:** tools/wbs_home.py, tools/pipeline/page_chrome.py, tools/pipeline/make_registers.py (reg_items, reg_used), tools/pipeline/make_mentions.py, tools/engineering/make_catalog.py (search.html), tools/qc_links.py
 
 - **Did:** 11 commits, 2026-11-18 to 2026-12-06. Latest — 2026-12-06: _tools moved to the site's tools/engineering (WBSps.ca): everything that builds the site lives in tools/; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
 
@@ -5392,18 +5392,22 @@ Usage:
 
 ```sh
 python3 tools/engineering/make_index.py --help
-python3 tools/engineering/make_index.py --dry-run           # build the page from 2026/, report its counts, write nothing
-python3 tools/engineering/make_index.py [TREE]              # write TREE/index.html (default TREE: 2026/)
+python3 tools/engineering/make_index.py --dry-run           # build the page, report its counts, write nothing
+python3 tools/engineering/make_index.py --check             # exit 1 when index.html differs from what it would write
+python3 tools/engineering/make_index.py                     # write index.html
+python3 tools/engineering/make_index.py --out /tmp/i.html   # write it somewhere else
 ```
 
 Tutorial:
 
-1. Run it after the pipeline rebuilds 2026/ (the models, PAGES and the database). Use --dry-run to see the model,
-   category and file counts.
-2. Run it: it writes 2026/index.html. Compare with the site's page: `diff 2026/index.html index.html`.
-3. Carry wanted changes into the root index.html by hand (or bring the hand edits into this script first, then copy
-   the generated page over). The index stays typed paper: keep the binder look and data-skin="binder".
-4. Run tools/pipeline/page_chrome.py on the page to give it the skin link and the wbs_scan.js version stamp.
+1. Change the data, not the page: a module's name or year in the pipeline database, a module's category by moving
+   its repo (tools/recategorize_modules.py), a product's home by giving it a <code>/ folder in its PRODUCTS.* repo,
+   a contents line or a console without a repo in tools/engineering/index_extra.json.
+2. Run --dry-run: it prints the counts of models, categories and sheets, and whether index.html would change.
+3. Run it, then `git diff --stat index.html`, look at the page (node tools/screenshot.mjs --serve . --out
+   /tmp/index.png /index.html) and check its links (python3 tools/qc_links.py index.html).
+4. Commit index.html with explicit paths. Before a push, --check tells whether someone edited the page by hand
+   (exit 1): carry such an edit into the data or into this script, never into the page.
 
 Source: [engineering/make_index.py](engineering/make_index.py)
 
@@ -5420,7 +5424,7 @@ It reads each module row of the workbook's Database tab (rear connector pins, au
 - **Needs:** openpyxl, PyYAML; google-chrome for --pdf
 - **Related:** tools/wbs_home.py, tools/engineering/rto144_verified.yaml, tools/engineering/build_kicad_libraries.py, tools/pipeline/page_chrome.py
 
-- **Did:** 6 commits, 2026-11-18 to 2026-12-06. Latest — 2026-12-06: _tools moved to the site's tools/engineering (WBSps.ca): everything that builds the site lives in tools/; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 7 commits, 2026-11-18 to 2026-12-06. Latest — 2026-12-06: _tools moved to the site's tools/engineering (WBSps.ca): everything that builds the site lives in tools/; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
 
 Usage:
 
@@ -5647,7 +5651,7 @@ It assembles exactly what the DMS1V100-V102 sources use: #INCLUDE (a P16xxx proc
 - **Needs:** standard library only; the sources (PIC VERSIONS/Dms1v100..Dms1v102 of the archive folder "#DMS #SERIES/XXX - DMS - #OBSOLETE #Archive") are NOT IN ANY REPO and nowhere on this disk (searched 2026-12-06: 2026/, every clone under WBSps.ca/Github.WardBeckSystems incl. the stale WBSps.ca clone, git history). Get them from the archive drive; their home is the DMS-1's repo, PRODUCTS.DMS (e.g. DMS1/PIC VERSIONS/).
 - **Related:** tools/simulation/build_catalog.js, tools/sim_home.py
 
-- **Did:** 3 commits, 2026-12-04 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
+- **Did:** 4 commits, 2026-12-04 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools read their inputs from the repos, not from 2026/ or gone paths
 
 Usage:
 
@@ -5787,7 +5791,7 @@ Assembly, compiler/assembler listings, linker scripts/maps and firmware images. 
 - **Needs:** standard library only; the input, WBS - DATA SHUFFLER, is not in any repo nor on this disk
 - **Related:** tools/shuffler_sidecars/core.py, tools/shuffler_sidecars/run.py
 
-- **Did:** 3 commits, 2026-11-18 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
+- **Did:** 4 commits, 2026-11-18 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools read their inputs from the repos, not from 2026/ or gone paths
 
 Usage:
 
@@ -5818,7 +5822,7 @@ C-like and high-level source extractor: C/C++ (incl. preprocessed .i), Java, C#,
 - **Needs:** standard library only; the input, WBS - DATA SHUFFLER, is not in any repo nor on this disk
 - **Related:** tools/shuffler_sidecars/core.py, tools/shuffler_sidecars/run.py
 
-- **Did:** 3 commits, 2026-11-18 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
+- **Did:** 4 commits, 2026-11-18 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools read their inputs from the repos, not from 2026/ or gone paths
 
 Usage:
 
@@ -5849,7 +5853,7 @@ PCB / EDA / mechanical-CAD extractor for the WBS - DATA SHUFFLER sidecars. Detec
 - **Needs:** olefile for Altium and OrCAD OLE files (optional: without it those fall back to strings); the input, WBS - DATA SHUFFLER, is not in any repo nor on this disk
 - **Related:** tools/shuffler_sidecars/core.py, tools/shuffler_sidecars/run.py
 
-- **Did:** 3 commits, 2026-11-18 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
+- **Did:** 4 commits, 2026-11-18 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools read their inputs from the repos, not from 2026/ or gone paths
 
 Usage:
 
@@ -5880,7 +5884,7 @@ FPGA project / constraint / script / schematic-symbol files. Altera Quartus II &
 - **Needs:** standard library only; the input, WBS - DATA SHUFFLER, is not in any repo nor on this disk
 - **Related:** tools/shuffler_sidecars/core.py, tools/shuffler_sidecars/run.py
 
-- **Did:** 3 commits, 2026-11-18 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
+- **Did:** 4 commits, 2026-11-18 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools read their inputs from the repos, not from 2026/ or gone paths
 
 Usage:
 
@@ -5911,7 +5915,7 @@ Misc extractor: archives, Java bytecode, images, audio/video, build/shell script
 - **Needs:** Pillow for image facts (optional); other families' extractors for archive members it hands on; the input, WBS - DATA SHUFFLER, is not in any repo nor on this disk
 - **Related:** tools/shuffler_sidecars/core.py, tools/shuffler_sidecars/run.py
 
-- **Did:** 3 commits, 2026-11-18 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
+- **Did:** 4 commits, 2026-11-18 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools read their inputs from the repos, not from 2026/ or gone paths
 
 Usage:
 
@@ -5942,7 +5946,7 @@ Office documents and spreadsheets. Word (.doc/.dot/.wbk via catdoc, .docx/.docm 
 - **Needs:** catdoc and catppt (old Word and PowerPoint), xlrd (.xls), openpyxl (.xlsx), olefile (.msg, OLE); each optional; the input, WBS - DATA SHUFFLER, is not in any repo nor on this disk
 - **Related:** tools/shuffler_sidecars/core.py, tools/shuffler_sidecars/run.py
 
-- **Did:** 3 commits, 2026-11-18 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
+- **Did:** 4 commits, 2026-11-18 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools read their inputs from the repos, not from 2026/ or gone paths
 
 Usage:
 
@@ -5973,7 +5977,7 @@ PDF extractor (PyMuPDF / fitz). Per page: a {'heading': 'Page N'} followed by th
 - **Needs:** PyMuPDF (fitz); the input, WBS - DATA SHUFFLER, is not in any repo nor on this disk
 - **Related:** tools/shuffler_sidecars/core.py, tools/shuffler_sidecars/run.py
 
-- **Did:** 3 commits, 2026-11-18 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
+- **Did:** 4 commits, 2026-11-18 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools read their inputs from the repos, not from 2026/ or gone paths
 
 Usage:
 
@@ -6004,7 +6008,7 @@ Text, markup, logs, reports and config files. HTML (generic, Doxygen, Javadoc, A
 - **Needs:** standard library only; the input, WBS - DATA SHUFFLER, is not in any repo nor on this disk
 - **Related:** tools/shuffler_sidecars/core.py, tools/shuffler_sidecars/run.py
 
-- **Did:** 3 commits, 2026-11-18 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
+- **Did:** 4 commits, 2026-11-18 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools read their inputs from the repos, not from 2026/ or gone paths
 
 Usage:
 
@@ -6035,7 +6039,7 @@ Verilog / SystemVerilog extractor. Breaks a Verilog-family file into modules (po
 - **Needs:** standard library only; the input, WBS - DATA SHUFFLER, is not in any repo nor on this disk
 - **Related:** tools/shuffler_sidecars/core.py, tools/shuffler_sidecars/run.py
 
-- **Did:** 3 commits, 2026-11-18 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
+- **Did:** 4 commits, 2026-11-18 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools read their inputs from the repos, not from 2026/ or gone paths
 
 Usage:
 
@@ -6066,7 +6070,7 @@ VHDL extractor: entities, architectures, processes, functions/procedures, compon
 - **Needs:** standard library only; the input, WBS - DATA SHUFFLER, is not in any repo nor on this disk
 - **Related:** tools/shuffler_sidecars/core.py, tools/shuffler_sidecars/run.py
 
-- **Did:** 3 commits, 2026-11-18 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
+- **Did:** 4 commits, 2026-11-18 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools read their inputs from the repos, not from 2026/ or gone paths
 
 Usage:
 
@@ -6097,7 +6101,7 @@ Pass 1 (hash) takes the SHA-256 of every file into hashes.tsv, so each sidecar c
 - **Needs:** python3; extractors use PyMuPDF (pdf), openpyxl / python-docx / olefile (office) when installed and fall back to the generic reader without them. The input, WBS - DATA SHUFFLER (321,742 files), is NOT IN ANY REPO (checked 2026-12-06: RECOVERY.WBSPS-Not-Uploaded holds other "wbsPS-NOT UPLOADED" drawings, not it; RECOVERY.APK-Archives holds only Drive shortcuts, WBS - DATA SHUFFLER.gsheet and WBS_DATA_SHUFFLER_2016/)
 - **Related:** tools/shuffler_sidecars/core.py, tools/shuffler_sidecars/extractors/
 
-- **Did:** 3 commits, 2026-11-18 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
+- **Did:** 4 commits, 2026-11-18 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools read their inputs from the repos, not from 2026/ or gone paths
 
 Usage:
 
@@ -6134,7 +6138,7 @@ tools/module_models.py writes a 3-D model description (<Mxxx>.model.json) into e
 - **Needs:** Node 18+, python3 (for tools/wbs_home.py), three.js: cd tools/stl && npm install
 - **Related:** tools/stl/module_model.js, tools/module_models.py, tools/wbs_home.py
 
-- **Did:** 2 commits, 2026-11-27 to 2026-12-06. Latest — 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills; 2026-11-27: Module STL Viewer (2026/stl.html): a 3-D model of every module drawn in a mechanical drawing, turned, changed and downloaded as STL (tools/module_mode…
+- **Did:** 3 commits, 2026-11-27 to 2026-12-06. Latest — 2026-12-06: Tools read their inputs from the repos, not from 2026/ or gone paths; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -6160,7 +6164,7 @@ Source: [stl/make_stl.mjs](stl/make_stl.mjs)
 buildModule(THREE, model, opts) -> THREE.Group opts: {knobs, body, holes, t, d, segments} toSTL(THREE, object, name) -> ArrayBuffer (binary STL, mm)
 
 
-- **Did:** not in git history
+- **Did:** 1 commit, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools read their inputs from the repos, not from 2026/ or gone paths
 
 Source: [stl/module_model.js](stl/module_model.js)
 

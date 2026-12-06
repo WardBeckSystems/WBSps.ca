@@ -23,5 +23,5 @@ tags: ["person"]
 
 | Drawing | Title | Date | [Drawn by](People.md#drawing-staff) | [Checked by](People.md#drawing-staff) | Iss. | Source |
 |---|---|---|---|---|---|---|
-| 8-103-06-001 | Load Transfer Coltrol |  | [NOV](Person-NOV.md) |  | 3 | [file](../Consoles/1980-1989/880134%20-%20CFTO%20ST/1988%20-%20880134%20-%208-103-06-001%20-%20LOAD%20TRANSFER%20COLTROL.jpg) |
-| 8-103-06-001 | Load Transfer Coutrdl |  | [NOV](Person-NOV.md) |  |  | [file](../Consoles/1990-1999/900438%20-%20CHIN%20Radio/1990%20-%20900438%20-%208-103-06-001%20-%20LOAD%20TRANSFER%20COUTRDL.jpg) |
+| 8-103-06-001 | Load Transfer Coltrol |  | [NOV](Person-NOV.md) |  | 3 | [file](../WBSps.ca/Github.WardBeckSystems/CONSOLE/Console/880134%20-%20CFTO%20ST/880134%20-%20CFTO%20ST/1988%20-%20880134%20-%208-103-06-001%20-%20LOAD%20TRANSFER%20COLTROL.jpg) |
+| 8-103-06-001 | Load Transfer Coutrdl |  | [NOV](Person-NOV.md) |  |  | [file](../WBSps.ca/Github.WardBeckSystems/CONSOLE/Console/900438%20-%20CHIN%20Radio/1990%20-%20900438%20-%208-103-06-001%20-%20LOAD%20TRANSFER%20COUTRDL.jpg) |

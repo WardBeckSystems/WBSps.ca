@@ -23,5 +23,5 @@ tags: ["person"]
 
 | Drawing | Title | Date | [Drawn by](People.md#drawing-staff) | [Checked by](People.md#drawing-staff) | Iss. | Source |
 |---|---|---|---|---|---|---|
-| 468-02-025 | Assign Module Schematiic | [1976\|9](Year-1976.md) | [PA](Person-PA.md) | [P ASSIGN](Person-P-ASSIGN.md) |  | [file](../Consoles/1970-1979/76045%20-%20CFTO/1976%20-%2076045%20-%20468-02-025%20-%20ASSIGN%20MODULE%20SCHEMATIIC.jpg) |
-| 468-02-025 | Assign Module Schematic | [1976\|9](Year-1976.md) | [PA](Person-PA.md) | [P ASSIGN](Person-P-ASSIGN.md) |  | [file](../Consoles/1970-1979/76045%20-%20CFTO/1976%20-%2076045%20-%20468-02-025%20-%20ASSIGN%20MODULE%20SCHEMATIC.jpg) |
+| 468-02-025 | Assign Module Schematiic | [1976\|9](Year-1976.md) | [PA](Person-PA.md) | [P ASSIGN](Person-P-ASSIGN.md) |  | [file](../WBSps.ca/Github.WardBeckSystems/CONSOLE/Console/760045%20-%20CFTO/1976%20-%2076045%20-%20468-02-025%20-%20ASSIGN%20MODULE%20SCHEMATIIC.jpg) |
+| 468-02-025 | Assign Module Schematic | [1976\|9](Year-1976.md) | [PA](Person-PA.md) | [P ASSIGN](Person-P-ASSIGN.md) |  | [file](../WBSps.ca/Github.WardBeckSystems/CONSOLE/Console/760045%20-%20CFTO/1976%20-%2076045%20-%20468-02-025%20-%20ASSIGN%20MODULE%20SCHEMATIC.jpg) |

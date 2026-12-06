@@ -7,7 +7,7 @@ holds the pages and every file up to --max-bytes (pages, notes, SVG, traced JSON
 file stays in its repository, and 404.html sends a link to it on to the file on GitHub. No submodule is checked out:
 each is fetched at its gitlink's commit with --filter=blob:limit (big blobs never download), and its small blobs are
 written straight from git (cat-file --batch). A local clone that already holds the commit is read instead (no
-network). Nested submodules, symlinks and LFS pointers are skipped, and so are DXF drawings and Rust build output
+network). The projects of an index repo (Console, Intercom) are read through it; other nested submodules, symlinks and LFS pointers are skipped, and so are DXF drawings and Rust build output
 (OFF_SITE). Repos registered only for their device simulations publish SIMULATION/ alone (SITE_PART). The site's own
 code (html, js, css) is never capped.
 
@@ -43,6 +43,7 @@ import threading
 from concurrent.futures import ThreadPoolExecutor
 
 TOP = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+INDEXES = ('Console', 'Intercom')   # index repos: the one home of their projects (tools/wbs_home.py INDEXES)
 SKIP_TOP = ('.github/', '.gitmodules', '.gitignore', '.gitattributes')
 LFS = b'version https://git-lfs.github.com/spec/'
 PAGE = re.compile(rb'\.(html?|js|css|webmanifest)$', re.I)   # the site's code: never capped (data and pictures are)
@@ -112,16 +113,50 @@ def write_blobs(repo, blobs, dest):
     return n, total
 
 
-def submodules():
-    """[(path, url, sha)] for every gitlink of HEAD that .gitmodules names."""
-    urls = dict(re.findall(r'^\s*path = (.*)\n\s*url = (.*)$', open(os.path.join(TOP, '.gitmodules')).read(), re.M))
-    out = []
-    for line in git(TOP, 'ls-tree', '-r', '-z', 'HEAD').split(b'\0'):
+def _gitmodules_urls(text):
+    """{path: url} from .gitmodules text."""
+    return {p.strip(): u.strip() for p, u in re.findall(r'^\s*path\s*=\s*(.*)\n\s*url\s*=\s*(.*)$', text, re.M)}
+
+
+def _gitlinks(repo, rev):
+    """{path: sha} of the gitlinks in repo at rev."""
+    out = {}
+    for line in git(repo, 'ls-tree', '-r', '-z', rev).split(b'\0'):
         if line.startswith(b'160000'):
             meta, path = line.split(b'\t', 1)
-            path = path.decode()
-            if path in urls:
-                out.append((path, urls[path].strip(), meta.split()[2].decode()))
+            out[path.decode()] = meta.split()[2].decode()
+    return out
+
+
+def index_projects(path, url, sha, work):
+    """The projects an index repo (Console, Intercom: wbs_home.INDEXES) holds at sha, as [(path, url, sha)] with paths
+    inside the index folder: the index is their one home, so WBSps.ca reaches them through it."""
+    local = os.path.join(TOP, path)
+    if os.path.exists(os.path.join(local, '.git')):
+        src = local
+    else:   # CI: no clones; fetch the index's tree only (no blobs but .gitmodules is read by cat-file on demand)
+        src = os.path.join(work, 'index_' + re.sub(r'[^A-Za-z0-9._-]', '_', path))
+        os.makedirs(src, exist_ok=True)
+        git(src, 'init', '-q')
+        git(src, 'fetch', '-q', '--depth', '1', url, sha)
+    urls = _gitmodules_urls(git(src, 'show', f'{sha}:.gitmodules').decode('utf-8', 'replace'))
+    return [(f'{path}/{p}', urls[p], s) for p, s in sorted(_gitlinks(src, sha).items()) if p in urls]
+
+
+def submodules(work=None):
+    """[(path, url, sha)] for every gitlink of HEAD that .gitmodules names, and every project of an index repo
+    (Console, Intercom) at its gitlink, inside the index's folder."""
+    urls = _gitmodules_urls(open(os.path.join(TOP, '.gitmodules')).read())
+    out = []
+    for path, sha in _gitlinks(TOP, 'HEAD').items():
+        if path not in urls:
+            continue
+        out.append((path, urls[path], sha))
+        if os.path.basename(path) in INDEXES:
+            try:
+                out += index_projects(path, urls[path], sha, work or tempfile.gettempdir())
+            except Exception as e:   # an index that cannot be read: its projects are left out, reported
+                print(f'LEFT OUT the projects of {path}: {str(e)[:200]}')
     return out
 
 
@@ -162,7 +197,8 @@ def main():
     out = os.path.abspath(a.out)
     limit, jobs = a.max_bytes, a.jobs
     blobs = [b for b in small_blobs(TOP, 'HEAD', limit) if not b[0].startswith(SKIP_TOP)]
-    subs = submodules()
+    work_root = tempfile.mkdtemp(prefix='pages_build_')
+    subs = submodules(work_root)
     if a.only:
         subs = [x for x in subs if any(x[0].startswith(o) for o in a.only)]
     if a.dry_run:
@@ -170,6 +206,7 @@ def main():
         for path, url, sha in subs:
             print(f'  {sha[:9]} {path}  {url}')
         print(f'{len(subs)} submodules would be read into {out} (dry run: nothing written)')
+        shutil.rmtree(work_root, ignore_errors=True)
         return
     os.makedirs(out, exist_ok=True)
     n, total = write_blobs(TOP, blobs, out)
@@ -182,6 +219,7 @@ def main():
     for path, _, _, err in results:
         if err:
             print(f'LEFT OUT {path}: {err}')
+    shutil.rmtree(work_root, ignore_errors=True)
     print(f'{len(subs)} submodules; site: {files} files, {size / 1e9:.2f} GB (files over {limit / 1e6:.1f} MB stay in their repos)')
 
 

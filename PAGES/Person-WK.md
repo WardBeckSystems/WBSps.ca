@@ -23,4 +23,4 @@ tags: ["person"]
 
 | Drawing | Title | Date | [Drawn by](People.md#drawing-staff) | [Checked by](People.md#drawing-staff) | Iss. | Source |
 |---|---|---|---|---|---|---|
-| 950226-01-001 | Matrix Outputs Dbu Ihuauaawa |  | [WK](Person-WK.md) |  |  | [file](../Consoles/1990-1999/950226/1995%20-%20950226%20-%20DOC%20-%20950226-01-001%20-%20MATRIX%20OUTPUTS%20DBU%20IHUAUAAWA.jpg) |
+| 950226-01-001 | Matrix Outputs Dbu Ihuauaawa |  | [WK](Person-WK.md) |  |  | [file](../WBSps.ca/Github.WardBeckSystems/INTERCOM/Intercom/950226/1995%20-%20950226%20-%20DOC%20-%20950226-01-001%20-%20MATRIX%20OUTPUTS%20DBU%20IHUAUAAWA.jpg) |

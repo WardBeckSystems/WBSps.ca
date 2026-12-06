@@ -50,11 +50,50 @@ TOP = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HOME = os.path.join(TOP, 'WBSps.ca', 'Github.WardBeckSystems')
 REPEAT = 10
 _index = None
+_homes = {}
+# a family's index repo: the one home of the family's project repos (user, 2026-12-06: "the index repositories
+# are the home for the submodules"); WBSps.ca registers only the index
+INDEXES = {'Console': 'CONSOLE', 'Intercom': 'INTERCOM'}
+
+
+def _origin(p):
+    """The repo name from a checkout's origin URL (reads .git/config directly: fast), or None."""
+    g = os.path.join(p, '.git')
+    if os.path.isfile(g):   # a gitfile: "gitdir: <path>"
+        try:
+            d = open(g).read().split('gitdir:', 1)[1].strip()
+        except (OSError, IndexError):
+            return None
+        g = d if os.path.isabs(d) else os.path.normpath(os.path.join(p, d))
+    try:
+        cfg = open(os.path.join(g, 'config')).read()
+    except OSError:
+        return None
+    m = re.search(r'\[remote "origin"\][^\[]*?url\s*=\s*(\S+)', cfg)
+    return re.sub(r'\.git$', '', m.group(1).rstrip('/')).rsplit('/', 1)[-1].rsplit(':', 1)[-1] if m else None
+
+
+def _submodule_paths(repo):
+    """{path: repo name} that an index repo's .gitmodules lists."""
+    try:
+        text = open(os.path.join(repo, '.gitmodules'), encoding='utf-8').read()
+    except OSError:
+        return {}
+    out = {}
+    for block in re.split(r'^\[submodule ', text, flags=re.M)[1:]:
+        path = re.search(r'^\s*path\s*=\s*(.+?)\s*$', block, re.M)
+        url = re.search(r'^\s*url\s*=\s*(\S+)', block, re.M)
+        if path and url:
+            out[path.group(1)] = re.sub(r'\.git$', '', url.group(1).rstrip('/')).rsplit('/', 1)[-1]
+    return out
 
 
 def _scan():
-    """{repo name: absolute folder} of every clone under HOME (a folder holding .git), up to three levels down."""
+    """{repo name: absolute folder} of every clone under HOME, up to three levels down, and every project checked out
+    inside a family's index repo (CONSOLE/Console/<job folder>, INTERCOM/Intercom/<job folder>). Also fills _homes:
+    {repo name: folder} for every repo an index lists, checked out or not (where it belongs)."""
     out = {}
+    _homes.clear()
     def walk(d, depth):
         try:
             names = sorted(os.listdir(d))
@@ -65,7 +104,13 @@ def _scan():
             if n.startswith('.') or not os.path.isdir(p) or os.path.islink(p):
                 continue
             if os.path.exists(os.path.join(p, '.git')):
-                out.setdefault(n, p)
+                out.setdefault(_origin(p) or n, p)
+                if n in INDEXES:   # an index repo: the home of its family's projects
+                    for sp, name in _submodule_paths(p).items():
+                        q = os.path.join(p, sp)
+                        _homes.setdefault(name, q)
+                        if os.path.exists(os.path.join(q, '.git')):
+                            out.setdefault(name, q)
             elif depth < 3:
                 walk(p, depth + 1)
     walk(HOME, 1)
@@ -82,12 +127,14 @@ def repos(refresh=False):
 
 def repo_dir(name, refresh=False):
     """The folder of the repo called name (absolute); where it belongs (nest) when it is not cloned yet."""
-    d = repos(refresh).get(name)
+    d = repos(refresh).get(name) or _homes.get(name)
     return d or os.path.join(HOME, nest(name))
 
 
 def nest(name, names=None):
     """Where a repo called name belongs, relative to HOME (names: every repo name; default: the clones present)."""
+    if names is None and name in (repos() and _homes):
+        return os.path.relpath(_homes[name], HOME)
     names = list(names if names is not None else repos())
     if name not in names:
         names.append(name)
@@ -96,6 +143,9 @@ def nest(name, names=None):
     if '.' not in name:   # a family's index repo (Console, Intercom) goes in its family's folder
         f = next((k for k, v in fam.items() if v >= REPEAT and k.lower() == name.lower()), None)
         return f'{f}/{name}' if f else name
+    idx = next((i for i, f in INDEXES.items() if f == parts[0]), None)
+    if idx and os.path.isdir(os.path.join(HOME, f'{parts[0]}/{idx}')):
+        return f'{parts[0]}/{idx}/{name}'   # a new project: inside its family's index (its maker picks the path)
     if fam[parts[0]] < REPEAT:
         return name
     sub = Counter(n.split('.')[1] for n in names if n.split('.')[0] == parts[0] and n.count('.') >= 2)
@@ -116,8 +166,44 @@ def families(names=None):
     return sorted(k for k, v in fam.items() if v >= REPEAT)
 
 
+class _PathRx:
+    """path_re(): .search / .match on a path holding 'Github.WardBeckSystems/<clone>/<rest>'. Group 1 is the repo name
+    (from the clone's GitHub URL, so a project inside an index folder reads as its own repo), group 2 the path in it."""
+    class _M:
+        def __init__(self, repo, rest, start):
+            self._g, self._start = (None, repo, rest), start
+        def group(self, i=0):
+            return self._g[i] if i else f'Github.WardBeckSystems/{self._g[2]}'
+        def groups(self):
+            return self._g[1:]
+        def start(self, i=0):
+            return self._start
+
+    def __init__(self):
+        rels = {os.path.relpath(p, HOME).replace(os.sep, '/'): n for n, p in repos().items()}
+        rels.update({os.path.relpath(p, HOME).replace(os.sep, '/'): n for n, p in _homes.items()})
+        self._rels = sorted(rels.items(), key=lambda kv: -len(kv[0]))   # longest first: a project before its index
+
+    def _find(self, text, anchored):
+        key = 'Github.WardBeckSystems/'
+        i = text.find(key)
+        if i < 0 or (anchored and i):
+            return None
+        tail = text[i + len(key):]
+        for rel, name in self._rels:
+            if tail.startswith(rel + '/'):
+                return self._M(name, tail[len(rel) + 1:], i)
+        return None
+
+    def search(self, text):
+        return self._find(text, False)
+
+    def match(self, text):
+        return self._find(text, True)
+
+
 def path_re(fams=None):
-    """A regex for code that reads paths: group 1 the repo, group 2 the path in it. A family folder, then maybe a group
-    folder (capitals and hyphens, no dot), then the repo. Top-level repos named in capitals (PHOTOS, DOCUMENTS) are repos."""
-    f = '|'.join(map(re.escape, fams if fams is not None else families()))
-    return re.compile(r'Github\.WardBeckSystems/(?:(?:' + f + r')/(?:[A-Z][A-Z0-9-]*/)?)?([^/]+)/(.*)$')
+    """A matcher for code that reads paths: .search / .match give group(1) the repo and group(2) the path in it, for
+    clones in family folders (MODULES/<CAT>/…) and projects inside an index repo (CONSOLE/Console/<job folder>/…).
+    (fams is ignored; kept for old callers.)"""
+    return _PathRx()

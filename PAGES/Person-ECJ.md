@@ -23,4 +23,4 @@ tags: ["person"]
 
 | Drawing | Title | Date | [Drawn by](People.md#drawing-staff) | [Checked by](People.md#drawing-staff) | Iss. | Source |
 |---|---|---|---|---|---|---|
-| 76045-02-002 | Iiss Mod | [1977\|10](Year-1977.md) | [ECJ](Person-ECJ.md) |  |  | [file](../Consoles/1970-1979/76045%20-%20CFTO/1976%20-%2076045%20-%2076045-02-002%20-%20IISS%20MOD.jpg) |
+| 76045-02-002 | Iiss Mod | [1977\|10](Year-1977.md) | [ECJ](Person-ECJ.md) |  |  | [file](../WBSps.ca/Github.WardBeckSystems/CONSOLE/Console/760045%20-%20CFTO/1976%20-%2076045%20-%2076045-02-002%20-%20IISS%20MOD.jpg) |

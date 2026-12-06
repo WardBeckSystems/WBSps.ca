@@ -36,7 +36,7 @@ tags: ["person"]
 | 497-06-005 | Dual Master Module |  |  | [RA](Person-RA.md) | U | [file](../Modules/SUMMING/M497D/1978%20-%20M497D%20-%20497-06-005%20-%20DUAL%20MASTER%20MODULE.jpg) |
 | 497-06-005 | Dual Master Module Component Layout |  | [TR](Person-TR.md) | [RA](Person-RA.md) | U | [file](../Modules/SUMMING/M497D/1978%20-%20M497D%20-%20497-06-005%20-%20DUAL%20MASTER%20MODULE.jpg) |
 | 538-04-001 | Stereo Switcher Moc |  |  |  |  | [file](../Modules/ROUTING/M538/19xx%20-%20M538%20-%20DOC%20-%20538-04-001%20-%20STEREO%20SWITCHER%20MOC.jpg) |
-| 538-04-001 | Stereo Switcher Mol Front Panel Layout |  | [BD](Person-BD.md) |  |  | [file](../Consoles/1980-1989/WBS%20St%20Series%20Stereo%20Console/1985%20-%20ST%20-%20Binder1.pdf) p.55 |
+| 538-04-001 | Stereo Switcher Mol Front Panel Layout |  | [BD](Person-BD.md) |  |  | [file](../WBSps.ca/Github.WardBeckSystems/CONSOLE/Console/WBS%20St%20Series%20Stereo%20Console/1985%20-%20ST%20-%20Binder1.pdf) p.55 |
 | 701-02-101 | Rlig Iook Swioz Line/Mic Line |  | [MRW](Person-MRW.md) | [RA](Person-RA.md) |  | [file](../Modules/FILTERS/M472/19xx%20-%20M472%20-%20DOC%20-%20701-02-101%20-%20RLIG%20IOOK%20SWIOZ%20LINE-MIC%20LINE.jpg) |
 | 8-109-06-002 | Output Amplifier |  | [GEB (Gerry E. Bell)](Person-GEB.md) | [RA](Person-RA.md) |  | [file](../Modules/SUMMING/M463/1972%20-%20M463%20-%208-109-06-002%20-%20OUTPUT%20AMPLIFIER.jpg) |
 | 8-109-06-002 | Output Amplifier Component Layout |  | [GEB (Gerry E. Bell)](Person-GEB.md) | [RA](Person-RA.md) | 8 | [file](../Modules/INPUT-PRE-AMPS/M460A/1976%20-%20M460A%20-%20Input%20Module.pdf) p.45 |

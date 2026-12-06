@@ -23,6 +23,6 @@ tags: ["person"]
 
 | Drawing | Title | Date | [Drawn by](People.md#drawing-staff) | [Checked by](People.md#drawing-staff) | Iss. | Source |
 |---|---|---|---|---|---|---|
-| 76045-01-001 | External Mon Inputs Abm | [1977\|10](Year-1977.md) | [DC](Person-DC.md) |  |  | [file](../Consoles/1970-1979/76045%20-%20CFTO/1976%20-%2076045%20-%2076045-01-001%20-%20EXTERNAL%20MON%20INPUTS%20ABM.jpg) |
-| 77038-01-002 | Covnxl Baes Ooped All Iput Moduls |  | ELB | [DC](Person-DC.md) | B | [file](../Consoles/1970-1979/77038%20-%2004-001%20L3242%20layout%20iss%201/1977%20-%2077038%20-%20DOC%20-%2077038-01-002%20-%20MMEN%20OTONALI%20INE.jpg) |
-| 930188-01-002 | Control Length Feet Lqad Iranseeb |  | [ST](Person-ST.md) | [DC](Person-DC.md) | L | [file](../Consoles/1990-1999/930188%20-%20ST.%20OLAF%20COLLEGE/1993%20-%20930188%20-%20DOC%20-%20930188-01-002%20-%20CONTROL%20LENGTH%20FEET%20LQAD%20IRANSEEB.jpg) |
+| 76045-01-001 | External Mon Inputs Abm | [1977\|10](Year-1977.md) | [DC](Person-DC.md) |  |  | [file](../WBSps.ca/Github.WardBeckSystems/CONSOLE/Console/760045%20-%20CFTO/1976%20-%2076045%20-%2076045-01-001%20-%20EXTERNAL%20MON%20INPUTS%20ABM.jpg) |
+| 77038-01-002 | Covnxl Baes Ooped All Iput Moduls |  | ELB | [DC](Person-DC.md) | B | [file](../WBSps.ca/Github.WardBeckSystems/CONSOLE/Console/770038%20-%2004-001%20L3242%20layout%20iss%201/1977%20-%2077038%20-%20DOC%20-%2077038-01-002%20-%20MMEN%20OTONALI%20INE.jpg) |
+| 930188-01-002 | Control Length Feet Lqad Iranseeb |  | [ST](Person-ST.md) | [DC](Person-DC.md) | L | [file](../WBSps.ca/Github.WardBeckSystems/CONSOLE/Console/930188%20-%20ST.%20OLAF%20COLLEGE/1993%20-%20930188%20-%20DOC%20-%20930188-01-002%20-%20CONTROL%20LENGTH%20FEET%20LQAD%20IRANSEEB.jpg) |

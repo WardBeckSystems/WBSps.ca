@@ -94,7 +94,7 @@ class Checker:
         self.root, self.sites, self.strict = root, [s.rstrip('/') + '/' for s in sites], strict
         tracked = git(root, 'ls-files', '-z')
         self.tracked = set(tracked.split('\0')) if tracked is not None else None
-        self.ids_cache, self.dir_cache = {}, {}
+        self.ids_cache, self.dir_cache, self.repo_cache = {}, {}, {}
 
     def page_ids(self, path):
         if path not in self.ids_cache:
@@ -122,13 +122,47 @@ class Checker:
             cur = os.path.join(cur, part)
         return True
 
+    def _repo_files(self, repo):
+        """(tracked files, gitlink paths) of a checkout, cached."""
+        if repo not in self.repo_cache:
+            out = git(repo, 'ls-files', '-z', '-s')
+            files, links = set(), set()
+            for line in (out or '').split('\0'):
+                if '\t' in line:
+                    meta, f = line.split('\t', 1)
+                    (links if meta.startswith('160000') else files).add(f)
+            self.repo_cache[repo] = (files, links)
+        return self.repo_cache[repo]
+
+    def _in(self, repo, rel, is_dir):
+        files, links = self._repo_files(repo)
+        if is_dir:
+            return rel in links or any(t.startswith(rel.rstrip('/') + '/') for t in files)
+        return rel in files
+
     def published(self, path):
+        """Tracked by the site's repo, or by a submodule checked out inside it that is registered at every level
+        (a module repo, an index repo's project): what a Pages build of the repo and its submodules publishes."""
         if self.tracked is None:
             return True
-        rel = os.path.relpath(path, self.root).replace(os.sep, '/')
-        if os.path.isdir(path):
-            return any(t.startswith(rel.rstrip('/') + '/') for t in self.tracked) or rel in self.tracked
-        return rel in self.tracked
+        path = os.path.abspath(path)
+        is_dir = os.path.isdir(path)
+        # the nearest checkout holding the path, then each parent up to the root must register the one below
+        d = path if is_dir else os.path.dirname(path)
+        chain = []
+        while d.startswith(self.root) and d != self.root:
+            if os.path.exists(os.path.join(d, '.git')):
+                chain.append(d)
+            d = os.path.dirname(d)
+        chain.append(self.root)
+        repo = chain[0]
+        if not self._in(repo, os.path.relpath(path, repo).replace(os.sep, '/'), is_dir) and \
+                not (is_dir and path == repo):
+            return False
+        for child, parent in zip(chain, chain[1:]):
+            if os.path.relpath(child, parent).replace(os.sep, '/') not in self._repo_files(parent)[1]:
+                return False   # a checkout nobody registers is not published
+        return True
 
     def check(self, page, url):
         """None when fine, else (level, why)."""

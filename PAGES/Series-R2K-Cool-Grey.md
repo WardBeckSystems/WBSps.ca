@@ -16,7 +16,7 @@ tags: ["console series", "console", "radio"]
 | Maker | Ward-Beck Systems Ltd., 841 Progress Avenue, Scarborough, Ontario |
 | Dated evidence | [2003\|36](Year-2003.md), [2005\|38](Year-2005.md) |
 | Before it | [R2K](Series-R2K.md) |
-| Folder | [R2K](../2026/Consoles/Models/R%20series%20%28Renaissance%29/R2K/) |
+| Folder | [R2K](../WBSps.ca/Github.WardBeckSystems/CONSOLE/Console/R%20series%20%28Renaissance%29%20%28model%29/R2K/) |
 | Files | 21 |
 
 <p class="lead" style="margin:6px 0 18px"><a href="https://drive.google.com/file/d/1SG8R3_uBeS1YxWZ49Dhfou5qgwMWfwGX/view"><img src="https://drive.google.com/thumbnail?sz=w1600&amp;id=1SG8R3_uBeS1YxWZ49Dhfou5qgwMWfwGX" alt="Cool Grey Manualpdf (1)" data-f="Consoles/Models/R series (Renaissance)/R2K/1994 - R2K - Cool Grey Manualpdf (1).pdf" data-size="1200" onerror="wbsOff(this)" style="display:block;width:100%;max-height:560px;object-fit:contain;background:#fff;border:1px solid var(--rule)"></a><small>Cool Grey Manualpdf (1)</small></p>
@@ -27,8 +27,8 @@ By section, a folder each ([on GitHub](https://github.com/WardBeckSystems/CONSOL
 
 | Section | Pages | |
 |---|---|---|
-| [01 - R241 R242 R243 R244 Input Modules](../viewer.html?f=WBSps.ca/Github.WardBeckSystems/CONSOLE/MODEL/CONSOLE.MODEL.R-series-Renaissance/R2K/Cool%20Grey%20Manual/01%20-%20R241%20R242%20R243%20R244%20Input%20Modules/1994%20-%20R2K%20-%20Cool%20Grey%20Manual%20-%20R241%20R242%20R243%20R244%20Input%20Modules%20-%20Drawings.pdf) | 3–18 | text and drawings |
-| [11 - R257 Turret](../viewer.html?f=WBSps.ca/Github.WardBeckSystems/CONSOLE/MODEL/CONSOLE.MODEL.R-series-Renaissance/R2K/Cool%20Grey%20Manual/11%20-%20R257%20Turret/1994%20-%20R2K%20-%20Cool%20Grey%20Manual%20-%20R257%20Turret.pdf) | 107–120 | with the warranty |
+| [01 - R241 R242 R243 R244 Input Modules](../viewer.html?f=WBSps.ca/Github.WardBeckSystems/CONSOLE/Console/R%20series%20%28Renaissance%29%20%28model%29/R2K/Cool%20Grey%20Manual/01%20-%20R241%20R242%20R243%20R244%20Input%20Modules/1994%20-%20R2K%20-%20Cool%20Grey%20Manual%20-%20R241%20R242%20R243%20R244%20Input%20Modules%20-%20Drawings.pdf) | 3–18 | text and drawings |
+| [11 - R257 Turret](../viewer.html?f=WBSps.ca/Github.WardBeckSystems/CONSOLE/Console/R%20series%20%28Renaissance%29%20%28model%29/R2K/Cool%20Grey%20Manual/11%20-%20R257%20Turret/1994%20-%20R2K%20-%20Cool%20Grey%20Manual%20-%20R257%20Turret.pdf) | 107–120 | with the warranty |
 
 ## Drawings (19)
 

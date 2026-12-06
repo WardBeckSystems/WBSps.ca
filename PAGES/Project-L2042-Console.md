@@ -14,7 +14,7 @@ tags: ["project", "1970s"]
 | Years | 1977 (from the dated files in this project) |
 | Files | 66 |
 | Job number | none found yet |
-| Folder | [Consoles/1970-1979/77012 - 04-002 L2042 layout iss 5](../WBSps.ca/Github.WardBeckSystems/CONSOLE/CONSOLE.770012-04-002-L2042-layout-iss-5/) |
+| Folder | [Consoles/1970-1979/77012 - 04-002 L2042 layout iss 5](../WBSps.ca/Github.WardBeckSystems/CONSOLE/Console/770012%20-%2004-002%20L2042%20layout%20iss%205/) |
 | Folder | [Consoles/1970-1979/Archived - Done - L2042 Console](../Products/Consoles/1970-1979/Archived%20-%20Done%20-%20L2042%20Console/) |
 | Folder | [DOCUMENTS/Done/Done - L2042 Console](../DOCUMENTS/Done/Done%20-%20L2042%20Console/) |
 
@@ -22,15 +22,15 @@ tags: ["project", "1970s"]
 
 | Drawing | Title | Date | [Drawn by](People.md#drawing-staff) | [Checked by](People.md#drawing-staff) | Iss. | Source |
 |---|---|---|---|---|---|---|
-| 77012-04-001 | Jod Ickd Ustd |  |  |  |  | [file](../Consoles/1970-1979/77012%20-%2004-002%20L2042%20layout%20iss%205/1977%20-%2077012%20-%20DOC%20-%2077012-04-001%20-%20JOD%20ICKD%20USTD.jpg) |
-| 77012-04-002 | For Hotion Control Mod Ickdj Used |  |  | ULZ |  | [file](../Consoles/1970-1979/77012%20-%2004-002%20L2042%20layout%20iss%205/1977%20-%2077012%20-%20DOC%20-%2077012-04-002%20-%20FOR%20HOTION%20CONTROL%20MOD%20ICKDJ%20USED.jpg) |
+| 77012-04-001 | Jod Ickd Ustd |  |  |  |  | [file](../WBSps.ca/Github.WardBeckSystems/CONSOLE/Console/770012%20-%2004-002%20L2042%20layout%20iss%205/1977%20-%2077012%20-%20DOC%20-%2077012-04-001%20-%20JOD%20ICKD%20USTD.jpg) |
+| 77012-04-002 | For Hotion Control Mod Ickdj Used |  |  | ULZ |  | [file](../WBSps.ca/Github.WardBeckSystems/CONSOLE/Console/770012%20-%2004-002%20L2042%20layout%20iss%205/1977%20-%2077012%20-%20DOC%20-%2077012-04-002%20-%20FOR%20HOTION%20CONTROL%20MOD%20ICKDJ%20USED.jpg) |
 
 ## Files (66)
 
 | Year | File |  |
 |---|---|---|
-| 1977 | [1977 - 77012 - DOC - 77012-04-001 - JOD ICKD USTD.jpg](../Consoles/1970-1979/77012%20-%2004-002%20L2042%20layout%20iss%205/1977%20-%2077012%20-%20DOC%20-%2077012-04-001%20-%20JOD%20ICKD%20USTD.jpg) | [note](../WBSps.ca/Github.WardBeckSystems/CONSOLE/CONSOLE.770012-04-002-L2042-layout-iss-5/1977%20-%2077012%20-%20DOC%20-%2077012-04-001%20-%20JOD%20ICKD%20USTD.jpg.md) |
-| 1977 | [1977 - 77012 - DOC - 77012-04-002 - FOR HOTION CONTROL MOD ICKDJ USED.jpg](../Consoles/1970-1979/77012%20-%2004-002%20L2042%20layout%20iss%205/1977%20-%2077012%20-%20DOC%20-%2077012-04-002%20-%20FOR%20HOTION%20CONTROL%20MOD%20ICKDJ%20USED.jpg) | [note](../WBSps.ca/Github.WardBeckSystems/CONSOLE/CONSOLE.770012-04-002-L2042-layout-iss-5/1977%20-%2077012%20-%20DOC%20-%2077012-04-002%20-%20FOR%20HOTION%20CONTROL%20MOD%20ICKDJ%20USED.jpg.md) |
+| 1977 | [1977 - 77012 - DOC - 77012-04-001 - JOD ICKD USTD.jpg](../WBSps.ca/Github.WardBeckSystems/CONSOLE/Console/770012%20-%2004-002%20L2042%20layout%20iss%205/1977%20-%2077012%20-%20DOC%20-%2077012-04-001%20-%20JOD%20ICKD%20USTD.jpg) | [note](../WBSps.ca/Github.WardBeckSystems/CONSOLE/Console/770012%20-%2004-002%20L2042%20layout%20iss%205/1977%20-%2077012%20-%20DOC%20-%2077012-04-001%20-%20JOD%20ICKD%20USTD.jpg.md) |
+| 1977 | [1977 - 77012 - DOC - 77012-04-002 - FOR HOTION CONTROL MOD ICKDJ USED.jpg](../WBSps.ca/Github.WardBeckSystems/CONSOLE/Console/770012%20-%2004-002%20L2042%20layout%20iss%205/1977%20-%2077012%20-%20DOC%20-%2077012-04-002%20-%20FOR%20HOTION%20CONTROL%20MOD%20ICKDJ%20USED.jpg) | [note](../WBSps.ca/Github.WardBeckSystems/CONSOLE/Console/770012%20-%2004-002%20L2042%20layout%20iss%205/1977%20-%2077012%20-%20DOC%20-%2077012-04-002%20-%20FOR%20HOTION%20CONTROL%20MOD%20ICKDJ%20USED.jpg.md) |
 | 1977 | [1977 - L2042 - 77012-04-001 - JOD ICKD USTD.jpg](../Consoles/1970-1979/Archived%20-%20Done%20-%20L2042%20Console/1977%20-%20L2042%20-%2077012-04-001%20-%20JOD%20ICKD%20USTD.jpg) | [note](../Products/Consoles/1970-1979/Archived%20-%20Done%20-%20L2042%20Console/1977%20-%20L2042%20-%2077012-04-001%20-%20JOD%20ICKD%20USTD.jpg.md) |
 | 1977 | [1977 - L2042 - 77012-04-002 - FOR HOTION CONTROL MOD ICKDJ USED.jpg](../Consoles/1970-1979/Archived%20-%20Done%20-%20L2042%20Console/1977%20-%20L2042%20-%2077012-04-002%20-%20FOR%20HOTION%20CONTROL%20MOD%20ICKDJ%20USED.jpg) | [note](../Products/Consoles/1970-1979/Archived%20-%20Done%20-%20L2042%20Console/1977%20-%20L2042%20-%2077012-04-002%20-%20FOR%20HOTION%20CONTROL%20MOD%20ICKDJ%20USED.jpg.md) |
 | 1977 | [1977 - L2042 - P01 - Cover.jpg](../Consoles/1970-1979/Archived%20-%20Done%20-%20L2042%20Console/1977%20-%20L2042%20-%20P01%20-%20Cover.jpg) | [note](../Products/Consoles/1970-1979/Archived%20-%20Done%20-%20L2042%20Console/1977%20-%20L2042%20-%20P01%20-%20Cover.jpg.md) |

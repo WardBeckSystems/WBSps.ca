@@ -16,9 +16,9 @@ tags: ["console series", "console", "radio"]
 | Maker | Ward-Beck Systems Ltd., 841 Progress Avenue, Scarborough, Ontario |
 | Dated evidence | [1994\|27](Year-1994.md), [1997\|30](Year-1997.md), [2010\|43](Year-2010.md) |
 | After it | [R2K](Series-R2K.md) |
-| Folder | [Renaisance](../2026/Consoles/Models/R%20series%20%28Renaissance%29/Renaisance/) |
-| Folder | [Renaisance Console](../2026/Consoles/Models/R%20series%20%28Renaissance%29/Renaisance%20Console/) |
-| Folder | [WBS renaisance console](../2026/Consoles/Models/R%20series%20%28Renaissance%29/WBS%20renaisance%20console/) |
+| Folder | [Renaisance](../WBSps.ca/Github.WardBeckSystems/CONSOLE/Console/R%20series%20%28Renaissance%29%20%28model%29/Renaisance/) |
+| Folder | [Renaisance Console](../WBSps.ca/Github.WardBeckSystems/CONSOLE/Console/R%20series%20%28Renaissance%29%20%28model%29/Renaisance%20Console/) |
+| Folder | [WBS renaisance console](../WBSps.ca/Github.WardBeckSystems/CONSOLE/Console/R%20series%20%28Renaissance%29%20%28model%29/WBS%20renaisance%20console/) |
 | Files | 51 |
 
 <p class="lead" style="margin:6px 0 18px"><a href="https://drive.google.com/file/d/0B0yR0b5T78SKNTJOUjZ6cUtNOVk/view?resourcekey=0-fGaVDUCdBh79_zh71Jq09g"><img src="https://drive.google.com/thumbnail?sz=w1600&amp;id=0B0yR0b5T78SKNTJOUjZ6cUtNOVk&amp;resourcekey=0-fGaVDUCdBh79_zh71Jq09g" alt="Screen shot 2010-03-25 at 9.20.22 AM" data-f="Consoles/Models/R series (Renaissance)/Renaisance Console/1994 - Renaisance Console - Screen shot 2010-03-25 at 9.20.22 AM.png" data-size="1200" onerror="wbsOff(this)" style="display:block;width:100%;max-height:560px;object-fit:contain;background:#fff;border:1px solid var(--rule)"></a><small>Screen shot 2010-03-25 at 9.20.22 AM</small></p>
