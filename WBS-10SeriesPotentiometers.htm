@@ -31,9 +31,10 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 .sheet details.json pre { max-height:420px; overflow:auto; font-size:12px; background:#f1ede0; padding:8px; white-space:pre }
 .sheet details.json pre { max-height:420px; overflow:auto; font-size:12px; background:#f1ede0; padding:8px; white-space:pre }
 .wbs-conn { display:flex; gap:16px; align-items:flex-start } .wbs-conn .wbs-panel { flex:none; width:96px; height:auto; margin-top:6px }
-.wbs-face { flex:none; display:flex; flex-direction:column; gap:8px; align-items:center } .wbs-face .wbs-live:not(:empty) + .wbs-panel { display:none }
+.wbs-face { flex:none; display:flex; flex-direction:column; gap:8px; align-items:center } .wbs-face .wbs-live:not(:empty) + svg.wbs-panel { display:none }
 .wbs-face .flip { font-size:12px; cursor:pointer; color:var(--link); text-decoration:underline; background:none; border:0; font-family:inherit }
-.wbs-conn .wbs-main { flex:1; min-width:0 } svg.wbs-panel.solo { width:110px; height:auto; display:block; margin:6px 0 12px }
+.wbs-conn .wbs-main { flex:1; min-width:0 } .wbs-panel.solo { width:110px; height:auto; display:block; margin:6px 0 12px }
+img.wbs-panel { background:#fff; border:1px solid var(--rule) } .wbs-panel-a:hover { background:none }
 @media (max-width:600px) { .wbs-conn .wbs-panel { width:58px } .wbs-conn { gap:8px } }
 .foot { margin-top:36px; text-align:center; color:var(--faint) }
 .sheet details { border-left:3px solid var(--rule); padding:2px 0 2px 12px; margin:8px 0 2px } .sheet details summary { cursor:pointer; font-weight:700 }
@@ -42,297 +43,735 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
   vertical-align:top; box-shadow:0 2px 6px rgba(0,0,0,.12) }
 @media (max-width:600px) { .sheet::before { display:none } table { font-size:12.5px } }
 </style><link rel="stylesheet" href="_catalog/wbs_skin.css?v=a167fc3f" data-wbs-skin></head><body><article class="sheet"><div class="top"><a href="index.html">Index</a><a href="Home.html">Wiki home</a><a href="PAGES/Timeline.html">Timeline</a><a href="search.html">Search</a><a href="status.html">Status</a></div><h1>WBS 10 Series Potentiometers</h1>
-<p>Ward-Beck&rsquo;s own potentiometers, part numbers <strong>WBS 10-0XX</strong>: 63 numbers, 33 of them stacked (duals, quads, concentric pairs, three-section frequency + Q controls). They are rare: each was specified for Ward-Beck and appears across many modules&rsquo; parts lists. Makers: Allen-Bradley (A/B in the parts lists) until August 1988, then Clarostat, with Bourns, Philips, Piher and TOCOS on some.</p>
-<p>Every value, taper and build comes from a parts list, a schematic, a WBS STANDARD PARTS drawing, the 1995 item master or the 2015 ERP list. A blank taper means no source prints one: it is not guessed. One folder per number in <a href="https://github.com/WardBeckSystems/Potentiometers">WardBeckSystems/Potentiometers</a>. Knobs, knob caps and switch caps are in <a href="PARTS.html#internal-parts">Internal parts</a>.</p>
-
+<p>Ward-Beck's own potentiometers, part numbers <strong>WBS 10-0XX</strong>: 63 numbers, 33 of them stacked (duals, quads, concentric pairs, three-section frequency + Q controls). Rare parts, each specified for Ward-Beck, found across many modules' parts lists. Makers: Allen-Bradley (A/B in the parts lists) until August 1988, then Clarostat, with Bourns, Philips, Piher and TOCOS on some.</p>
+<p>Every value, taper and build comes from a parts list, a schematic, a WBS STANDARD PARTS drawing, the 1995 item master or the 2015 ERP list. A blank taper means no source prints one: it is not guessed. One folder per number in <a href="https://github.com/WardBeckSystems/Potentiometers">WardBeckSystems/Potentiometers</a>. Knobs, knob caps and switch caps: <a href="PARTS.html#internal-parts">Internal parts</a>. Also at <a href="viewer.html?f=WBS-10SeriesPotentiometers.htm">WBS-10SeriesPotentiometers.htm</a>.</p>
 <table>
 <thead>
-<tr><th>Part</th><th>Value</th><th>Taper</th><th>Build</th><th>Maker</th><th>Used in</th><th>Notes</th></tr>
+<tr>
+<th>Part</th>
+<th>Value</th>
+<th>Taper</th>
+<th>Build</th>
+<th>Maker</th>
+</tr>
 </thead>
 <tbody>
-<tr><td>10-001</td><td>50K + 100K + 7K5</td><td></td><td>triple (stacked/ganged, 3 sections) with switch</td><td>Allen-Bradley</td><td><a href="https://github.com/WardBeckSystems/MODULES.INPUT-PRE-AMPS.M461-Input-Module">M461</a> R52, R53, R54, SW13, <a href="https://github.com/WardBeckSystems/MODULES.INPUT-PRE-AMPS.M460A-Input-Module">M460A</a> R10, R11, R12, SW17, <a href="https://github.com/WardBeckSystems/MODULES.INPUT-PRE-AMPS.M460B-Input-Module">M460B</a> R10, R11, R12, SW17</td><td>Input-module SENSITIVITY + HP FILTER control assembly. Taper of individual sections not marked (on M470A the equivalent 7K5 sensitivity pot is &#x27;B&#x27; taper = WBS 10-014). 10-042 is a stated alternative.</td></tr>
-<tr><td>10-002</td><td>1K</td><td></td><td>quad (4-gang)</td><td>Allen-Bradley</td><td><a href="https://github.com/WardBeckSystems/MODULES.DYNAMICS.M465-Reverb-Module">M465</a> R5, R6, R7, R8, <a href="https://github.com/WardBeckSystems/MODULES.INPUT-PRE-AMPS.M471A-Stereo-Input-Module">M471A</a> R5, R6, R7, R8, <a href="https://github.com/WardBeckSystems/MODULES.INPUT-PRE-AMPS.M461-Input-Module">M461</a> R40, R41, R42, R43, <a href="https://github.com/WardBeckSystems/MODULES.INPUT-PRE-AMPS.M460A-Input-Module">M460A</a>, <a href="https://github.com/WardBeckSystems/MODULES.INPUT-PRE-AMPS.M460B-Input-Module">M460B</a> R24, R25, R26, R27, <a href="https://github.com/WardBeckSystems/MODULES.INPUT-PRE-AMPS.M460M-Input-Module">M460M</a> R79, R80, R81, R82, <a href="https://github.com/WardBeckSystems/MODULES.ROUTING.M456B-Dual-Mixdown-Module">M456B</a> R84, R85, R86, R87, R189, R190, R191, R192, <a href="https://github.com/WardBeckSystems/MODULES.SUMMING.M463-Submaster-Module">M463</a> R24, R25, R26, R27, <a href="https://github.com/WardBeckSystems/MODULES.SUMMING.M463LA-Submaster-Module">M463LA</a> R24, R25, R26, R27, <a href="https://github.com/WardBeckSystems/MODULES.SUMMING.M473B-Stereo-Submaster-Module">M473B</a>, <a href="https://github.com/WardBeckSystems/MODULES.SUMMING.M463K-Submaster-Module">M463K</a> R24, R25, R26, R27, <a href="https://github.com/WardBeckSystems/MODULES.SUMMING.M463L-Submaster-Module">M463L</a> R24, R25, R26, R27</td><td>Quad 1K PAN pot (ganged with pan-on switch on several modules). Taper not printed. The IKR-10 intercom key panel parts list uses &quot;WBS 10-002&quot; for a 10K SIP resistor network (Bourns) — the number was used twice.</td></tr>
-<tr><td>10-003</td><td>2K5</td><td></td><td>dual</td><td>Allen-Bradley</td><td><a href="https://github.com/WardBeckSystems/MODULES.DYNAMICS.M467-Noise-Gate-and-Meter-Module">M467</a> R15, <a href="https://github.com/WardBeckSystems/MODULES.INPUT-PRE-AMPS.M460A-Input-Module">M460A</a> R17, R18, <a href="https://github.com/WardBeckSystems/MODULES.INPUT-PRE-AMPS.M490H-Line-Input-Module">M490H</a>, <a href="https://github.com/WardBeckSystems/MODULES.INPUT-PRE-AMPS.M461M-Input-Module">M461M</a> R45, R46, R47, R48, <a href="https://github.com/WardBeckSystems/MODULES.SUMMING.M463-Submaster-Module">M463</a>, <a href="https://github.com/WardBeckSystems/MODULES.SUMMING.M463AB-Submaster-Module">M463AB</a>, <a href="https://github.com/WardBeckSystems/MODULES.SUMMING.M463AC-Master-Module">M463AC</a>, <a href="https://github.com/WardBeckSystems/MODULES.SUMMING.M463J-Submaster-Module">M463J</a> R37, R38, CONSOLE.880134-CFTO-ST</td><td>Dual 2K5 (stereo/2-section send level). M467 lists only one ref (R15) against it, probably only one section used. On M461 the same R45-R48 positions are 10-005 (dual 2x2.5K A taper), so 10-003 may be the earlier/other-taper equivalent; taper not printed.</td></tr>
-<tr><td>10-004</td><td>2K5</td><td></td><td>dual</td><td>Allen-Bradley</td><td><a href="https://github.com/WardBeckSystems/MODULES.DYNAMICS.M465-Reverb-Module">M465</a> R3, R4</td><td>Only seen on M465 reverb module. Same value as 10-003/10-005; difference (taper/shaft) not documented.</td></tr>
-<tr><td>10-005</td><td>2K5 + 2K5</td><td>log (A)</td><td>dual</td><td>Allen-Bradley</td><td><a href="https://github.com/WardBeckSystems/MODULES.INPUT-PRE-AMPS.M490K-Line-Input-Module">M490K</a> R150, R151, R152, R153, <a href="https://github.com/WardBeckSystems/MODULES.INPUT-PRE-AMPS.M471A-Stereo-Input-Module">M471A</a> R1, R2, R3, R4, <a href="https://github.com/WardBeckSystems/MODULES.INPUT-PRE-AMPS.M461-Input-Module">M461</a> R45, R46, R47, R48, <a href="https://github.com/WardBeckSystems/MODULES.INPUT-PRE-AMPS.M490J-Mic-Input-Module">M490J</a>, <a href="https://github.com/WardBeckSystems/MODULES.INPUT-PRE-AMPS.M490L-Stereo-Input-Module">M490L</a>, <a href="https://github.com/WardBeckSystems/MODULES.INPUT-PRE-AMPS.M480C-Input-Module">M480C</a></td><td>&#x27;1/2 D&#x27; in item master likely = 1/2-inch diameter body. Also listed for M490J, M490L, M480C in the index (not opened).</td></tr>
-<tr><td>10-007</td><td>100K + 100K + 7K5</td><td></td><td>triple (3-gang stacked)</td><td>Allen-Bradley</td><td><a href="https://github.com/WardBeckSystems/MODULES.INPUT-PRE-AMPS.M460A-Input-Module">M460A</a> R4, R5, R6, <a href="https://github.com/WardBeckSystems/MODULES.INPUT-PRE-AMPS.M460B-Input-Module">M460B</a> R4, R5, R6, <a href="https://github.com/WardBeckSystems/MODULES.INPUT-PRE-AMPS.M460-Input-Module">M460</a>, <a href="https://github.com/WardBeckSystems/MODULES.INPUT-PRE-AMPS.M460M-Input-Module">M460M</a>, <a href="https://github.com/WardBeckSystems/MODULES.SUMMING.M463-Submaster-Module">M463</a>, <a href="https://github.com/WardBeckSystems/MODULES.SUMMING.M463K-Submaster-Module">M463K</a>, <a href="https://github.com/WardBeckSystems/MODULES.FILTERS.M462B-Equalizer-Module">M462B</a>, <a href="https://github.com/WardBeckSystems/MODULES.FILTERS.M462-Equalizer-Module">M462</a></td><td>Parametric EQ mid-band FREQUENCY (dual 100K) + Q (7K5) stacked control. M462B ref list partly from OCR.</td></tr>
-<tr><td>10-008</td><td>5K</td><td></td><td>single</td><td>Allen-Bradley (later Clarostat)</td><td><a href="https://github.com/WardBeckSystems/MODULES.INPUT-PRE-AMPS.M480B-Input-Module">M480B</a> R20, R25, R34, <a href="https://github.com/WardBeckSystems/MODULES.INPUT-PRE-AMPS.M460A-Input-Module">M460A</a>, <a href="https://github.com/WardBeckSystems/MODULES.INPUT-PRE-AMPS.M460B-Input-Module">M460B</a> R21, R22, R23, <a href="https://github.com/WardBeckSystems/MODULES.INPUT-PRE-AMPS.M460M-Input-Module">M460M</a>, <a href="https://github.com/WardBeckSystems/MODULES.SUMMING.M463-Submaster-Module">M463</a>, <a href="https://github.com/WardBeckSystems/MODULES.SUMMING.M463LA-Submaster-Module">M463LA</a>, <a href="https://github.com/WardBeckSystems/MODULES.SUMMING.M463K-Submaster-Module">M463K</a>, <a href="https://github.com/WardBeckSystems/MODULES.SUMMING.M463L-Submaster-Module">M463L</a>, <a href="https://github.com/WardBeckSystems/MODULES.FILTERS.M462B-Equalizer-Module">M462B</a>, <a href="https://github.com/WardBeckSystems/MODULES.FILTERS.M462-Equalizer-Module">M462</a> R13, R16, <a href="https://github.com/WardBeckSystems/MODULES.FILTERS.M472-Equalizer-Module">M472</a> R5, R22, R25, <a href="https://github.com/WardBeckSystems/MODULES.AMPLIFIERS.M609-Remote-Sensitivity-Distribution-Amplifier">M609</a>, CONSOLE.790236-Maryland-L3242A</td><td>EQ cut/boost pot (centre = flat; no detent stated). Taper not printed (presumably linear for cut/boost). Maker A/B in 1970s lists, Clarostat by 1980 (M480B).</td></tr>
-<tr><td>10-009</td><td>100K + 100K</td><td></td><td>dual</td><td>Allen-Bradley</td><td><a href="https://github.com/WardBeckSystems/MODULES.INPUT-PRE-AMPS.M480B-Input-Module">M480B</a> R45, R61, <a href="https://github.com/WardBeckSystems/MODULES.INPUT-PRE-AMPS.M460A-Input-Module">M460A</a> R1, R2, R7, R8, <a href="https://github.com/WardBeckSystems/MODULES.INPUT-PRE-AMPS.M460B-Input-Module">M460B</a> R1, R2, R7, R8, <a href="https://github.com/WardBeckSystems/MODULES.SUMMING.M463K-Submaster-Module">M463K</a>, <a href="https://github.com/WardBeckSystems/MODULES.AMPLIFIERS.M609-Remote-Sensitivity-Distribution-Amplifier">M609</a></td><td>EQ frequency (state-variable tuning) dual 100K.</td></tr>
-<tr><td>10-011</td><td>2K5</td><td></td><td>quad (4-gang)</td><td>Allen-Bradley</td><td><a href="https://github.com/WardBeckSystems/MODULES.INPUT-PRE-AMPS.M460A-Input-Module">M460A</a> R13, R14, R15, R16, <a href="https://github.com/WardBeckSystems/MODULES.INPUT-PRE-AMPS.M460B-Input-Module">M460B</a> R13, R14, R15, R16, R17, R18, <a href="https://github.com/WardBeckSystems/MODULES.INPUT-PRE-AMPS.M460-Input-Module">M460</a>, <a href="https://github.com/WardBeckSystems/MODULES.INPUT-PRE-AMPS.M460M-Input-Module">M460M</a>, <a href="https://github.com/WardBeckSystems/MODULES.SUMMING.M463-Submaster-Module">M463</a>, <a href="https://github.com/WardBeckSystems/MODULES.SUMMING.M463AB-Submaster-Module">M463AB</a>, <a href="https://github.com/WardBeckSystems/MODULES.SUMMING.M463AC-Master-Module">M463AC</a>, <a href="https://github.com/WardBeckSystems/MODULES.SUMMING.M463J-Submaster-Module">M463J</a> R39, R40, R41, R42, <a href="https://github.com/WardBeckSystems/MODULES.SUMMING.M463K-Submaster-Module">M463K</a></td><td>Quad 2K5. On M460B the list puts R17/R18 also under 10-011 &#x27;quad&#x27; while M460A uses 10-003 (dual 2K5) there.</td></tr>
-<tr><td>10-012</td><td>300</td><td></td><td>dual</td><td>Allen-Bradley</td><td>CONSOLES.UNPUBLISHED, <a href="https://github.com/WardBeckSystems/MODULES.DYNAMICS.M465-Reverb-Module">M465</a> R1, R2, <a href="https://github.com/WardBeckSystems/MODULES.ROUTING.M455-Auxiliary-Module">M455</a>, <a href="https://github.com/WardBeckSystems/MODULES.AMPLIFIERS.M481-Oscillator-Cue-Amplifier">M481</a>, <a href="https://github.com/WardBeckSystems/MODULES.AMPLIFIERS.M481B-Cue-Oscillator-Re-entry-Module">M481B</a> R1, R2, R3, R4, R5, R6, CONSOLE.WBS-St-Series-Stereo-Console, CONSOLE.880134-CFTO-ST</td><td>Dual 300 ohm (low-impedance line-level attenuator).</td></tr>
-<tr><td>10-013</td><td>5K + 7K5</td><td></td><td>dual (two different sections; likely concentric)</td><td>Bourns</td><td><a href="https://github.com/WardBeckSystems/MODULES.ROUTING.M457-Pre-Mixer-Module">M457</a> R1/R2, R3/R4, R5/R6, R7/R8</td><td>Combined MIX LEVEL (5K) + SENSITIVITY (7K5) per channel - a dual with unequal sections, presumably concentric.</td></tr>
-<tr><td>10-014 <a href="https://github.com/WardBeckSystems/PHOTOS/blob/main/Drawings/1988%20-%20WBS%2010-014%20-%20DRN%20GEB%20-%20ISS%204.jpg">drawing</a></td><td>7K5</td><td>linear (B / RZ)</td><td>single</td><td>Clarostat 388 series, conductive plastic (Allen-Bradley until Aug 1988)</td><td><a href="https://github.com/WardBeckSystems/MODULES.DYNAMICS.M467-Noise-Gate-and-Meter-Module">M467</a> R32, <a href="https://github.com/WardBeckSystems/MODULES.INPUT-PRE-AMPS.M490K-Line-Input-Module">M490K</a>, <a href="https://github.com/WardBeckSystems/MODULES.INPUT-PRE-AMPS.M490B-Input-Module">M490B</a>, <a href="https://github.com/WardBeckSystems/MODULES.INPUT-PRE-AMPS.M470E-Input-Module">M470E</a>, <a href="https://github.com/WardBeckSystems/MODULES.INPUT-PRE-AMPS.M470-Input-Module">M470</a>, <a href="https://github.com/WardBeckSystems/MODULES.INPUT-PRE-AMPS.M470A-Input-Module">M470A</a> R26, <a href="https://github.com/WardBeckSystems/MODULES.INPUT-PRE-AMPS.M461M-Input-Module">M461M</a> R54, <a href="https://github.com/WardBeckSystems/MODULES.INPUT-PRE-AMPS.M470C-Input-Module">M470C</a></td><td>WBS STANDARD PARTS drawing, iss 4 (GEB, Aug 19 1988): 295° ±5% rotation, 1–6 oz-in torque, ½ W, 3/8-32 bushing, ¼ in shaft; used on the M470 series. Handwritten Bourns replacement 91A1A-B24-B15. A detented replacement, WBS-L-10-014-Detented, is in the 2015 ERP list.</td></tr>
-<tr><td>10-015 <a href="https://github.com/WardBeckSystems/PHOTOS/blob/main/Drawings/1988%20-%20WBS%2010-015%20-%20DRN%20GEB%20-%20ISS%204.jpg">drawing</a></td><td>5K</td><td>audio (A / Z)</td><td>single</td><td>Clarostat 388 series, conductive plastic (Allen-Bradley until Aug 1988)</td><td><a href="https://github.com/WardBeckSystems/MODULES.DYNAMICS.M467-Noise-Gate-and-Meter-Module">M467</a>, <a href="https://github.com/WardBeckSystems/MODULES.INPUT-PRE-AMPS.M480B-Input-Module">M480B</a>, <a href="https://github.com/WardBeckSystems/MODULES.INPUT-PRE-AMPS.M470E-Input-Module">M470E</a>, <a href="https://github.com/WardBeckSystems/MODULES.INPUT-PRE-AMPS.M471C-Stereo-Input-Module">M471C</a>, <a href="https://github.com/WardBeckSystems/MODULES.INPUT-PRE-AMPS.M470A-Input-Module">M470A</a> R100, R101, R102, R103, <a href="https://github.com/WardBeckSystems/MODULES.INPUT-PRE-AMPS.M470C-Input-Module">M470C</a>, <a href="https://github.com/WardBeckSystems/MODULES.INPUT-PRE-AMPS.M480C-Input-Module">M480C</a>, <a href="https://github.com/WardBeckSystems/MODULES.ROUTING.M457A-Pre-Mixer-Master-Module">M457A</a>, <a href="https://github.com/WardBeckSystems/MODULES.MONITORING.M475-Stereo-Monitor-Module">M475</a>, <a href="https://github.com/WardBeckSystems/MODULES.MONITORING.M451-Talkback-Module">M451</a>, <a href="https://github.com/WardBeckSystems/MODULES.MONITORING.M482B-Monitor-Module">M482B</a>, <a href="https://github.com/WardBeckSystems/MODULES.SUMMING.M479-Dual-Auxiliary-Module">M479</a>, <a href="https://github.com/WardBeckSystems/MODULES.SUMMING.M497D-Dual-Master-Module">M497D</a>, <a href="https://github.com/WardBeckSystems/MODULES.SUMMING.M497A-Dual-Master-Module">M497A</a>, <a href="https://github.com/WardBeckSystems/MODULES.SUMMING.M463LA-Submaster-Module">M463LA</a>, <a href="https://github.com/WardBeckSystems/MODULES.SUMMING.M473A-Submaster-Module">M473A</a>, <a href="https://github.com/WardBeckSystems/MODULES.AMPLIFIERS.M453-Cue-Amplifier">M453</a>, <a href="https://github.com/WardBeckSystems/MODULES.AMPLIFIERS.M481-Oscillator-Cue-Amplifier">M481</a>, <a href="https://github.com/WardBeckSystems/MODULES.AMPLIFIERS.M453A-Cue-Amplifier">M453A</a>, <a href="https://github.com/WardBeckSystems/MODULES.AMPLIFIERS.M481B-Cue-Oscillator-Re-entry-Module">M481B</a></td><td>WBS STANDARD PARTS drawing, iss 4 (GEB, Aug 19 1988): 295° ±5% rotation, 1–6 oz-in torque, ½ W, 3/8-32 bushing, ¼ in shaft; used on the M470 series. Handwritten Bourns replacement 91A1A-B24-D13.</td></tr>
-<tr><td>10-017</td><td>5K</td><td></td><td>quad (4-gang)</td><td>Bourns (M470A); A/B (M463J)</td><td><a href="https://github.com/WardBeckSystems/MODULES.INPUT-PRE-AMPS.M490F-Stereo-Input-Module">M490F</a>, <a href="https://github.com/WardBeckSystems/MODULES.INPUT-PRE-AMPS.M490K-Line-Input-Module">M490K</a>, <a href="https://github.com/WardBeckSystems/MODULES.INPUT-PRE-AMPS.M490J-Mic-Input-Module">M490J</a>, <a href="https://github.com/WardBeckSystems/MODULES.INPUT-PRE-AMPS.M490L-Stereo-Input-Module">M490L</a>, <a href="https://github.com/WardBeckSystems/MODULES.INPUT-PRE-AMPS.M470E-Input-Module">M470E</a>, <a href="https://github.com/WardBeckSystems/MODULES.INPUT-PRE-AMPS.M471C-Stereo-Input-Module">M471C</a>, <a href="https://github.com/WardBeckSystems/MODULES.INPUT-PRE-AMPS.M470A-Input-Module">M470A</a> R84, R85, R86, R87, <a href="https://github.com/WardBeckSystems/MODULES.INPUT-PRE-AMPS.M470C-Input-Module">M470C</a>, <a href="https://github.com/WardBeckSystems/MODULES.SUMMING.M463-Submaster-Module">M463</a>, <a href="https://github.com/WardBeckSystems/MODULES.SUMMING.M463AB-Submaster-Module">M463AB</a>, <a href="https://github.com/WardBeckSystems/MODULES.SUMMING.M463AC-Master-Module">M463AC</a>, <a href="https://github.com/WardBeckSystems/MODULES.SUMMING.M463J-Submaster-Module">M463J</a> R29, R30, R31, R32</td><td>Quad 5K PAN pot. Taper not printed.</td></tr>
-<tr><td>10-019</td><td>7K5</td><td></td><td>single</td><td>Allen-Bradley</td><td><a href="https://github.com/WardBeckSystems/MODULES.DYNAMICS.M466-Limiter-Compressor-Module">M466</a> R45, R98</td><td>Release-time controls. Taper not printed.</td></tr>
-<tr><td>10-020</td><td>50K + 2K5</td><td>50K section &#x27;B&#x27; (linear); 2K5 section not marked</td><td>dual (unequal sections, likely concentric)</td><td>Allen-Bradley</td><td><a href="https://github.com/WardBeckSystems/MODULES.DYNAMICS.M466-Limiter-Compressor-Module">M466</a> R59, R72</td><td>DE-ESS (50K B) + MAKE-UP GAIN (2K5) on one shaft pair. The &#x27;10-020&#x27; hits in DOCUMENTS / INTERCOM.940243-Centennial-College (texcote paint drawing 940243-03-001) are unrelated text, not this pot.</td></tr>
-<tr><td>10-022</td><td>5K</td><td></td><td>single</td><td>Allen-Bradley</td><td><a href="https://github.com/WardBeckSystems/MODULES.ROUTING.M456B-Dual-Mixdown-Module">M456B</a> R68, R69, R70, R71, R173, R174, R175, R176</td><td>Taper not printed; distinct from 10-008/10-015 (both also 5K singles) by taper or shaft, undocumented.</td></tr>
-<tr><td>10-023</td><td>5K + 5K</td><td>log (A)</td><td>dual</td><td>Allen-Bradley</td><td>CONSOLES.UNPUBLISHED, <a href="https://github.com/WardBeckSystems/MODULES.INPUT-PRE-AMPS.M490F-Stereo-Input-Module">M490F</a>, <a href="https://github.com/WardBeckSystems/MODULES.INPUT-PRE-AMPS.M490N-Stereo-Input-Module">M490N</a>, <a href="https://github.com/WardBeckSystems/MODULES.MONITORING.M495-Stereo-Monitor-Module">M495</a> R25, R26, <a href="https://github.com/WardBeckSystems/MODULES.MONITORING.M475A-Stereo-Monitor-Module">M475A</a> R15, R16, CONSOLE.880651-TVO-M1204B</td><td>Stereo monitor level. Also on M490F, M490N and TVO 880651 monitor-mix schematic (not opened). Same page shows WBS 10-049 = single 5K &#x27;A&#x27; Clarostat.</td></tr>
-<tr><td>10-025</td><td>50K</td><td>linear (B)</td><td>single</td><td>Allen-Bradley</td><td><a href="https://github.com/WardBeckSystems/MODULES.FILTERS.M472-Equalizer-Module">M472</a> R28</td><td></td></tr>
-<tr><td>10-026</td><td>50K + 50K</td><td></td><td>dual</td><td>Allen-Bradley</td><td><a href="https://github.com/WardBeckSystems/SUBASSEMBLY.SA14-001-Cue-Line-Selector">SA14</a>, <a href="https://github.com/WardBeckSystems/MODULES.INPUT-PRE-AMPS.M490M-Stereo-Input-Module">M490M</a>, <a href="https://github.com/WardBeckSystems/MODULES.INPUT-PRE-AMPS.M490N-Stereo-Input-Module">M490N</a>, <a href="https://github.com/WardBeckSystems/MODULES.INPUT-PRE-AMPS.M480C-Input-Module">M480C</a>, <a href="https://github.com/WardBeckSystems/MODULES.FILTERS.M472-Equalizer-Module">M472</a> R7, R8</td><td>Also listed on M480C (R?), M490M/M490N and SA14-120 preamp drawing 14-120-02-001 (not opened).</td></tr>
-<tr><td>10-027</td><td>5K</td><td></td><td>single</td><td>Clarostat</td><td><a href="https://github.com/WardBeckSystems/MODULES.INPUT-PRE-AMPS.M480B-Input-Module">M480B</a> R54</td><td>Front-panel SENSITIVITY (preamp gain) control. Taper not stated in parts list or legible on schematic.</td></tr>
-<tr><td>10-028</td><td></td><td></td><td></td><td></td><td></td><td>In the 1995 item master (ITEMIMP) with no description; no parts list or drawing names it.</td></tr>
-<tr><td>10-029</td><td></td><td></td><td></td><td></td><td></td><td>In the 1995 item master (ITEMIMP) with no description; no parts list or drawing names it.</td></tr>
-<tr><td>10-032</td><td></td><td></td><td></td><td></td><td></td><td>In the 1995 item master (ITEMIMP) with no description; no parts list or drawing names it.</td></tr>
-<tr><td>10-033</td><td>100K + 100K + 7K5</td><td></td><td>3-section (dual-gang 100K + 7K5, likely concentric)</td><td>Clarostat</td><td><a href="https://github.com/WardBeckSystems/MODULES.SUMMING.M463L-Submaster-Module">M463L</a> R1, R2, R3, R4, R5, R6, R7, R8, R9</td><td>EQ frequency (dual 100K) + Q (7K5) per band, one part per band (HF/MF/LF). Parts list gives no values; values from schematic. Taper not shown. Same circuit as 10-044 (M463LA); difference between 10-033 and 10-044 not documented.</td></tr>
-<tr><td>10-034</td><td></td><td></td><td></td><td></td><td></td><td>In the 1995 item master (ITEMIMP) with no description; no parts list or drawing names it.</td></tr>
-<tr><td>10-035</td><td>2K5</td><td></td><td>quad</td><td>Clarostat</td><td><a href="https://github.com/WardBeckSystems/MODULES.SUMMING.M463L-Submaster-Module">M463L</a> R13, R14, R15, R16, R17, R18, R19, R20, <a href="https://github.com/WardBeckSystems/MODULES.SUMMING.M463LA-Submaster-Module">M463LA</a> R13, R14, R15, R16, R17, R18, R19, R20</td><td>Foldback / reverb-send level controls. 2K5 per section from schematic OCR (not parts list). Taper not shown.</td></tr>
-<tr><td>10-036</td><td>5K</td><td>B (linear)</td><td>single, 1/2 in dia</td><td>Clarostat</td><td><a href="https://github.com/WardBeckSystems/MODULES.AMPLIFIERS.M605A-Audio-Distribution-Amplifier">M605A</a> R201, M7880 (SA14-271 audio assy, front-panel SENSITIVITY via 271P5)</td><td>The M522 index hit is a misread: M522A parts list p19 reads &#x27;R43)/R44) Potentiometer 5K &#x27;B&#x27; Clarostat WBS 10-056&#x27; (image read).</td></tr>
-<tr><td>10-037</td><td>5K</td><td>linear</td><td>single, 1/2 in dia</td><td>Clarostat</td><td><a href="https://github.com/WardBeckSystems/MODULES.INPUT-PRE-AMPS.M521A-Stereo-Input-Module">M521A</a> R143, <a href="https://github.com/WardBeckSystems/MODULES.AMPLIFIERS.M612A-Audio-Distribution-Amplifier">M612A</a> R201, <a href="https://github.com/WardBeckSystems/MODULES.AMPLIFIERS.M609-Remote-Sensitivity-Distribution-Amplifier">M609</a> R201, <a href="https://github.com/WardBeckSystems/MODULES.AMPLIFIERS.M8200-Microphone-Preamplifier">M8200</a> remote input sensitivity pot (external)</td><td>Gain/trim and remote-sensitivity control.</td></tr>
-<tr><td>10-038</td><td>5K</td><td></td><td>single</td><td>Clarostat</td><td><a href="https://github.com/WardBeckSystems/MODULES.INPUT-PRE-AMPS.M480C-Input-Module">M480C</a> R28, R29, R54</td><td>EQ boost/cut controls. Taper and centre detent not stated.</td></tr>
-<tr><td>10-039</td><td>5K</td><td></td><td>quad (4-section ganged/stacked)</td><td>Clarostat</td><td><a href="https://github.com/WardBeckSystems/MODULES.INPUT-PRE-AMPS.M480C-Input-Module">M480C</a> R80, R81, R82, R83</td><td>PAN control. Taper not stated.</td></tr>
-<tr><td>10-040</td><td>1K</td><td></td><td>single</td><td>Clarostat</td><td><a href="https://github.com/WardBeckSystems/MODULES.INPUT-PRE-AMPS.M480C-Input-Module">M480C</a> R25</td><td>SENSITIVITY control. Also asked for on the M480 forum (&#x27;Other WBS Pots needed (WBS 10-040)&#x27;). Taper not stated.</td></tr>
-<tr><td>10-042</td><td>50K + 100K + 5K</td><td></td><td>3-section concentric/stacked (dual 50K+100K HPF + 5K sensitivity), switch</td><td>Allen-Bradley</td><td><a href="https://github.com/WardBeckSystems/MODULES.INPUT-PRE-AMPS.M460M-Input-Module">M460M</a> R12, R13, R14</td><td>R12/R13 = HIGH-PASS filter frequency, R14 = SENSITIVITY on one 3-section part. SW17 (filter in/out at CCW end) appears to be built into the HPF control: switch=true is inferred from OCR wording. Taper not stated.</td></tr>
-<tr><td>10-043</td><td></td><td></td><td></td><td></td><td></td><td>In the 1995 item master (ITEMIMP) with no description; no parts list or drawing names it.</td></tr>
-<tr><td>10-044</td><td>100K + 100K + 7K5</td><td></td><td>3-section (dual-gang 100K + 7K5, likely concentric)</td><td>Clarostat</td><td><a href="https://github.com/WardBeckSystems/MODULES.SUMMING.M463LA-Submaster-Module">M463LA</a> R1, R2, R3, R4, R5, R6, R7, R8, R9</td><td>M463LA version of the M463L EQ frequency+Q control (10-033); same values on schematic. Why the number changed is not documented.</td></tr>
-<tr><td>10-045</td><td>5K</td><td></td><td>dual</td><td>Clarostat</td><td><a href="https://github.com/WardBeckSystems/MODULES.AMPLIFIERS.M612A-Audio-Distribution-Amplifier">M612A</a> R202, R203</td><td>Dual gain control. Taper not stated.</td></tr>
-<tr><td>10-046</td><td>5K</td><td>B (linear)</td><td>single</td><td>Clarostat</td><td><a href="https://github.com/WardBeckSystems/SUBASSEMBLY.SA14-001-Cue-Line-Selector">SA14</a> R11, R49, M7880 (SA14-271) R56</td><td>Left/right SENSITIVITY controls.</td></tr>
-<tr><td>10-047</td><td>5K</td><td></td><td>quad (4-section ganged)</td><td>Clarostat</td><td><a href="https://github.com/WardBeckSystems/MODULES.INPUT-PRE-AMPS.M521A-Stereo-Input-Module">M521A</a> R2, R3, R4, R5, <a href="https://github.com/WardBeckSystems/MODULES.INPUT-PRE-AMPS.M520A-Mono-Input-Module">M520A</a> R66, R67, R68, R69, <a href="https://github.com/WardBeckSystems/MODULES.SUMMING.M523-Stereo-Submaster-Module">M523</a> R1, R2, R3, R4</td><td>PAN (M520A) / BALANCE (M521A, M523). Taper not stated.</td></tr>
-<tr><td>10-048</td><td>1K</td><td></td><td>single</td><td>Clarostat</td><td><a href="https://github.com/WardBeckSystems/MODULES.INPUT-PRE-AMPS.M520A-Mono-Input-Module">M520A</a> R25, POD4 (14-306)</td><td>Not image-checked. Likely a sensitivity control as on M480C R25 (10-040, also 1K), but that function is not confirmed for M520A.</td></tr>
-<tr><td>10-049</td><td>5K</td><td>A (audio/log)</td><td>single</td><td>Clarostat</td><td><a href="https://github.com/WardBeckSystems/MODULES.INPUT-PRE-AMPS.M520A-Mono-Input-Module">M520A</a> R135, R136, R137, R138, <a href="https://github.com/WardBeckSystems/MODULES.INPUT-PRE-AMPS.M521A-Stereo-Input-Module">M521A</a> R120, R121, <a href="https://github.com/WardBeckSystems/MODULES.SUMMING.M523-Stereo-Submaster-Module">M523</a> R102, R103, <a href="https://github.com/WardBeckSystems/MODULES.MONITORING.M475A-Stereo-Monitor-Module">M475A</a> R39, R40, <a href="https://github.com/WardBeckSystems/MODULES.COMMUNICATION.M7880H-Intercom-Module">M7880H</a> R2, M7880 (SA14-271) front-panel headset level, front-panel speaker level</td><td>Mono aux-send / level controls. M475A refs R39/R40 come from OCR column order only (medium).</td></tr>
-<tr><td>10-050</td><td>5K</td><td></td><td>dual</td><td>Clarostat</td><td><a href="https://github.com/WardBeckSystems/MODULES.INPUT-PRE-AMPS.M521A-Stereo-Input-Module">M521A</a> R116, R117, R118, R119, <a href="https://github.com/WardBeckSystems/MODULES.SUMMING.M523-Stereo-Submaster-Module">M523</a> R98, R99, R100, R101</td><td>Stereo aux-send level (the dual version of 10-049). Taper not stated (10-049 is &#x27;A&#x27;, so this one probably is too, but that is not documented).</td></tr>
-<tr><td>10-052</td><td>5K</td><td>B (linear)</td><td>single</td><td>Clarostat</td><td><a href="https://github.com/WardBeckSystems/MODULES.FILTERS.M522-Equalizer-Module">M522</a> R43</td><td>Mono M522 EQ control. The stereo M522A uses 10-056 (5K &#x27;B&#x27;, R43/R44) in this position.</td></tr>
-<tr><td>10-053</td><td>50K</td><td>B (linear)</td><td>dual</td><td>Clarostat</td><td><a href="https://github.com/WardBeckSystems/MODULES.FILTERS.M522-Equalizer-Module">M522</a> R15, R17, M522A R27, R28, <a href="https://github.com/WardBeckSystems/MODULES.FILTERS.M472A-Stereo-Equalizer-Module">M472A</a> R27, R28, <a href="https://github.com/WardBeckSystems/MODULES.FILTERS.M522B-Equalizer-Module">M522B</a>,  M901 (14-152) R4, R6, <a href="https://github.com/WardBeckSystems/MODULES.RENAISSANCE.M920">M920</a> FREQ-H, FREQ-L</td><td>EQ frequency control. &#x27;Dual&#x27; comes from the M472A/M522A bracketed pair; the mono M522 lists R15 and R17 separately (with R16/R18 deleted), which fits two sections of one dual pot but does not prove it. The single 50K &#x27;B&#x27; is 10-054.</td></tr>
-<tr><td>10-054</td><td>50K</td><td>B (linear)</td><td>single</td><td>Clarostat</td><td><a href="https://github.com/WardBeckSystems/MODULES.FILTERS.M522-Equalizer-Module">M522</a> R27, <a href="https://github.com/WardBeckSystems/MODULES.FILTERS.M522B-Equalizer-Module">M522B</a></td><td>Mono EQ frequency. The stereo version takes the dual 10-053 in the same position.</td></tr>
-<tr><td>10-055</td><td>5K</td><td></td><td>dual</td><td>Clarostat</td><td><a href="https://github.com/WardBeckSystems/MODULES.FILTERS.M472A-Stereo-Equalizer-Module">M472A</a> R4, R5, R23, R24, R34, R35, M522A R4, R5, R23, R24, R34, R35,  M562C R1, R2, R3,  M901 (14-152) R1, R2, R3, <a href="https://github.com/WardBeckSystems/MODULES.FILTERS.M522B-Equalizer-Module">M522B</a></td><td>Stereo EQ boost/cut. Dual per the M472A/M522A bracketed pairs; M462C and M922 list single refs (both are stereo EQs, so the parts are probably still dual). The mono M522 uses 10-060 (single 5K) here. Taper not stated.</td></tr>
-<tr><td>10-056</td><td>5K</td><td>linear (B)</td><td>dual (one pot covering R43/R44, stereo L/R pair)</td><td>Clarostat</td><td><a href="https://github.com/WardBeckSystems/MODULES.FILTERS.M472A-Stereo-Equalizer-Module">M472A</a> R43, R44, M522A (stereo) R43, R44</td><td>Stereo counterpart of the mono single 5K linear 10-060 (mono M522 lists R43 as 10-052 with R44 &#x27;delete&#x27;).</td></tr>
-<tr><td>10-057</td><td>50K</td><td>linear (B)</td><td>ganged multi-element (M472A brackets R15-R18 = 4 elements on one pot; likely quad / dual-concentric stereo)</td><td>Clarostat</td><td><a href="https://github.com/WardBeckSystems/MODULES.FILTERS.M472A-Stereo-Equalizer-Module">M472A</a> R15, R16, R17, R18, M522A (stereo) R15, R16, R17, R18, <a href="https://github.com/WardBeckSystems/MODULES.FILTERS.M462C-Stereo-Equalizer-Module">M462C</a> R4, R5, R6, <a href="https://github.com/WardBeckSystems/MODULES.FILTERS.M562C-Stereo-Equalizer-Module">M562C</a> R4, R5, R6,  M901 (14-152 EQ board, 1995) R5, <a href="https://github.com/WardBeckSystems/MODULES.RENAISSANCE.M920">M920</a> FREQ-M</td><td>Value/taper/maker certain. Gang count inferred only from the M472A grouping of 4 refs; M462C lists one 10-057 per ref, so exact construction is not stated anywhere. Used as the mid-frequency control (FREQ-M) of WBS EQs.</td></tr>
-<tr><td>10-059</td><td></td><td></td><td></td><td></td><td></td><td>In the 1995 item master (ITEMIMP) with no description; no parts list or drawing names it.</td></tr>
-<tr><td>10-060</td><td>5K</td><td>linear (B / LIN)</td><td>single</td><td>Clarostat</td><td>M522 (mono) R4, R23, R34, M522B (mono) R1, R2, R3, R4, ST Series stereo console (1985, OB van parts list)</td><td>Mono (single-gang) version of the stereo EQ level/boost-cut pots; the paired stereo refs are &#x27;delete&#x27; in the mono lists.</td></tr>
-<tr><td>10-061</td><td>300 ohm</td><td>log</td><td>quad</td><td></td><td>ST Series stereo console (1985), 880134 CFTO ST console (1988)</td><td>Low-impedance (300 ohm) log pot, quad gang, used as a console-level attenuator in ST-series consoles. No refs given (replaceable-parts list).</td></tr>
-<tr><td>10-065</td><td>5K</td><td></td><td>single (per channel; two per stereo M8204)</td><td>Clarostat</td><td><a href="https://github.com/WardBeckSystems/MODULES.AMPLIFIERS.M8205-Audio-Distribution-Amplifier">M8205</a> R14, M8205B R14,  M8204A (M8205W board), <a href="https://github.com/WardBeckSystems/MODULES.RENAISSANCE.M921">M921</a> R100</td><td>Taper never stated in any source (null). Gain/level pot on the 8200-series DA (trimmers on the same board are Bourns 3006P).</td></tr>
-<tr><td>10-066</td><td>5K</td><td>log (A)</td><td>single</td><td></td><td>M7883) R72, R85, R118, R119, R120</td><td>Same drawing: 10-046 and 10-036 are 5K (B) SENSITIVITY pots; 10-049 also present. Maker not named on the drawing. X14-271.dwg is the same schematic.</td></tr>
-<tr><td>10-067</td><td>5K</td><td>log (A)</td><td>single with switch (SW1 is &#x27;Part of R1&#x27;)</td><td>Clarostat</td><td> microCOM II (14-172 assembly) R1, SW1</td><td>Index hit in M463 (1974 Submaster pdf.md) is an OCR error: page 4-2 image read shows &#x27;WBS 10-007&#x27; for R1-R3 and R4-R6, not 10-067.</td></tr>
-<tr><td>10-068</td><td>5K</td><td>linear</td><td>4x5K linear + 1x5K stacked (5 elements)</td><td></td><td></td><td>No module usage found in the index.</td></tr>
-<tr><td>10-070</td><td></td><td></td><td></td><td></td><td></td><td>In the 1995 item master (ITEMIMP) with no description; no parts list or drawing names it.</td></tr>
-<tr><td>10-071</td><td></td><td></td><td></td><td></td><td></td><td>In the 1995 item master (ITEMIMP) with no description; no parts list or drawing names it.</td></tr>
-<tr><td>10-072</td><td>5K</td><td></td><td>dual</td><td>Clarostat (M901B/M901C, POD5); Piher (M905B list)</td><td><a href="https://github.com/WardBeckSystems/MODULES.RENAISSANCE.M901B-Mic-Input-Module">M901B</a> R77, <a href="https://github.com/WardBeckSystems/MODULES.RENAISSANCE.M901C-Line-Input-Module">M901C</a> R77, M905B (SA14-273 10x1 stereo selector) R22, R43, R60, R95,  POD5A R47, R91</td><td>Taper not stated anywhere. Two makers listed for the same WBS number.</td></tr>
-<tr><td>10-073</td><td>5K</td><td></td><td>single</td><td>Clarostat</td><td><a href="https://github.com/WardBeckSystems/MODULES.RENAISSANCE.M901B-Mic-Input-Module">M901B</a> R66, <a href="https://github.com/WardBeckSystems/MODULES.RENAISSANCE.M901C-Line-Input-Module">M901C</a> R66, <a href="https://github.com/WardBeckSystems/MODULES.METER.M405M-Extended-Range-VU-Monitoring-System">M405M</a> R1 (speaker level)</td><td>Taper not stated.</td></tr>
-<tr><td>10-075</td><td>10K</td><td></td><td>dual</td><td>Clarostat</td><td><a href="https://github.com/WardBeckSystems/MODULES.RENAISSANCE.M901B-Mic-Input-Module">M901B</a> R36, <a href="https://github.com/WardBeckSystems/MODULES.RENAISSANCE.M901C-Line-Input-Module">M901C</a> R36</td><td>Taper not stated.</td></tr>
-<tr><td>10-076</td><td>10K</td><td></td><td>single</td><td></td><td><a href="https://github.com/WardBeckSystems/MODULES.RENAISSANCE.M921">M921</a> R99</td><td>Taper and maker not stated.</td></tr>
-<tr><td>10-079</td><td>10K</td><td>log (A)</td><td>dual</td><td>TOCOS</td><td>R2K console (R203, 1994) control-room monitor level R? (unannotated, dual: U22A/U22B -&gt; U17/U18 SSM2142), POD6 (sold wired; 10-079PCB stereo volume control PCB), REV 3 (2014-15) MAIN-PAN, CUE1-PAN, SENS</td><td>1994 R2K use predates RoHS/TOCOS spec; maker for that era unknown. The 2015 ERP text itself was not found as a text file in the repo by grep.</td></tr>
-<tr><td>10-080</td><td>10K</td><td>linear (B)</td><td>dual, centre detent</td><td></td><td>Big VU Meter REV 5 (EuroConsole) POT_A4, POT_A5</td><td></td></tr>
-<tr><td>10-081</td><td>10K</td><td>log (A)</td><td>dual with dual switch</td><td>TOCOS</td><td> B300_Main (EuroConsole) SKY_POT1, EARTH_POT1, SUN_POT1, GRASS_POT1, REV 3 (2014-15) AUX1, AUX2, AUX3, AUX4, CUE1-VOL / CUEVOL</td><td>EuroConsole README calls the B300 parts &#x27;4 encoders (WBS 10-081)&#x27;; the schematic symbol is a dual pot + dual switch, so README wording is loose.</td></tr>
+<tr>
+<td><a href="#10-001">10-001</a></td>
+<td>50K + 100K + 7K5</td>
+<td></td>
+<td>triple (stacked/ganged, 3 sections) with switch</td>
+<td>Allen-Bradley</td>
+</tr>
+<tr>
+<td><a href="#10-002">10-002</a></td>
+<td>1K</td>
+<td></td>
+<td>quad (4-gang)</td>
+<td>Allen-Bradley</td>
+</tr>
+<tr>
+<td><a href="#10-003">10-003</a></td>
+<td>2K5</td>
+<td></td>
+<td>dual</td>
+<td>Allen-Bradley</td>
+</tr>
+<tr>
+<td><a href="#10-004">10-004</a></td>
+<td>2K5</td>
+<td></td>
+<td>dual</td>
+<td>Allen-Bradley</td>
+</tr>
+<tr>
+<td><a href="#10-005">10-005</a></td>
+<td>2K5 + 2K5</td>
+<td>log (A)</td>
+<td>dual</td>
+<td>Allen-Bradley</td>
+</tr>
+<tr>
+<td><a href="#10-007">10-007</a></td>
+<td>100K + 100K + 7K5</td>
+<td></td>
+<td>triple (3-gang stacked)</td>
+<td>Allen-Bradley</td>
+</tr>
+<tr>
+<td><a href="#10-008">10-008</a></td>
+<td>5K</td>
+<td></td>
+<td>single</td>
+<td>Allen-Bradley (later Clarostat)</td>
+</tr>
+<tr>
+<td><a href="#10-009">10-009</a></td>
+<td>100K + 100K</td>
+<td></td>
+<td>dual</td>
+<td>Allen-Bradley</td>
+</tr>
+<tr>
+<td><a href="#10-011">10-011</a></td>
+<td>2K5</td>
+<td></td>
+<td>quad (4-gang)</td>
+<td>Allen-Bradley</td>
+</tr>
+<tr>
+<td><a href="#10-012">10-012</a></td>
+<td>300</td>
+<td></td>
+<td>dual</td>
+<td>Allen-Bradley</td>
+</tr>
+<tr>
+<td><a href="#10-013">10-013</a></td>
+<td>5K + 7K5</td>
+<td></td>
+<td>dual (two different sections; likely concentric)</td>
+<td>Bourns</td>
+</tr>
+<tr>
+<td><a href="#10-014">10-014</a></td>
+<td>7K5</td>
+<td>linear (B / RZ)</td>
+<td>single</td>
+<td>Clarostat 388 series, conductive plastic (Allen-Bradley until Aug 1988)</td>
+</tr>
+<tr>
+<td><a href="#10-015">10-015</a></td>
+<td>5K</td>
+<td>audio (A / Z)</td>
+<td>single</td>
+<td>Clarostat 388 series, conductive plastic (Allen-Bradley until Aug 1988)</td>
+</tr>
+<tr>
+<td><a href="#10-017">10-017</a></td>
+<td>5K</td>
+<td></td>
+<td>quad (4-gang)</td>
+<td>Bourns (M470A); A/B (M463J)</td>
+</tr>
+<tr>
+<td><a href="#10-019">10-019</a></td>
+<td>7K5</td>
+<td></td>
+<td>single</td>
+<td>Allen-Bradley</td>
+</tr>
+<tr>
+<td><a href="#10-020">10-020</a></td>
+<td>50K + 2K5</td>
+<td>50K section 'B' (linear); 2K5 section not marked</td>
+<td>dual (unequal sections, likely concentric)</td>
+<td>Allen-Bradley</td>
+</tr>
+<tr>
+<td><a href="#10-022">10-022</a></td>
+<td>5K</td>
+<td></td>
+<td>single</td>
+<td>Allen-Bradley</td>
+</tr>
+<tr>
+<td><a href="#10-023">10-023</a></td>
+<td>5K + 5K</td>
+<td>log (A)</td>
+<td>dual</td>
+<td>Allen-Bradley</td>
+</tr>
+<tr>
+<td><a href="#10-025">10-025</a></td>
+<td>50K</td>
+<td>linear (B)</td>
+<td>single</td>
+<td>Allen-Bradley</td>
+</tr>
+<tr>
+<td><a href="#10-026">10-026</a></td>
+<td>50K + 50K</td>
+<td></td>
+<td>dual</td>
+<td>Allen-Bradley</td>
+</tr>
+<tr>
+<td><a href="#10-027">10-027</a></td>
+<td>5K</td>
+<td></td>
+<td>single</td>
+<td>Clarostat</td>
+</tr>
+<tr>
+<td>10-028</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>10-029</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>10-032</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="#10-033">10-033</a></td>
+<td>100K + 100K + 7K5</td>
+<td></td>
+<td>3-section (dual-gang 100K + 7K5, likely concentric)</td>
+<td>Clarostat</td>
+</tr>
+<tr>
+<td>10-034</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="#10-035">10-035</a></td>
+<td>2K5</td>
+<td></td>
+<td>quad</td>
+<td>Clarostat</td>
+</tr>
+<tr>
+<td><a href="#10-036">10-036</a></td>
+<td>5K</td>
+<td>B (linear)</td>
+<td>single, 1/2 in dia</td>
+<td>Clarostat</td>
+</tr>
+<tr>
+<td><a href="#10-037">10-037</a></td>
+<td>5K</td>
+<td>linear</td>
+<td>single, 1/2 in dia</td>
+<td>Clarostat</td>
+</tr>
+<tr>
+<td><a href="#10-038">10-038</a></td>
+<td>5K</td>
+<td></td>
+<td>single</td>
+<td>Clarostat</td>
+</tr>
+<tr>
+<td><a href="#10-039">10-039</a></td>
+<td>5K</td>
+<td></td>
+<td>quad (4-section ganged/stacked)</td>
+<td>Clarostat</td>
+</tr>
+<tr>
+<td><a href="#10-040">10-040</a></td>
+<td>1K</td>
+<td></td>
+<td>single</td>
+<td>Clarostat</td>
+</tr>
+<tr>
+<td><a href="#10-042">10-042</a></td>
+<td>50K + 100K + 5K</td>
+<td></td>
+<td>3-section concentric/stacked (dual 50K+100K HPF + 5K sensitivity)</td>
+<td>Allen-Bradley</td>
+</tr>
+<tr>
+<td>10-043</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="#10-044">10-044</a></td>
+<td>100K + 100K + 7K5</td>
+<td></td>
+<td>3-section (dual-gang 100K + 7K5, likely concentric)</td>
+<td>Clarostat</td>
+</tr>
+<tr>
+<td><a href="#10-045">10-045</a></td>
+<td>5K</td>
+<td></td>
+<td>dual</td>
+<td>Clarostat</td>
+</tr>
+<tr>
+<td><a href="#10-046">10-046</a></td>
+<td>5K</td>
+<td>B (linear)</td>
+<td>single</td>
+<td>Clarostat</td>
+</tr>
+<tr>
+<td><a href="#10-047">10-047</a></td>
+<td>5K</td>
+<td></td>
+<td>quad (4-section ganged)</td>
+<td>Clarostat</td>
+</tr>
+<tr>
+<td><a href="#10-048">10-048</a></td>
+<td>1K</td>
+<td></td>
+<td>single</td>
+<td>Clarostat</td>
+</tr>
+<tr>
+<td><a href="#10-049">10-049</a></td>
+<td>5K</td>
+<td>A (audio/log)</td>
+<td>single</td>
+<td>Clarostat</td>
+</tr>
+<tr>
+<td><a href="#10-050">10-050</a></td>
+<td>5K</td>
+<td></td>
+<td>dual</td>
+<td>Clarostat</td>
+</tr>
+<tr>
+<td><a href="#10-052">10-052</a></td>
+<td>5K</td>
+<td>B (linear)</td>
+<td>single</td>
+<td>Clarostat</td>
+</tr>
+<tr>
+<td><a href="#10-053">10-053</a></td>
+<td>50K</td>
+<td>B (linear)</td>
+<td>dual</td>
+<td>Clarostat</td>
+</tr>
+<tr>
+<td><a href="#10-054">10-054</a></td>
+<td>50K</td>
+<td>B (linear)</td>
+<td>single</td>
+<td>Clarostat</td>
+</tr>
+<tr>
+<td><a href="#10-055">10-055</a></td>
+<td>5K</td>
+<td></td>
+<td>dual</td>
+<td>Clarostat</td>
+</tr>
+<tr>
+<td><a href="#10-056">10-056</a></td>
+<td>5K</td>
+<td>linear (B)</td>
+<td>dual (one pot covering R43/R44, stereo L/R pair)</td>
+<td>Clarostat</td>
+</tr>
+<tr>
+<td><a href="#10-057">10-057</a></td>
+<td>50K</td>
+<td>linear (B)</td>
+<td>ganged multi-element (M472A brackets R15-R18 = 4 elements on one pot; likely quad / dual-concentric stereo)</td>
+<td>Clarostat</td>
+</tr>
+<tr>
+<td>10-059</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="#10-060">10-060</a></td>
+<td>5K</td>
+<td>linear (B / LIN)</td>
+<td>single</td>
+<td>Clarostat</td>
+</tr>
+<tr>
+<td><a href="#10-061">10-061</a></td>
+<td>300 ohm</td>
+<td>log</td>
+<td>quad</td>
+<td></td>
+</tr>
+<tr>
+<td><a href="#10-065">10-065</a></td>
+<td>5K</td>
+<td></td>
+<td>single (per channel; two per stereo M8204)</td>
+<td>Clarostat</td>
+</tr>
+<tr>
+<td><a href="#10-066">10-066</a></td>
+<td>5K</td>
+<td>log (A)</td>
+<td>single</td>
+<td></td>
+</tr>
+<tr>
+<td><a href="#10-067">10-067</a></td>
+<td>5K</td>
+<td>log (A)</td>
+<td>single with switch (SW1 is 'Part of R1')</td>
+<td>Clarostat</td>
+</tr>
+<tr>
+<td><a href="#10-068">10-068</a></td>
+<td>5K</td>
+<td>linear</td>
+<td>4x5K linear + 1x5K stacked (5 elements)</td>
+<td></td>
+</tr>
+<tr>
+<td>10-070</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>10-071</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="#10-072">10-072</a></td>
+<td>5K</td>
+<td></td>
+<td>dual</td>
+<td>Clarostat (M901B/M901C, POD5); Piher (M905B list)</td>
+</tr>
+<tr>
+<td><a href="#10-073">10-073</a></td>
+<td>5K</td>
+<td></td>
+<td>single</td>
+<td>Clarostat</td>
+</tr>
+<tr>
+<td><a href="#10-075">10-075</a></td>
+<td>10K</td>
+<td></td>
+<td>dual</td>
+<td>Clarostat</td>
+</tr>
+<tr>
+<td><a href="#10-076">10-076</a></td>
+<td>10K</td>
+<td></td>
+<td>single</td>
+<td></td>
+</tr>
+<tr>
+<td><a href="#10-079">10-079</a></td>
+<td>10K</td>
+<td>log (A)</td>
+<td>dual</td>
+<td>TOCOS</td>
+</tr>
+<tr>
+<td><a href="#10-080">10-080</a></td>
+<td>10K</td>
+<td>linear (B)</td>
+<td>dual</td>
+<td></td>
+</tr>
+<tr>
+<td><a href="#10-081">10-081</a></td>
+<td>10K</td>
+<td>log (A)</td>
+<td>dual with dual switch</td>
+<td>TOCOS</td>
+</tr>
 </tbody>
 </table>
-
-<p>Numbers in the 10-0XX block that no source names: 10-010, 10-016, 10-018, 10-021, 10-024, 10-030, 10-031, 10-041, 10-051. 10-000 is an OCR misreading of 10-008. 10-006 is an OCR misreading of 10-008.</p>
-<h2 id="10-001">10-001 — triple 50K + 100K + 7K5</h2>
+<p>Never named anywhere: 10-010, 10-016, 10-018, 10-021, 10-024, 10-030, 10-031, 10-041, 10-051. 10-000 is an OCR misreading of 10-008. 10-006 is an OCR misreading of 10-008.</p>
+<p><a id="10-001"></a></p>
+<h3>10-001 — triple 50K + 100K + 7K5</h3>
 <p>Allen-Bradley · switch · <a href="https://github.com/WardBeckSystems/Potentiometers/tree/main/10-001">folder</a></p>
 <p><strong>Used in:</strong> <a href="PAGES/M461.html">M461</a> R52, R53, R54, SW13, <a href="PAGES/M460A.html">M460A</a> R10, R11, R12, SW17, <a href="PAGES/M460B.html">M460B</a> R10, R11, R12, SW17</p>
-<p>Input-module SENSITIVITY + HP FILTER control assembly. Taper of individual sections not marked (on M470A the equivalent 7K5 sensitivity pot is &#x27;B&#x27; taper = WBS 10-014). 10-042 is a stated alternative.</p>
-<h2 id="10-002">10-002 — quad 1K</h2>
+<p>Input-module SENSITIVITY + HP FILTER control assembly. Taper of individual sections not marked (on M470A the equivalent 7K5 sensitivity pot is 'B' taper = WBS 10-014). 10-042 is a stated alternative.</p>
+<p><a id="10-002"></a></p>
+<h3>10-002 — quad 1K</h3>
 <p>Allen-Bradley · <a href="https://github.com/WardBeckSystems/Potentiometers/tree/main/10-002">folder</a></p>
 <p><strong>Used in:</strong> <a href="PAGES/M465.html">M465</a> R5, R6, R7, R8, <a href="PAGES/M471A.html">M471A</a> R5, R6, R7, R8, <a href="PAGES/M461.html">M461</a> R40, R41, R42, R43, <a href="PAGES/M460A.html">M460A</a>, <a href="PAGES/M460B.html">M460B</a> R24, R25, R26, R27, <a href="PAGES/M460M.html">M460M</a> R79, R80, R81, R82, <a href="PAGES/M456B.html">M456B</a> R84, R85, R86, R87, R189, R190, R191, R192, <a href="PAGES/M463.html">M463</a> R24, R25, R26, R27, <a href="PAGES/M463LA.html">M463LA</a> R24, R25, R26, R27, <a href="PAGES/M473B.html">M473B</a>, <a href="PAGES/M463K.html">M463K</a> R24, R25, R26, R27, <a href="PAGES/M463L.html">M463L</a> R24, R25, R26, R27</p>
-<p>Quad 1K PAN pot (ganged with pan-on switch on several modules). Taper not printed. The IKR-10 intercom key panel parts list uses &quot;WBS 10-002&quot; for a 10K SIP resistor network (Bourns) — the number was used twice.</p>
-<h2 id="10-003">10-003 — dual 2K5</h2>
+<p>Quad 1K PAN pot (ganged with pan-on switch on several modules). Taper not printed. The IKR-10 intercom key panel parts list uses "WBS 10-002" for a 10K SIP resistor network (Bourns) — the number was used twice.</p>
+<p><a id="10-003"></a></p>
+<h3>10-003 — dual 2K5</h3>
 <p>Allen-Bradley · <a href="https://github.com/WardBeckSystems/Potentiometers/tree/main/10-003">folder</a></p>
 <p><strong>Used in:</strong> <a href="PAGES/M467.html">M467</a> R15, <a href="PAGES/M460A.html">M460A</a> R17, R18, <a href="PAGES/M490H.html">M490H</a>, <a href="PAGES/M461M.html">M461M</a> R45, R46, R47, R48, <a href="PAGES/M463.html">M463</a>, <a href="PAGES/M463AB.html">M463AB</a>, <a href="PAGES/M463AC.html">M463AC</a>, <a href="PAGES/M463J.html">M463J</a> R37, R38, CONSOLE.880134-CFTO-ST</p>
 <p>Dual 2K5 (stereo/2-section send level). M467 lists only one ref (R15) against it, probably only one section used. On M461 the same R45-R48 positions are 10-005 (dual 2x2.5K A taper), so 10-003 may be the earlier/other-taper equivalent; taper not printed.</p>
-<h2 id="10-004">10-004 — dual 2K5</h2>
+<p><a id="10-004"></a></p>
+<h3>10-004 — dual 2K5</h3>
 <p>Allen-Bradley · <a href="https://github.com/WardBeckSystems/Potentiometers/tree/main/10-004">folder</a></p>
 <p><strong>Used in:</strong> <a href="PAGES/M465.html">M465</a> R3, R4</p>
 <p>Only seen on M465 reverb module. Same value as 10-003/10-005; difference (taper/shaft) not documented.</p>
-<h2 id="10-005">10-005 — dual 2K5 + 2K5 log (A)</h2>
+<p><a id="10-005"></a></p>
+<h3>10-005 — dual 2K5 + 2K5 log (A)</h3>
 <p>Allen-Bradley · <a href="https://github.com/WardBeckSystems/Potentiometers/tree/main/10-005">folder</a></p>
 <p><strong>Used in:</strong> <a href="PAGES/M490K.html">M490K</a> R150, R151, R152, R153, <a href="PAGES/M471A.html">M471A</a> R1, R2, R3, R4, <a href="PAGES/M461.html">M461</a> R45, R46, R47, R48, <a href="PAGES/M490J.html">M490J</a>, <a href="PAGES/M490L.html">M490L</a>, <a href="PAGES/M480C.html">M480C</a></p>
-<p>&#x27;1/2 D&#x27; in item master likely = 1/2-inch diameter body. Also listed for M490J, M490L, M480C in the index (not opened).</p>
-<h2 id="10-007">10-007 — triple 100K + 100K + 7K5</h2>
+<p>'1/2 D' in item master likely = 1/2-inch diameter body. Also listed for M490J, M490L, M480C in the index (not opened).</p>
+<p><a id="10-007"></a></p>
+<h3>10-007 — triple 100K + 100K + 7K5</h3>
 <p>Allen-Bradley · <a href="https://github.com/WardBeckSystems/Potentiometers/tree/main/10-007">folder</a></p>
 <p><strong>Used in:</strong> <a href="PAGES/M460A.html">M460A</a> R4, R5, R6, <a href="PAGES/M460B.html">M460B</a> R4, R5, R6, <a href="PAGES/M460.html">M460</a>, <a href="PAGES/M460M.html">M460M</a>, <a href="PAGES/M463.html">M463</a>, <a href="PAGES/M463K.html">M463K</a>, <a href="PAGES/M462B.html">M462B</a>, <a href="PAGES/M462.html">M462</a></p>
 <p>Parametric EQ mid-band FREQUENCY (dual 100K) + Q (7K5) stacked control. M462B ref list partly from OCR.</p>
-<h2 id="10-008">10-008 — single 5K</h2>
+<p><a id="10-008"></a></p>
+<h3>10-008 — single 5K</h3>
 <p>Allen-Bradley (later Clarostat) · <a href="https://github.com/WardBeckSystems/Potentiometers/tree/main/10-008">folder</a></p>
 <p><strong>Used in:</strong> <a href="PAGES/M480B.html">M480B</a> R20, R25, R34, <a href="PAGES/M460A.html">M460A</a>, <a href="PAGES/M460B.html">M460B</a> R21, R22, R23, <a href="PAGES/M460M.html">M460M</a>, <a href="PAGES/M463.html">M463</a>, <a href="PAGES/M463LA.html">M463LA</a>, <a href="PAGES/M463K.html">M463K</a>, <a href="PAGES/M463L.html">M463L</a>, <a href="PAGES/M462B.html">M462B</a>, <a href="PAGES/M462.html">M462</a> R13, R16, <a href="PAGES/M472.html">M472</a> R5, R22, R25, <a href="PAGES/M609.html">M609</a>, CONSOLE.790236-Maryland-L3242A</p>
 <p>EQ cut/boost pot (centre = flat; no detent stated). Taper not printed (presumably linear for cut/boost). Maker A/B in 1970s lists, Clarostat by 1980 (M480B).</p>
-<h2 id="10-009">10-009 — dual 100K + 100K</h2>
+<p><a id="10-009"></a></p>
+<h3>10-009 — dual 100K + 100K</h3>
 <p>Allen-Bradley · <a href="https://github.com/WardBeckSystems/Potentiometers/tree/main/10-009">folder</a></p>
 <p><strong>Used in:</strong> <a href="PAGES/M480B.html">M480B</a> R45, R61, <a href="PAGES/M460A.html">M460A</a> R1, R2, R7, R8, <a href="PAGES/M460B.html">M460B</a> R1, R2, R7, R8, <a href="PAGES/M463K.html">M463K</a>, <a href="PAGES/M609.html">M609</a></p>
 <p>EQ frequency (state-variable tuning) dual 100K.</p>
-<h2 id="10-011">10-011 — quad 2K5</h2>
+<p><a id="10-011"></a></p>
+<h3>10-011 — quad 2K5</h3>
 <p>Allen-Bradley · <a href="https://github.com/WardBeckSystems/Potentiometers/tree/main/10-011">folder</a></p>
 <p><strong>Used in:</strong> <a href="PAGES/M460A.html">M460A</a> R13, R14, R15, R16, <a href="PAGES/M460B.html">M460B</a> R13, R14, R15, R16, R17, R18, <a href="PAGES/M460.html">M460</a>, <a href="PAGES/M460M.html">M460M</a>, <a href="PAGES/M463.html">M463</a>, <a href="PAGES/M463AB.html">M463AB</a>, <a href="PAGES/M463AC.html">M463AC</a>, <a href="PAGES/M463J.html">M463J</a> R39, R40, R41, R42, <a href="PAGES/M463K.html">M463K</a></p>
-<p>Quad 2K5. On M460B the list puts R17/R18 also under 10-011 &#x27;quad&#x27; while M460A uses 10-003 (dual 2K5) there.</p>
-<h2 id="10-012">10-012 — dual 300</h2>
+<p>Quad 2K5. On M460B the list puts R17/R18 also under 10-011 'quad' while M460A uses 10-003 (dual 2K5) there.</p>
+<p><a id="10-012"></a></p>
+<h3>10-012 — dual 300</h3>
 <p>Allen-Bradley · <a href="https://github.com/WardBeckSystems/Potentiometers/tree/main/10-012">folder</a></p>
 <p><strong>Used in:</strong> CONSOLES.UNPUBLISHED, <a href="PAGES/M465.html">M465</a> R1, R2, <a href="PAGES/M455.html">M455</a>, <a href="PAGES/M481.html">M481</a>, <a href="PAGES/M481B.html">M481B</a> R1, R2, R3, R4, R5, R6, CONSOLE.WBS-St-Series-Stereo-Console, CONSOLE.880134-CFTO-ST</p>
 <p>Dual 300 ohm (low-impedance line-level attenuator).</p>
-<h2 id="10-013">10-013 — dual 5K + 7K5</h2>
+<p><a id="10-013"></a></p>
+<h3>10-013 — dual 5K + 7K5</h3>
 <p>Bourns · <a href="https://github.com/WardBeckSystems/Potentiometers/tree/main/10-013">folder</a></p>
 <p><strong>Used in:</strong> <a href="PAGES/M457.html">M457</a> R1/R2, R3/R4, R5/R6, R7/R8</p>
 <p>Combined MIX LEVEL (5K) + SENSITIVITY (7K5) per channel - a dual with unequal sections, presumably concentric.</p>
-<h2 id="10-014">10-014 — single 7K5 linear (B / RZ)</h2>
+<p><a id="10-014"></a></p>
+<h3>10-014 — single 7K5 linear (B / RZ)</h3>
 <p>Clarostat 388 series, conductive plastic (Allen-Bradley until Aug 1988) · <a href="https://github.com/WardBeckSystems/Potentiometers/tree/main/10-014">folder</a></p>
 <p><strong>Used in:</strong> <a href="PAGES/M467.html">M467</a> R32, <a href="PAGES/M490K.html">M490K</a>, <a href="PAGES/M490B.html">M490B</a>, <a href="PAGES/M470E.html">M470E</a>, <a href="PAGES/M470.html">M470</a>, <a href="PAGES/M470A.html">M470A</a> R26, <a href="PAGES/M461M.html">M461M</a> R54, <a href="PAGES/M470C.html">M470C</a></p>
 <p>WBS STANDARD PARTS drawing, iss 4 (GEB, Aug 19 1988): 295° ±5% rotation, 1–6 oz-in torque, ½ W, 3/8-32 bushing, ¼ in shaft; used on the M470 series. Handwritten Bourns replacement 91A1A-B24-B15. A detented replacement, WBS-L-10-014-Detented, is in the 2015 ERP list.</p>
-<p><a href="https://raw.githubusercontent.com/WardBeckSystems/Potentiometers/main/10-014/1988%20-%20WBS%2010-014%20-%20WBS%20STANDARD%20PARTS%20POTENTIOMETER%20SINGLE%207K5%20OHM%20RZ%20%28B%29%20TAPER%20-%20DRN%20GEB.jpg"><img src="https://raw.githubusercontent.com/WardBeckSystems/Potentiometers/main/10-014/1988%20-%20WBS%2010-014%20-%20WBS%20STANDARD%20PARTS%20POTENTIOMETER%20SINGLE%207K5%20OHM%20RZ%20%28B%29%20TAPER%20-%20DRN%20GEB.jpg" alt="WBS 10-014 drawing" loading="lazy"></a></p>
-<h2 id="10-015">10-015 — single 5K audio (A / Z)</h2>
+<p><a href="https://raw.githubusercontent.com/WardBeckSystems/Potentiometers/main/10-014/1988%20-%20WBS%2010-014%20-%20WBS%20STANDARD%20PARTS%20POTENTIOMETER%20SINGLE%207K5%20OHM%20RZ%20%28B%29%20TAPER%20-%20DRN%20GEB.jpg"><img alt="WBS 10-014" src="https://raw.githubusercontent.com/WardBeckSystems/Potentiometers/main/10-014/1988%20-%20WBS%2010-014%20-%20WBS%20STANDARD%20PARTS%20POTENTIOMETER%20SINGLE%207K5%20OHM%20RZ%20%28B%29%20TAPER%20-%20DRN%20GEB.jpg" /></a></p>
+<p><a id="10-015"></a></p>
+<h3>10-015 — single 5K audio (A / Z)</h3>
 <p>Clarostat 388 series, conductive plastic (Allen-Bradley until Aug 1988) · <a href="https://github.com/WardBeckSystems/Potentiometers/tree/main/10-015">folder</a></p>
 <p><strong>Used in:</strong> <a href="PAGES/M467.html">M467</a>, <a href="PAGES/M480B.html">M480B</a>, <a href="PAGES/M470E.html">M470E</a>, <a href="PAGES/M471C.html">M471C</a>, <a href="PAGES/M470A.html">M470A</a> R100, R101, R102, R103, <a href="PAGES/M470C.html">M470C</a>, <a href="PAGES/M480C.html">M480C</a>, <a href="PAGES/M457A.html">M457A</a>, <a href="PAGES/M475.html">M475</a>, <a href="PAGES/M451.html">M451</a>, <a href="PAGES/M482B.html">M482B</a>, <a href="PAGES/M479.html">M479</a>, <a href="PAGES/M497D.html">M497D</a>, <a href="PAGES/M497A.html">M497A</a>, <a href="PAGES/M463LA.html">M463LA</a>, <a href="PAGES/M473A.html">M473A</a>, <a href="PAGES/M453.html">M453</a>, <a href="PAGES/M481.html">M481</a>, <a href="PAGES/M453A.html">M453A</a>, <a href="PAGES/M481B.html">M481B</a></p>
 <p>WBS STANDARD PARTS drawing, iss 4 (GEB, Aug 19 1988): 295° ±5% rotation, 1–6 oz-in torque, ½ W, 3/8-32 bushing, ¼ in shaft; used on the M470 series. Handwritten Bourns replacement 91A1A-B24-D13.</p>
-<p><a href="https://raw.githubusercontent.com/WardBeckSystems/Potentiometers/main/10-015/1988%20-%20WBS%2010-015%20-%20DRN%20GEB%20-%20ISS%204.jpg"><img src="https://raw.githubusercontent.com/WardBeckSystems/Potentiometers/main/10-015/1988%20-%20WBS%2010-015%20-%20DRN%20GEB%20-%20ISS%204.jpg" alt="WBS 10-015 drawing" loading="lazy"></a></p>
-<h2 id="10-017">10-017 — quad 5K</h2>
+<p><a href="https://raw.githubusercontent.com/WardBeckSystems/Potentiometers/main/10-015/1988%20-%20WBS%2010-015%20-%20DRN%20GEB%20-%20ISS%204.jpg"><img alt="WBS 10-015" src="https://raw.githubusercontent.com/WardBeckSystems/Potentiometers/main/10-015/1988%20-%20WBS%2010-015%20-%20DRN%20GEB%20-%20ISS%204.jpg" /></a></p>
+<p><a id="10-017"></a></p>
+<h3>10-017 — quad 5K</h3>
 <p>Bourns (M470A); A/B (M463J) · <a href="https://github.com/WardBeckSystems/Potentiometers/tree/main/10-017">folder</a></p>
 <p><strong>Used in:</strong> <a href="PAGES/M490F.html">M490F</a>, <a href="PAGES/M490K.html">M490K</a>, <a href="PAGES/M490J.html">M490J</a>, <a href="PAGES/M490L.html">M490L</a>, <a href="PAGES/M470E.html">M470E</a>, <a href="PAGES/M471C.html">M471C</a>, <a href="PAGES/M470A.html">M470A</a> R84, R85, R86, R87, <a href="PAGES/M470C.html">M470C</a>, <a href="PAGES/M463.html">M463</a>, <a href="PAGES/M463AB.html">M463AB</a>, <a href="PAGES/M463AC.html">M463AC</a>, <a href="PAGES/M463J.html">M463J</a> R29, R30, R31, R32</p>
 <p>Quad 5K PAN pot. Taper not printed.</p>
-<h2 id="10-019">10-019 — single 7K5</h2>
+<p><a id="10-019"></a></p>
+<h3>10-019 — single 7K5</h3>
 <p>Allen-Bradley · <a href="https://github.com/WardBeckSystems/Potentiometers/tree/main/10-019">folder</a></p>
 <p><strong>Used in:</strong> <a href="PAGES/M466.html">M466</a> R45, R98</p>
 <p>Release-time controls. Taper not printed.</p>
-<h2 id="10-020">10-020 — dual 50K + 2K5 50K section &#x27;B&#x27; (linear); 2K5 section not marked</h2>
+<p><a id="10-020"></a></p>
+<h3>10-020 — dual 50K + 2K5 50K section 'B' (linear); 2K5 section not marked</h3>
 <p>Allen-Bradley · <a href="https://github.com/WardBeckSystems/Potentiometers/tree/main/10-020">folder</a></p>
 <p><strong>Used in:</strong> <a href="PAGES/M466.html">M466</a> R59, R72</p>
-<p>DE-ESS (50K B) + MAKE-UP GAIN (2K5) on one shaft pair. The &#x27;10-020&#x27; hits in DOCUMENTS / INTERCOM.940243-Centennial-College (texcote paint drawing 940243-03-001) are unrelated text, not this pot.</p>
-<h2 id="10-022">10-022 — single 5K</h2>
+<p>DE-ESS (50K B) + MAKE-UP GAIN (2K5) on one shaft pair. The '10-020' hits in DOCUMENTS / INTERCOM.940243-Centennial-College (texcote paint drawing 940243-03-001) are unrelated text, not this pot.</p>
+<p><a id="10-022"></a></p>
+<h3>10-022 — single 5K</h3>
 <p>Allen-Bradley · <a href="https://github.com/WardBeckSystems/Potentiometers/tree/main/10-022">folder</a></p>
 <p><strong>Used in:</strong> <a href="PAGES/M456B.html">M456B</a> R68, R69, R70, R71, R173, R174, R175, R176</p>
 <p>Taper not printed; distinct from 10-008/10-015 (both also 5K singles) by taper or shaft, undocumented.</p>
-<h2 id="10-023">10-023 — dual 5K + 5K log (A)</h2>
+<p><a id="10-023"></a></p>
+<h3>10-023 — dual 5K + 5K log (A)</h3>
 <p>Allen-Bradley · <a href="https://github.com/WardBeckSystems/Potentiometers/tree/main/10-023">folder</a></p>
 <p><strong>Used in:</strong> CONSOLES.UNPUBLISHED, <a href="PAGES/M490F.html">M490F</a>, <a href="PAGES/M490N.html">M490N</a>, <a href="PAGES/M495.html">M495</a> R25, R26, <a href="PAGES/M475A.html">M475A</a> R15, R16, CONSOLE.880651-TVO-M1204B</p>
-<p>Stereo monitor level. Also on M490F, M490N and TVO 880651 monitor-mix schematic (not opened). Same page shows WBS 10-049 = single 5K &#x27;A&#x27; Clarostat.</p>
-<h2 id="10-025">10-025 — single 50K linear (B)</h2>
+<p>Stereo monitor level. Also on M490F, M490N and TVO 880651 monitor-mix schematic (not opened). Same page shows WBS 10-049 = single 5K 'A' Clarostat.</p>
+<p><a id="10-025"></a></p>
+<h3>10-025 — single 50K linear (B)</h3>
 <p>Allen-Bradley · <a href="https://github.com/WardBeckSystems/Potentiometers/tree/main/10-025">folder</a></p>
 <p><strong>Used in:</strong> <a href="PAGES/M472.html">M472</a> R28</p>
-<h2 id="10-026">10-026 — dual 50K + 50K</h2>
+<p><a id="10-026"></a></p>
+<h3>10-026 — dual 50K + 50K</h3>
 <p>Allen-Bradley · <a href="https://github.com/WardBeckSystems/Potentiometers/tree/main/10-026">folder</a></p>
 <p><strong>Used in:</strong> <a href="https://github.com/WardBeckSystems/SUBASSEMBLY.SA14-001-Cue-Line-Selector">SA14</a>, <a href="PAGES/M490M.html">M490M</a>, <a href="PAGES/M490N.html">M490N</a>, <a href="PAGES/M480C.html">M480C</a>, <a href="PAGES/M472.html">M472</a> R7, R8</p>
 <p>Also listed on M480C (R?), M490M/M490N and SA14-120 preamp drawing 14-120-02-001 (not opened).</p>
-<h2 id="10-027">10-027 — single 5K</h2>
+<p><a id="10-027"></a></p>
+<h3>10-027 — single 5K</h3>
 <p>Clarostat · <a href="https://github.com/WardBeckSystems/Potentiometers/tree/main/10-027">folder</a></p>
 <p><strong>Used in:</strong> <a href="PAGES/M480B.html">M480B</a> R54</p>
 <p>Front-panel SENSITIVITY (preamp gain) control. Taper not stated in parts list or legible on schematic.</p>
-<h2 id="10-033">10-033 — 3-section 100K + 100K + 7K5</h2>
+<p><a id="10-033"></a></p>
+<h3>10-033 — 3-section 100K + 100K + 7K5</h3>
 <p>Clarostat · <a href="https://github.com/WardBeckSystems/Potentiometers/tree/main/10-033">folder</a></p>
 <p><strong>Used in:</strong> <a href="PAGES/M463L.html">M463L</a> R1, R2, R3, R4, R5, R6, R7, R8, R9</p>
 <p>EQ frequency (dual 100K) + Q (7K5) per band, one part per band (HF/MF/LF). Parts list gives no values; values from schematic. Taper not shown. Same circuit as 10-044 (M463LA); difference between 10-033 and 10-044 not documented.</p>
-<h2 id="10-035">10-035 — quad 2K5</h2>
+<p><a id="10-035"></a></p>
+<h3>10-035 — quad 2K5</h3>
 <p>Clarostat · <a href="https://github.com/WardBeckSystems/Potentiometers/tree/main/10-035">folder</a></p>
 <p><strong>Used in:</strong> <a href="PAGES/M463L.html">M463L</a> R13, R14, R15, R16, R17, R18, R19, R20, <a href="PAGES/M463LA.html">M463LA</a> R13, R14, R15, R16, R17, R18, R19, R20</p>
 <p>Foldback / reverb-send level controls. 2K5 per section from schematic OCR (not parts list). Taper not shown.</p>
-<h2 id="10-036">10-036 — single 5K B (linear)</h2>
+<p><a id="10-036"></a></p>
+<h3>10-036 — single 5K B (linear)</h3>
 <p>Clarostat · <a href="https://github.com/WardBeckSystems/Potentiometers/tree/main/10-036">folder</a></p>
 <p><strong>Used in:</strong> <a href="PAGES/M605A.html">M605A</a> R201, M7880 (SA14-271 audio assy, front-panel SENSITIVITY via 271P5)</p>
-<p>The M522 index hit is a misread: M522A parts list p19 reads &#x27;R43)/R44) Potentiometer 5K &#x27;B&#x27; Clarostat WBS 10-056&#x27; (image read).</p>
-<h2 id="10-037">10-037 — single 5K linear</h2>
+<p>The M522 index hit is a misread: M522A parts list p19 reads 'R43)/R44) Potentiometer 5K 'B' Clarostat WBS 10-056' (image read).</p>
+<p><a id="10-037"></a></p>
+<h3>10-037 — single 5K linear</h3>
 <p>Clarostat · <a href="https://github.com/WardBeckSystems/Potentiometers/tree/main/10-037">folder</a></p>
 <p><strong>Used in:</strong> <a href="PAGES/M521A.html">M521A</a> R143, <a href="PAGES/M612A.html">M612A</a> R201, <a href="PAGES/M609.html">M609</a> R201, <a href="PAGES/M8200.html">M8200</a> remote input sensitivity pot (external)</p>
 <p>Gain/trim and remote-sensitivity control.</p>
-<h2 id="10-038">10-038 — single 5K</h2>
+<p><a id="10-038"></a></p>
+<h3>10-038 — single 5K</h3>
 <p>Clarostat · <a href="https://github.com/WardBeckSystems/Potentiometers/tree/main/10-038">folder</a></p>
 <p><strong>Used in:</strong> <a href="PAGES/M480C.html">M480C</a> R28, R29, R54</p>
 <p>EQ boost/cut controls. Taper and centre detent not stated.</p>
-<h2 id="10-039">10-039 — quad 5K</h2>
+<p><a id="10-039"></a></p>
+<h3>10-039 — quad 5K</h3>
 <p>Clarostat · <a href="https://github.com/WardBeckSystems/Potentiometers/tree/main/10-039">folder</a></p>
 <p><strong>Used in:</strong> <a href="PAGES/M480C.html">M480C</a> R80, R81, R82, R83</p>
 <p>PAN control. Taper not stated.</p>
-<h2 id="10-040">10-040 — single 1K</h2>
+<p><a id="10-040"></a></p>
+<h3>10-040 — single 1K</h3>
 <p>Clarostat · <a href="https://github.com/WardBeckSystems/Potentiometers/tree/main/10-040">folder</a></p>
 <p><strong>Used in:</strong> <a href="PAGES/M480C.html">M480C</a> R25</p>
-<p>SENSITIVITY control. Also asked for on the M480 forum (&#x27;Other WBS Pots needed (WBS 10-040)&#x27;). Taper not stated.</p>
-<h2 id="10-042">10-042 — 3-section concentric/stacked 50K + 100K + 5K</h2>
+<p>SENSITIVITY control. Also asked for on the M480 forum ('Other WBS Pots needed (WBS 10-040)'). Taper not stated.</p>
+<p><a id="10-042"></a></p>
+<h3>10-042 — 3-section concentric/stacked 50K + 100K + 5K</h3>
 <p>Allen-Bradley · switch · <a href="https://github.com/WardBeckSystems/Potentiometers/tree/main/10-042">folder</a></p>
 <p><strong>Used in:</strong> <a href="PAGES/M460M.html">M460M</a> R12, R13, R14</p>
 <p>R12/R13 = HIGH-PASS filter frequency, R14 = SENSITIVITY on one 3-section part. SW17 (filter in/out at CCW end) appears to be built into the HPF control: switch=true is inferred from OCR wording. Taper not stated.</p>
-<h2 id="10-044">10-044 — 3-section 100K + 100K + 7K5</h2>
+<p><a id="10-044"></a></p>
+<h3>10-044 — 3-section 100K + 100K + 7K5</h3>
 <p>Clarostat · <a href="https://github.com/WardBeckSystems/Potentiometers/tree/main/10-044">folder</a></p>
 <p><strong>Used in:</strong> <a href="PAGES/M463LA.html">M463LA</a> R1, R2, R3, R4, R5, R6, R7, R8, R9</p>
 <p>M463LA version of the M463L EQ frequency+Q control (10-033); same values on schematic. Why the number changed is not documented.</p>
-<h2 id="10-045">10-045 — dual 5K</h2>
+<p><a id="10-045"></a></p>
+<h3>10-045 — dual 5K</h3>
 <p>Clarostat · <a href="https://github.com/WardBeckSystems/Potentiometers/tree/main/10-045">folder</a></p>
 <p><strong>Used in:</strong> <a href="PAGES/M612A.html">M612A</a> R202, R203</p>
 <p>Dual gain control. Taper not stated.</p>
-<h2 id="10-046">10-046 — single 5K B (linear)</h2>
+<p><a id="10-046"></a></p>
+<h3>10-046 — single 5K B (linear)</h3>
 <p>Clarostat · <a href="https://github.com/WardBeckSystems/Potentiometers/tree/main/10-046">folder</a></p>
 <p><strong>Used in:</strong> <a href="https://github.com/WardBeckSystems/SUBASSEMBLY.SA14-001-Cue-Line-Selector">SA14</a> R11, R49, M7880 (SA14-271) R56</p>
 <p>Left/right SENSITIVITY controls.</p>
-<h2 id="10-047">10-047 — quad 5K</h2>
+<p><a id="10-047"></a></p>
+<h3>10-047 — quad 5K</h3>
 <p>Clarostat · <a href="https://github.com/WardBeckSystems/Potentiometers/tree/main/10-047">folder</a></p>
 <p><strong>Used in:</strong> <a href="PAGES/M521A.html">M521A</a> R2, R3, R4, R5, <a href="PAGES/M520A.html">M520A</a> R66, R67, R68, R69, <a href="PAGES/M523.html">M523</a> R1, R2, R3, R4</p>
 <p>PAN (M520A) / BALANCE (M521A, M523). Taper not stated.</p>
-<h2 id="10-048">10-048 — single 1K</h2>
+<p><a id="10-048"></a></p>
+<h3>10-048 — single 1K</h3>
 <p>Clarostat · <a href="https://github.com/WardBeckSystems/Potentiometers/tree/main/10-048">folder</a></p>
 <p><strong>Used in:</strong> <a href="PAGES/M520A.html">M520A</a> R25, POD4 (14-306)</p>
 <p>Not image-checked. Likely a sensitivity control as on M480C R25 (10-040, also 1K), but that function is not confirmed for M520A.</p>
-<h2 id="10-049">10-049 — single 5K A (audio/log)</h2>
+<p><a id="10-049"></a></p>
+<h3>10-049 — single 5K A (audio/log)</h3>
 <p>Clarostat · <a href="https://github.com/WardBeckSystems/Potentiometers/tree/main/10-049">folder</a></p>
 <p><strong>Used in:</strong> <a href="PAGES/M520A.html">M520A</a> R135, R136, R137, R138, <a href="PAGES/M521A.html">M521A</a> R120, R121, <a href="PAGES/M523.html">M523</a> R102, R103, <a href="PAGES/M475A.html">M475A</a> R39, R40, <a href="PAGES/M7880H.html">M7880H</a> R2, M7880 (SA14-271) front-panel headset level, front-panel speaker level</p>
 <p>Mono aux-send / level controls. M475A refs R39/R40 come from OCR column order only (medium).</p>
-<h2 id="10-050">10-050 — dual 5K</h2>
+<p><a id="10-050"></a></p>
+<h3>10-050 — dual 5K</h3>
 <p>Clarostat · <a href="https://github.com/WardBeckSystems/Potentiometers/tree/main/10-050">folder</a></p>
 <p><strong>Used in:</strong> <a href="PAGES/M521A.html">M521A</a> R116, R117, R118, R119, <a href="PAGES/M523.html">M523</a> R98, R99, R100, R101</p>
-<p>Stereo aux-send level (the dual version of 10-049). Taper not stated (10-049 is &#x27;A&#x27;, so this one probably is too, but that is not documented).</p>
-<h2 id="10-052">10-052 — single 5K B (linear)</h2>
+<p>Stereo aux-send level (the dual version of 10-049). Taper not stated (10-049 is 'A', so this one probably is too, but that is not documented).</p>
+<p><a id="10-052"></a></p>
+<h3>10-052 — single 5K B (linear)</h3>
 <p>Clarostat · <a href="https://github.com/WardBeckSystems/Potentiometers/tree/main/10-052">folder</a></p>
 <p><strong>Used in:</strong> <a href="PAGES/M522.html">M522</a> R43</p>
-<p>Mono M522 EQ control. The stereo M522A uses 10-056 (5K &#x27;B&#x27;, R43/R44) in this position.</p>
-<h2 id="10-053">10-053 — dual 50K B (linear)</h2>
+<p>Mono M522 EQ control. The stereo M522A uses 10-056 (5K 'B', R43/R44) in this position.</p>
+<p><a id="10-053"></a></p>
+<h3>10-053 — dual 50K B (linear)</h3>
 <p>Clarostat · <a href="https://github.com/WardBeckSystems/Potentiometers/tree/main/10-053">folder</a></p>
 <p><strong>Used in:</strong> <a href="PAGES/M522.html">M522</a> R15, R17, M522A R27, R28, <a href="PAGES/M472A.html">M472A</a> R27, R28, <a href="PAGES/M522B.html">M522B</a>,  M901 (14-152) R4, R6, <a href="PAGES/M920.html">M920</a> FREQ-H, FREQ-L</p>
-<p>EQ frequency control. &#x27;Dual&#x27; comes from the M472A/M522A bracketed pair; the mono M522 lists R15 and R17 separately (with R16/R18 deleted), which fits two sections of one dual pot but does not prove it. The single 50K &#x27;B&#x27; is 10-054.</p>
-<h2 id="10-054">10-054 — single 50K B (linear)</h2>
+<p>EQ frequency control. 'Dual' comes from the M472A/M522A bracketed pair; the mono M522 lists R15 and R17 separately (with R16/R18 deleted), which fits two sections of one dual pot but does not prove it. The single 50K 'B' is 10-054.</p>
+<p><a id="10-054"></a></p>
+<h3>10-054 — single 50K B (linear)</h3>
 <p>Clarostat · <a href="https://github.com/WardBeckSystems/Potentiometers/tree/main/10-054">folder</a></p>
 <p><strong>Used in:</strong> <a href="PAGES/M522.html">M522</a> R27, <a href="PAGES/M522B.html">M522B</a></p>
 <p>Mono EQ frequency. The stereo version takes the dual 10-053 in the same position.</p>
-<h2 id="10-055">10-055 — dual 5K</h2>
+<p><a id="10-055"></a></p>
+<h3>10-055 — dual 5K</h3>
 <p>Clarostat · <a href="https://github.com/WardBeckSystems/Potentiometers/tree/main/10-055">folder</a></p>
 <p><strong>Used in:</strong> <a href="PAGES/M472A.html">M472A</a> R4, R5, R23, R24, R34, R35, M522A R4, R5, R23, R24, R34, R35,  M562C R1, R2, R3,  M901 (14-152) R1, R2, R3, <a href="PAGES/M522B.html">M522B</a></p>
 <p>Stereo EQ boost/cut. Dual per the M472A/M522A bracketed pairs; M462C and M922 list single refs (both are stereo EQs, so the parts are probably still dual). The mono M522 uses 10-060 (single 5K) here. Taper not stated.</p>
-<h2 id="10-056">10-056 — dual 5K linear (B)</h2>
+<p><a id="10-056"></a></p>
+<h3>10-056 — dual 5K linear (B)</h3>
 <p>Clarostat · <a href="https://github.com/WardBeckSystems/Potentiometers/tree/main/10-056">folder</a></p>
 <p><strong>Used in:</strong> <a href="PAGES/M472A.html">M472A</a> R43, R44, M522A (stereo) R43, R44</p>
-<p>Stereo counterpart of the mono single 5K linear 10-060 (mono M522 lists R43 as 10-052 with R44 &#x27;delete&#x27;).</p>
-<h2 id="10-057">10-057 — ganged multi-element 50K linear (B)</h2>
+<p>Stereo counterpart of the mono single 5K linear 10-060 (mono M522 lists R43 as 10-052 with R44 'delete').</p>
+<p><a id="10-057"></a></p>
+<h3>10-057 — ganged multi-element 50K linear (B)</h3>
 <p>Clarostat · <a href="https://github.com/WardBeckSystems/Potentiometers/tree/main/10-057">folder</a></p>
 <p><strong>Used in:</strong> <a href="PAGES/M472A.html">M472A</a> R15, R16, R17, R18, M522A (stereo) R15, R16, R17, R18, <a href="PAGES/M462C.html">M462C</a> R4, R5, R6, <a href="PAGES/M562C.html">M562C</a> R4, R5, R6,  M901 (14-152 EQ board, 1995) R5, <a href="PAGES/M920.html">M920</a> FREQ-M</p>
 <p>Value/taper/maker certain. Gang count inferred only from the M472A grouping of 4 refs; M462C lists one 10-057 per ref, so exact construction is not stated anywhere. Used as the mid-frequency control (FREQ-M) of WBS EQs.</p>
-<h2 id="10-060">10-060 — single 5K linear (B / LIN)</h2>
+<p><a id="10-060"></a></p>
+<h3>10-060 — single 5K linear (B / LIN)</h3>
 <p>Clarostat · <a href="https://github.com/WardBeckSystems/Potentiometers/tree/main/10-060">folder</a></p>
 <p><strong>Used in:</strong> M522 (mono) R4, R23, R34, M522B (mono) R1, R2, R3, R4, ST Series stereo console (1985, OB van parts list)</p>
-<p>Mono (single-gang) version of the stereo EQ level/boost-cut pots; the paired stereo refs are &#x27;delete&#x27; in the mono lists.</p>
-<h2 id="10-061">10-061 — quad 300 ohm log</h2>
+<p>Mono (single-gang) version of the stereo EQ level/boost-cut pots; the paired stereo refs are 'delete' in the mono lists.</p>
+<p><a id="10-061"></a></p>
+<h3>10-061 — quad 300 ohm log</h3>
 <p><a href="https://github.com/WardBeckSystems/Potentiometers/tree/main/10-061">folder</a></p>
 <p><strong>Used in:</strong> ST Series stereo console (1985), 880134 CFTO ST console (1988)</p>
 <p>Low-impedance (300 ohm) log pot, quad gang, used as a console-level attenuator in ST-series consoles. No refs given (replaceable-parts list).</p>
-<h2 id="10-065">10-065 — single 5K</h2>
+<p><a id="10-065"></a></p>
+<h3>10-065 — single 5K</h3>
 <p>Clarostat · <a href="https://github.com/WardBeckSystems/Potentiometers/tree/main/10-065">folder</a></p>
 <p><strong>Used in:</strong> <a href="PAGES/M8205.html">M8205</a> R14, <a href="PAGES/M8205B.html">M8205B</a> R14,  M8204A (M8205W board), <a href="PAGES/M921.html">M921</a> R100</p>
 <p>Taper never stated in any source (null). Gain/level pot on the 8200-series DA (trimmers on the same board are Bourns 3006P).</p>
-<h2 id="10-066">10-066 — single 5K log (A)</h2>
+<p><a id="10-066"></a></p>
+<h3>10-066 — single 5K log (A)</h3>
 <p><a href="https://github.com/WardBeckSystems/Potentiometers/tree/main/10-066">folder</a></p>
 <p><strong>Used in:</strong> M7883) R72, R85, R118, R119, R120</p>
 <p>Same drawing: 10-046 and 10-036 are 5K (B) SENSITIVITY pots; 10-049 also present. Maker not named on the drawing. X14-271.dwg is the same schematic.</p>
-<h2 id="10-067">10-067 — single with switch 5K log (A)</h2>
+<p><a id="10-067"></a></p>
+<h3>10-067 — single with switch 5K log (A)</h3>
 <p>Clarostat · switch · <a href="https://github.com/WardBeckSystems/Potentiometers/tree/main/10-067">folder</a></p>
 <p><strong>Used in:</strong>  microCOM II (14-172 assembly) R1, SW1</p>
-<p>Index hit in M463 (1974 Submaster pdf.md) is an OCR error: page 4-2 image read shows &#x27;WBS 10-007&#x27; for R1-R3 and R4-R6, not 10-067.</p>
-<h2 id="10-068">10-068 — 4x5K linear + 1x5K stacked 5K linear</h2>
+<p>Index hit in M463 (1974 Submaster pdf.md) is an OCR error: page 4-2 image read shows 'WBS 10-007' for R1-R3 and R4-R6, not 10-067.</p>
+<p><a id="10-068"></a></p>
+<h3>10-068 — 4x5K linear + 1x5K stacked 5K linear</h3>
 <p><a href="https://github.com/WardBeckSystems/Potentiometers/tree/main/10-068">folder</a></p>
 <p>No module usage found in the index.</p>
-<h2 id="10-072">10-072 — dual 5K</h2>
+<p><a id="10-072"></a></p>
+<h3>10-072 — dual 5K</h3>
 <p>Clarostat (M901B/M901C, POD5); Piher (M905B list) · <a href="https://github.com/WardBeckSystems/Potentiometers/tree/main/10-072">folder</a></p>
 <p><strong>Used in:</strong> <a href="PAGES/M901B.html">M901B</a> R77, <a href="PAGES/M901C.html">M901C</a> R77, M905B (SA14-273 10x1 stereo selector) R22, R43, R60, R95,  POD5A R47, R91</p>
 <p>Taper not stated anywhere. Two makers listed for the same WBS number.</p>
-<h2 id="10-073">10-073 — single 5K</h2>
+<p><a id="10-073"></a></p>
+<h3>10-073 — single 5K</h3>
 <p>Clarostat · <a href="https://github.com/WardBeckSystems/Potentiometers/tree/main/10-073">folder</a></p>
 <p><strong>Used in:</strong> <a href="PAGES/M901B.html">M901B</a> R66, <a href="PAGES/M901C.html">M901C</a> R66, <a href="PAGES/M405M.html">M405M</a> R1 (speaker level)</p>
 <p>Taper not stated.</p>
-<h2 id="10-075">10-075 — dual 10K</h2>
+<p><a id="10-075"></a></p>
+<h3>10-075 — dual 10K</h3>
 <p>Clarostat · <a href="https://github.com/WardBeckSystems/Potentiometers/tree/main/10-075">folder</a></p>
 <p><strong>Used in:</strong> <a href="PAGES/M901B.html">M901B</a> R36, <a href="PAGES/M901C.html">M901C</a> R36</p>
 <p>Taper not stated.</p>
-<h2 id="10-076">10-076 — single 10K</h2>
+<p><a id="10-076"></a></p>
+<h3>10-076 — single 10K</h3>
 <p><a href="https://github.com/WardBeckSystems/Potentiometers/tree/main/10-076">folder</a></p>
 <p><strong>Used in:</strong> <a href="PAGES/M921.html">M921</a> R99</p>
 <p>Taper and maker not stated.</p>
-<h2 id="10-079">10-079 — dual 10K log (A)</h2>
+<p><a id="10-079"></a></p>
+<h3>10-079 — dual 10K log (A)</h3>
 <p>TOCOS · <a href="https://github.com/WardBeckSystems/Potentiometers/tree/main/10-079">folder</a></p>
 <p><strong>Used in:</strong> R2K console (R203, 1994) control-room monitor level R? (unannotated, dual: U22A/U22B -&gt; U17/U18 SSM2142), POD6 (sold wired; 10-079PCB stereo volume control PCB), REV 3 (2014-15) MAIN-PAN, CUE1-PAN, SENS</p>
 <p>1994 R2K use predates RoHS/TOCOS spec; maker for that era unknown. The 2015 ERP text itself was not found as a text file in the repo by grep.</p>
-<h2 id="10-080">10-080 — dual 10K linear (B)</h2>
+<p><a id="10-080"></a></p>
+<h3>10-080 — dual 10K linear (B)</h3>
 <p>centre detent · <a href="https://github.com/WardBeckSystems/Potentiometers/tree/main/10-080">folder</a></p>
 <p><strong>Used in:</strong> Big VU Meter REV 5 (EuroConsole) POT_A4, POT_A5</p>
-<h2 id="10-081">10-081 — dual with dual switch 10K log (A)</h2>
+<p><a id="10-081"></a></p>
+<h3>10-081 — dual with dual switch 10K log (A)</h3>
 <p>TOCOS · switch · <a href="https://github.com/WardBeckSystems/Potentiometers/tree/main/10-081">folder</a></p>
 <p><strong>Used in:</strong>  B300_Main (EuroConsole) SKY_POT1, EARTH_POT1, SUN_POT1, GRASS_POT1, REV 3 (2014-15) AUX1, AUX2, AUX3, AUX4, CUE1-VOL / CUEVOL</p>
-<p>EuroConsole README calls the B300 parts &#x27;4 encoders (WBS 10-081)&#x27;; the schematic symbol is a dual pot + dual switch, so README wording is loose.</p><div class="foot">An archive by Anthony Peter Kuzub · <a href="https://wbsps.ca">WBSps.ca</a><br><small>synthesized by tools/internal_parts.py from _catalog/internal_parts.json</small></div></article><script src="_catalog/wbs_scan.js?v=7792b3a7"></script></body></html>
+<p>EuroConsole README calls the B300 parts '4 encoders (WBS 10-081)'; the schematic symbol is a dual pot + dual switch, so README wording is loose.</p>
+<p><em>Synthesized by <code>tools/internal_parts.py</code> from <code>_catalog/internal_parts.json</code>.</em></p><div class="foot">An archive by Anthony Peter Kuzub · <a href="https://wbsps.ca">WBSps.ca</a><br><small>generated from Potentiometers.md</small></div></article><script src="_catalog/wbs_scan.js"></script></body></html>

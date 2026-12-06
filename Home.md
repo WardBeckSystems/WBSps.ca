@@ -21,6 +21,7 @@ A wiki of the Ward-Beck Systems archive: **521** modules, products and console m
 - [Software](PAGES/Software.md) — firmware in every device: versions and what changed in each
 - [Parts lists](PAGES/Parts-lists.md) — bills of materials by board
 - [Transformers](PAGES/Transformers.md) — Ward-Beck's own 60-n input, 70-n output and 80-n power transformers
+- [WBS 10 Series Potentiometers](PAGES/Potentiometers.md) — Ward-Beck's own WBS 10-0XX potentiometers, many stacked, and the modules each is in
 - [Boilerplate](PAGES/Boilerplate.md) — the text repeated across many manuals, kept once
 - [Registers](PAGES/Registers.md) — transformers, boards, sub-assemblies and mechanical parts, and where they are used
 - [Documents](PAGES/Documents.md) — scanned documents filed by what they mention

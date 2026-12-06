@@ -242,57 +242,116 @@ def pot_repo(data, links):
     return out
 
 
-def pot_page(parts_html, section, data):
-    """WBS-10SeriesPotentiometers.htm: the potentiometers on their own sheet, in PARTS.html's frame —
-    the summary table, then an entry per number (like the Transformers sheet)."""
-    links = module_links()
-    head = parts_html[:parts_html.index('<h1>')].replace('<title>Ward-Beck Parts</title>', '<title>WBS 10 Series Potentiometers</title>')
-    foot = parts_html[parts_html.rindex('<div class="foot">'):].replace('generated from PARTS.md',
-                                                                       'synthesized by tools/internal_parts.py from _catalog/internal_parts.json')
-    a = section.index('<h3 id="potentiometers')
-    b = section.index('<h3', a + 3)
-    table = section[section.index('</p>', a) + 4:b]
-    gaps = re.search(r'<p>Numbers in the 10-0XX block.*?</p>', section).group(0)
+WIKI = os.path.join('PAGES', 'Potentiometers.md')
+
+
+def wiki_md(data, links):
+    """PAGES/Potentiometers.md: the wiki sheet, laid out like PAGES/Transformers.md (an entry per number)."""
     pots = data['potentiometers']
     stacked = sum(1 for p in pots if re.search(r'dual|quad|triple|3-section|stack|gang|concentric|4x', p.get('build') or '', re.I))
-    e = html.escape
     def mod(u):
         code = re.sub(r'^.*/', '', u['module']); m = re.match(r'([A-Z]*\d[A-Z0-9]*)-', code); code = m.group(1) if m else code
         if code in ('PHOTOS', 'DOCUMENTS', 'Engineering'):
             return None
-        url = site_module(code) or (GH + links[code] if code in links else None)
-        return (f'<a href="{url}">{e(code)}</a>' if url else e(code)) + (e(' ' + ', '.join(u['refs'])) if u.get('refs') else '')
-    entries = []
+        url = (code + '.md') if os.path.exists(os.path.join(ROOT, 'PAGES', code + '.md')) else (GH + links[code] if code in links else None)
+        return (f'[{code}]({url})' if url else code) + (' ' + ', '.join(u['refs']) if u.get('refs') else '')
+    cell = lambda v: str(v or '').replace('|', '/')
+    L = ['---', 'type: "index"', 'title: "WBS 10 Series Potentiometers"', 'tags: ["potentiometers", "parts"]', '---', '',
+         '# WBS 10 Series Potentiometers', '',
+         f"Ward-Beck's own potentiometers, part numbers **WBS 10-0XX**: {len(pots)} numbers, {stacked} of them stacked "
+         '(duals, quads, concentric pairs, three-section frequency + Q controls). Rare parts, each specified for Ward-Beck, '
+         'found across many modules\' parts lists. Makers: Allen-Bradley (A/B in the parts lists) until August 1988, then '
+         'Clarostat, with Bourns, Philips, Piher and TOCOS on some.', '',
+         'Every value, taper and build comes from a parts list, a schematic, a WBS STANDARD PARTS drawing, the 1995 item '
+         'master or the 2015 ERP list. A blank taper means no source prints one: it is not guessed. One folder per number '
+         f'in [WardBeckSystems/{POT_REPO}]({GH}{POT_REPO}). Knobs, knob caps and switch caps: '
+         '[Internal parts](../PARTS.md#internal-parts). Also at [WBS-10SeriesPotentiometers.htm](../' + POT_PAGE + ').', '',
+         '| Part | Value | Taper | Build | Maker |', '|---|---|---|---|---|']
+    for p in pots:
+        pn = f'[{p["pn"]}](#{p["pn"]})' if is_described(p) else p['pn']
+        L.append(f'| {pn} | {cell(" + ".join(p.get("values") or []))} | {cell(p.get("taper"))} | {cell(p.get("build"))} | {cell(p.get("maker"))} |')
+    L += ['', 'Never named anywhere: ' + ', '.join(data['pot_numbers_unused']) + '. '
+          + ' '.join(f"{m['pn']} is an OCR misreading of {m['is']}." for m in data['pot_misreads']), '']
     for p in pots:
         if not is_described(p):
             continue
+        facts = ' · '.join(x for x in [p.get('maker') or '', 'switch' if p.get('switch') else '',
+                                       'centre detent' if p.get('detent') else '',
+                                       f'[folder]({GH}{POT_REPO}/tree/main/{p["pn"]})'] if x)
+        L += [f'<a id="{p["pn"]}"></a>', '', f'### {p["pn"]} — {headline(p)}', '', facts, '']
         uses = [x for x in (mod(u) for u in p.get('used_in') or []) if x]
-        facts = ' · '.join(e(x) for x in [p.get('maker') or '', ('switch' if p.get('switch') else ''),
-                                          ('centre detent' if p.get('detent') else '')] if x)
-        entries += [f'<h2 id="{p["pn"]}">{e(p["pn"])} — {e(headline(p))}</h2>',
-                    f'<p>{facts} · <a href="{GH}{POT_REPO}/tree/main/{p["pn"]}">folder</a></p>' if facts else
-                    f'<p><a href="{GH}{POT_REPO}/tree/main/{p["pn"]}">folder</a></p>']
         if uses:
-            entries.append('<p><strong>Used in:</strong> ' + ', '.join(uses) + '</p>')
+            L += ['**Used in:** ' + ', '.join(uses), '']
         if p.get('notes'):
-            entries.append(f'<p>{e(p["notes"])}</p>')
+            L += [p['notes'], '']
         if p['pn'] in DRAWINGS:
             name = os.path.basename(DRAWINGS[p['pn']]).replace(' ', '%20').replace('(', '%28').replace(')', '%29')
             raw = f'https://raw.githubusercontent.com/WardBeckSystems/{POT_REPO}/main/{p["pn"]}/{name}'
-            entries.append(f'<p><a href="{raw}"><img src="{raw}" alt="WBS {e(p["pn"])} drawing" loading="lazy"></a></p>')
-    body = [
-        '<h1>WBS 10 Series Potentiometers</h1>',
-        f'<p>Ward-Beck&rsquo;s own potentiometers, part numbers <strong>WBS 10-0XX</strong>: {len(pots)} numbers, '
-        f'{stacked} of them stacked (duals, quads, concentric pairs, three-section frequency + Q controls). They are '
-        'rare: each was specified for Ward-Beck and appears across many modules&rsquo; parts lists. Makers: Allen-Bradley '
-        '(A/B in the parts lists) until August 1988, then Clarostat, with Bourns, Philips, Piher and TOCOS on some.</p>',
-        '<p>Every value, taper and build comes from a parts list, a schematic, a WBS STANDARD PARTS drawing, the 1995 '
-        'item master or the 2015 ERP list. A blank taper means no source prints one: it is not guessed. One folder per '
-        f'number in <a href="{GH}{POT_REPO}">WardBeckSystems/{POT_REPO}</a>. Knobs, knob caps and switch caps are in '
-        '<a href="PARTS.html#internal-parts">Internal parts</a>.</p>',
-        table, gaps] + entries
-    open(os.path.join(ROOT, POT_PAGE), 'w', encoding='utf-8').write(head + '\n'.join(body) + foot)
+            L += [f'[![WBS {p["pn"]}]({raw})]({raw})', '']
+    L += ['_Synthesized by `tools/internal_parts.py` from `_catalog/internal_parts.json`._', '']
+    open(os.path.join(ROOT, WIKI), 'w', encoding='utf-8').write('\n'.join(L))
+
+
+def render_wiki(out_rel):
+    """Render the sheet with the site's own wiki renderer (make_html.render), then the shared chrome as on every sheet."""
+    sys.path.insert(0, os.path.join(ROOT, '2026', 'timelines'))
+    argv, sys.argv = sys.argv, ['make_html', ROOT]
+    try:
+        import make_html
+    finally:
+        sys.argv = argv
+    out = os.path.join(ROOT, out_rel)
+    make_html.render(os.path.join(ROOT, WIKI), out)
+    ref = open(os.path.join(ROOT, 'PAGES', 'Transformers.html'), encoding='utf-8').read()   # the chrome every sheet has now
+    skin = re.search(r'<link rel="stylesheet" href="([^"]*_catalog/wbs_skin\.css[^"]*)" data-wbs-skin>', ref).group(1)
+    scan = re.search(r'<script src="([^"]*_catalog/wbs_scan\.js[^"]*)"></script>', ref).group(1)
+    up = '' if os.path.dirname(out_rel) == '' else '../'
+    t = open(out, encoding='utf-8').read()
+    t = re.sub(r'<script src="[^"]*_catalog/drive_lookup\.js"></script>', f'<script src="{up}_catalog/drive_lookup.js"></script>', t)
+    if 'data-wbs-skin' not in t:
+        t = t.replace('</head>', f'<link rel="stylesheet" href="{up}{skin.split("_catalog/", 1)[1].join(["_catalog/", ""])}" data-wbs-skin></head>', 1)
+        t = re.sub(r'<html\b', '<html data-skin="wiki"', t, count=1)
+    if 'wbs_scan.js' not in t:
+        i = t.rindex('</body>'); t = t[:i] + f'<script src="{up}_catalog/{scan.split("_catalog/", 1)[1]}"></script>' + t[i:]
+    open(out, 'w', encoding='utf-8').write(t)
+
+
+def listings():
+    """Name the sheet where the Transformers are named: the index contents (re-lettered) and the wiki home."""
+    p = os.path.join(ROOT, 'index.html'); t = open(p, encoding='utf-8').read()
+    if 'PAGES/Potentiometers.html' not in t:
+        tr = re.search(r'<li><span class="ix">[a-z]\)</span><span class="it"><a href="PAGES/Transformers.html".*?</li>', t).group(0)
+        li = ('<li><span class="ix">x)</span><span class="it"><a href="PAGES/Potentiometers.html" title="Ward-Beck&#x27;s own '
+              'WBS 10-0XX potentiometers: value, taper, build (many stacked), maker and the modules each is in">Potentiometers</a></span></li>')
+        t = t.replace(tr, tr + li, 1)
+        a = t.rfind('<ol class="contents">', 0, t.index(li)); b = t.index('</ol>', a)
+        n = iter('abcdefghijklmnopqrstuvwxyz')
+        t = t[:a] + re.sub(r'<span class="ix">[a-z]\)</span>', lambda m: f'<span class="ix">{next(n)})</span>', t[a:b]) + t[b:]
+        open(p, 'w', encoding='utf-8').write(t)
+    for name, old, new in [('Home.md', '[Transformers](PAGES/Transformers.md)',
+                            '- [WBS 10 Series Potentiometers](PAGES/Potentiometers.md) — Ward-Beck\'s own WBS 10-0XX potentiometers, many stacked, and the modules each is in'),
+                           ('Home.html', '<a href="PAGES/Transformers.html">Transformers</a>',
+                            '<li><a href="PAGES/Potentiometers.html">WBS 10 Series Potentiometers</a> — Ward-Beck\'s own WBS 10-0XX potentiometers, many stacked, and the modules each is in</li>')]:
+        p = os.path.join(ROOT, name)
+        if not os.path.exists(p):
+            continue
+        t = open(p, encoding='utf-8').read()
+        if 'PAGES/Potentiometers' in t or old not in t:
+            continue
+        i = t.index(old); j = t.index('\n', i)
+        t = t[:j + 1] + new + '\n' + t[j + 1:]
+        open(p, 'w', encoding='utf-8').write(t)
+
+
+def pot_page(parts_html, section, data):
+    """The potentiometers' own sheet, like the Transformers: PAGES/Potentiometers.md → .html (and the same sheet at
+    WBS-10SeriesPotentiometers.htm), the Potentiometers repo, and the listings that name them."""
+    links = module_links()
+    wiki_md(data, links)
+    render_wiki(os.path.join('PAGES', 'Potentiometers.html'))
+    render_wiki(POT_PAGE)
     pot_repo(data, links)
+    listings()
 
 
 def main():
