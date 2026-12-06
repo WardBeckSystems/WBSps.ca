@@ -95,3 +95,13 @@
   done = innerHeight - sheet.getBoundingClientRect().top;
   addEventListener('scroll', () => requestAnimationFrame(check), { passive: true });
 })();
+
+// a table's first column keeps a short code whole (user, 2026-12-06: part numbers wrapped as "10-" / "001"): a cell
+// with no spaces, up to 20 characters (10-001, AMS4-BOTTOM, EB-FP-8P-5.08), does not break at its hyphens.
+(function () {
+  const keep = () => document.querySelectorAll('tr > td:first-child').forEach(td => {
+    const t = td.textContent.trim();
+    if (t && t.length <= 20 && !/\s/.test(t)) td.style.whiteSpace = 'nowrap';
+  });
+  if (document.readyState === 'loading') addEventListener('DOMContentLoaded', keep); else keep();
+})();
