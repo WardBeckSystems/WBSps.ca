@@ -43,8 +43,18 @@ import threading
 from concurrent.futures import ThreadPoolExecutor
 
 TOP = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# The repo folder served as the site root (user, 2026-12-06): WBSps.ca/index.html is https://…/WBSps.ca/index.html.
+# Files of this repo outside it (tools/, docker/, …) are not published; a submodule outside it (the app repos at the
+# repo root: XTM, Tap, …) keeps its repo path as its URL.
+SITE_ROOT = 'WBSps.ca/'
+
+
+def site_path(path):
+    """Where a repo path is served: inside the site root, without the root's name."""
+    return path[len(SITE_ROOT):] if path.startswith(SITE_ROOT) else path
+
+
 INDEXES = ('Console', 'Intercom')   # index repos: the one home of their projects (tools/wbs_home.py INDEXES)
-SKIP_TOP = ('.github/', '.gitmodules', '.gitignore', '.gitattributes')
 LFS = b'version https://git-lfs.github.com/spec/'
 PAGE = re.compile(rb'\.(html?|js|css|webmanifest)$', re.I)   # the site's code: never capped (data and pictures are)
 PAGE_LIMIT = 100_000_000   # GitHub's own file limit
@@ -176,7 +186,7 @@ def fetch_one(sub, out, limit, work):
         part = SITE_PART.get(os.path.basename(path))
         if part:
             blobs = [b for b in blobs if b[0].startswith(part)]
-        n, total = write_blobs(src, blobs, os.path.join(out, path))
+        n, total = write_blobs(src, blobs, os.path.join(out, site_path(path)))
         return path, n, total, None
     except Exception as e:   # a submodule that cannot be read is left out, the rest still publishes
         return path, 0, 0, str(e)[:200]
@@ -196,7 +206,7 @@ def main():
     a = ap.parse_args()
     out = os.path.abspath(a.out)
     limit, jobs = a.max_bytes, a.jobs
-    blobs = [b for b in small_blobs(TOP, 'HEAD', limit) if not b[0].startswith(SKIP_TOP)]
+    blobs = [(site_path(b[0]),) + b[1:] for b in small_blobs(TOP, 'HEAD', limit) if b[0].startswith(SITE_ROOT)]
     work_root = tempfile.mkdtemp(prefix='pages_build_')
     subs = submodules(work_root)
     if a.only:

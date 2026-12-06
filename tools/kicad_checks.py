@@ -50,7 +50,7 @@ sys.path.insert(0, os.path.join(TOP, 'tools'))
 import wbs_home  # noqa: E402
 
 HOME = os.path.relpath(wbs_home.HOME, TOP).replace(os.sep, '/')   # WBSps.ca/Github.WardBeckSystems, as .gitmodules writes it
-OUT = os.path.join(TOP, '_catalog', 'kicad_checks')
+OUT = os.path.join(TOP, 'WBSps.ca', '_catalog', 'kicad_checks')
 CAP = 250            # violations kept per file (the counts are always whole)
 SEV = ('error', 'warning', 'exclusion', 'info')
 

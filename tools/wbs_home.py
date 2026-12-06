@@ -47,7 +47,8 @@ import os, re
 from collections import Counter
 
 TOP = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-HOME = os.path.join(TOP, 'WBSps.ca', 'Github.WardBeckSystems')
+SITE = os.path.join(TOP, 'WBSps.ca')   # the folder GitHub Pages serves as the site root (user, 2026-12-06)
+HOME = os.path.join(SITE, 'Github.WardBeckSystems')
 REPEAT = 10
 _index = None
 _homes = {}
@@ -157,6 +158,11 @@ def nest(name, names=None):
 def rel(name):
     """The repo's path from the WBSps.ca root, as the site and .gitmodules write it: WBSps.ca/Github.WardBeckSystems/…"""
     return os.path.relpath(repo_dir(name), TOP).replace(os.sep, '/')
+
+
+def url(name):
+    """The repo's path from the site root, as pages link it: Github.WardBeckSystems/…"""
+    return os.path.relpath(repo_dir(name), SITE).replace(os.sep, '/')
 
 
 def families(names=None):

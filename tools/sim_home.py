@@ -48,7 +48,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from wbs_home import HOME, repo_dir, nest, repos   # noqa: E402
 
 TOP = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PLUG = os.path.join(TOP, 'siumulation-plugins')
+PLUG = os.path.join(TOP, 'WBSps.ca', 'siumulation-plugins')
 MANIFEST = os.path.join(PLUG, '_manifest.json')
 SITE_HOME = os.path.relpath(HOME, TOP)   # WBSps.ca/Github.WardBeckSystems: the clones sit at their site paths
 OLD = 'siumulation-plugins/assets/'

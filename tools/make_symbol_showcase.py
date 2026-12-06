@@ -37,7 +37,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import symbol_synth as ss
 
 TOP = ss.TOP
-OUT = os.path.join(TOP, 'PAGES', 'Symbols.html')
+OUT = os.path.join(TOP, 'WBSps.ca', 'PAGES', 'Symbols.html')
 
 
 def main():
@@ -59,7 +59,7 @@ def main():
         return
     cats = sorted({r['k'] for r in rows})
     colours = {k: ss.CATEGORY_COLOURS.get(k, ('#F4F2EC', '#444444')) for k in cats}
-    with open(os.path.join(TOP, 'PAGES', 'Test-Procedures.html'), encoding='utf-8') as fh:
+    with open(os.path.join(TOP, 'WBSps.ca', 'PAGES', 'Test-Procedures.html'), encoding='utf-8') as fh:
         shell = fh.read()
     head = shell[:shell.index('</style>')].replace('<title>Test procedures · WBSps.ca Archive</title>',
                                                     '<title>Symbols · WBSps.ca Archive</title>')

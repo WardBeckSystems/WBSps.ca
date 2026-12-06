@@ -112,6 +112,7 @@ body:has(main kicanvas-embed) #close { top:auto; bottom:64px; right:64px }   /* 
   <button id="ocrclose" type="button" title="Close">✕</button></div><pre id="ocrtext"></pre></aside>
 <aside id="ck" hidden aria-label="KiCad checks on this file"><div class="hd"><b>KiCad checks</b><a href="PAGES/KiCad-Checks.html">every file</a>
   <button id="ckclose" type="button" title="Close">✕</button></div><div id="cktext"></div></aside>
+<script src="_catalog/index_homes.js"></script>
 <script src="_previews/manifest.js"></script>
 <script src="_catalog/hotspots.js"></script>
 <script src="_catalog/drive_lookup.js"></script>
@@ -304,8 +305,14 @@ function movedTo(path) {
 const TOP_REPO = /^(PHOTOS|DOCUMENTS|ADVERTISEMENTS|Engineering)\/(.+)$/;
 // a file in its repository on GitHub (moved there, or too big for the website: tools/pages_build.py publishes up to
 // 1 MB) — drawn here like any other: pictures, PDFs (pdf.js) and text; Git LFS files from media.githubusercontent.com
+// a project homed inside an index repo (CONSOLE/Console/<folder>/…) is its own repository: _catalog/index_homes.js
+function indexHome(path) {
+  const x = path.match(/Github\.WardBeckSystems\/([A-Z]+\/[A-Za-z]+)\/([^\/]+)\/(.+)$/), h = window.WBS_INDEX_HOMES || {};
+  const own = x && h[x[1]] && h[x[1]][x[2]];
+  return own ? [null, own, x[3]] : null;
+}
 function showGitHub(path = rel) {
-  const g = path.match(REPO_RE) || path.match(TOP_REPO);
+  const g = indexHome(path) || path.match(REPO_RE) || path.match(TOP_REPO);
   if (!g) return false;
   const repo = g[1], file = enc(g[2]);
   const blob = `https://github.com/WardBeckSystems/${repo}/blob/main/${file}`;

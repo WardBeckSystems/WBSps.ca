@@ -46,6 +46,15 @@ from urllib.parse import quote, unquote
 TOP = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EXT = {'.html', '.md', '.js', '.json', '.css', '.svg'}
 SITES = ['https://wbsps.ca/', 'https://WBSps.ca/', 'https://wardbecksystems.github.io/WBSps.ca/']
+# The folder of this repo that the site serves as its root (user, 2026-12-06: the site moved into WBSps.ca/). A site
+# URL's path is a repo path with this prefix taken off; links written before the move named the repo path itself.
+SITE_ROOT = 'WBSps.ca'
+
+
+def url_path(repo_path):
+    """The site URL path of a repo path (paths outside the site root keep their repo path)."""
+    return repo_path[len(SITE_ROOT) + 1:] if under(repo_path, SITE_ROOT) and repo_path != SITE_ROOT else repo_path
+
 LINK = re.compile(r'''(?P<pre>(?:href|src)\s*=\s*["']|\]\()(?P<url>[^"'()\s<>#?]+)''')
 # viewer.html?f=<path from the viewer's own folder>
 VIEW = re.compile(r'''(?P<pre>(?:href|src)\s*=\s*["']|\]\()(?P<viewer>[^"'()\s<>#?]*viewer\.html)\?f=(?P<f>[^"'()\s<>&#]+)''')
@@ -169,8 +178,8 @@ def main():
             continue
         origin = rel
         for n, o in back:
-            if under(rel, n):
-                origin = (o + '/' + rel[len(n):].lstrip('/')).lstrip('/')
+            if under(rel, n):   # a moved file is its own old path; a page inside a moved folder keeps its place in it
+                origin = o if rel == n else (o + '/' + rel[len(n):].lstrip('/')).lstrip('/')
                 break
         here_new, here_old = os.path.dirname(rel), os.path.dirname(origin)
 
@@ -180,7 +189,7 @@ def main():
             for s in SITES:
                 if url.startswith(s):
                     path = unquote(url[len(s):])
-                    new = remap(path, pairs, exact)
+                    new = url_path(remap(path, pairs, exact))
                     if new != path:
                         links += 1
                         return pre + s + quote(new, safe=SAFE)

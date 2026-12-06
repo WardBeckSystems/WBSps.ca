@@ -44,7 +44,7 @@ import modules_home  # noqa: E402  the module folders (2026/Modules/<CAT>/<M> ->
 import wbs_home  # noqa: E402  where each repo's clone is
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-MODS = os.path.join(ROOT, 'PAGES')   # the page's home since 2026-12-06 (was Products/Modules/svg.html); --out moves it
+MODS = os.path.join(ROOT, 'WBSps.ca', 'PAGES')   # the page's home since 2026-12-06 (was Products/Modules/svg.html); --out moves it
 OUT = os.path.join(MODS, 'Module-SVGs.html')
 SCAN = re.compile(r'\.(jpe?g|png|tiff?|pdf)$', re.I)
 DRAWING_KINDS = ('MECHANICAL', 'SCHEMATICS', 'PINOUTS')
@@ -151,7 +151,7 @@ def asset_dirs():
     """The simulator art folders: each device repo's SIMULATION/assets/ (siumulation-plugins/_manifest.json "dir")."""
     global _assets
     if _assets is None:
-        with open(os.path.join(ROOT, 'siumulation-plugins', '_manifest.json'), encoding='utf-8') as fh:
+        with open(os.path.join(ROOT, 'WBSps.ca', 'siumulation-plugins', '_manifest.json'), encoding='utf-8') as fh:
             manifest = json.load(fh)
         _assets = sorted({os.path.join(ROOT, e['dir'], 'assets') for e in manifest if e.get('dir')})
         _assets = [d for d in _assets if os.path.isdir(d)]

@@ -66,7 +66,7 @@ from urllib.parse import quote
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TOOLS = os.path.dirname(HERE)
-SITE = os.path.dirname(TOOLS)
+SITE = os.path.join(os.path.dirname(TOOLS), 'WBSps.ca')   # the folder the site serves as its root (2026-12-06)
 DB = os.path.join(TOOLS, 'pipeline', 'wbs_timeline.db')
 EXTRA = os.path.join(HERE, 'index_extra.json')
 OUT = os.path.join(SITE, 'index.html')
@@ -97,6 +97,8 @@ def published(*parts):
     global _published
     if _published is None:
         files = set(git_lines('-C', SITE, 'ls-files'))
+        for g in [l.split('\t', 1)[1] for l in git_lines('-C', SITE, 'ls-files', '-s') if l.startswith('160000')]:
+            files |= {g + '/' + f for f in git_lines('-C', site(g), 'ls-files')}   # a submodule publishes its files
         _published = files | {f.rsplit('/', i)[0] for f in files for i in range(1, f.count('/') + 1)}
     return '/'.join(parts).rstrip('/') in _published
 
@@ -249,7 +251,7 @@ class Index:
         def module(code, repo, own=True):
             """A module row: linked to its repo's page; its PDF from the clone when the repo is its own."""
             cat, name, path = mods[repo]
-            rel = wbs_home.rel(name)
+            rel = wbs_home.url(name)
             link = rel + '/index.html' if os.path.exists(os.path.join(path, 'index.html')) else rel + '/'
             modules.setdefault(cat, []).append(entry(code, cat, href(*link.split('/')), href(*rel.split('/')) + '/', path if own else None))
 

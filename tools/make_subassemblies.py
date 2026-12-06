@@ -63,7 +63,7 @@ import wbs_home  # noqa: E402
 
 TOP = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 G = wbs_home.HOME   # the official local copy of every repo
-REG = os.path.join(TOP, 'PAGES', 'Register-Circuit-boards-SA14-nnn.md')
+REG = os.path.join(TOP, 'WBSps.ca', 'PAGES', 'Register-Circuit-boards-SA14-nnn.md')
 ENG = wbs_home.repo_dir('Engineering')   # the Engineering repo clone (the site's Engineering/ is its published copy)
 PCB = os.path.join(ENG, 'PCB')
 ORCAD = os.path.join(ENG, 'ORCAD')

@@ -47,8 +47,8 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import wbs_home  # noqa: E402
 
-DATA = os.path.join(ROOT, '_catalog', 'manual_sections.json')
-OUT = os.path.join(ROOT, '_catalog', 'exploded.json')
+DATA = os.path.join(ROOT, 'WBSps.ca', '_catalog', 'manual_sections.json')
+OUT = os.path.join(ROOT, 'WBSps.ca', '_catalog', 'exploded.json')
 LIMIT = 1_000_000
 
 

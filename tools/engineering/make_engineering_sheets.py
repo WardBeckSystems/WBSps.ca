@@ -35,7 +35,7 @@ import internal_parts  # noqa: E402
 
 GH = 'https://github.com/WardBeckSystems/'
 RAW = 'https://raw.githubusercontent.com/WardBeckSystems/'
-CAT = os.path.join(ROOT, '_catalog')
+CAT = os.path.join(ROOT, 'WBSps.ca', '_catalog')
 
 
 def where():

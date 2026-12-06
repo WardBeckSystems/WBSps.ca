@@ -76,7 +76,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n', 1)[0])
     ap.add_argument('db', nargs='?', default=os.path.join(HERE, 'wbs_timeline.db'),
                     help='the timeline database (accepted for run_all.sh; not read)')
-    ap.add_argument('site', nargs='?', default=TOP, help='the site root the page is written in (default: the WBSps.ca repo)')
+    ap.add_argument('site', nargs='?', default=os.path.join(TOP, 'WBSps.ca'), help='the site root the page is written in (default: the WBSps.ca repo)')
     ap.add_argument('--dry-run', action='store_true', help='write nothing; say whether the page would change')
     ap.add_argument('--check', action='store_true', help='write nothing; exit 1 when the page differs from what this would write')
     args = ap.parse_args()

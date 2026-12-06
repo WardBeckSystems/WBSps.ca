@@ -71,7 +71,7 @@ def main():
            'their drawings and the modules each is used in. One folder per type.', '']
     total = pics = 0
     for reg, folder, what in GROUPS:
-        with open(os.path.join(TOP, 'PAGES', f'Register-{reg}.md'), encoding='utf-8') as fh:
+        with open(os.path.join(TOP, 'WBSps.ca', 'PAGES', f'Register-{reg}.md'), encoding='utf-8') as fh:
             t = fh.read()
         top += [f'## {folder} ({what})', '', '| Type | Title | Year | Used in |', '|---|---|---|---|']
         for blk in re.split(r'(?m)^<a id="[^"]+"></a>\s*$', t)[1:]:

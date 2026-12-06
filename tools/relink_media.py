@@ -230,8 +230,8 @@ def rel_link(page, target, frag=''):
 
 
 VIEWER = re.compile(r'(viewer\.html\?f=)((?:[^"\'&#<>\s]|&(?!\w+=))+)')   # a bare & inside a file name is part of it
-MOVED = os.path.join(ROOT, '_catalog', 'moved')
-EXPLODED_JSON = os.path.join(ROOT, '_catalog', 'exploded.json')   # tools/explode_manual.py
+MOVED = os.path.join(ROOT, 'WBSps.ca', '_catalog', 'moved')
+EXPLODED_JSON = os.path.join(ROOT, 'WBSps.ca', '_catalog', 'exploded.json')   # tools/explode_manual.py
 _exploded = None
 
 

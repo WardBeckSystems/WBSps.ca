@@ -42,7 +42,7 @@ from urllib.parse import quote
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 from module_layout import module_dir_of, note_for   # module files: note in <M>/OCR/, files in kind folders; elsewhere beside the file
 
-SITE_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+SITE_ROOT = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'WBSps.ca')   # the site root
 DB = os.path.join(SITE_ROOT, 'tools', 'pipeline', 'wbs_timeline.db')
 ROOT = SITE_ROOT   # the folder being catalogued (set in main)
 THUMBS, JOBS = True, 2

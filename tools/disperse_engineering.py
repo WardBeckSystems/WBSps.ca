@@ -44,7 +44,7 @@ import wbs_home  # noqa: E402
 import disperse_documents as DD  # noqa: E402
 
 SRC = 'Engineering'
-OUT = os.path.join(ROOT, '_catalog', 'engineering_dispersed.tsv')
+OUT = os.path.join(ROOT, 'WBSps.ca', '_catalog', 'engineering_dispersed.tsv')
 FLAT = {'IO', 'KICAD'}
 KIND = {'PCB': 'KICAD', 'KICAD': 'KICAD', 'IO': 'PINOUTS', 'RTO-144': 'PINOUTS', 'CAM': 'SCHEMATICS',
         'Plots': 'SCHEMATICS', 'ORCAD': 'SCHEMATICS', 'M441M': 'SCHEMATICS'}
@@ -181,7 +181,7 @@ def main():
             plan.append((f, 'copy', copy[f]))
             continue
         if b in CATALOG:
-            plan.append((f, 'catalog', os.path.join(ROOT, '_catalog', 'engineering', b)))
+            plan.append((f, 'catalog', os.path.join(ROOT, 'WBSps.ca', '_catalog', 'engineering', b)))
             continue
         h = homes.get(unit_of(f))
         twin = None

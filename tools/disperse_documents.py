@@ -59,8 +59,8 @@ import wbs_home  # noqa: E402
 import module_layout  # noqa: E402
 
 SITE = 'https://wardbecksystems.github.io/WBSps.ca/'
-ROUTES = os.path.join(ROOT, '_catalog', 'documents_routes.tsv')
-DISPERSED = os.path.join(ROOT, '_catalog', 'documents_dispersed.tsv')
+ROUTES = os.path.join(ROOT, 'WBSps.ca', '_catalog', 'documents_routes.tsv')
+DISPERSED = os.path.join(ROOT, 'WBSps.ca', '_catalog', 'documents_dispersed.tsv')
 JOBS = os.path.join(ROOT, '2026', 'timelines', 'data', 'jobs.csv')
 QUEUE = os.path.join(HERE, 'repo_queue.json')
 TRASH_LOG = os.path.join(HERE, 'trash_log.csv')

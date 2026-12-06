@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WBSps.ca · Not here</title>
+<script src="/WBSps.ca/_catalog/index_homes.js"></script>
+<script>
+// Old addresses: the archive's pages were also published under /2026/; they are at the same place without it now.
+(function () {
+  var p = location.pathname, m = p.match(/^(.*?\/)2026\/(.*)$/);
+  if (m) { location.replace(m[1] + m[2] + location.search + location.hash); return; }
+  // the site root moved into the repo's WBSps.ca/ folder (2026-12-06): /WBSps.ca/WBSps.ca/… is /WBSps.ca/… now, and the
+  // timeline is its own repo (Github.WardBeckSystems/timelines)
+  m = p.match(/^\/WBSps\.ca\/WBSps\.ca\/(.*)$/) || p.match(/^\/WBSps\.ca\/(timelines\/.*)$/);
+  if (m) { location.replace('/WBSps.ca/' + (m[1].indexOf('timelines/') === 0 ? 'Github.WardBeckSystems/' : '') + m[1] + location.search + location.hash); return; }
+  // The site publishes files up to 1 MB (tools/pages_build.py); a bigger one is in its repository on GitHub.
+  // A project inside an index repo (CONSOLE/Console/<folder>, INTERCOM/Intercom/<folder>) is its own repository:
+  // _catalog/index_homes.js (tools/make_project_repos.py --index) names it.
+  var x = p.match(/\/Github\.WardBeckSystems\/([A-Z]+\/[A-Za-z]+)\/([^\/]+)\/?(.*)$/),
+      homes = window.WBS_INDEX_HOMES || {}, own = x && homes[x[1]] && homes[x[1]][decodeURIComponent(x[2])];
+  if (own) {
+    var f = /\.[A-Za-z0-9]{1,5}$/.test(x[3]) && !/\.html?$/i.test(x[3]);
+    location.replace('https://github.com/WardBeckSystems/' + own + (f ? '/raw/main/' : '/tree/main/') + x[3]);
+    return;
+  }
+  var r = p.match(/\/Github\.WardBeckSystems\/(?:(?:MODULES|CONSOLE|SUBASSEMBLY|INTERCOM|PRODUCTS)\/(?:[A-Z][A-Z0-9-]*\/)?)?([^\/]+)\/?(.*)$/);   // a repo with no page of its own opens on GitHub too
+  if (r) {
+    var repo = decodeURIComponent(r[1]), rest = r[2], file = /\.[A-Za-z0-9]{1,5}$/.test(rest) && !/\.html?$/i.test(rest);
+    location.replace('https://github.com/WardBeckSystems/' + repo + (file ? '/raw/main/' : '/tree/main/') + rest);
+    return;
+  }
+  // Anything else still delivers something (user, 2026-12-05: "I want all links to deliver something no matter what"):
+  // the file's copy on the archive's Google Drive (_catalog/drive, keyed by its archive path), else the search, filled in
+  // with the name that was asked for.
+  window.wbsLost = function () {
+    var path = decodeURIComponent(p.replace(/^\/WBSps\.ca\//i, '').replace(/^\//, ''));
+    var name = path.replace(/\/+$/, '').split('/').pop().replace(/\.[A-Za-z0-9]{1,5}$/, '');
+    var words = name.replace(/^(\d{4}|19xx|20xx)\s*-\s*/i, '').replace(/[-_]+/g, ' ').replace(/\s+/g, ' ').trim();
+    var search = function () { location.replace('/WBSps.ca/search.html' + (words ? '?q=' + encodeURIComponent(words) : '')); };
+    if (!window.driveLookup || !/\.[A-Za-z0-9]{1,5}$/.test(path)) return search();
+    window.driveLookup(path).then(function (d) {
+      if (!d || !d[2]) return search();   // only a copy anyone may open
+      location.replace('https://drive.google.com/file/d/' + d[0] + '/view' + (d[1] ? '?resourcekey=' + encodeURIComponent(d[1]) : ''));
+    }, search);
+  };
+})();
+</script>
+<script src="_catalog/drive_lookup.js" onload="window.wbsLost && wbsLost()" onerror="window.wbsLost && wbsLost()"></script>
+<style>
+  :root { --bg: #f4f1ea; --ink: #222; --dim: #666; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #1b1b1b; --ink: #e8e4da; --dim: #999; } }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 "Courier Prime", ui-monospace, monospace; }
+  main { max-width: 40rem; margin: 15vh auto; padding: 0 16px; }
+  a { color: inherit; }
+  p { color: var(--dim); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Not here</h1>
+  <p>This page has moved or never existed: looking for it…</p>
+  <p><a href="/WBSps.ca/">Ward-Beck Systems archive</a> · <a href="search.html">Search</a></p>
+</main>
+</body>
+</html>

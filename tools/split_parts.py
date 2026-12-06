@@ -69,7 +69,7 @@ def by_device(seg):
     for m in re.finditer(r'^### (.+?)\n(.*?)(?=^### |\Z)', seg, re.S | re.M):
         dev, table = m.group(1).strip(), m.group(2).strip()
         n += 1
-        page = os.path.join(ROOT, 'PAGES', dev + '.md')
+        page = os.path.join(ROOT, 'WBSps.ca', 'PAGES', dev + '.md')
         body += [f'<a id="{dev.lower()}"></a>', '', f'### {dev}' + (f' · [{dev} page]({dev}.md)' if os.path.exists(page) else ''),
                  '', table, '']
     lead = seg.split('\n### ', 1)[0].split('\n', 1)[1].strip()
@@ -114,7 +114,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('--dry-run', action='store_true', help='say which sections are still whole, write nothing')
     args = ap.parse_args()
-    p_md, p_ht = os.path.join(ROOT, 'PARTS.md'), os.path.join(ROOT, 'PARTS.html')
+    p_md, p_ht = os.path.join(ROOT, 'WBSps.ca', 'PARTS.md'), os.path.join(ROOT, 'WBSps.ca', 'PARTS.html')
     md, ht = read(p_md), read(p_ht)
     sec = sections(md)
     if args.dry_run:

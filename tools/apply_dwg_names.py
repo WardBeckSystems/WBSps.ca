@@ -251,9 +251,9 @@ def main():
         n = rewrite(text_files(r), names)
         allnames.update(names)
         print(f'  {os.path.basename(r)}: {len(names)} renamed, {n} pages rewritten')
-    n = rewrite(list(text_files(os.path.join(TOP, 'PAGES'))), allnames)
+    n = rewrite(list(text_files(os.path.join(TOP, 'WBSps.ca', 'PAGES'))), allnames)
     stems = {os.path.splitext(a)[0]: os.path.splitext(b)[0] for a, b in allnames.items() if '.' in a}
-    n += captions([f for r in byrepo for f in text_files(r)] + list(text_files(os.path.join(TOP, 'PAGES'))), stems)
+    n += captions([f for r in byrepo for f in text_files(r)] + list(text_files(os.path.join(TOP, 'WBSps.ca', 'PAGES'))), stems)
     print(f'  PAGES: {n} pages rewritten')
     with open(os.path.join(TOP, 'tools', 'dwg_touched.txt'), 'w', encoding='utf-8') as fh:
         fh.write('\n'.join(sorted(set(TOUCHED))) + '\n')

@@ -251,7 +251,7 @@ def write_homes(dry=False):
     for kind, (name, *_rest) in J.REPOS.items():
         repo = index_dir(kind)
         homes[os.path.relpath(repo, wbs_home.HOME).replace(os.sep, '/')] = dict(sorted(wbs_home._submodule_paths(repo).items()))
-    out = os.path.join(TOP, '_catalog', 'index_homes.js')
+    out = os.path.join(TOP, 'WBSps.ca', '_catalog', 'index_homes.js')
     text = ('// Made by tools/make_project_repos.py --index: the project repos homed in each index repo (folder -> repo).\n'
             'window.WBS_INDEX_HOMES = ' + json.dumps(homes, ensure_ascii=False, indent=0) + ';\n')
     if not dry:

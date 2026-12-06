@@ -48,7 +48,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import wbs_home  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DATA = os.path.join(ROOT, '_catalog', 'internal_parts.json')
+DATA = os.path.join(ROOT, 'WBSps.ca', '_catalog', 'internal_parts.json')
 GH = 'https://github.com/WardBeckSystems/'
 START, END = '<!-- internal-parts -->', '<!-- /internal-parts -->'
 
@@ -220,7 +220,7 @@ def headline(p):
 
 
 def site_module(code):
-    return f'PAGES/{code}.html' if os.path.exists(os.path.join(ROOT, 'PAGES', code + '.html')) else None
+    return f'PAGES/{code}.html' if os.path.exists(os.path.join(ROOT, 'WBSps.ca', 'PAGES', code + '.html')) else None
 
 
 def pot_repo(data, links):
@@ -294,7 +294,7 @@ def wiki_md(data, links):
         code = re.sub(r'^.*/', '', u['module']); m = re.match(r'([A-Z]*\d[A-Z0-9]*)-', code); code = m.group(1) if m else code
         if code in ('PHOTOS', 'DOCUMENTS', 'Engineering'):
             return None
-        url = (code + '.md') if os.path.exists(os.path.join(ROOT, 'PAGES', code + '.md')) else (GH + links[code] if code in links else None)
+        url = (code + '.md') if os.path.exists(os.path.join(ROOT, 'WBSps.ca', 'PAGES', code + '.md')) else (GH + links[code] if code in links else None)
         return (f'[{code}]({url})' if url else code) + (' ' + ', '.join(u['refs']) if u.get('refs') else '')
     cell = lambda v: str(v or '').replace('|', '/')
     L = ['---', 'type: "index"', 'title: "WBS 10 Series Potentiometers"', 'tags: ["potentiometers", "parts"]', '---', '',
@@ -342,7 +342,7 @@ def register_md(data, links):
         code = re.sub(r'^.*/', '', u['module']); m = re.match(r'([A-Z]*\d[A-Z0-9]*)-', code); code = m.group(1) if m else code
         if code in ('PHOTOS', 'DOCUMENTS', 'Engineering'):
             return None
-        url = (code + '.md') if os.path.exists(os.path.join(ROOT, 'PAGES', code + '.md')) else (GH + links[code] if code in links else None)
+        url = (code + '.md') if os.path.exists(os.path.join(ROOT, 'WBSps.ca', 'PAGES', code + '.md')) else (GH + links[code] if code in links else None)
         return f'[{code}]({url})' if url else code
     L = ['---', 'type: "register"', 'title: "Potentiometers (WBS 10-0XX)"', '---', '', '# Potentiometers (WBS 10-0XX)', '',
          '[← Registers](Registers.md) · [WBS 10 Series Potentiometers](Potentiometers.md)', '']
@@ -375,7 +375,7 @@ def render_wiki(out_rel, md=None):
         sys.argv = argv
     out = os.path.join(ROOT, out_rel)
     make_html.render(os.path.join(ROOT, md or WIKI), out)
-    ref = open(os.path.join(ROOT, 'PAGES', 'Transformers.html'), encoding='utf-8').read()   # the chrome every sheet has now
+    ref = open(os.path.join(ROOT, 'WBSps.ca', 'PAGES', 'Transformers.html'), encoding='utf-8').read()   # the chrome every sheet has now
     skin = re.search(r'<link rel="stylesheet" href="([^"]*_catalog/wbs_skin\.css[^"]*)" data-wbs-skin>', ref).group(1)
     scan = re.search(r'<script src="([^"]*_catalog/wbs_scan\.js[^"]*)"></script>', ref).group(1)
     up = '' if os.path.dirname(out_rel) == '' else '../'
@@ -391,7 +391,7 @@ def render_wiki(out_rel, md=None):
 
 def listings():
     """Name the sheet where the Transformers are named: the index contents (re-lettered) and the wiki home."""
-    p = os.path.join(ROOT, 'index.html'); t = open(p, encoding='utf-8').read()
+    p = os.path.join(ROOT, 'WBSps.ca', 'index.html'); t = open(p, encoding='utf-8').read()
     if 'PAGES/Potentiometers.html' not in t:
         tr = re.search(r'<li><span class="ix">[a-z]\)</span><span class="it"><a href="PAGES/Transformers.html".*?</li>', t).group(0)
         li = ('<li><span class="ix">x)</span><span class="it"><a href="PAGES/Potentiometers.html" title="Ward-Beck&#x27;s own '
@@ -423,7 +423,7 @@ def registers_listing(n, used_n):
                f'{used_n} with known parent modules</li>')
     for name, line, pat in [('Registers.md', md_line, r'^- \[Potentiometers \(WBS 10-0XX\)\].*$'),
                             ('Registers.html', ht_line, r'<li><a href="Register-Potentiometers-10-0XX\.html">.*?</li>')]:
-        p = os.path.join(ROOT, 'PAGES', name); t = open(p, encoding='utf-8').read()
+        p = os.path.join(ROOT, 'WBSps.ca', 'PAGES', name); t = open(p, encoding='utf-8').read()
         if re.search(pat, t, flags=re.M):
             t = re.sub(pat, lambda m: line, t, flags=re.M)
         else:
@@ -452,12 +452,12 @@ def main():
                             "switch caps) into PARTS, their sheets, register and the Potentiometers repo.").parse_args()
     data = json.load(open(DATA, encoding='utf-8'))
     md, h = build(data)
-    p = os.path.join(ROOT, 'PARTS.md')
+    p = os.path.join(ROOT, 'WBSps.ca', 'PARTS.md')
     t = open(p, encoding='utf-8').read()
     t = place(t, md, '## Part naming convention', '- [Part naming convention](#part-naming-convention)',
               '- [Internal parts](#internal-parts) — custom potentiometers, Elma knobs and caps, switch caps')
     open(p, 'w', encoding='utf-8').write(t)
-    p = os.path.join(ROOT, 'PARTS.html')
+    p = os.path.join(ROOT, 'WBSps.ca', 'PARTS.html')
     t = open(p, encoding='utf-8').read()
     t = place(t, h, '<h2>Part naming convention</h2>', '<li><a href="#part-naming-convention">Part naming convention</a></li>',
               '<li><a href="#internal-parts">Internal parts</a> — custom potentiometers, Elma knobs and caps, switch caps</li>')

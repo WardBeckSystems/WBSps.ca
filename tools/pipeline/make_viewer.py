@@ -159,7 +159,7 @@ def main():
     global ROOT, SITE, make_site, page_chrome
     ap = argparse.ArgumentParser(description=__doc__.split('\n', 1)[0])
     ap.add_argument('root', nargs='?', default=os.path.join(TOP, '2026'), help='the archive working tree, read (default: WBSps.ca/2026)')
-    ap.add_argument('--site', default=TOP, help='the site root the pages are written in (default: the WBSps.ca repo)')
+    ap.add_argument('--site', default=os.path.join(TOP, 'WBSps.ca'), help='the site root the pages are written in (default: the WBSps.ca repo)')
     ap.add_argument('--dry-run', action='store_true', help='say what would change; write nothing')
     ap.add_argument('--check', action='store_true', help='write nothing; exit 1 when a page or list differs from what this would write')
     args = ap.parse_args()

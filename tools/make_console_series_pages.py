@@ -50,7 +50,7 @@ import wbs_home  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 Y = os.path.join(ROOT, '2026')
-PAGES = os.path.join(ROOT, 'PAGES')
+PAGES = os.path.join(ROOT, 'WBSps.ca', 'PAGES')
 RS = 'Consoles/Models/R series (Renaissance)'
 FOOT = 'Archive: Anthony Peter Kuzub · [WBSps.ca](https://WBSps.ca)'
 SHOWN = ('.pdf', '.jpg', '.jpeg', '.png', '.gif', '.tif', '.tiff', '.docx', '.doc', '.wpg')
@@ -274,7 +274,7 @@ def label(n, d):
 
 
 CLONE_REPO = 'CONSOLE.MODEL.R-series-Renaissance'   # its clone: wbs_home.repo_dir(CLONE_REPO), looked up when used
-EXPLODED = os.path.join(ROOT, '_catalog', 'exploded.json')
+EXPLODED = os.path.join(ROOT, 'WBSps.ca', '_catalog', 'exploded.json')
 
 
 def exploded(s):
@@ -393,7 +393,7 @@ def link_index(made):
     part = re.sub(r'href="([^"#:]+)\.md', r'href="\1.html', markdown.markdown(sec, extensions=['tables']))
     s = s.replace('<h2>Console models</h2>', part + '\n<h2>Console models</h2>', 1)
     open(f, 'w', encoding='utf-8').write(s)
-    f = os.path.join(ROOT, 'index.html')
+    f = os.path.join(ROOT, 'WBSps.ca', 'index.html')
     s = open(f, encoding='utf-8').read()
     s = re.sub(r'<li class="row" data-code="[^"]*" data-m="(?:R2K|R2K Cool Grey)" data-n="[^"]*" data-cat="Models" data-series>.*?</li>', '', s)
     rows = ''.join(f'<li class="row" data-code="{k.lower().replace("-", " ")}  " data-m="{k.replace("-", " ")}" '
