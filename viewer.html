@@ -86,7 +86,7 @@ body:has(main kicanvas-embed) #close { top:auto; bottom:64px; right:64px }   /* 
 #cktext details { border-top:1px solid var(--line); padding:6px 0 } #cktext summary { cursor:pointer }
 #cktext ul { margin:6px 0 0; padding-left:18px } #cktext li { margin:3px 0 } #cktext li.error::marker { color:#c8102e } #cktext li.warning::marker { color:#b8860b }
 </style>
-<link rel="stylesheet" href="_catalog/wbs_skin.css?v=a167fc3f" data-wbs-skin></head>
+<link rel="stylesheet" href="_catalog/wbs_skin.css?v=09f4b891" data-wbs-skin></head>
 <body>
 <div class="app">
   <header>
@@ -125,11 +125,13 @@ const rel = new URLSearchParams(location.search).get('f') || '';
 const TURN = (window.ROTATE || {})[rel] || 0;   // degrees counter-clockwise this drawing is shown turned
 const ext = (rel.match(/\.[^./]+$/) || [''])[0].toLowerCase();
 const enc = p => p.split('/').map(encodeURIComponent).join('/');
+// a file's note: beside it, or <M>/OCR/<name>.md for a file in a module's kind folder (any upper-case folder: tools/module_layout.py KINDS, note_for)
+const noteOf = p => p.replace(/^((?:.*\/)?Modules\/[^/]+\/[^/]+)\/(?!OCR\/)[A-Z][A-Z0-9_]*\/([^/]+)$/, '$1/OCR/$2') + '.md';
 const view = document.getElementById('view');
 let SIBS = [], HERE_I = -1;   // the files in this folder, and where this one is among them (filled in below)
 document.getElementById('name').textContent = rel ? rel.split('/').pop() : 'Archive viewer';
 document.getElementById('orig').href = enc(rel);
-document.getElementById('note').href = enc(rel) + '.md';
+document.getElementById('note').href = enc(noteOf(rel));
 const app = APPS[ext.slice(1)];
 document.getElementById('meta').textContent = rel ? `${ext.slice(1).toUpperCase()} · ${app ? app.what : 'file'}` : '';
 document.title = (rel.split('/').pop() || 'Archive') + ' · Viewer';
@@ -357,7 +359,7 @@ function showOffline(dv) {
     }
     view.innerHTML = `<div class="none"><p><b>The original is kept in the Ward-Beck archive, not on this website.</b>
       Its catalogue note is below; the local copy of the archive (docker, WBSps.ca) opens the file itself.</p><pre id="note">Loading the note…</pre></div>`;
-    fetch(enc(rel) + '.md').then(n => n.ok ? n.text() : '(no note for this file)').then(t => {
+    fetch(enc(noteOf(rel))).then(n => n.ok ? n.text() : '(no note for this file)').then(t => {
       const pre = document.getElementById('note');
       pre.textContent = t.replace(/^---[\s\S]*?\n---\n/, '');
     });
@@ -614,7 +616,7 @@ document.getElementById('close').addEventListener('click', closeViewer);
 (() => {
   if (!rel) return;
   const btn = document.getElementById('ocrbtn'), panel = document.getElementById('ocr'), pre = document.getElementById('ocrtext');
-  fetch(enc(rel) + '.md').then(r => r.ok ? r.text() : '').then(md => {
+  fetch(enc(noteOf(rel))).then(r => r.ok ? r.text() : '').then(md => {
     const part = re => (md.match(re) || [])[1] || '';
     const tb = part(/## Title block[^\n]*\n([\s\S]*?)(?=\n## |\n- \*\*Original)/).replace(/\*\*/g, '').replace(/^- /gm, '').trim();
     const full = part(/## (?:Full text|Text recovered by OCR)\n([\s\S]*?)(?=\n## |$)/).replace(/```\w*\n?/g, '').replace(/^> /gm, '').trim();

@@ -116,7 +116,7 @@ def site_gate():
     if _SITE is None:
         sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'pipeline'))
         import make_site
-        make_site.configure(os.path.join(TOP, '2026'), os.path.join(TOP, 'site'))
+        make_site.configure(os.path.join(TOP, '2026'))
         _SITE = make_site
     return _SITE
 

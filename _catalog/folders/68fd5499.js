@@ -1,0 +1,1 @@
+window.WBS_FOLDER={"d":"Consoles/1960-1969/1967-1969/1968 - Little Green Giant (LGG, baby Beck)/Product photos","f":[["1967 - 1967-1969 - wbsps - console - 004.jpg",""],["1967 - 1967-1969 - WBSPS - Ward Beck Console - Little Green Giant (22).jpg",""]]};

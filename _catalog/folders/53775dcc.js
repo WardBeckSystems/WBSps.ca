@@ -1,0 +1,1 @@
+window.WBS_FOLDER={"d":"Modules/INPUT-PRE-AMPS/M521A/MECHANICAL","f":[["1982 - M521A - [DWG 14-075-06-001] - 521-04-002 - MODULE LAYOUT (EXTRACTED).svg",""],["1982 - M521A - [DWG 14-075-06-001] - 521-04-002 - MODULE LAYOUT (traced).dxf",""],["1982 - M521A - [DWG 14-075-06-001] - 521-04-002 - MODULE LAYOUT.jpg",""],["M521A - front panel.svg",""],["M521A.stl",""]]};

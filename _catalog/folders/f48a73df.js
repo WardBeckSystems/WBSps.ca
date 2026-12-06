@@ -1,0 +1,1 @@
+window.WBS_FOLDER={"d":"Modules/COMMUNICATION/M702D/KICAD","f":[["M702D-back-panel.svg",""],["M702D-symbol.dxf",""],["M702D-symbol.svg",""],["M702D.kicad_sym",""],["M702D.pptx",""],["M702D.vsdx",""]]};

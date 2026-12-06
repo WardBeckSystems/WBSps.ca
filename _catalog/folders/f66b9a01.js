@@ -1,0 +1,1 @@
+window.WBS_FOLDER={"d":"Modules/AMPLIFIERS/M8204/MANUALS","f":[["19xx - M8204 - DOC - 8204 brochure a.jpg",""],["19xx - M8204 - DOC - 8212 brochure a.jpg",""],["1993 - M8204 - Information Sheet (8200 Series).jpg",""],["1993 - M8204 - Stereo Audio DA 001.jpg",""],["1993 - M8204 - Stereo Audio DA 002.jpg",""],["2015 - M8204 - M8204A Manual.docx",""]]};

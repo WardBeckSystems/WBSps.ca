@@ -1,0 +1,1 @@
+window.WBS_FOLDER={"d":"Modules/RENAISSANCE/M901C/KICAD","f":[["M901C-back-panel.svg",""],["M901C-front-panel.svg",""],["M901C-symbol.dxf",""],["M901C-symbol.svg",""],["M901C.kicad_sym",""],["M901C.pptx",""],["M901C.vsdx",""]]};

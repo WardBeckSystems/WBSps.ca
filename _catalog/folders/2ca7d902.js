@@ -1,0 +1,1 @@
+window.WBS_FOLDER={"d":"Modules/INPUT-PRE-AMPS/M520K/KICAD","f":[["M520K-back-panel.svg",""],["M520K-front-panel.svg",""],["M520K-symbol.dxf",""],["M520K-symbol.svg",""],["M520K.kicad_sym",""],["M520K.pptx",""],["M520K.vsdx",""]]};

@@ -1,0 +1,1 @@
+window.WBS_FOLDER={"d":"Modules/DYNAMICS/M466/KICAD/2021 - M466 - Control amp (APK Eagle, converted)","f":[["M466_Control_Amp-eagle-import.kicad_sym",""],["M466_Control_Amp.kicad_pro",""],["M466_Control_Amp.kicad_sch",""],["sym-lib-table",""]]};

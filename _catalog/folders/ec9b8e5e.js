@@ -1,0 +1,1 @@
+window.WBS_FOLDER={"d":"Modules/SUMMING/M463A/KICAD","f":[["M463A-back-panel.svg",""],["M463A-front-panel.svg",""],["M463A-symbol.dxf",""],["M463A-symbol.svg",""],["M463A.kicad_sym",""],["M463A.pptx",""],["M463A.vsdx",""]]};

@@ -1,0 +1,1 @@
+window.WBS_FOLDER={"d":"Modules/AMPLIFIERS/M8208/KICAD","f":[["1996 - M8208 - DOC - 96017-01-001 - ISSUEI REMSION.kicad_sch",""],["M8208-back-panel.svg",""],["M8208-symbol.dxf",""],["M8208-symbol.svg",""],["M8208.kicad_sym",""],["M8208.pptx",""],["M8208.vsdx",""]]};

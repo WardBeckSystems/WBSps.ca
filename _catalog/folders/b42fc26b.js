@@ -1,0 +1,1 @@
+window.WBS_FOLDER={"d":"Modules/SUMMING/M477/MECHANICAL","f":[["1979 - M477 - P18 - Front Panel (EXTRACTED).svg",""],["1979 - M477 - P18 - Front Panel (traced).dxf",""],["1979 - M477 - P18 - Front Panel.jpg",""],["M477 - front panel.svg",""],["M477.stl",""]]};

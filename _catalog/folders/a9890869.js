@@ -1,0 +1,1 @@
+window.WBS_FOLDER={"d":"Modules/COMMUNICATION/M718A/KICAD","f":[["M718A-back-panel.svg",""],["M718A-symbol.dxf",""],["M718A-symbol.svg",""],["M718A.kicad_sym",""],["M718A.pptx",""],["M718A.vsdx",""]]};

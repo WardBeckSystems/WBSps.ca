@@ -1,0 +1,1 @@
+window.WBS_FOLDER={"d":"Modules/AMPLIFIERS/M808B/KICAD","f":[["1994 - M808B - 808-02-003 - MODULE SCHEMA TIC.kicad_sch",""],["M808B-back-panel.svg",""],["M808B-symbol.dxf",""],["M808B-symbol.svg",""],["M808B.kicad_sym",""],["M808B.pptx",""],["M808B.vsdx",""]]};

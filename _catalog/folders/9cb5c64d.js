@@ -1,0 +1,1 @@
+window.WBS_FOLDER={"d":"Modules/AMPLIFIERS/M600/PHOTOS","f":[["1970 - M600 - wbsps - module - m600 - front_small.jpg",""],["1970 - M600 - wbsps - promo - m600 - 003.jpg",""],["1970 - M600 - wbsps - promo - m600 - 004.jpg",""]]};

@@ -11,9 +11,9 @@ sim (the simulator), viewer (the file viewer). Pages of no known family are left
 and binder families on their own typed paper (wbs_skin.css excludes them by data-skin), so they must keep being tagged
 as such. Templates (*_template.html), pages without </body> and pages with data-no-chrome near the top are skipped.
 
-Reads:   every .html under ROOT (or under the --only folders); tools/pipeline/wbs_scan.js and wbs_skin.css
+Reads:   every .html under ROOT (or under the --only folders, or the --only pages); tools/pipeline/wbs_scan.js and wbs_skin.css
 Writes:  the pages it changes, in place; copies wbs_scan.js and wbs_skin.css into ROOT/_catalog/
-Status:  active (run_all.sh, after folder_index.py)
+Status:  active (run_all.sh, after folder_index.py); library (stamp(): make_sim.py, make_viewer.py, make_everything.py)
 Rerun:   safe and idempotent: a second run changes nothing unless the script or skin changed. DANGER: it rewrites
          every page it finds. On 2026-12-06 `page_chrome.py .` on the repo root re-stamped ~28,700 pages, HTML inside
          374 submodule clones under Github.WardBeckSystems/ among them, and wrote _catalog/ at the root. Always
@@ -27,6 +27,7 @@ Usage:
     python3 tools/pipeline/page_chrome.py 2026 --dry-run          # how many pages it would change, nothing written
     python3 tools/pipeline/page_chrome.py 2026                    # stamp every page under 2026/ (what run_all.sh does)
     python3 tools/pipeline/page_chrome.py . --only PAGES Engineering --dry-run   # only these folders of the root
+    python3 tools/pipeline/page_chrome.py . --only simulator.html viewer.html    # only these pages of the root
     python3 tools/pipeline/page_chrome.py site --skin-only        # relink only the skin, no page script
 
 Tutorial:
@@ -95,6 +96,16 @@ def chrome(s, up, ver, sver, skin_only):
     return skin(t, f'{up}_catalog/wbs_skin.css?v={sver}')
 
 
+def stamp(s, rel):
+    """A page that will live at rel (its path below the site root) as this script leaves it: the page script and the
+    skin, at today's version stamps. Generators that write root pages call this, so their --check compares like with
+    like and a later run of this script changes nothing."""
+    up = '../' * rel.replace(os.sep, '/').count('/')
+    if '</body>' not in s or 'data-no-chrome' in s[:400]:
+        return s
+    return chrome(s, up, sha8(os.path.join(HERE, 'wbs_scan.js')), sha8(os.path.join(HERE, 'wbs_skin.css')), False)
+
+
 def sha8(path):
     with open(path, 'rb') as f:
         return hashlib.sha1(f.read()).hexdigest()[:8]
@@ -112,8 +123,8 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0],
                                  epilog='DANGER: rewrites every page under ROOT; --dry-run first.')
     ap.add_argument('root', help='the site root the pages are served from (2026 in run_all.sh); _catalog/ goes here')
-    ap.add_argument('--only', nargs='+', metavar='DIR', default=[],
-                    help='walk only these folders (relative to ROOT, or absolute inside it)')
+    ap.add_argument('--only', nargs='+', metavar='PATH', default=[],
+                    help='walk only these folders, or stamp only these pages (relative to ROOT, or absolute inside it)')
     ap.add_argument('--skip', action='append', metavar='NAME', default=[],
                     help='leave folders of this name alone anywhere (repeatable), e.g. Github.WardBeckSystems')
     ap.add_argument('--skin-only', action='store_true',
@@ -128,8 +139,8 @@ def main():
     tops = []
     for d in a.only or ['.']:
         p = os.path.abspath(os.path.join(root, d))
-        if os.path.commonpath([root, p]) != root or not os.path.isdir(p):
-            sys.exit(f'--only {d}: not a folder inside {root}')
+        if os.path.commonpath([root, p]) != root or not os.path.exists(p):
+            sys.exit(f'--only {d}: not a folder or page inside {root}')
         tops.append(p)
 
     scan_src, skin_src = os.path.join(HERE, 'wbs_scan.js'), os.path.join(HERE, 'wbs_skin.css')
@@ -147,7 +158,8 @@ def main():
 
     n = 0
     for top in tops:
-        for d, dirs, files in os.walk(top):
+        walk = [(os.path.dirname(top), [], [os.path.basename(top)])] if os.path.isfile(top) else os.walk(top)
+        for d, dirs, files in walk:
             dirs[:] = [x for x in dirs if x not in skip and not x.startswith('_old_')]
             for f in files:
                 if not f.endswith('.html') or f.endswith('_template.html'):   # templates are filled in by other scripts

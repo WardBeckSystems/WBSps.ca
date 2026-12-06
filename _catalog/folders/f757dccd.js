@@ -1,0 +1,1 @@
+window.WBS_FOLDER={"d":"Modules/DYNAMICS/M466M/KICAD","f":[["1976 - M466M - Meter Module p1.kicad_sch",""],["1976 - M466M - Meter Module p2.kicad_sch",""],["M466M - Schematic.kicad_sch",""],["M466M-back-panel.svg",""],["M466M-front-panel.svg",""],["M466M-symbol.dxf",""],["M466M-symbol.svg",""],["M466M.kicad_sym",""],["M466M.pptx",""],["M466M.vsdx",""]]};

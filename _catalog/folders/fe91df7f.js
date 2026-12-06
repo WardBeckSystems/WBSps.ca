@@ -1,0 +1,1 @@
+window.WBS_FOLDER={"d":"Modules/DYNAMICS/M406M/KICAD","f":[["M406M-back-panel.svg",""],["M406M-front-panel.svg",""],["M406M-symbol.dxf",""],["M406M-symbol.svg",""],["M406M.kicad_sym",""],["M406M.pptx",""],["M406M.vsdx",""]]};

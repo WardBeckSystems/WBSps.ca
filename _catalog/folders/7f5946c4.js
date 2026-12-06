@@ -1,0 +1,1 @@
+window.WBS_FOLDER={"d":"Modules/AMPLIFIERS/M8205/SCHEMATICS/ORCAD/M8205","f":[["M8205.DBK",""]]};

@@ -243,15 +243,17 @@ def kind_listing(d, here_dir):
     return f'<h2>Folders</h2>{"".join(out)}' if out else ''
 
 
-def render(md_path, out_path=None, extra=''):
-    """Write md_path as HTML to out_path (default: next to it, .html); `extra` (HTML) goes at the end of the page."""
+def render(md_path, out_path=None, extra='', text=None, write=True):
+    """Write md_path as HTML to out_path (default: next to it, .html); `extra` (HTML) goes at the end of the page.
+    text: the Markdown, when it is not (yet) the file at md_path; write=False: return the page, write nothing."""
     import markdown   # the user's install (run_all.sh runs this without -I); imported here so --help works without it
     _ensure()
     out_path = out_path or md_path[:-3] + '.html'
     src = os.path.dirname(md_path)
     here = os.path.dirname(out_path)
-    with open(md_path, encoding='utf-8') as f:
-        text = f.read()
+    if text is None:
+        with open(md_path, encoding='utf-8') as f:
+            text = f.read()
     meta = {}
     if text.startswith('---\n'):
         head, _, text = text[4:].partition('\n---\n')
@@ -318,6 +320,8 @@ def render(md_path, out_path=None, extra=''):
                f'<script src="{back}_catalog/libcontrol/react-dom.js"></script><script src="{back}_catalog/libcontrol/libcontrol.js"></script>'
                f'<script src="{back}_catalog/wbs_live_panel.js"></script>' if 'wbs-live' in body else '') +   # the live panel: OPEN-AIR's controls   # front panels, drawn live   # the pictures as slide shows in the margins
             f'<div class="foot">An archive by Anthony Peter Kuzub · <a href="https://wbsps.ca">WBSps.ca</a><br><small>generated from {html.escape(os.path.basename(md_path))}</small></div></article><script src="{back}_catalog/wbs_scan.js"></script></body></html>')
+    if not write:
+        return page
     with open(out_path, 'w', encoding='utf-8') as f:
         f.write(page)
     return meta, text

@@ -1,0 +1,1 @@
+window.WBS_FOLDER={"d":"Modules/DYNAMICS/M406B/PHOTOS","f":[["1969 - M406B - wbsps - module - m406b compressors.jpg",""],["1969 - M406B - wbsps - module - m406b compressors_small.jpg",""],["1969 - M406B - wbsps - promo - m406b comp - 003.jpg",""],["1969 - M406B - wbsps - promo - m406b comp - 004.jpg",""]]};

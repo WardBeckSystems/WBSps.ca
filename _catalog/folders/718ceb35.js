@@ -1,0 +1,1 @@
+window.WBS_FOLDER={"d":"Modules/COMMUNICATION/M745/MECHANICAL","f":[["1977 - 745-03-001 - A&B HEATSINK DETAIL - DRN MRW - ENG MRW - ISS 1 (EXTRACTED).svg",""],["1977 - 745-03-001 - A&B HEATSINK DETAIL - DRN MRW - ENG MRW - ISS 1 (traced).dxf",""],["1977 - 745-03-001 - A&B HEATSINK DETAIL - DRN MRW - ENG MRW - ISS 1.jpg",""],["M745 - front panel.svg",""],["M745.stl",""]]};

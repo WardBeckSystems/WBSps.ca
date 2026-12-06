@@ -1,0 +1,1 @@
+window.WBS_FOLDER={"d":"Modules/INPUT-PRE-AMPS/M480B/KICAD/2021 - M480B - Input module (APK Eagle, converted)","f":[["M480B_Input_Module-eagle-import.kicad_sym",""],["M480B_Input_Module.kicad_pro",""],["M480B_Input_Module.kicad_sch",""],["sym-lib-table",""]]};

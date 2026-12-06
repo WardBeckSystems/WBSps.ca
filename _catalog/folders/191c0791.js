@@ -1,0 +1,1 @@
+window.WBS_FOLDER={"d":"Modules/AMPLIFIERS/M8205/KICAD","f":[["1995 - M8205 - DOC - 950272-01-002 - IERN MULT MULT BROADVEW CASTLE FRANK SHERBOURNE YCNGE.kicad_sch",""],["M8205-back-panel.svg",""],["M8205-symbol.dxf",""],["M8205-symbol.svg",""],["M8205.kicad_sym",""],["M8205.pptx",""],["M8205.vsdx",""]]};

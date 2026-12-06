@@ -1,0 +1,1 @@
+window.WBS_FOLDER={"d":"Modules/RENAISSANCE/M923/KICAD","f":[["M923.kicad_sym",""],["M923A.kicad_sym",""],["M923B.kicad_sym",""],["M923C.kicad_sym",""],["M923D.kicad_sym",""],["M923E.kicad_sym",""],["M923F.kicad_sym",""],["M923H.kicad_sym",""]]};

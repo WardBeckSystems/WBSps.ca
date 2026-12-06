@@ -1,0 +1,1 @@
+window.WBS_FOLDER={"d":"Consoles/1960-1969/1967-1969/Ash and Wood console","f":[["1967 - 1967-1969 - Ward Beck Systems Ash and Wood.jpg",""],["1967 - 1967-1969 - Ward Beck Systems Woodie and Ash.jpg",""]]};

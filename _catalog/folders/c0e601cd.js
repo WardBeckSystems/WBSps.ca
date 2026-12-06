@@ -1,0 +1,1 @@
+window.WBS_FOLDER={"d":"Modules/AMPLIFIERS/M606/MANUALS","f":[["19xx - M606 - wbsps - module - m606 monitor amp - back.jpg",""],["19xx - M606 - wbsps - module - m606 monitor amp - front.jpg",""],["19xx - M606 - wbsps - promo - m606 monitor amp - back.jpg",""],["19xx - M606 - wbsps - promo - m606 monitor amp - front.jpg",""]]};

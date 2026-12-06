@@ -1,0 +1,1 @@
+window.WBS_FOLDER={"d":"Modules/AMPLIFIERS/M166A/MANUALS","f":[["19xx - M166A - Ward Beck Systems 166A.jpg",""],["19xx - M166A - wbsps - module - m166a summing module - front.jpg",""],["19xx - M166A - wbsps - promo - m166a summing module - front.jpg",""]]};

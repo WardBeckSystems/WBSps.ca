@@ -1,0 +1,1 @@
+window.WBS_FOLDER={"d":"Modules/COMMUNICATION/M7880H/KICAD","f":[["1994 - M7880H - DOC - 940294-01-001 - PER CUSTOMER REVISION.kicad_sch",""],["M7880H-back-panel.svg",""],["M7880H-symbol.dxf",""],["M7880H-symbol.svg",""],["M7880H.kicad_sym",""],["M7880H.pptx",""],["M7880H.vsdx",""]]};

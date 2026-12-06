@@ -29,11 +29,11 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 .sheet p canvas { max-width:100%; max-height:320px; border:1px solid var(--rule); background:#fff; margin:4px 8px 4px 0 }
 .thumbs img { width:100%; height:110px; object-fit:contain; background:#fff; border:1px solid var(--rule); display:block; margin-bottom:4px }
 .sheet details.json pre { max-height:420px; overflow:auto; font-size:12px; background:#f1ede0; padding:8px; white-space:pre }
-.sheet details.json pre { max-height:420px; overflow:auto; font-size:12px; background:#f1ede0; padding:8px; white-space:pre }
 .wbs-conn { display:flex; gap:16px; align-items:flex-start } .wbs-conn .wbs-panel { flex:none; width:96px; height:auto; margin-top:6px }
-.wbs-face { flex:none; display:flex; flex-direction:column; gap:8px; align-items:center } .wbs-face .wbs-live:not(:empty) + .wbs-panel { display:none }
+.wbs-face { flex:none; display:flex; flex-direction:column; gap:8px; align-items:center } .wbs-face .wbs-live:not(:empty) + svg.wbs-panel { display:none }
 .wbs-face .flip { font-size:12px; cursor:pointer; color:var(--link); text-decoration:underline; background:none; border:0; font-family:inherit }
-.wbs-conn .wbs-main { flex:1; min-width:0 } svg.wbs-panel.solo { width:110px; height:auto; display:block; margin:6px 0 12px }
+.wbs-conn .wbs-main { flex:1; min-width:0 } .wbs-panel.solo { width:110px; height:auto; display:block; margin:6px 0 12px }
+img.wbs-panel { background:#fff; border:1px solid var(--rule) } .wbs-panel-a:hover { background:none }
 @media (max-width:600px) { .wbs-conn .wbs-panel { width:58px } .wbs-conn { gap:8px } }
 .foot { margin-top:36px; text-align:center; color:var(--faint) }
 .sheet details { border-left:3px solid var(--rule); padding:2px 0 2px 12px; margin:8px 0 2px } .sheet details summary { cursor:pointer; font-weight:700 }
@@ -41,8 +41,8 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 .sheet p img { max-width:100%; height:auto; max-height:320px; border:1px solid var(--rule); background:#fff; margin:4px 8px 4px 0;
   vertical-align:top; box-shadow:0 2px 6px rgba(0,0,0,.12) }
 @media (max-width:600px) { .sheet::before { display:none } table { font-size:12.5px } }
-</style><link rel="stylesheet" href="_catalog/wbs_skin.css?v=a167fc3f" data-wbs-skin></head><body><article class="sheet"><div class="top"><a href="index.html">Index</a><a href="Home.html">Wiki home</a><a href="PAGES/Timeline.html">Timeline</a><a href="search.html">Search</a><a href="status.html">Status</a></div><h1>File types and how to open them</h1>
-<p>Every file can be opened in the browser with <code>viewer.html?f=&lt;path&gt;</code> (links in the wiki, index and search do this). Formats a browser cannot show get a converted copy in <code>_previews/</code> (built by <code>timelines/make_previews.py</code>). The originals are never changed.</p>
+</style><link rel="stylesheet" href="_catalog/wbs_skin.css?v=09f4b891" data-wbs-skin></head><body><article class="sheet"><div class="top"><a href="index.html">Index</a><a href="Home.html">Wiki home</a><a href="PAGES/Timeline.html">Timeline</a><a href="search.html">Search</a><a href="status.html">Status</a></div><h1>File types and how to open them</h1>
+<p>Every file can be opened in the browser with <code>viewer.html?f=&lt;path&gt;</code> (links in the wiki, index and search do this). Formats a browser cannot show get a converted copy in <code>_previews/</code> (built by <code>tools/pipeline/make_previews.py</code>). The originals are never changed.</p>
 <table>
 <thead>
 <tr>
@@ -56,77 +56,112 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <tbody>
 <tr>
 <td><code>.md</code></td>
-<td>13,723</td>
+<td>13,099</td>
 <td>Markdown note / wiki page</td>
 <td>Obsidian; VS Code; any text editor</td>
 <td>shown as text</td>
 </tr>
 <tr>
 <td><code>.jpg</code></td>
-<td>12,274</td>
+<td>11,347</td>
 <td>photo / scan</td>
 <td>any browser; Image Viewer; GIMP</td>
 <td>native</td>
 </tr>
 <tr>
 <td><code>.dxf</code></td>
-<td>10,255</td>
+<td>10,389</td>
 <td>AutoCAD DXF drawing (footprints, panels)</td>
 <td>LibreOffice Draw; Inkscape; KiCad (import)</td>
 <td>SVG via ezdxf</td>
 </tr>
 <tr>
-<td><code>.html</code></td>
-<td>1,339</td>
-<td>—</td>
-<td>—</td>
-<td>none</td>
-</tr>
-<tr>
 <td><code>.svg</code></td>
-<td>761</td>
+<td>9,564</td>
 <td>vector drawing (renders, previews)</td>
 <td>any browser; Inkscape</td>
 <td>native</td>
 </tr>
 <tr>
+<td><code>.html</code></td>
+<td>3,417</td>
+<td>—</td>
+<td>—</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>.kicad_sch</code></td>
+<td>1,712</td>
+<td>KiCad schematic</td>
+<td>KiCad</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>.kicad_sym</code></td>
+<td>1,039</td>
+<td>KiCad symbol library</td>
+<td>KiCad; KiCad Library Generator here</td>
+<td>browser preview &amp; generator (<code>kicad.html</code>), master &amp; category export</td>
+</tr>
+<tr>
 <td><code>.pdf</code></td>
-<td>629</td>
+<td>553</td>
 <td>PDF document</td>
 <td>any browser; Document Viewer</td>
 <td>native</td>
 </tr>
 <tr>
 <td><code>.png</code></td>
-<td>497</td>
+<td>492</td>
 <td>image</td>
 <td>any browser; Image Viewer; GIMP</td>
 <td>native</td>
 </tr>
 <tr>
-<td><code>.docx</code></td>
-<td>209</td>
-<td>Word document (modern manuals)</td>
-<td>LibreOffice Writer</td>
-<td>PDF via LibreOffice</td>
-</tr>
-<tr>
 <td><code>.dwg</code></td>
-<td>115</td>
+<td>252</td>
 <td>AutoCAD DWG drawing (R11/R12 mechanical)</td>
 <td>needs a DWG viewer — ODA File Converter or DraftSight (not installed)</td>
 <td>none yet</td>
 </tr>
 <tr>
-<td><code>.kicad_sym</code></td>
-<td>550+</td>
-<td>KiCad symbol library</td>
-<td>KiCad</td>
-<td>browser preview &amp; generator (<code>kicad.html</code>), master &amp; category export</td>
+<td><code>.yaml</code></td>
+<td>218</td>
+<td>—</td>
+<td>—</td>
+<td>none</td>
 </tr>
 <tr>
-<td><code>.yaml</code></td>
-<td>109</td>
+<td><code>.stl</code></td>
+<td>190</td>
+<td>—</td>
+<td>—</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>.pptx</code></td>
+<td>170</td>
+<td>—</td>
+<td>—</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>.vsdx</code></td>
+<td>170</td>
+<td>—</td>
+<td>—</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>.hpp</code></td>
+<td>154</td>
+<td>—</td>
+<td>—</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>.bak</code></td>
+<td>133</td>
 <td>—</td>
 <td>—</td>
 <td>none</td>
@@ -139,50 +174,99 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td>native</td>
 </tr>
 <tr>
-<td><code>.psd</code></td>
-<td>75</td>
-<td>Photoshop image</td>
-<td>GIMP</td>
-<td>PNG via ImageMagick</td>
-</tr>
-<tr>
 <td><code>.kicad_pro</code></td>
-<td>63</td>
-<td>—</td>
-<td>—</td>
-<td>none</td>
-</tr>
-<tr>
-<td><code>.kicad_pcb</code></td>
-<td>63</td>
-<td>KiCad board</td>
-<td>KiCad</td>
-<td>SVG renders beside each board in its sub-assembly repo (KICAD/)</td>
-</tr>
-<tr>
-<td><code>.kicad_prl</code></td>
-<td>63</td>
+<td>82</td>
 <td>—</td>
 <td>—</td>
 <td>none</td>
 </tr>
 <tr>
 <td><code>.sch</code></td>
-<td>51</td>
+<td>82</td>
 <td>OrCAD SDT schematic (DOS)</td>
 <td>OrCAD SDT (not installed)</td>
 <td>none yet</td>
 </tr>
 <tr>
+<td><code>.plt</code></td>
+<td>80</td>
+<td>—</td>
+<td>—</td>
+<td>none</td>
+</tr>
+<tr>
 <td><code>.wp</code></td>
-<td>39</td>
+<td>76</td>
 <td>WordPerfect 5 document (original manuals)</td>
 <td>LibreOffice Writer (rename to .wpd if it refuses)</td>
 <td>PDF via LibreOffice</td>
 </tr>
 <tr>
-<td><code>.plt</code></td>
-<td>38</td>
+<td><code>.kicad_pcb</code></td>
+<td>76</td>
+<td>KiCad board</td>
+<td>KiCad</td>
+<td>SVG renders in Engineering/PCB/</td>
+</tr>
+<tr>
+<td><code>.kicad_prl</code></td>
+<td>76</td>
+<td>—</td>
+<td>—</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>.asm</code></td>
+<td>66</td>
+<td>—</td>
+<td>—</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>.pcb</code></td>
+<td>62</td>
+<td>Tango-PCB PLUS board layout (1980s DOS)</td>
+<td>browser viewer here; KiCad after conversion (each board in its sub-assembly repo, KICAD/)</td>
+<td>interactive PCB viewer</td>
+</tr>
+<tr>
+<td><code>.cpp</code></td>
+<td>60</td>
+<td>—</td>
+<td>—</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>.rs</code></td>
+<td>40</td>
+<td>—</td>
+<td>—</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>.lst</code></td>
+<td>40</td>
+<td>—</td>
+<td>—</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>.docx</code></td>
+<td>39</td>
+<td>Word document (modern manuals)</td>
+<td>LibreOffice Writer</td>
+<td>PDF via LibreOffice</td>
+</tr>
+<tr>
+<td><code>.pic</code></td>
+<td>37</td>
+<td>—</td>
+<td>—</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>.wpg</code></td>
+<td>37</td>
 <td>—</td>
 <td>—</td>
 <td>none</td>
@@ -195,6 +279,13 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td>native</td>
 </tr>
 <tr>
+<td><code>.inc</code></td>
+<td>29</td>
+<td>—</td>
+<td>—</td>
+<td>none</td>
+</tr>
+<tr>
 <td><code>.tif</code></td>
 <td>26</td>
 <td>TIFF scan</td>
@@ -202,56 +293,168 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td>PNG via ImageMagick</td>
 </tr>
 <tr>
-<td><code>.dsn</code></td>
+<td><code>.dbk</code></td>
 <td>24</td>
-<td>OrCAD Capture schematic (binary)</td>
-<td>OrCAD Capture (not installed)</td>
-<td>recovered text</td>
-</tr>
-<tr>
-<td><code>.wpd</code></td>
-<td>24</td>
-<td>WordPerfect document (original manuals)</td>
-<td>LibreOffice Writer</td>
-<td>PDF via LibreOffice</td>
-</tr>
-<tr>
-<td><code>.pcb</code></td>
-<td>21</td>
-<td>Tango-PCB PLUS board layout (1980s DOS)</td>
-<td>browser viewer here; KiCad after conversion (each board in its sub-assembly repo, KICAD/)</td>
-<td>interactive PCB viewer</td>
-</tr>
-<tr>
-<td><code>.cdr</code></td>
-<td>16</td>
-<td>CorelDRAW artwork (labels, front panels)</td>
-<td>LibreOffice Draw; Inkscape</td>
-<td>PDF via LibreOffice</td>
-</tr>
-<tr>
-<td><code>.bom</code></td>
-<td>13</td>
-<td>—</td>
-<td>—</td>
-<td>none</td>
-</tr>
-<tr>
-<td><code>.net</code></td>
-<td>11</td>
 <td>—</td>
 <td>—</td>
 <td>none</td>
 </tr>
 <tr>
 <td><code>.txt</code></td>
-<td>9</td>
+<td>21</td>
 <td>text</td>
 <td>any browser; Text Editor</td>
 <td>native</td>
 </tr>
 <tr>
+<td><code>.cfg</code></td>
+<td>21</td>
+<td>—</td>
+<td>—</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>.inf</code></td>
+<td>21</td>
+<td>—</td>
+<td>—</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>.bom</code></td>
+<td>20</td>
+<td>—</td>
+<td>—</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>.net</code></td>
+<td>20</td>
+<td>—</td>
+<td>—</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>.dsn</code></td>
+<td>18</td>
+<td>OrCAD Capture schematic (binary)</td>
+<td>OrCAD Capture (not installed)</td>
+<td>recovered text</td>
+</tr>
+<tr>
+<td><code>.$$$</code></td>
+<td>18</td>
+<td>—</td>
+<td>—</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>.dat</code></td>
+<td>17</td>
+<td>—</td>
+<td>—</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>.bcf</code></td>
+<td>16</td>
+<td>—</td>
+<td>—</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>.res</code></td>
+<td>15</td>
+<td>—</td>
+<td>—</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>.ins</code></td>
+<td>15</td>
+<td>—</td>
+<td>—</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>.toml</code></td>
+<td>14</td>
+<td>—</td>
+<td>—</td>
+<td>none</td>
+</tr>
+<tr>
 <td><code>.lib</code></td>
+<td>13</td>
+<td>—</td>
+<td>—</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>.inx</code></td>
+<td>13</td>
+<td>—</td>
+<td>—</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>.zip</code></td>
+<td>13</td>
+<td>—</td>
+<td>—</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>.err</code></td>
+<td>13</td>
+<td>—</td>
+<td>—</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>.log</code></td>
+<td>12</td>
+<td>—</td>
+<td>—</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>.cod</code></td>
+<td>12</td>
+<td>—</td>
+<td>—</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>.hex</code></td>
+<td>12</td>
+<td>—</td>
+<td>—</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>.pjt</code></td>
+<td>11</td>
+<td>—</td>
+<td>—</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>.src</code></td>
+<td>10</td>
+<td>—</td>
+<td>—</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>.exe</code></td>
+<td>10</td>
+<td>—</td>
+<td>—</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>.end</code></td>
 <td>8</td>
 <td>—</td>
 <td>—</td>
@@ -259,14 +462,84 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 </tr>
 <tr>
 <td><code>.xlsx</code></td>
-<td>7</td>
+<td>8</td>
 <td>Excel spreadsheet</td>
 <td>LibreOffice Calc</td>
 <td>PDF via LibreOffice</td>
 </tr>
 <tr>
-<td><code>.py</code></td>
+<td><code>.l</code></td>
+<td>8</td>
+<td>—</td>
+<td>—</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>.obj</code></td>
+<td>8</td>
+<td>—</td>
+<td>—</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>.bkx</code></td>
+<td>8</td>
+<td>—</td>
+<td>—</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>.lock</code></td>
 <td>7</td>
+<td>—</td>
+<td>—</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>.pip</code></td>
+<td>7</td>
+<td>—</td>
+<td>—</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>.rep</code></td>
+<td>6</td>
+<td>—</td>
+<td>—</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>.bat</code></td>
+<td>6</td>
+<td>—</td>
+<td>—</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>.blk</code></td>
+<td>6</td>
+<td>—</td>
+<td>—</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>.xrf</code></td>
+<td>5</td>
+<td>—</td>
+<td>—</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>.wav</code></td>
+<td>5</td>
+<td>—</td>
+<td>—</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>.man</code></td>
+<td>5</td>
 <td>—</td>
 <td>—</td>
 <td>none</td>
@@ -279,60 +552,214 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td>PNG via ImageMagick</td>
 </tr>
 <tr>
+<td><code>.d~n</code></td>
+<td>4</td>
+<td>—</td>
+<td>—</td>
+<td>none</td>
+</tr>
+<tr>
 <td><code>.smk</code></td>
+<td>4</td>
+<td>—</td>
+<td>—</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>.ms</code></td>
+<td>4</td>
+<td>—</td>
+<td>—</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>.js</code></td>
 <td>3</td>
 <td>—</td>
 <td>—</td>
 <td>none</td>
 </tr>
 <tr>
-<td><code>.rep</code></td>
-<td>2</td>
+<td><code>.mac</code></td>
+<td>3</td>
+<td>—</td>
+<td>—</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>.drc</code></td>
+<td>3</td>
+<td>—</td>
+<td>—</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>.olb</code></td>
+<td>3</td>
+<td>—</td>
+<td>—</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>.was</code></td>
+<td>3</td>
 <td>—</td>
 <td>—</td>
 <td>none</td>
 </tr>
 <tr>
 <td><code>.bot</code></td>
-<td>2</td>
+<td>3</td>
 <td>—</td>
 <td>—</td>
 <td>none</td>
 </tr>
 <tr>
 <td><code>.slk</code></td>
-<td>2</td>
+<td>3</td>
 <td>—</td>
 <td>—</td>
 <td>none</td>
 </tr>
 <tr>
 <td><code>.top</code></td>
-<td>2</td>
+<td>3</td>
 <td>—</td>
 <td>—</td>
 <td>none</td>
 </tr>
 <tr>
 <td><code>.drl</code></td>
-<td>2</td>
+<td>3</td>
 <td>—</td>
 <td>—</td>
 <td>none</td>
 </tr>
 <tr>
-<td><code>.pyc</code></td>
-<td>2</td>
+<td><code>.apt</code></td>
+<td>3</td>
+<td>—</td>
+<td>—</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>.sta</code></td>
+<td>3</td>
+<td>—</td>
+<td>—</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>.r</code></td>
+<td>3</td>
+<td>—</td>
+<td>—</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>.sym</code></td>
+<td>3</td>
+<td>—</td>
+<td>—</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>.ini</code></td>
+<td>3</td>
 <td>—</td>
 <td>—</td>
 <td>none</td>
 </tr>
 <tr>
 <td><code>.doc</code></td>
-<td>1</td>
+<td>2</td>
 <td>Word 97 document</td>
 <td>LibreOffice Writer</td>
 <td>PDF via LibreOffice</td>
+</tr>
+<tr>
+<td><code>.mp3</code></td>
+<td>2</td>
+<td>—</td>
+<td>—</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>.wpd</code></td>
+<td>2</td>
+<td>WordPerfect document (original manuals)</td>
+<td>LibreOffice Writer</td>
+<td>PDF via LibreOffice</td>
+</tr>
+<tr>
+<td><code>.tmp</code></td>
+<td>2</td>
+<td>—</td>
+<td>—</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>.obk</code></td>
+<td>2</td>
+<td>—</td>
+<td>—</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>.out</code></td>
+<td>2</td>
+<td>—</td>
+<td>—</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>.cdr</code></td>
+<td>2</td>
+<td>CorelDRAW artwork (labels, front panels)</td>
+<td>LibreOffice Draw; Inkscape</td>
+<td>PDF via LibreOffice</td>
+</tr>
+<tr>
+<td><code>.ncd</code></td>
+<td>2</td>
+<td>—</td>
+<td>—</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>.hlp</code></td>
+<td>2</td>
+<td>—</td>
+<td>—</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>.erc</code></td>
+<td>2</td>
+<td>—</td>
+<td>—</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>.lpt</code></td>
+<td>2</td>
+<td>—</td>
+<td>—</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>.is2</code></td>
+<td>2</td>
+<td>—</td>
+<td>—</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>.dmp</code></td>
+<td>2</td>
+<td>—</td>
+<td>—</td>
+<td>none</td>
 </tr>
 <tr>
 <td><code>.brd</code></td>
@@ -343,27 +770,6 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 </tr>
 <tr>
 <td><code>.exl</code></td>
-<td>1</td>
-<td>—</td>
-<td>—</td>
-<td>none</td>
-</tr>
-<tr>
-<td><code>.ncd</code></td>
-<td>1</td>
-<td>—</td>
-<td>—</td>
-<td>none</td>
-</tr>
-<tr>
-<td><code>.apt</code></td>
-<td>1</td>
-<td>—</td>
-<td>—</td>
-<td>none</td>
-</tr>
-<tr>
-<td><code>.sta</code></td>
 <td>1</td>
 <td>—</td>
 <td>—</td>
@@ -426,14 +832,126 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 <td>none</td>
 </tr>
 <tr>
-<td><code>.js</code></td>
+<td><code>.bu</code></td>
 <td>1</td>
 <td>—</td>
 <td>—</td>
 <td>none</td>
 </tr>
 <tr>
-<td><code>.db</code></td>
+<td><code>.now</code></td>
+<td>1</td>
+<td>—</td>
+<td>—</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>.key</code></td>
+<td>1</td>
+<td>—</td>
+<td>—</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>.prm</code></td>
+<td>1</td>
+<td>—</td>
+<td>—</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>.dir</code></td>
+<td>1</td>
+<td>—</td>
+<td>—</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>.xlt</code></td>
+<td>1</td>
+<td>—</td>
+<td>—</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>.jrn</code></td>
+<td>1</td>
+<td>—</td>
+<td>—</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>.ovl</code></td>
+<td>1</td>
+<td>—</td>
+<td>—</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>.bug</code></td>
+<td>1</td>
+<td>—</td>
+<td>—</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>.com</code></td>
+<td>1</td>
+<td>—</td>
+<td>—</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>.ps</code></td>
+<td>1</td>
+<td>—</td>
+<td>—</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>.dwk</code></td>
+<td>1</td>
+<td>—</td>
+<td>—</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>.tma</code></td>
+<td>1</td>
+<td>—</td>
+<td>—</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>.epc</code></td>
+<td>1</td>
+<td>—</td>
+<td>—</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>.ova</code></td>
+<td>1</td>
+<td>—</td>
+<td>—</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>.mtx</code></td>
+<td>1</td>
+<td>—</td>
+<td>—</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>.is1</code></td>
+<td>1</td>
+<td>—</td>
+<td>—</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>.igs</code></td>
 <td>1</td>
 <td>—</td>
 <td>—</td>

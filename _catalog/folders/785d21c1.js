@@ -1,0 +1,1 @@
+window.WBS_FOLDER={"d":"Modules/FILTERS/M522C/KICAD","f":[["M522C-back-panel.svg",""],["M522C-front-panel.svg",""],["M522C-symbol.dxf",""],["M522C-symbol.svg",""],["M522C.kicad_sym",""],["M522C.pptx",""],["M522C.vsdx",""]]};

@@ -1,0 +1,1 @@
+window.WBS_FOLDER={"d":"Modules/AMPLIFIERS/M808A/PINOUTS","f":[["1994 - M808A - #Schematic #Pinout (EXTRACTED).svg",""],["1994 - M808A - #Schematic #Pinout (traced).dxf",""],["1994 - M808A - #Schematic #Pinout.jpg",""],["M808A - connections.svg",""],["M808A - pinout.svg",""]]};

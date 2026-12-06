@@ -1,0 +1,1 @@
+window.WBS_FOLDER={"d":"Modules/FILTERS/M522B/SOFTWARE/cpp/dsp","f":[["BallisticsCore.hpp",""],["EngineTypes.hpp",""],["NonLinearCore.hpp",""],["OversamplingEngine.hpp",""],["ParameterEngine.hpp",""],["PowerSummingEngine.hpp",""],["PwmChopperCore.hpp",""],["SharedPluginFrame.cpp",""],["SharedPluginFrame.hpp",""],["StateVariableCore.hpp",""]]};

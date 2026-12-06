@@ -1,0 +1,1 @@
+window.WBS_FOLDER={"d":"Modules/AMPLIFIERS/M816/KICAD","f":[["19xx - 816-02-001 - DISTRIBUTION AMPLIFIER SCHEMATIC - DRN P. MAHONEY - ENG RKB - ISS 3.kicad_sch",""],["19xx - M816 - DOC - 816-02-001 - LAST COMPONENT DESIGNATIONS ARE.kicad_sch",""],["M816.kicad_sym",""]]};

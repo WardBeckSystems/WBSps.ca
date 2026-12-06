@@ -1,0 +1,1 @@
+window.WBS_FOLDER={"d":"Modules/COMMUNICATION/M703D/KICAD","f":[["M703D-back-panel.svg",""],["M703D-symbol.dxf",""],["M703D-symbol.svg",""],["M703D.kicad_sym",""],["M703D.pptx",""],["M703D.vsdx",""]]};

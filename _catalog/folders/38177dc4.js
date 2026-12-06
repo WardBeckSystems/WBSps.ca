@@ -1,0 +1,1 @@
+window.WBS_FOLDER={"d":"Modules/AMPLIFIERS/M845/MECHANICAL","f":[["1972 - 845-03-001 - HEAT SINK - DRN GP - ISS 2 (EXTRACTED).svg",""],["1972 - 845-03-001 - HEAT SINK - DRN GP - ISS 2 (traced).dxf",""],["1972 - 845-03-001 - HEAT SINK - DRN GP - ISS 2.jpg",""],["M845 - front panel.svg",""],["M845.stl",""]]};

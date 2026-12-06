@@ -1,0 +1,1 @@
+window.WBS_FOLDER={"d":"Modules/AMPLIFIERS/M605/PHOTOS","f":[["1971 - M605 - wbsps - promo - m605 da - 003.jpg",""],["1971 - M605 - wbsps - promo - m605 da - 004.jpg",""],["1971 - M605 - wbsps - promo - m605 da - back_small.jpg",""]]};
