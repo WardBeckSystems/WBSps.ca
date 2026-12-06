@@ -2,7 +2,7 @@
  *
  * Linked into every page by page_chrome.py, which also marks the page's family on <html data-skin="...">:
  *   wiki     the typed wiki / folder / category sheets: left as typed paper (their own .sheet style, binder holes)
- *   binder   the index binder, status sheet and search card catalogue (--vinyl/--paper/--type variables)
+ *   binder   the index binder, status sheet and search card catalogue: left as typed paper (their own --vinyl/--paper style)
  *   sim      the device simulator (theme switch: dark = panel, light = brushed aluminium)
  *   viewer   the file viewer (same theme switch)
  *   drawing  the B-size engineering drawing sheets: the drawing stays a drawing, it just sits in the rack
@@ -34,8 +34,8 @@
 }
 
 /* ---------- the rack behind every page ---------- */
-html[data-skin]:not([data-skin="wiki"]) { background: #101214; }
-html[data-skin]:not([data-skin="wiki"]) body { background: var(--wbs-rack) fixed, #101214; }
+html[data-skin]:not([data-skin="wiki"]):not([data-skin="binder"]) { background: #101214; }
+html[data-skin]:not([data-skin="wiki"]):not([data-skin="binder"]) body { background: var(--wbs-rack) fixed, #101214; }
 html[data-skin] body { overflow-x: clip; }   /* clip, not hidden: keeps the simulator transport sticky */
 
 /* ---------- page chrome from wbs_scan.js: LIKE.AUDIO plate, coffee push-button, letterhead ---------- */
@@ -45,93 +45,13 @@ html .wbs-like { font: 700 11px/1 var(--wbs-sans) !important; letter-spacing: .1
 html .wbs-like:hover { color: var(--wbs-yellow) !important; }
 html .wbs-coffee { background: radial-gradient(circle at 40% 35%, #ffffff, var(--wbs-btn-white) 60%, #aab0b6) !important;
   border: 3px solid var(--wbs-ring) !important; box-shadow: 0 0 0 1px #3a4046, 0 3px 8px #000c !important; }
-html[data-skin]:not([data-skin="wiki"]) .wbs-lh, html[data-skin]:not([data-skin="wiki"]) .letterhead { color: var(--wbs-label) !important; font-family: var(--wbs-sans) !important; }
-html[data-skin]:not([data-skin="wiki"]) .wbs-lh p, html[data-skin]:not([data-skin="wiki"]) .letterhead p { font-weight: 700; letter-spacing: .02em; }
-html[data-skin]:not([data-skin="wiki"]) .wbs-lh small, html[data-skin]:not([data-skin="wiki"]) .letterhead small { color: var(--wbs-faint) !important; font-weight: 400; letter-spacing: 0; }
-html[data-skin]:not([data-skin="wiki"]) .wbs-lh img, html[data-skin]:not([data-skin="wiki"]) .letterhead img { filter: invert(1) brightness(1.05); opacity: .92 !important; }
-html[data-skin]:not([data-skin="wiki"]) .wbs-lh:hover, html[data-skin]:not([data-skin="wiki"]) .letterhead:hover { background: transparent !important; }
+html[data-skin]:not([data-skin="wiki"]):not([data-skin="binder"]) .wbs-lh, html[data-skin]:not([data-skin="wiki"]):not([data-skin="binder"]) .letterhead { color: var(--wbs-label) !important; font-family: var(--wbs-sans) !important; }
+html[data-skin]:not([data-skin="wiki"]):not([data-skin="binder"]) .wbs-lh p, html[data-skin]:not([data-skin="wiki"]):not([data-skin="binder"]) .letterhead p { font-weight: 700; letter-spacing: .02em; }
+html[data-skin]:not([data-skin="wiki"]):not([data-skin="binder"]) .wbs-lh small, html[data-skin]:not([data-skin="wiki"]):not([data-skin="binder"]) .letterhead small { color: var(--wbs-faint) !important; font-weight: 400; letter-spacing: 0; }
+html[data-skin]:not([data-skin="wiki"]):not([data-skin="binder"]) .wbs-lh img, html[data-skin]:not([data-skin="wiki"]):not([data-skin="binder"]) .letterhead img { filter: invert(1) brightness(1.05); opacity: .92 !important; }
+html[data-skin]:not([data-skin="wiki"]):not([data-skin="binder"]) .wbs-lh:hover, html[data-skin]:not([data-skin="wiki"]):not([data-skin="binder"]) .letterhead:hover { background: transparent !important; }
 
 /* wiki: the typed wiki / folder / category sheets stay typed paper on the desk, with their 3-hole punch (user, 2026-12-03) */
-
-/* =====================================================================================================================
-   binder: the index (spine + sheets), the status sheet and the search catalogue
-   ===================================================================================================================== */
-html[data-skin="binder"] {
-  --vinyl: #101214; --welt: #3a4046; --paper: #2c3136; --type: var(--wbs-label); --faint: var(--wbs-faint); --rule: var(--wbs-line);
-  --link: var(--wbs-label); --logo: var(--wbs-brand); --stamp: var(--wbs-red);
-  --red: var(--wbs-red); --blue: #8fb4e3; --typewriter: var(--wbs-sans); --ok: var(--wbs-green); --run: var(--wbs-yellow-deep);
-}
-/* status words carry an LED: green when done, amber and lit while it runs (live), dark when idle */
-html[data-skin="binder"] .s::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px;
-  vertical-align: 1px; background: #3a3f44; box-shadow: inset 0 1px 1px rgba(0, 0, 0, .6); }
-html[data-skin="binder"] .s.done::before { background: radial-gradient(circle at 40% 35%, #7cf0ad, var(--wbs-led-green) 70%); }
-html[data-skin="binder"] .s.running::before { background: radial-gradient(circle at 40% 35%, #ffe08a, var(--wbs-led-amber) 70%);
-  box-shadow: 0 0 6px 1px rgba(217, 155, 0, .8); }
-html[data-skin="binder"] body { background: var(--wbs-rack) fixed, #101214; color: var(--wbs-label); font-family: var(--wbs-sans); }
-html[data-skin="binder"] a { color: var(--wbs-label); text-decoration-color: var(--wbs-red); text-decoration-thickness: 1.5px; }
-html[data-skin="binder"] a:hover { color: var(--wbs-yellow); background: transparent; }
-html[data-skin="binder"] a:focus-visible, html[data-skin="binder"] input:focus-visible, html[data-skin="binder"] button:focus-visible {
-  outline: 2px solid var(--wbs-yellow); outline-offset: 2px; }
-
-/* the sheets of the binder are panels */
-html[data-skin="binder"] .page { background: var(--wbs-screws), var(--wbs-face); color: var(--wbs-label); text-shadow: none; border-radius: 3px;
-  box-shadow: 0 0 0 1px #0b0c0e, 0 0 0 7px var(--wbs-bay), 0 22px 40px rgba(0, 0, 0, .7); }
-html[data-skin="binder"] .page::before { display: none; }
-html[data-skin="binder"] .toner { display: none; }
-html[data-skin="binder"] .tw.hard { text-shadow: none; }
-html[data-skin="binder"] .page h2, html[data-skin="binder"] .page h3 { font-weight: 700; letter-spacing: .08em; }
-html[data-skin="binder"] .title, html[data-skin="binder"] .sect, html[data-skin="binder"] .cat h3 { color: var(--wbs-label); }
-html[data-skin="binder"] .title { text-decoration: none; border-bottom: 1px solid var(--wbs-line); padding-bottom: 6px; }
-html[data-skin="binder"] .row .ti { text-decoration-color: var(--wbs-red); }
-html[data-skin="binder"] .row.flash { animation: none; }   /* a found row is selected: it glows */
-html[data-skin="binder"] .row.flash { background: rgba(255, 234, 77, .12); box-shadow: inset 3px 0 0 var(--wbs-yellow); }
-html[data-skin="binder"] .lead .dots { border-bottom-color: var(--wbs-line); }
-html[data-skin="binder"] .stamp { color: var(--wbs-red); }
-html[data-skin="binder"] #q { color: var(--wbs-label); border-bottom-color: var(--wbs-red); font-family: var(--wbs-sans); }
-html[data-skin="binder"] #hits { border-left-color: var(--wbs-red); }
-html[data-skin="binder"] .row, html[data-skin="binder"] #hits li { font-family: var(--wbs-sans); }
-html[data-skin="binder"] .fp .ln { stroke: #9ca2a8; } html[data-skin="binder"] .fp .fi, html[data-skin="binder"] .fp text { fill: #9ca2a8; }
-
-/* the spine: a blank front panel in its rack bay, the WBS mark and the cream label window */
-html[data-skin="binder"] .spine { background: var(--wbs-screws), var(--wbs-face);
-  box-shadow: 0 0 0 1px #0b0c0e, 0 0 0 7px var(--wbs-bay), 0 22px 40px rgba(0, 0, 0, .7); }
-html[data-skin="binder"] .spine .logo { color: var(--wbs-brand); }
-html[data-skin="binder"] .spine .by { color: var(--wbs-sub); font-family: var(--wbs-sans); font-weight: 700; }
-html[data-skin="binder"] .spine .by small { font-weight: 400; color: var(--wbs-tiny); }
-html[data-skin="binder"] .window { background: var(--wbs-bay); box-shadow: inset 0 0 0 2px #2c3136, inset 0 6px 14px rgba(0, 0, 0, .9); }
-html[data-skin="binder"] .window .card { background: var(--wbs-vu); color: var(--wbs-vu-ink); font-family: var(--wbs-sans); font-weight: 700;
-  letter-spacing: .1em; box-shadow: inset 0 0 14px rgba(120, 90, 20, .25); }
-html[data-skin="binder"] .window:hover { background: var(--wbs-bay); }
-
-/* search: the typed slip is a panel, the filing cards are small module panels */
-html[data-skin="binder"] .slip { background: var(--wbs-face); color: var(--wbs-label); color-scheme: dark; border-radius: 3px;
-  box-shadow: 0 0 0 1px #0b0c0e, 0 0 0 7px var(--wbs-bay), 0 18px 34px rgba(0, 0, 0, .7); }
-html[data-skin="binder"] .slip h1 { font-family: var(--wbs-sans); letter-spacing: .12em; }
-html[data-skin="binder"] .slip h1 u { text-decoration: none; }
-html[data-skin="binder"] .slip .logo img { filter: invert(1) brightness(1.05); }
-html[data-skin="binder"] .slip #q { font-family: var(--wbs-sans); color: var(--wbs-label); background: var(--wbs-bay); border: 1px solid var(--wbs-line);
-  border-bottom: 2px solid var(--wbs-red); padding: 4px 8px; }
-html[data-skin="binder"] .slip #q::placeholder { color: #8a929a; }
-html[data-skin="binder"] .frow > span { color: var(--wbs-faint); font-family: var(--wbs-sans); font-weight: 700; letter-spacing: .08em; font-size: 11px; }
-html[data-skin="binder"] .chip { font: 700 12px var(--wbs-sans); color: var(--wbs-label); background: linear-gradient(180deg, #3a4046, #262a2e);
-  border: 1px solid #0c0d0f; border-radius: 3px; padding: 2px 9px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08); }
-html[data-skin="binder"] .chip small, html[data-skin="binder"] .chip span { color: var(--wbs-faint); }
-html[data-skin="binder"] .chip[aria-pressed="true"] { background: linear-gradient(180deg, #3a4046, #262a2e); color: #fff; border-color: #0c0d0f;
-  box-shadow: inset 0 0 0 1px var(--wbs-led-green), 0 0 8px rgba(18, 168, 78, .55); }   /* a pressed filter is live: it glows */
-html[data-skin="binder"] .status { color: var(--wbs-faint); }
-html[data-skin="binder"] .cards .card { background: var(--wbs-face); color: var(--wbs-label); color-scheme: dark; border-radius: 3px;
-  box-shadow: 0 0 0 1px #0b0c0e, 0 8px 18px rgba(0, 0, 0, .6); }
-html[data-skin="binder"] .cards .card::before { display: none; }
-html[data-skin="binder"] .cards .card .head span { color: var(--wbs-red); }
-html[data-skin="binder"] .cards .thumb { background: var(--wbs-bay); border-color: #0c0d0f; }
-html[data-skin="binder"] .cards .thumb { background: #15181b; }
-html[data-skin="binder"] .cards .thumb img { background: #f4f2ea; }   /* scans and drawings were inked for paper */
-html[data-skin="binder"] .cards .thumb .ph { color: var(--wbs-faint); }
-html[data-skin="binder"] .cards .snip mark, html[data-skin="binder"] mark { background: var(--wbs-yellow); color: #1d2024; }
-html[data-skin="binder"] .more { font: 700 13px var(--wbs-sans); letter-spacing: .08em; color: #fff;
-  background: radial-gradient(circle at 45% 35%, #f0563c, var(--wbs-btn-red) 65%, #a8240f); border: 2px solid var(--wbs-ring); border-radius: 3px;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, .6); padding: 6px 16px; }
-html[data-skin="binder"] .meta, html[data-skin="binder"] .cards .card small { color: var(--wbs-faint); }
 
 /* =====================================================================================================================
    sim / viewer: a theme switch already; dark = the panel, light = brushed aluminium with dark ink

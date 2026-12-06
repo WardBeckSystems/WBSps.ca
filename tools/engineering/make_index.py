@@ -305,7 +305,7 @@ def model_row(m):
     key = (m["code"] + " " + m["name"] + " " + " ".join(it + " " + t for it, t, _ in sb) + " " + " ".join(m.get('used', []))).lower()
     tr = TRACED.get(m['code'])
     trace = f' data-tr="{tr[0]}" data-trw="{tr[1]}" data-trh="{tr[2]}"' if tr else ''
-    return (f'<li class="row" data-code="{e(key)}" data-m="{e(m["code"])}" data-n="{e(m["name"])}" data-cat="{e(m.get("category", ""))}"{trace}><a href="{m["href"]}">{e(m["code"])}</a>' +
+    return (f'<li class="row" data-code="{e(key)}" data-m="{e(m["code"])}" data-n="{e(m["name"])}" data-cat="{e(m.get("category", ""))}"{trace}>' + (f'<a href="{m["href"]}">{e(m["code"])}</a>' if m.get("href") else f'<span class="mn">{e(m["code"])}</span>') +
             f'<span class="ti">{e(m["name"] or family_name(m["code"]))}{pdf_link}</span>'   # line 1: model, name and its PDF, across the row
             f'<span class="nm">{sub_html}</span>{context_html(m["code"]) if not m.get("used") else "<span></span>"}'   # line 2
             f'<span>{wy(m["year"])}</span><span>{m["files"]}</span><span>{marks}</span></li>')
@@ -603,7 +603,7 @@ u {{ text-decoration-thickness: 1.5px; text-underline-offset: 4px }}
 .cat h3 {{ display: flex; justify-content: space-between; text-transform: uppercase; margin-bottom: .5em }}
 .cat h3 span {{ color: var(--faint) }}
 .tab {{ list-style: none; margin: 0; padding: 0 }}
-.row {{ display: grid; grid-template-columns: 9ch minmax(0, 1fr) 11ch 8ch 5ch 6ch; gap: 0 1.2ch; font-variant-numeric: tabular-nums; align-items: baseline }}
+.row {{ display: grid; grid-template-columns: 12ch minmax(0, 1fr) 11ch 8ch 5ch 6ch; gap: 0 1.2ch; font-variant-numeric: tabular-nums; align-items: baseline }}
 .row .nm {{ min-width: 0 }}
 .row .ti {{ grid-column: 2 / -1; font-weight: 700 }}   /* line 1: the name (and its PDF) across the row, only wrapping when it must */
 .row .ti {{ text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px }} .row .ti .pdf {{ margin-left: .6em }}
