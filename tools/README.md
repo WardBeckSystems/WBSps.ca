@@ -103,7 +103,7 @@ Site, wiki, repo and archive tools: each reads the data (catalogues, the repos, 
 | [`split_parts.py`](#t-tools-split-parts-py) | active | Split the long lists of PARTS onto their own wiki sheets, so PARTS.html stays a small page (user, 2026-12-06). | PAGES/Parts-by-device.md/.html, PAGES/Parts-<category>.md/.html; PARTS.md and PARTS.html rewritten in place | 3 commits, 2026-12-06 – 2026-12-06 |
 | [`symbol_sheets.py`](#t-tools-symbol-sheets-py) | library | Draw a module's pages (symbol, front panel, back panel) as SVG, a PowerPoint deck and a Visio document. | the .pptx / .vsdx at the path it is given (svg() returns text; the caller writes it) | 2 commits, 2026-11-28 – 2026-12-06 |
 | [`symbol_synth.py`](#t-tools-symbol-synth-py) | active | Synthesize every module's symbol and panels from its repository's own data: KiCad, SVG, DXF, PowerPoint and Visio. | RTO.json (filled, when it changed) and in KICAD/: <M>.kicad_sym, <M>.pptx and <M>.vsdx (symbol, front panel, back panel), <M>-symbol.svg, <M>-symbol.dxf, <M>-front-panel.svg, <M>-back-panel.svg. The first outputs' <M>-symbol.pptx/.vsdx are removed, and an output that was a link (into Engineering) becomes the module's own file | 4 commits, 2026-11-28 – 2026-12-06 |
-| [`tools_repo.sh`](#t-tools-tools-repo-sh) | active | Keep tools/ and its private home repo, "WBSps.ca Site building tools", in step. | push: the private repo's main; pull: a merge commit in WBSps.ca bringing its changes into tools/ | not in git history |
+| [`tools_repo.sh`](#t-tools-tools-repo-sh) | active | Keep tools/ and its private home repo, "WBSps.ca Site building tools", in step. | push: the private repo's main; pull: a merge commit in WBSps.ca bringing its changes into tools/ | 1 commit, 2026-12-06 – 2026-12-06 |
 | [`verify_repos.py`](#t-tools-verify-repos-py) | active | Check that every file of every WardBeckSystems clone is on GitHub, and count what is still left in the source folders. | nothing in the repos (git fetch updates their origin refs); --out FILE.tsv when given | 5 commits, 2026-11-26 – 2026-12-06 |
 | [`wbs_home.py`](#t-tools-wbs-home-py) | library | Where each WardBeckSystems repository lives in the official local copy, WBSps.ca/Github.WardBeckSystems. | nothing | 2 commits, 2026-11-28 – 2026-12-06 |
 
@@ -2470,7 +2470,7 @@ The private repo WardBeckSystems/WBSps.ca-Site-building-tools is the home of eve
 - **Needs:** git (with subtree), network, the WardBeckSystems GitHub login
 - **Related:** tools/make_tools_readme.py, tools/README.md, .github/workflows/pages.yml
 
-- **Did:** not in git history
+- **Did:** 1 commit, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: tools/tools_repo.sh: tools/ in step with its private home, WardBeckSystems/WBSps.ca-Site-building-tools (push / pull / status via git subtree)
 
 Usage:
 
