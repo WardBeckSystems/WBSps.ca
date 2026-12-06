@@ -38,7 +38,7 @@ WBSps.ca/                        the published site (GitHub Pages serves the roo
 | 2026/…            | size  | goes to |
 |---|---|---|
 | Modules (382 submodules) | 63 G | `Products/Modules/<CAT>/<M>` (git mv; same repos) |
-| Consoles          | 18 G | CONSOLE.* / INTERCOM.* repos (built 2026-11-27); local copy deleted once verify_repos.py says every file is on GitHub |
+| Consoles          | 18 G | **done 2026-12-06**: checked by content (tools/on_github.py), in the Trash (tools/trash_log.csv) |
 | Products          | 2.6 G | PRODUCTS.<SERIES> repos, checked out as `Products/<SERIES>` |
 | PAGES             | 67 M | device pages -> each device's own folder (index.html + README.md); the rest -> root `PAGES/` |
 | PHOTOS DOCUMENTS ADVERTISEMENTS Engineering "WEBSITE HISTORY" PARTS | | their repos; sidecars moved beside the pictures |
