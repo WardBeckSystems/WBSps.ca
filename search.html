@@ -73,6 +73,18 @@ mark { background: #f2d974; color: inherit; padding: 0 1px }
 <script src="_catalog/drive_lookup.js"></script>
 <script>
 const CAT = window.WBS_CATALOG || { files: [] }, data = CAT.files;
+// a repo file's record is short (make_catalog.py compact()): its repo, path there, kind, size, year; the rest is rebuilt here
+const RAW = 'https://raw.githubusercontent.com/WardBeckSystems/', PAGESET = new Set(CAT.pages || []);
+data.forEach(d => {
+  if (d.ri === undefined) return;
+  const [r, base] = CAT.repos[d.ri], parts = r.split('.');
+  d.r = r; d.p = base + '/' + d.rp; d.n = d.rp.split('/').pop();
+  d.sec = parts[0]; d.cat = /^(MODULES|PRODUCTS)$/.test(parts[0]) ? parts[1] || '' : '';
+  d.m = d.m || ''; d.mn = (CAT.names || {})[d.m] || ''; d.mp = d.m && PAGESET.has(d.m) ? 'PAGES/' + d.m + '.html' : '';
+  d.t = d.th ? RAW + r + '/main/' + d.rp.split('/').map(encodeURIComponent).join('/') : '';
+  d.note = d.nt === 1 ? d.p + '.md' : d.nt === 2 ? base + '/OCR/' + d.n + '.md' : '';
+  d.o = '';
+});
 const $ = id => document.getElementById(id);
 const PAGE = 120;
 const facets = { sec: 'Section', k: 'Kind', dec: 'Decade' };
@@ -144,14 +156,14 @@ function snippet(d, terms) {
 function card(d, terms) {
   // a thumbnail that is not on the website: wbsOff (drive_lookup.js) looks up its Google Drive copy, only when it is needed
   const lazyDrive = `data-f="${esc(d.p)}" data-size="320" onerror="wbsOff(this)"`;
-  const thumb = d.t ? `<img loading="lazy" src="${enc(d.t)}" alt="" ${lazyDrive}>`
+  const thumb = d.t ? `<img loading="lazy" src="${/^https?:/.test(d.t) ? d.t : enc(d.t)}" alt="" ${lazyDrive}>`
     : /\.(jpe?g|png|gif|tiff?|bmp|pdf)$/i.test(d.p) ? `<img loading="lazy" src="data:," alt="" ${lazyDrive}>` : `<span class="ph">${esc(d.k)}</span>`;
   return `<li class="card">
     <div class="head"><b>${d.mp ? `<a href="${enc(d.mp)}">${esc(d.m)}</a>` : esc(d.m || d.sec || '—')}</b><span>${d.y || ''}</span></div>
     ${d.mn ? `<div class="mname">${esc(d.mn)}</div>` : ''}
     <a class="thumb" href="${open(d)}" tabindex="-1">${thumb}</a>
     <div class="name"><a href="${open(d)}">${esc(d.n)}</a></div>
-    <div class="meta"><span>${esc(d.sec)}${d.cat ? ' / ' + esc(d.cat) : ''}</span><span>${esc(d.k)}</span>${d.note ? `<a href="viewer.html?f=${encodeURIComponent(d.note)}">note</a>` : ''}</div>
+    <div class="meta"><span>${esc(d.sec)}${d.cat ? ' / ' + esc(d.cat) : ''}</span><span>${esc(d.k)}</span>${d.r ? `<a href="https://github.com/WardBeckSystems/${d.r}/blob/main/${enc(d.rp)}" title="this file in its repo">${esc(d.r.replace(/^(MODULES|PRODUCTS)\.[^.]+\.|^[A-Z]+\./, ''))}</a>` : ''}${d.note ? `<a href="viewer.html?f=${encodeURIComponent(d.note)}">note</a>` : ''}</div>
     ${terms.length ? `<p class="snip">${snippet(d, terms)}</p>` : '<p class="snip"></p>'}
   </li>`;
 }

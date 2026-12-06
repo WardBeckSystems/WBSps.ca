@@ -2,7 +2,9 @@
 # Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
 """The site's search: a catalogue of every archive file, and search.html that searches it in the browser.
 
-It walks the site folder and writes one record per file: path, name, kind, size, section, category, model, year,
+It walks every public archive repo's local clone (WBSps.ca/Github.WardBeckSystems: the files live in their repos since
+2026-12-06; code repos left out, only the archive's kinds of file) and the site's wiki sheets (PAGES/), and writes one
+record per file, with its repo (r) and path there (rp); the old walk of the site folder is --site-walk. Each record: path, name, kind, size, section, category, model, year,
 thumbnail, original path and search text. The text comes from the file's .md note (beside it, or in a module's OCR/
 folder, as tools/module_layout.py says), or from the file itself for .md / .yaml / .json / .txt / .cir / .csv. Notes and
 other sidecars are not catalogued themselves. Thumbnails (320 px JPEG) are made for images and PDF first pages, in a
@@ -13,8 +15,8 @@ Reads:   every file under the site folder (default: the WBSps.ca root; skips _ca
          tools/pipeline/wbs_timeline.db (modules.name, read-only)
 Writes:  _catalog/catalog.json (every record with its text); _catalog/catalog.js (the records without text, as
          window.WBS_CATALOG); _catalog/text/NN.js (the text in 32 slices, loaded once someone types);
-         _catalog/thumbs/*.jpg; search.html
-Status:  active (the root catalogue was last built 2026-10-23, from 2026/ as the site)
+         _catalog/thumbs/*.jpg (--site-walk only; repo pictures are shown from GitHub); search.html when missing
+Status:  active (rebuilt from the repos 2026-12-06)
 Rerun:   safe. catalog.js and text/NN.js are only rewritten when they change; thumbnails only when stale. search.html
          is rewritten: tools/pipeline/page_chrome.py adds its skin and page script, so run that after this.
 Needs:   pdftoppm (poppler-utils) and Pillow for thumbnails (not needed with --no-thumbs)
@@ -35,6 +37,7 @@ Tutorial:
 Related: tools/module_layout.py, tools/pipeline/page_chrome.py, tools/pipeline/make_viewer.py (uses the thumbnails)
 """
 import argparse, datetime, hashlib, html, json, multiprocessing, os, re, subprocess, sys
+from urllib.parse import quote
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 from module_layout import module_dir_of, note_for   # module files: note in <M>/OCR/, files in kind folders; elsewhere beside the file
@@ -126,6 +129,78 @@ def model_names():
     return {}
 
 
+# Since 2026-12-06 the archive's files live in their repos (local clones in WBSps.ca/Github.WardBeckSystems): the
+# catalogue walks each public clone, and the wiki sheets of the site (PAGES/). Code repos are left out (source trees,
+# not archive files), and in the repos only the archive's kinds of file are catalogued.
+OWNER = 'WardBeckSystems'
+CODE_REPOS = re.compile(r'^(Ward-Beck-|XTM|WebRouter|youtube-editor|YOU_TUBE|Microcom-Simulator|SIMULATIONS|50-year-plan|'
+                        r'WBSps|DOCUMENTS|Console$|Intercom$|rust_image_data_suite)|\.WBSps\.ca$')
+REPO_SKIP = {'.git', 'SIMULATION', 'plugin', 'node_modules', '__pycache__', 'target', 'OCR'}
+ARCHIVE_KINDS = IMAGE | {'.pdf', '.doc', '.docx', '.wpd', '.wp', '.rtf', '.xls', '.xlsx', '.csv', '.dwg', '.dxf', '.svg',
+                         '.kicad_sch', '.kicad_pcb', '.kicad_sym', '.cir', '.pcb', '.sch', '.plt', '.psd', '.cdr', '.ppt',
+                         '.pptx', '.vsd', '.vsdx', '.txt'}
+
+
+def repo_sources():
+    """[(repo name, clone dir)] of the public archive repos, by name."""
+    sys.path.insert(0, os.path.join(SITE_ROOT, 'tools'))
+    import wbs_home
+    private = set(subprocess.run(['gh', 'repo', 'list', OWNER, '-L', '2000', '--visibility', 'private', '--json', 'name',
+                                  '-q', '.[].name'], capture_output=True, text=True).stdout.split())
+    out = []
+    for name, d in sorted(wbs_home.repos().items()):
+        rel = os.path.relpath(d, wbs_home.HOME).split(os.sep)
+        if name in private or CODE_REPOS.search(name) or rel[0] in ('_stage', '_audit', 'WBSps.ca', 'DOCUMENTS'):
+            continue
+        out.append((name, d))
+    return out
+
+
+def repo_facets(name, rp):
+    """(section, category, model) of a file at rp in the repo called name."""
+    parts = name.split('.')
+    section = parts[0]
+    category = parts[1] if section in ('MODULES', 'PRODUCTS') and len(parts) > 1 else ''
+    model = ''
+    if section == 'MODULES' and len(parts) > 2:
+        model = parts[2].split('-')[0]
+    elif section == 'CONSOLE' and len(parts) > 2 and parts[1] == 'MODEL':
+        model = parts[2]
+    elif section == 'SUBASSEMBLY':
+        m = re.match(r'(SA14-\d{3}[A-Z]?)', parts[1])
+        model = m.group(1) if m else ''
+    elif section in ('CONSOLE', 'INTERCOM'):
+        m = re.match(r'(\d{6})', parts[1])
+        model = m.group(1) if m else ''
+    if not model:
+        model = next((p for p in reversed(rp.split('/')[:-1]) if MODEL.match(p)), '')
+    return section, category, model
+
+
+REPO_LIST, REPO_INDEX, USED_MODELS = [], {}, set()
+
+
+def compact(x):
+    """A repo file's record without what the page can rebuild from its repo (search.html expand()): the clone path,
+    name, section, category, picture URL and note path; the original path goes with the search text."""
+    if not x.get('r'):
+        return {k: v for k, v in x.items() if k != 'x'}
+    if x['r'] not in REPO_INDEX:
+        REPO_INDEX[x['r']] = len(REPO_LIST)
+        REPO_LIST.append([x['r'], x['p'][:-len(x['rp']) - 1]])
+    USED_MODELS.add(x['m'])
+    c = {'ri': REPO_INDEX[x['r']], 'rp': x['rp'], 'k': x['k'], 's': x['s']}
+    if x['m'] != repo_facets(x['r'], x['rp'])[2] or x['m']:
+        c['m'] = x['m']
+    if x['y']:
+        c['y'] = x['y']
+    if x['t']:
+        c['th'] = 1
+    if x['note']:
+        c['nt'] = 1 if x['note'] == x['p'] + '.md' else 2
+    return c
+
+
 def write_if_changed(path, text):
     """Leave a file that already holds this text alone, so its date (and the site's git) only moves when it changes."""
     try:
@@ -145,6 +220,7 @@ def main():
     ap.add_argument('--no-thumbs', action='store_true', help='make no thumbnails')
     ap.add_argument('--jobs', type=int, default=2, help='thumbnail worker processes (default 2)')
     ap.add_argument('--dry-run', action='store_true', help='walk and count the files, write nothing')
+    ap.add_argument('--site-walk', action='store_true', help='the old way: walk the site folder itself (no repos)')
     args = ap.parse_args()
     ROOT = os.path.abspath(args.site)
     THUMBS, JOBS = not (args.no_thumbs or args.dry_run), args.jobs
@@ -159,7 +235,42 @@ def main():
         previews = json.load(open(os.path.join(ROOT, '_previews', 'manifest.json')))
     except (OSError, ValueError):
         previews = {}
-    for r, ds, fs in os.walk(ROOT):
+    raw = f'https://raw.githubusercontent.com/{OWNER}/'
+    for repo, clone in (repo_sources() if not args.site_walk else []):
+        for r, ds, fs in os.walk(clone):
+            ds[:] = sorted(d for d in ds if d not in REPO_SKIP and not d.startswith('.')
+                           and not os.path.exists(os.path.join(r, d, '.git')))
+            names = set(fs)
+            for f in sorted(fs):
+                ext = os.path.splitext(f)[1].lower()
+                if f.startswith('.') or ext not in ARCHIVE_KINDS or is_sidecar(f, names, r) or f in ('LICENSE',):
+                    continue
+                p = os.path.join(r, f)
+                if os.path.islink(p):
+                    continue
+                rel = os.path.relpath(p, ROOT).replace(os.sep, '/')     # WBSps.ca/Github.WardBeckSystems/…: the viewer
+                rp = os.path.relpath(p, clone).replace(os.sep, '/')     # draws it from GitHub
+                section, category, model = repo_facets(repo, rp)
+                note = next((x for x in (p + '.md', os.path.join(clone, 'OCR', f + '.md')) if os.path.exists(x)), '')
+                text, meta = note_text(note) if note else ('', {})
+                if not text and ext in READ_AS_TEXT:
+                    with open(p, errors='replace') as fh:
+                        text = re.sub(r'\s+', ' ', fh.read(TEXT_CAP * 2))[:TEXT_CAP]
+                year = meta.get('Year', '')[:4]
+                m = re.match(r'^(\d{4}) - ', f)
+                if not year.isdigit():
+                    year = m.group(1) if m else ''
+                rec = {'p': rel, 'n': f, 'k': KIND.get(ext, 'other'), 's': os.path.getsize(p), 'sec': section,
+                       'cat': category, 'm': model, 'y': int(year) if year.isdigit() else None,
+                       'o': meta.get('Original file', '').strip('`'),
+                       'note': os.path.relpath(note, ROOT).replace(os.sep, '/') if note else '',
+                       't': raw + repo + '/main/' + '/'.join(map(quote, rp.split('/'))) if ext in IMAGE | {'.svg'} and
+                       os.path.getsize(p) < 3_000_000 else '',
+                       'x': text, 'v': '', 'r': repo, 'rp': rp}
+                rec['mn'] = model_name.get(model, '')
+                rec['mp'] = f'PAGES/{model}.html' if model and os.path.exists(os.path.join(ROOT, 'PAGES', model + '.html')) else ''
+                records.append(rec)
+    for r, ds, fs in os.walk(os.path.join(ROOT, 'PAGES') if not args.site_walk else ROOT):
         ds[:] = sorted(d for d in ds if d not in SKIP_DIRS and not d.startswith(('.', '_old_'))
                        and not (r == ROOT and ROOT == SITE_ROOT and d in TOP_SKIP))
         if os.path.relpath(r, ROOT).replace(os.sep, '/').startswith('Engineering/Scans'):
@@ -220,16 +331,19 @@ def main():
         json.dump(payload, f, ensure_ascii=False, separators=(',', ':'))
     shards = [{} for _ in range(TEXT_SHARDS)]
     for x in records:
-        if x['x']:
-            shards[shard_of(x['p'])][x['p']] = x['x']
+        if x['x'] or x.get('o'):
+            shards[shard_of(x['p'])][x['p']] = (x.get('o') or '') + ' ' + x['x'] if x.get('r') else x['x']
     os.makedirs(os.path.join(CAT, 'text'), exist_ok=True)
     for i, sh in enumerate(shards):
         write_if_changed(os.path.join(CAT, 'text', f'{i:02d}.js'),
                          f'window.WBS_TEXT_{i:02d} = ' + json.dumps(sh, ensure_ascii=False, separators=(',', ':')) + ';\n')
-    light = {**payload, 'text': TEXT_SHARDS, 'files': [{k: v for k, v in x.items() if k != 'x'} for x in records]}
+    light = {**payload, 'text': TEXT_SHARDS, 'files': [compact(x) for x in records],
+             'repos': REPO_LIST, 'names': {m: n for m, n in model_name.items() if m in USED_MODELS},
+             'pages': sorted(m for m in USED_MODELS if os.path.exists(os.path.join(ROOT, 'PAGES', m + '.html')))}
     write_if_changed(os.path.join(CAT, 'catalog.js'),
                      'window.WBS_CATALOG = ' + json.dumps(light, ensure_ascii=False, separators=(',', ':')) + ';\n')
-    with open(os.path.join(ROOT, 'search.html'), 'w') as f:
+    if not os.path.exists(os.path.join(ROOT, 'search.html')):   # the page itself only when it is missing: page_chrome
+      with open(os.path.join(ROOT, 'search.html'), 'w') as f:      # gives it its skin and page script after
         f.write(SEARCH_HTML.replace('__VIEWER__', 'true' if os.path.exists(os.path.join(ROOT, 'viewer.html')) else 'false'))
     n_thumbs = sum(1 for x in records if x['t'])
     print(f'{len(records)} files catalogued, {n_thumbs} thumbnails, written to {CAT} and {ROOT}/search.html')
@@ -310,6 +424,18 @@ mark { background: #f2d974; color: inherit; padding: 0 1px }
 <script src="_catalog/drive_lookup.js"></script>
 <script>
 const CAT = window.WBS_CATALOG || { files: [] }, data = CAT.files;
+// a repo file's record is short (make_catalog.py compact()): its repo, path there, kind, size, year; the rest is rebuilt here
+const RAW = 'https://raw.githubusercontent.com/WardBeckSystems/', PAGESET = new Set(CAT.pages || []);
+data.forEach(d => {
+  if (d.ri === undefined) return;
+  const [r, base] = CAT.repos[d.ri], parts = r.split('.');
+  d.r = r; d.p = base + '/' + d.rp; d.n = d.rp.split('/').pop();
+  d.sec = parts[0]; d.cat = /^(MODULES|PRODUCTS)$/.test(parts[0]) ? parts[1] || '' : '';
+  d.m = d.m || ''; d.mn = (CAT.names || {})[d.m] || ''; d.mp = d.m && PAGESET.has(d.m) ? 'PAGES/' + d.m + '.html' : '';
+  d.t = d.th ? RAW + r + '/main/' + d.rp.split('/').map(encodeURIComponent).join('/') : '';
+  d.note = d.nt === 1 ? d.p + '.md' : d.nt === 2 ? base + '/OCR/' + d.n + '.md' : '';
+  d.o = '';
+});
 const $ = id => document.getElementById(id);
 const PAGE = 120;
 const facets = { sec: 'Section', k: 'Kind', dec: 'Decade' };
@@ -381,14 +507,14 @@ function snippet(d, terms) {
 function card(d, terms) {
   // a thumbnail that is not on the website: wbsOff (drive_lookup.js) looks up its Google Drive copy, only when it is needed
   const lazyDrive = `data-f="${esc(d.p)}" data-size="320" onerror="wbsOff(this)"`;
-  const thumb = d.t ? `<img loading="lazy" src="${enc(d.t)}" alt="" ${lazyDrive}>`
+  const thumb = d.t ? `<img loading="lazy" src="${/^https?:/.test(d.t) ? d.t : enc(d.t)}" alt="" ${lazyDrive}>`
     : /\.(jpe?g|png|gif|tiff?|bmp|pdf)$/i.test(d.p) ? `<img loading="lazy" src="data:," alt="" ${lazyDrive}>` : `<span class="ph">${esc(d.k)}</span>`;
   return `<li class="card">
     <div class="head"><b>${d.mp ? `<a href="${enc(d.mp)}">${esc(d.m)}</a>` : esc(d.m || d.sec || '—')}</b><span>${d.y || ''}</span></div>
     ${d.mn ? `<div class="mname">${esc(d.mn)}</div>` : ''}
     <a class="thumb" href="${open(d)}" tabindex="-1">${thumb}</a>
     <div class="name"><a href="${open(d)}">${esc(d.n)}</a></div>
-    <div class="meta"><span>${esc(d.sec)}${d.cat ? ' / ' + esc(d.cat) : ''}</span><span>${esc(d.k)}</span>${d.note ? `<a href="viewer.html?f=${encodeURIComponent(d.note)}">note</a>` : ''}</div>
+    <div class="meta"><span>${esc(d.sec)}${d.cat ? ' / ' + esc(d.cat) : ''}</span><span>${esc(d.k)}</span>${d.r ? `<a href="https://github.com/WardBeckSystems/${d.r}/blob/main/${enc(d.rp)}" title="this file in its repo">${esc(d.r.replace(/^(MODULES|PRODUCTS)\.[^.]+\.|^[A-Z]+\./, ''))}</a>` : ''}${d.note ? `<a href="viewer.html?f=${encodeURIComponent(d.note)}">note</a>` : ''}</div>
     ${terms.length ? `<p class="snip">${snippet(d, terms)}</p>` : '<p class="snip"></p>'}
   </li>`;
 }
