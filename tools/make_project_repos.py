@@ -122,7 +122,7 @@ def readme(title, kind, no, year, folders, files):
              'from each page).', '', f'## {len(files)} files', '']
     lines += [f'- [{f}]({quote(f)})' for f in files if not f.endswith('.md')][:2000]
     lines += ['', '---', '© Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca) · archive by Anthony Peter Kuzub · '
-              '[WBSps.ca](https://WBSps.ca) · [WBSps.Kuzub.com](https://WBSps.Kuzub.com)', '']
+              '[WBSps.ca](https://WBSps.ca)', '']
     return '\n'.join(lines)
 
 
@@ -249,7 +249,7 @@ def index():
         lines += [f"| {s['job'] or '—'} | {J.yr(s['year']) if s['year'].isdigit() else s['year']} | "
                   f"[{s['title']}](https://github.com/{OWNER}/{r}) | {s['files']} |" for r, s in rows]
         lines += ['', '---', '© Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca) · archive by Anthony Peter Kuzub · '
-                  '[WBSps.ca](https://WBSps.ca) · [WBSps.Kuzub.com](https://WBSps.Kuzub.com)', '']
+                  '[WBSps.ca](https://WBSps.ca)', '']
         open(os.path.join(repo, 'README.md'), 'w', encoding='utf-8').write('\n'.join(lines))
         sh('git', '-C', repo, 'add', 'README.md', 'jobs.csv', '.gitmodules')
         r = sh('git', '-C', repo, 'commit', '-q', '-m',

@@ -16,7 +16,7 @@ tags: ["product", "pods", "2010s"]
 |---|---|
 | Type | product |
 | Series | [PODS](Series-PODS.md) |
-| Try it | [full simulation: POD31](../siumulation.html?plugin=pod31) · [KiCad symbol generator](../kicad.html?m=POD31) · [download package (zip)](../_packages/POD31.zip) |
+| Try it | [full simulation: POD31](../siumulation.html?plugin=pod31) · [KiCad symbol generator](../kicad.html?m=POD31) · [download package (zip)](https://github.com/WardBeckSystems/PRODUCTS.PODS/archive/refs/heads/main.zip) |
 | Earliest dated evidence | [2013\|46](Year-2013.md) — dated folder |
 | Evidence | in "WBS PRODUCTS 2013 - documents-export-2013-03-08" |
 | Confidence | low (named by) |

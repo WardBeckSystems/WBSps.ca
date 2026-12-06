@@ -16,7 +16,7 @@ tags: ["product", "metering", "2010s"]
 |---|---|
 | Type | product |
 | Series | [METERING](Series-METERING.md) |
-| Try it | [full simulation: MLC8 / MLC6 level control](../siumulation.html?plugin=mlc8) · [full simulation: RD66-MLC8UsingAMS8E-1-iss5](../siumulation.html?plugin=rd66-mlc8-ams8e1-iss5) · [KiCad symbol generator](../kicad.html?m=MLC8A) · [download package (zip)](../_packages/MLC8A.zip) |
+| Try it | [full simulation: MLC8 / MLC6 level control](../siumulation.html?plugin=mlc8) · [full simulation: RD66-MLC8UsingAMS8E-1-iss5](../siumulation.html?plugin=rd66-mlc8-ams8e1-iss5) · [KiCad symbol generator](../kicad.html?m=MLC8A) · [download package (zip)](https://github.com/WardBeckSystems/PRODUCTS.MLC/archive/refs/heads/main.zip) |
 | Earliest dated evidence | [2018\|51](Year-2018.md) — month & year |
 | Evidence | "August 13, 2018" in PUBLIC/Manuals + tech DOCUMENTS/Metering and Monitoring Manuals/MLC8A MANUAL(1).docx |
 | Confidence | medium |

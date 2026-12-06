@@ -16,7 +16,7 @@ tags: ["product", "micro-series", "2010s"]
 |---|---|
 | Type | product |
 | Series | [MICRO SERIES](Series-MICRO-SERIES.md) |
-| Try it | [full simulation: microMATCH](../siumulation.html?plugin=micromatch) · [KiCad symbol generator](../kicad.html?m=microMATCH) · [download package (zip)](../_packages/microMATCH.zip) |
+| Try it | [full simulation: microMATCH](../siumulation.html?plugin=micromatch) · [KiCad symbol generator](../kicad.html?m=microMATCH) · [download package (zip)](https://github.com/WardBeckSystems/PRODUCTS.MICRO/archive/refs/heads/main.zip) |
 | Earliest dated evidence | [2015\|48](Year-2015.md) — month & year |
 | Evidence | "Jul. 01 2015" in PUBLIC/Manuals + tech DOCUMENTS/micro Series Manuals/microMATCH Manual(1).docx |
 | Confidence | medium |

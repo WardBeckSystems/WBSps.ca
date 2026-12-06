@@ -16,7 +16,7 @@ tags: ["product", "pods", "1990s"]
 |---|---|
 | Type | product |
 | Series | [PODS](Series-PODS.md) |
-| Try it | [full simulation: POD7](../siumulation.html?plugin=pod7) · [KiCad symbol generator](../kicad.html?m=POD7B) · [download package (zip)](../_packages/POD7B.zip) |
+| Try it | [full simulation: POD7](../siumulation.html?plugin=pod7) · [KiCad symbol generator](../kicad.html?m=POD7B) · [download package (zip)](https://github.com/WardBeckSystems/PRODUCTS.PODS/archive/refs/heads/main.zip) |
 | Earliest dated evidence | [1997\|30](Year-1997.md) — original file date |
 | Evidence | saved 1997-08-28: WBSps Engineering from H drive-20261018T013433Z-1-001/WBSps Engineering from H drive/WBSps - POD_OLD/POD7/POD7B.WPD |
 | Confidence | medium |

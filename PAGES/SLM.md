@@ -16,7 +16,7 @@ tags: ["product", "metering", "2010s"]
 |---|---|
 | Type | product |
 | Series | [METERING](Series-METERING.md) |
-| Try it | [full simulation: SLM loudness meters](../siumulation.html?plugin=slm) · [KiCad symbol generator](../kicad.html?m=SLM) · [download package (zip)](../_packages/SLM.zip) |
+| Try it | [full simulation: SLM loudness meters](../siumulation.html?plugin=slm) · [KiCad symbol generator](../kicad.html?m=SLM) · [download package (zip)](https://github.com/WardBeckSystems/PRODUCTS.SLM/archive/refs/heads/main.zip) |
 | Earliest dated evidence | [2014\|47](Year-2014.md) — month & year |
 | Evidence | "Oct.01 2014" in PUBLIC/Manuals + tech DOCUMENTS/Metering and Monitoring Manuals/SLM Series MANUAL_(1).docx |
 | Confidence | medium |

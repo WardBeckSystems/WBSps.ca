@@ -246,7 +246,7 @@ def readme(moddir, drive):
         out += ['## Software', ''] + [f'- [{esc(n)}]({rel_url("SOFTWARE/" + n)})' +
                                       (': the Rust VST3 / CLAP plugin and Audio Tap insert' if n == 'plugin' else '')
                                       for n in sw] + ['']
-    out += ['---', 'Archive: Anthony Peter Kuzub · [WBSps.ca](https://WBSps.ca) · [WBSps.Kuzub.com](https://WBSps.Kuzub.com)', '']
+    out += ['---', 'Archive: Anthony Peter Kuzub · [WBSps.ca](https://WBSps.ca)', '']
     with open(os.path.join(moddir, 'README.md'), 'w', encoding='utf-8') as fh:
         fh.write('\n'.join(out))
     return total, missing

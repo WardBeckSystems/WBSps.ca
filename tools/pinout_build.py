@@ -500,7 +500,7 @@ def write_docs(docs, all_reads, mods):
     md += ['', '## Modules with pictures but no pinout of their own', '',
            'Their pictures name other models only; RTO.json and the symbol stay as they were.', '', '| Module | Its pictures name |', '|---|---|']
     md += [f'| {a} | {b} |' for a, b in unbuilt]
-    md += ['', '---', 'Archive: Anthony Peter Kuzub · [WBSps.ca](https://WBSps.ca) · [WBSps.Kuzub.com](https://WBSps.Kuzub.com)', '']
+    md += ['', '---', 'Archive: Anthony Peter Kuzub · [WBSps.ca](https://WBSps.ca)', '']
     with open(DOC_MD, 'w', encoding='utf-8') as fh:
         fh.write('\n'.join(md))
     with open(DOC_HTML, 'w', encoding='utf-8') as fh:

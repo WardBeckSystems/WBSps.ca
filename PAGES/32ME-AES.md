@@ -16,7 +16,7 @@ tags: ["product", "metering", "2010s"]
 |---|---|
 | Type | product |
 | Series | [METERING](Series-METERING.md) |
-| Try it | [full simulation: 32ME uNet / MADI modules](../siumulation.html?plugin=32me) · [KiCad symbol generator](../kicad.html?m=32ME-AES) · [download package (zip)](../_packages/32ME-AES.zip) |
+| Try it | [full simulation: 32ME uNet / MADI modules](../siumulation.html?plugin=32me) · [KiCad symbol generator](../kicad.html?m=32ME-AES) · [download package (zip)](https://github.com/WardBeckSystems/PRODUCTS.32ME/archive/refs/heads/main.zip) |
 | Earliest dated evidence | [2015\|48](Year-2015.md) — month & year |
 | Evidence | "Mar.06 2015" in PUBLIC/Manuals + tech DOCUMENTS/Metering and Monitoring Manuals/32ME-AES MANUAL(1).docx |
 | Confidence | medium |

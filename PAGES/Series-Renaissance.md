@@ -157,4 +157,4 @@ _"Renaissance Stereo Radio Consoles — Technical Specifications", MKI manual pp
 | Power | 85–264 V ac, 47–63 Hz |
 
 ---
-Archive: Anthony Peter Kuzub · [WBSps.ca](https://WBSps.ca) · [WBSps.Kuzub.com](https://WBSps.Kuzub.com)
+Archive: Anthony Peter Kuzub · [WBSps.ca](https://WBSps.ca)

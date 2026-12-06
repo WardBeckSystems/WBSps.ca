@@ -16,7 +16,7 @@ tags: ["product", "metering", "2010s"]
 |---|---|
 | Type | product |
 | Series | [METERING](Series-METERING.md) |
-| Try it | [full simulation: AMX9A](../siumulation.html?plugin=amx9a) · [KiCad symbol generator](../kicad.html?m=AMX9A) · [download package (zip)](../_packages/AMX9A.zip) |
+| Try it | [full simulation: AMX9A](../siumulation.html?plugin=amx9a) · [KiCad symbol generator](../kicad.html?m=AMX9A) · [download package (zip)](https://github.com/WardBeckSystems/PRODUCTS.AMX/archive/refs/heads/main.zip) |
 | Earliest dated evidence | [2014\|47](Year-2014.md) — month & year |
 | Evidence | "Dec.08 2014" in PUBLIC/Manuals + tech DOCUMENTS/Metering and Monitoring Manuals/AMX9A Manual_(1).docx |
 | Confidence | medium |

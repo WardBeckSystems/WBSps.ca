@@ -89,4 +89,4 @@ _From the section titles of the Cool Grey manual and the Input Modules manual._
 | Torpey | Torpey clock |
 
 ---
-Archive: Anthony Peter Kuzub · [WBSps.ca](https://WBSps.ca) · [WBSps.Kuzub.com](https://WBSps.Kuzub.com)
+Archive: Anthony Peter Kuzub · [WBSps.ca](https://WBSps.ca)

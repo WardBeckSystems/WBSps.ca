@@ -16,7 +16,7 @@ tags: ["product", "metering", "2010s"]
 |---|---|
 | Type | product |
 | Series | [METERING](Series-METERING.md) |
-| Try it | [full simulation: DMS](../siumulation.html?plugin=dms) · [full simulation: DMS1](../siumulation.html?plugin=dms1) · [KiCad symbol generator](../kicad.html?m=DMS1) · [download package (zip)](../_packages/DMS1.zip) |
+| Try it | [full simulation: DMS](../siumulation.html?plugin=dms) · [full simulation: DMS1](../siumulation.html?plugin=dms1) · [KiCad symbol generator](../kicad.html?m=DMS1) · [download package (zip)](https://github.com/WardBeckSystems/PRODUCTS.DMS/archive/refs/heads/main.zip) |
 | Earliest dated evidence | [2015\|48](Year-2015.md) — month & year |
 | Evidence | "Jan.01 2015" in PUBLIC/Manuals + tech DOCUMENTS/Metering and Monitoring Manuals/DMS1 Manual(1).docx |
 | Confidence | medium |

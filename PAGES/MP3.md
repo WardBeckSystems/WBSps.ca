@@ -15,7 +15,7 @@ tags: ["product", "metering", "1970s"]
 |---|---|
 | Type | product |
 | Series | [METERING](Series-METERING.md) |
-| Try it | [full simulation: MP 8100 meter panels](../siumulation.html?plugin=mp8100) · [KiCad symbol generator](../kicad.html?m=MP3) · [download package (zip)](../_packages/MP3.zip) |
+| Try it | [full simulation: MP 8100 meter panels](../siumulation.html?plugin=mp8100) · [KiCad symbol generator](../kicad.html?m=MP3) · [download package (zip)](https://github.com/WardBeckSystems/PRODUCTS.MP-8100/archive/refs/heads/main.zip) |
 | Earliest dated evidence | [1976\|9](Year-1976.md) — named in document |
 | Evidence | named in 1976 - M466 - MIMISA COMPRESSOR-LIMITER COMPONENT LAYOUT.jpg |
 | Confidence | low (named by) |

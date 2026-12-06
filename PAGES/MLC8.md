@@ -16,7 +16,7 @@ tags: ["product", "metering", "2010s"]
 |---|---|
 | Type | product |
 | Series | [METERING](Series-METERING.md) |
-| Try it | [full simulation: MLC8 / MLC6 level control](../siumulation.html?plugin=mlc8) · [full simulation: RD66-MLC8UsingAMS8E-1-iss5](../siumulation.html?plugin=rd66-mlc8-ams8e1-iss5) · [KiCad symbol generator](../kicad.html?m=MLC8) · [download package (zip)](../_packages/MLC8.zip) |
+| Try it | [full simulation: MLC8 / MLC6 level control](../siumulation.html?plugin=mlc8) · [full simulation: RD66-MLC8UsingAMS8E-1-iss5](../siumulation.html?plugin=rd66-mlc8-ams8e1-iss5) · [KiCad symbol generator](../kicad.html?m=MLC8) · [download package (zip)](https://github.com/WardBeckSystems/PRODUCTS.MLC/archive/refs/heads/main.zip) |
 | Earliest dated evidence | [2017\|50](Year-2017.md) — dated folder |
 | Evidence | in "WBS.NAB - 2017 - Rack layout images" |
 | Confidence | low (named by) |

@@ -11,6 +11,6 @@ This repository is the website itself. Browse it there, not here: the binder ind
 | [Timeline](https://wardbecksystems.github.io/WBSps.ca/timelines/timeline.html) | 1967\|0 to today |
 | [Search](https://wardbecksystems.github.io/WBSps.ca/search.html) · [Everything](https://wardbecksystems.github.io/WBSps.ca/everything.html) | every file and its text |
 
-An archive by Anthony Peter Kuzub · https://wbsps.kuzub.com · https://wbsps.ca
+An archive by Anthony Peter Kuzub · https://wbsps.ca
 
 The index, wiki, timeline and finder of the Ward-Beck Systems collection. The scans and originals are kept in the archive itself; this site holds the catalogue, the meta links between everything, and the drawings made from them.

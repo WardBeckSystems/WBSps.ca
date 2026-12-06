@@ -16,7 +16,7 @@ tags: ["product", "pods", "2010s"]
 |---|---|
 | Type | product |
 | Series | [PODS](Series-PODS.md) |
-| Try it | [full simulation: POD14B - UNBALANCE IN](../siumulation.html?plugin=pod14b-unbalance-in) · [KiCad symbol generator](../kicad.html?m=POD14B) · [download package (zip)](../_packages/POD14B.zip) |
+| Try it | [full simulation: POD14B - UNBALANCE IN](../siumulation.html?plugin=pod14b-unbalance-in) · [KiCad symbol generator](../kicad.html?m=POD14B) · [download package (zip)](https://github.com/WardBeckSystems/PRODUCTS.PODS/archive/refs/heads/main.zip) |
 | Earliest dated evidence | [2014\|47](Year-2014.md) — month & year |
 | Evidence | "Nov.12 2014" in PUBLIC/Manuals + tech DOCUMENTS/PODS/POD14B MANUAL(1).docx |
 | Confidence | medium |

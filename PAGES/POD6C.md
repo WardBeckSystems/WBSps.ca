@@ -16,7 +16,7 @@ tags: ["product", "pods", "1990s"]
 |---|---|
 | Type | product |
 | Series | [PODS](Series-PODS.md) |
-| Try it | [full simulation: microDriver (POD6)](../siumulation.html?plugin=microdriver) · [KiCad symbol generator](../kicad.html?m=POD6C) · [download package (zip)](../_packages/POD6C.zip) |
+| Try it | [full simulation: microDriver (POD6)](../siumulation.html?plugin=microdriver) · [KiCad symbol generator](../kicad.html?m=POD6C) · [download package (zip)](https://github.com/WardBeckSystems/PRODUCTS.PODS/archive/refs/heads/main.zip) |
 | Earliest dated evidence | [1997\|30](Year-1997.md) — estimate from a dated variant |
 | Evidence | from POD6 |
 | Confidence | family |

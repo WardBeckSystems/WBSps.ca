@@ -14,7 +14,7 @@ tags: ["product", "micro-series", "2010s"]
 |---|---|
 | Type | product |
 | Series | [MICRO SERIES](Series-MICRO-SERIES.md) |
-| Try it | [KiCad symbol generator](../kicad.html?m=microAMP) · [download package (zip)](../_packages/microAMP.zip) |
+| Try it | [KiCad symbol generator](../kicad.html?m=microAMP) · [download package (zip)](https://github.com/WardBeckSystems/PRODUCTS.MICRO/archive/refs/heads/main.zip) |
 | Earliest dated evidence | [2015\|48](Year-2015.md) — month & year |
 | Evidence | "Jul. 01 2015" in PUBLIC/Manuals + tech DOCUMENTS/micro Series Manuals/microAMP Manual(1).docx |
 | Confidence | medium |

@@ -22,7 +22,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 Y = os.path.join(ROOT, '2026')
 PAGES = os.path.join(ROOT, 'PAGES')
 RS = 'Consoles/Models/R series (Renaissance)'
-FOOT = 'Archive: Anthony Peter Kuzub · [WBSps.ca](https://WBSps.ca) · [WBSps.Kuzub.com](https://WBSps.Kuzub.com)'
+FOOT = 'Archive: Anthony Peter Kuzub · [WBSps.ca](https://WBSps.ca)'
 SHOWN = ('.pdf', '.jpg', '.jpeg', '.png', '.gif', '.tif', '.tiff', '.docx', '.doc', '.wpg')
 PHOTO_DIRS = ('Renaisance Console', 'WBS renaisance console')
 

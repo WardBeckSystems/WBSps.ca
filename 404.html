@@ -14,9 +14,25 @@
   if (r) {
     var repo = decodeURIComponent(r[1]), rest = r[2], file = /\.[A-Za-z0-9]{1,5}$/.test(rest) && !/\.html?$/i.test(rest);
     location.replace('https://github.com/WardBeckSystems/' + repo + (file ? '/raw/main/' : '/tree/main/') + rest);
+    return;
   }
+  // Anything else still delivers something (user, 2026-12-05: "I want all links to deliver something no matter what"):
+  // the file's copy on the archive's Google Drive (_catalog/drive, keyed by its archive path), else the search, filled in
+  // with the name that was asked for.
+  window.wbsLost = function () {
+    var path = decodeURIComponent(p.replace(/^\/WBSps\.ca\//i, '').replace(/^\//, ''));
+    var name = path.replace(/\/+$/, '').split('/').pop().replace(/\.[A-Za-z0-9]{1,5}$/, '');
+    var words = name.replace(/^(\d{4}|19xx|20xx)\s*-\s*/i, '').replace(/[-_]+/g, ' ').replace(/\s+/g, ' ').trim();
+    var search = function () { location.replace('/WBSps.ca/search.html' + (words ? '?q=' + encodeURIComponent(words) : '')); };
+    if (!window.driveLookup || !/\.[A-Za-z0-9]{1,5}$/.test(path)) return search();
+    window.driveLookup(path).then(function (d) {
+      if (!d || !d[2]) return search();   // only a copy anyone may open
+      location.replace('https://drive.google.com/file/d/' + d[0] + '/view' + (d[1] ? '?resourcekey=' + encodeURIComponent(d[1]) : ''));
+    }, search);
+  };
 })();
 </script>
+<script src="/WBSps.ca/_catalog/drive_lookup.js" onload="window.wbsLost && wbsLost()" onerror="window.wbsLost && wbsLost()"></script>
 <style>
   :root { --bg: #f4f1ea; --ink: #222; --dim: #666; }
   @media (prefers-color-scheme: dark) { :root { --bg: #1b1b1b; --ink: #e8e4da; --dim: #999; } }
@@ -29,8 +45,8 @@
 <body>
 <main>
   <h1>Not here</h1>
-  <p>This page has moved or never existed.</p>
-  <p><a href="/WBSps.ca/">Ward-Beck Systems archive</a> · <a href="/WBSps.ca/search.html">Search</a></p>
+  <p>This page has moved or never existed: looking for it…</p>
+  <p><a href="/WBSps.ca/">Ward-Beck Systems archive</a> · <a href="search.html">Search</a></p>
 </main>
 </body>
 </html>

@@ -16,7 +16,7 @@ tags: ["product", "metering", "2010s"]
 |---|---|
 | Type | product |
 | Series | [METERING](Series-METERING.md) |
-| Try it | [full simulation: AMS2](../siumulation.html?plugin=ams2) · [KiCad symbol generator](../kicad.html?m=AMS2) · [download package (zip)](../_packages/AMS2.zip) |
+| Try it | [full simulation: AMS2](../siumulation.html?plugin=ams2) · [KiCad symbol generator](../kicad.html?m=AMS2) · [download package (zip)](https://github.com/WardBeckSystems/PRODUCTS.AMS/archive/refs/heads/main.zip) |
 | Earliest dated evidence | [2015\|48](Year-2015.md) — month & year |
 | Evidence | "Jul.01 2015" in PUBLIC/Manuals + tech DOCUMENTS/Metering and Monitoring Manuals/AMS2 MANUAL(1).docx |
 | Confidence | medium |

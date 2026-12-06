@@ -212,8 +212,7 @@ def main():
             lines += [f"| [{r['archive']}]({quote(r['folder'])}/) | {r['files']} |" for r in rows['other']]
         other_name, other_full = [(n, fu) for k, (n, fu, *_) in REPOS.items() if k != kind][0]
         lines += ['', f'The {other_name.lower()} jobs are in [{other_full}](https://github.com/{other_full}).', '',
-                  '---', '© Ward-Beck Systems · archive by Anthony Peter Kuzub · [WBSps.ca](https://WBSps.ca) · '
-                  '[WBSps.Kuzub.com](https://WBSps.Kuzub.com)', '']
+                  '---', '© Ward-Beck Systems · archive by Anthony Peter Kuzub · [WBSps.ca](https://WBSps.ca)', '']
         open(os.path.join(repo, 'README.md'), 'w', encoding='utf-8').write('\n'.join(lines))
         print(f'{name}: {len(rows[kind])} jobs' + (f' + {len(rows["other"])} folders' if kind == 'console' else ''))
 

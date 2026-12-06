@@ -15,7 +15,7 @@ tags: ["product", "metering", "2010s"]
 |---|---|
 | Type | product |
 | Series | [METERING](Series-METERING.md) |
-| Try it | [full simulation: AIP8-2A](../siumulation.html?plugin=aip8-2a) · [KiCad symbol generator](../kicad.html?m=AIP8) · [download package (zip)](../_packages/AIP8.zip) |
+| Try it | [full simulation: AIP8-2A](../siumulation.html?plugin=aip8-2a) · [KiCad symbol generator](../kicad.html?m=AIP8) · [download package (zip)](https://github.com/WardBeckSystems/PRODUCTS.OBSOLETE/archive/refs/heads/main.zip) |
 | Earliest dated evidence | [2015\|48](Year-2015.md) — similar models |
 | Evidence | filed with 19 dated models in "Metering and Monitoring Manuals" |
 | Confidence | estimate |

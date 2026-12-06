@@ -26,7 +26,7 @@ usage
   python3 render_cad_pdfs.py ROOT --only dwg,gerber,sch --jobs 8 --force --dry-run --limit 20
   python3 render_cad_pdfs.py --one FILE_OR_GERBER_DIR     # render one item (for testing)
 
-Anthony Peter Kuzub — WBSps.Kuzub.com / WBSps.ca
+Anthony Peter Kuzub — WBSps.ca
 """
 import argparse, html, math, os, re, shutil, struct, subprocess, sys, tempfile, time, warnings
 from collections import defaultdict

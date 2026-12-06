@@ -16,7 +16,7 @@ tags: ["product", "pods", "1990s"]
 |---|---|
 | Type | product |
 | Series | [PODS](Series-PODS.md) |
-| Try it | [full simulation: POD1–POD18 redesign (RD64)](../siumulation.html?plugin=pod1-pod18-redesign) · [full simulation: POD1](../siumulation.html?plugin=pod1) · [KiCad symbol generator](../kicad.html?m=POD1) · [download package (zip)](../_packages/POD1.zip) |
+| Try it | [full simulation: POD1–POD18 redesign (RD64)](../siumulation.html?plugin=pod1-pod18-redesign) · [full simulation: POD1](../siumulation.html?plugin=pod1) · [KiCad symbol generator](../kicad.html?m=POD1) · [download package (zip)](https://github.com/WardBeckSystems/PRODUCTS.PODS/archive/refs/heads/main.zip) |
 | Earliest dated evidence | [1995\|28](Year-1995.md) — month & year |
 | Evidence | "December 7, 1995" in WBSps Engineering from H drive-20261018T013433Z-1-001/WBSps Engineering from H drive/WBSps - POD_OLD/POD1/INTER1.WPD |
 | Confidence | medium |

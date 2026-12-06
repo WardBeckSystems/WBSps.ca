@@ -94,7 +94,7 @@ def main():
                 shutil.copy2(os.path.join(FOOT, f), dst)
         top += ['## Footprints', '', '[FOOTPRINTS/](FOOTPRINTS/): PCB pad footprints for the transformers.', '']
     top += ['---', '© Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca) · archive by Anthony Peter Kuzub · '
-            '[WBSps.ca](https://WBSps.ca) · [WBSps.Kuzub.com](https://WBSps.Kuzub.com)', '']
+            '[WBSps.ca](https://WBSps.ca)', '']
     if not dry:
         open(os.path.join(OUT, 'README.md'), 'w', encoding='utf-8').write('\n'.join(top))
         gi = os.path.join(TOP, 'tools', 'module.gitignore')

@@ -16,7 +16,7 @@ tags: ["product", "micro-series", "2010s"]
 |---|---|
 | Type | product |
 | Series | [MICRO SERIES](Series-MICRO-SERIES.md) |
-| Try it | [full simulation: microDriver (POD6)](../siumulation.html?plugin=microdriver) · [KiCad symbol generator](../kicad.html?m=microDriver) · [download package (zip)](../_packages/microDriver.zip) |
+| Try it | [full simulation: microDriver (POD6)](../siumulation.html?plugin=microdriver) · [KiCad symbol generator](../kicad.html?m=microDriver) · [download package (zip)](https://github.com/WardBeckSystems/PRODUCTS.MICRO/archive/refs/heads/main.zip) |
 | Earliest dated evidence | [2014\|47](Year-2014.md) — month & year |
 | Evidence | "Oct.01 2014" in PUBLIC/Manuals + tech DOCUMENTS/micro Series Manuals/MICRODRIVER MANUAL - OBSOLETE THRU-HOLE VERSION(1).docx |
 | Confidence | medium |

@@ -165,4 +165,4 @@ _From the section titles of the R2K manual (sections 1–12) and the drawings._
 | Torpey | Torpey clock (remote time display) |
 
 ---
-Archive: Anthony Peter Kuzub · [WBSps.ca](https://WBSps.ca) · [WBSps.Kuzub.com](https://WBSps.Kuzub.com)
+Archive: Anthony Peter Kuzub · [WBSps.ca](https://WBSps.ca)

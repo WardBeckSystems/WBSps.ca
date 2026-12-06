@@ -124,7 +124,7 @@ def readme(m):
         p = os.path.join(root, 'README.md')
         old = open(p).read() if os.path.exists(p) else (
             f'# {name}\n\n{TITLES.get(name, name)}\n\nPart of the Ward-Beck Systems Preservation Society archive — '
-            'https://WBSps.ca · https://WBSps.Kuzub.com\n\n© Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca)\n')
+            'https://WBSps.ca\n\n© Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca)\n')
         rows = '\n'.join(f'- [{e.get("product") or e["id"]}]({SITE}siumulation.html?plugin={e["id"]}) — '
                          f'`SIMULATION/{e["file"]}`' for e in sorted(es, key=lambda e: e['id']))
         sec = (f'{BEGIN}\n## Simulations\n\nRun in the archive\'s device simulator ({SITE}siumulation-index.html). '

@@ -16,7 +16,7 @@ tags: ["product", "metering", "2010s"]
 |---|---|
 | Type | product |
 | Series | [METERING](Series-METERING.md) |
-| Try it | [full simulation: MP 8100 meter panels](../siumulation.html?plugin=mp8100) · [KiCad symbol generator](../kicad.html?m=MP4) · [download package (zip)](../_packages/MP4.zip) |
+| Try it | [full simulation: MP 8100 meter panels](../siumulation.html?plugin=mp8100) · [KiCad symbol generator](../kicad.html?m=MP4) · [download package (zip)](https://github.com/WardBeckSystems/PRODUCTS.MP-8100/archive/refs/heads/main.zip) |
 | Earliest dated evidence | [2014\|47](Year-2014.md) — month & year |
 | Evidence | "Oct.01 2014" in PUBLIC/Manuals + tech DOCUMENTS/Metering and Monitoring Manuals/MP4 MANUAL(1).docx |
 | Confidence | medium |

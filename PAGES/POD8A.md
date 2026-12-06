@@ -16,7 +16,7 @@ tags: ["product", "pods", "2010s"]
 |---|---|
 | Type | product |
 | Series | [PODS](Series-PODS.md) |
-| Try it | [full simulation: POD8A](../siumulation.html?plugin=pod8a) · [KiCad symbol generator](../kicad.html?m=POD8A) · [download package (zip)](../_packages/POD8A.zip) |
+| Try it | [full simulation: POD8A](../siumulation.html?plugin=pod8a) · [KiCad symbol generator](../kicad.html?m=POD8A) · [download package (zip)](https://github.com/WardBeckSystems/PRODUCTS.PODS/archive/refs/heads/main.zip) |
 | Earliest dated evidence | [2015\|48](Year-2015.md) — month & year |
 | Evidence | "Jul.20 2015" in PUBLIC/Manuals + tech DOCUMENTS/PODS/POD8A MANUAL(1).docx |
 | Confidence | medium |

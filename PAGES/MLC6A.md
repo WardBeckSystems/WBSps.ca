@@ -15,7 +15,7 @@ tags: ["product", "metering", "2010s"]
 |---|---|
 | Type | product |
 | Series | [METERING](Series-METERING.md) |
-| Try it | [full simulation: MLC6A](../siumulation.html?plugin=mlc6a) · [KiCad symbol generator](../kicad.html?m=MLC6A) · [download package (zip)](../_packages/MLC6A.zip) |
+| Try it | [full simulation: MLC6A](../siumulation.html?plugin=mlc6a) · [KiCad symbol generator](../kicad.html?m=MLC6A) · [download package (zip)](https://github.com/WardBeckSystems/PRODUCTS.MLC/archive/refs/heads/main.zip) |
 | Earliest dated evidence | [2013\|46](Year-2013.md) — dated folder |
 | Evidence | in "WBS PRODUCTS 2013 - documents-export-2013-03-08" |
 | Confidence | low (named by) |

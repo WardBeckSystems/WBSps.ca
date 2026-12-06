@@ -16,7 +16,7 @@ tags: ["product", "metering", "2010s"]
 |---|---|
 | Type | product |
 | Series | [METERING](Series-METERING.md) |
-| Try it | [full simulation: AMS4](../siumulation.html?plugin=ams4) · [KiCad symbol generator](../kicad.html?m=AMS4-1AA) · [download package (zip)](../_packages/AMS4-1AA.zip) |
+| Try it | [full simulation: AMS4](../siumulation.html?plugin=ams4) · [KiCad symbol generator](../kicad.html?m=AMS4-1AA) · [download package (zip)](https://github.com/WardBeckSystems/PRODUCTS.AMS/archive/refs/heads/main.zip) |
 | Earliest dated evidence | [2016\|49](Year-2016.md) — month & year |
 | Evidence | "Feb.02 2016" in PUBLIC/Manuals + tech DOCUMENTS/Metering and Monitoring Manuals/AMS4-1AA _ AMS4-1AAM MANUAL(1).docx |
 | Confidence | medium |

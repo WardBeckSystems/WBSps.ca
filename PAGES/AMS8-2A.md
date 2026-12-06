@@ -16,7 +16,7 @@ tags: ["product", "metering", "2010s"]
 |---|---|
 | Type | product |
 | Series | [METERING](Series-METERING.md) |
-| Try it | [full simulation: AMS82](../siumulation.html?plugin=ams82) · [KiCad symbol generator](../kicad.html?m=AMS8-2A) · [download package (zip)](../_packages/AMS8-2A.zip) |
+| Try it | [full simulation: AMS82](../siumulation.html?plugin=ams82) · [KiCad symbol generator](../kicad.html?m=AMS8-2A) · [download package (zip)](https://github.com/WardBeckSystems/PRODUCTS.AMS/archive/refs/heads/main.zip) |
 | Earliest dated evidence | [2013\|46](Year-2013.md) — dated folder |
 | Evidence | in "WBS PRODUCTS 2013 - documents-export-2013-03-08" |
 | Confidence | low (named by) |

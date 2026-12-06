@@ -15,7 +15,7 @@ tags: ["product", "metering", "1990s"]
 |---|---|
 | Type | product |
 | Series | [METERING](Series-METERING.md) |
-| Try it | [full simulation: MP 8100 meter panels](../siumulation.html?plugin=mp8100) · [KiCad symbol generator](../kicad.html?m=MP2) · [download package (zip)](../_packages/MP2.zip) |
+| Try it | [full simulation: MP 8100 meter panels](../siumulation.html?plugin=mp8100) · [KiCad symbol generator](../kicad.html?m=MP2) · [download package (zip)](https://github.com/WardBeckSystems/PRODUCTS.MP-8100/archive/refs/heads/main.zip) |
 | Earliest dated evidence | [1992\|25](Year-1992.md) — named in document |
 | Evidence | named in 1992 - MP1 - MP2-MP3-MP4 - P001 - Title Page.jpg |
 | Confidence | low (named by) |

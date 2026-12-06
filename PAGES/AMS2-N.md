@@ -16,7 +16,7 @@ tags: ["module", "ravenna-aes67", "2010s"]
 |---|---|
 | Type | module |
 | Category | [RAVENNA AES67](Category-RAVENNA-AES67.md) |
-| Try it | [full simulation: AMS2](../siumulation.html?plugin=ams2) · [KiCad symbol generator](../kicad.html?m=AMS2-N) · [download package (zip)](../_packages/AMS2-N.zip) |
+| Try it | [full simulation: AMS2](../siumulation.html?plugin=ams2) · [KiCad symbol generator](../kicad.html?m=AMS2-N) · [download package (zip)](https://github.com/WardBeckSystems/PRODUCTS.AMS/archive/refs/heads/main.zip) |
 | Earliest dated evidence | [2016\|49](Year-2016.md) — month & year |
 | Evidence | "Aug.16 2016" in PUBLIC/Manuals + tech DOCUMENTS/Metering and Monitoring Manuals/AMS2-N MANUAL(1).docx |
 | Confidence | medium |

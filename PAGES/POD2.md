@@ -16,7 +16,7 @@ tags: ["product", "pods", "1990s"]
 |---|---|
 | Type | product |
 | Series | [PODS](Series-PODS.md) |
-| Try it | [full simulation: POD2](../siumulation.html?plugin=pod2) · [KiCad symbol generator](../kicad.html?m=POD2) · [download package (zip)](../_packages/POD2.zip) |
+| Try it | [full simulation: POD2](../siumulation.html?plugin=pod2) · [KiCad symbol generator](../kicad.html?m=POD2) · [download package (zip)](https://github.com/WardBeckSystems/PRODUCTS.PODS/archive/refs/heads/main.zip) |
 | Earliest dated evidence | [1997\|30](Year-1997.md) — month & year |
 | Evidence | "OCT 7,1997" in PUBLIC/Manuals + tech DOCUMENTS/PODS/POD2 - #Schematic.pdf |
 | Confidence | medium |

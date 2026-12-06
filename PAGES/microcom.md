@@ -11,7 +11,7 @@ tags: ["product", "micro-series"]
 |---|---|
 | Type | product |
 | Series | [MICRO SERIES](Series-MICRO-SERIES.md) |
-| Try it | [simulator & front panel](../simulator.html?m=microcom) · [download package (zip)](../_packages/microcom.zip) |
+| Try it | [simulator & front panel](../simulator.html?m=microcom) · [download package (zip)](https://github.com/WardBeckSystems/Microcom-Simulator/archive/refs/heads/main.zip) |
 | Earliest dated evidence | not dated yet |
 | Evidence | — |
 | Confidence | — |

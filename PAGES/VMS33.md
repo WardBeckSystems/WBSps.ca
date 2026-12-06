@@ -16,7 +16,7 @@ tags: ["product", "metering", "2010s"]
 |---|---|
 | Type | product |
 | Series | [METERING](Series-METERING.md) |
-| Try it | [full simulation: VMS](../siumulation.html?plugin=vms) · [KiCad symbol generator](../kicad.html?m=VMS33) · [download package (zip)](../_packages/VMS33.zip) |
+| Try it | [full simulation: VMS](../siumulation.html?plugin=vms) · [KiCad symbol generator](../kicad.html?m=VMS33) · [download package (zip)](https://github.com/WardBeckSystems/PRODUCTS.OBSOLETE/archive/refs/heads/main.zip) |
 | Earliest dated evidence | [2015\|48](Year-2015.md) — similar models |
 | Evidence | filed with 19 dated models in "Metering and Monitoring Manuals" |
 | Confidence | estimate |

@@ -18,7 +18,7 @@ tags: ["product", "metering", "2010s"]
 |---|---|
 | Type | product |
 | Series | [METERING](Series-METERING.md) |
-| Try it | [live visualizer: XTM-4](https://xtm.wbsps.ca/) · [full simulation: XTM4](../siumulation.html?plugin=xtm4) · [KiCad symbol generator](../kicad.html?m=XTM4) · [download package (zip)](../_packages/XTM4.zip) |
+| Try it | [live visualizer: XTM-4](https://xtm.wbsps.ca/) · [full simulation: XTM4](../siumulation.html?plugin=xtm4) · [KiCad symbol generator](../kicad.html?m=XTM4) · [download package (zip)](https://github.com/WardBeckSystems/PRODUCTS.XTM4/archive/refs/heads/main.zip) |
 | Earliest dated evidence | [2014\|47](Year-2014.md) — month & year |
 | Evidence | "Oct.01 2014" in PUBLIC/Manuals + tech DOCUMENTS/Metering and Monitoring Manuals/XTM4 MANUAL(1).docx |
 | Confidence | medium |

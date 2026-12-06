@@ -16,7 +16,7 @@ tags: ["product", "buddies", "2010s"]
 |---|---|
 | Type | product |
 | Series | [BUDDIES](Series-BUDDIES.md) |
-| Try it | [full simulation: ABB1](../siumulation.html?plugin=abb1) · [KiCad symbol generator](../kicad.html?m=ABB1) · [download package (zip)](../_packages/ABB1.zip) |
+| Try it | [full simulation: ABB1](../siumulation.html?plugin=abb1) · [KiCad symbol generator](../kicad.html?m=ABB1) · [download package (zip)](https://github.com/WardBeckSystems/PRODUCTS.BITBUDDY/archive/refs/heads/main.zip) |
 | Earliest dated evidence | [2015\|48](Year-2015.md) — month & year |
 | Evidence | "Jan.01 2015" in PUBLIC/Manuals + tech DOCUMENTS/Buddies/ABB1 Manual(1).docx |
 | Confidence | medium |

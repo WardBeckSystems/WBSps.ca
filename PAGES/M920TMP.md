@@ -13,7 +13,7 @@ tags: ["module", "unsorted", "1980s"]
 |---|---|
 | Type | module |
 | Category | [UNSORTED](Category-UNSORTED.md) |
-| Try it | [simulator & front panel](../simulator.html?m=M920TMP) · [download package (zip)](../_packages/M920TMP.zip) |
+| Try it | [simulator & front panel](../simulator.html?m=M920TMP) · [download package (zip)](https://github.com/WardBeckSystems/MODULES.RENAISSANCE.M920/archive/refs/heads/main.zip) |
 | Earliest dated evidence | [1987](Year-1987.md) — estimate from a dated variant |
 | Evidence | from M920 |
 | Confidence | family |

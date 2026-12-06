@@ -16,7 +16,7 @@ tags: ["product", "pods", "1990s"]
 |---|---|
 | Type | product |
 | Series | [PODS](Series-PODS.md) |
-| Try it | [full simulation: microDriver (POD6)](../siumulation.html?plugin=microdriver) · [KiCad symbol generator](../kicad.html?m=POD6) · [download package (zip)](../_packages/POD6.zip) |
+| Try it | [full simulation: microDriver (POD6)](../siumulation.html?plugin=microdriver) · [KiCad symbol generator](../kicad.html?m=POD6) · [download package (zip)](https://github.com/WardBeckSystems/PRODUCTS.PODS/archive/refs/heads/main.zip) |
 | Earliest dated evidence | [1997\|30](Year-1997.md) — original file date |
 | Evidence | saved 1997-08-29: WBSps Engineering from H drive-20261018T013433Z-1-002/WBSps Engineering from H drive/WBSps - POD_OLD/POD6/POD6MAN.CDR |
 | Confidence | medium |

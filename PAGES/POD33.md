@@ -16,7 +16,7 @@ tags: ["product", "pods", "2010s"]
 |---|---|
 | Type | product |
 | Series | [PODS](Series-PODS.md) |
-| Try it | [full simulation: POD33](../siumulation.html?plugin=pod33) · [KiCad symbol generator](../kicad.html?m=POD33) · [download package (zip)](../_packages/POD33.zip) |
+| Try it | [full simulation: POD33](../siumulation.html?plugin=pod33) · [KiCad symbol generator](../kicad.html?m=POD33) · [download package (zip)](https://github.com/WardBeckSystems/PRODUCTS.PODS/archive/refs/heads/main.zip) |
 | Earliest dated evidence | [2017\|50](Year-2017.md) — month & year |
 | Evidence | "Mar.07 2017" in PUBLIC/Manuals + tech DOCUMENTS/PODS/POD33 MANUAL(1).docx |
 | Confidence | medium |

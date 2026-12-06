@@ -362,7 +362,7 @@ def readme(n, e, name):
             lines.append(f'- [{name}]({h})')
         lines.append('')
     lines += ['---', '© Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca) · archive by Anthony Peter Kuzub · '
-              '[WBSps.ca](https://WBSps.ca) · [WBSps.Kuzub.com](https://WBSps.Kuzub.com)', '']
+              '[WBSps.ca](https://WBSps.ca)', '']
     return '\n'.join(lines)
 
 

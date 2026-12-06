@@ -14,7 +14,7 @@ tags: ["product", "micro-series", "1980s"]
 |---|---|
 | Type | product |
 | Series | [MICRO SERIES](Series-MICRO-SERIES.md) |
-| Try it | [KiCad symbol generator](../kicad.html?m=microCOM%20II) · [download package (zip)](../_packages/microCOM-II.zip) |
+| Try it | [KiCad symbol generator](../kicad.html?m=microCOM%20II) · [download package (zip)](https://github.com/WardBeckSystems/Microcom-Simulator/archive/refs/heads/main.zip) |
 | Earliest dated evidence | [1988\|21](Year-1988.md) — manual issue date |
 | Evidence | "MANUAL ISSUE #2 March 17 , 1988" in PUBLIC/Manuals + tech DOCUMENTS/Intercom/MicroCOM II/WBS microCOM II Communications System.pdf |
 | Confidence | high |

@@ -30,7 +30,7 @@ import re
 import subprocess
 import sys
 from collections import Counter, defaultdict
-from urllib.parse import quote
+from urllib.parse import quote, urlsplit
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -98,6 +98,70 @@ def suffix_score(a, b):
     return n
 
 
+# a drawing number in a file name: 14-033-06-001 (SA14 assemblies, tools/apply_dwg_names.py) or 405-04-021 / 470-01-002
+DWG = re.compile(r'(?<![\d-])(\d{2}-\d{3}-\d{2}-\d{3}|\d{3}-\d{2}-\d{3})(?![\d-])')
+PICTURE = {'.jpg', '.jpeg', '.png', '.gif', '.tif', '.tiff', '.bmp', '.psd', '.webp', '.svg'}
+
+
+def ext_class(name):
+    e = os.path.splitext(name)[1].lower()
+    return 'picture' if e in PICTURE else e
+
+
+def norm(name):
+    """A file name with its date / model prefixes, letter case, punctuation and extension taken away."""
+    stem = os.path.splitext(name)[0].lower()
+    stem = re.sub(r'^\s*(?:\d{4}|19xx|20xx)\s*-\s*', '', stem)
+    return re.sub(r'[^a-z0-9]+', '', stem)
+
+
+_fuzzy = {}
+
+
+def fuzzy_index(by_name):
+    """{dwg number: entries} and {(normalised name, kind): entries}, built once."""
+    if not _fuzzy:
+        dwg, nm = defaultdict(list), defaultdict(list)
+        for name, es in by_name.items():
+            k = ext_class(name)
+            for d in set(DWG.findall(name)):
+                dwg[(d, k)].extend(es)
+            nm[(norm(name), k)].extend(es)
+        _fuzzy['dwg'], _fuzzy['norm'] = dwg, nm
+    return _fuzzy['dwg'], _fuzzy['norm']
+
+
+def pick(t, cands):
+    """The candidate sharing the most of t's folders (public first); None when two repos tie."""
+    pub = [c for c in cands if c[3]] or cands
+    scored = sorted(((suffix_score(os.path.dirname(t), os.path.dirname(c[2])), c) for c in pub), key=lambda s: -s[0])
+    top = [c for s, c in scored if s == scored[0][0]]
+    return top[0] if len({c[0] for c in top}) == 1 else None
+
+
+def renamed(t, by_name):
+    """A lost file under its new name (user, 2026-12-05: "I want all links to deliver something no matter what"): the
+    drawings carry their DWG numbers now, the pictures were deduped / turned from PSD into JPEG."""
+    dwg, nm = fuzzy_index(by_name)
+    name, k = os.path.basename(t), ext_class(os.path.basename(t))
+    model = [p.lower() for p in re.split(r'\s+-\s+', os.path.splitext(name)[0])[1:2]]   # "1981 - microCOM - …" -> microcom
+    n = norm(name)
+    if model and n.startswith(re.sub(r'[^a-z0-9]+', '', model[0])):
+        n2 = n[len(re.sub(r'[^a-z0-9]+', '', model[0])):]
+    else:
+        n2 = None
+    for d in DWG.findall(name):
+        c = pick(t, dwg.get((d, k), []))
+        if c:
+            return c, f'drawing number {d}'
+    for key in (n, n2):
+        if key and len(key) >= 4:
+            c = pick(t, nm.get((key, k), []))
+            if c:
+                return c, 'renamed'
+    return None, 'not in any repo'
+
+
 def locate(target, by_name, by_lower):
     """(repo entry, why) for a lost file, or (None, why)."""
     t = target
@@ -107,7 +171,7 @@ def locate(target, by_name, by_lower):
     name = os.path.basename(t)
     cands = by_name.get(name) or by_lower.get(name.lower()) or []
     if not cands:
-        return None, 'not in any repo'
+        return renamed(t, by_name)
     scored = sorted(((suffix_score(t, c[2]), c) for c in cands), key=lambda s: -s[0])
     best = scored[0][0]
     top = [c for s, c in scored if s == best]
@@ -165,6 +229,12 @@ def main():
             continue
         # The site publishes it under another path (a link with too many or too few ../): a relative link
         here = [s for s in site_name.get(os.path.basename(target).lower(), [])]
+        # a page the site has once (kicad.html?m=M124 from a folder too deep): that page, its query kept
+        if len(here) == 1 and here[0].lower().endswith(('.html', '.htm')):
+            q = urlsplit(link).query
+            plan[page][link] = rel_link(page, here[0]).split('#')[0] + (('?' + q) if q else '') + (('#' + frag) if frag else '')
+            why['site page'] += 1
+            continue
         if here:
             scored = sorted(((suffix_score(target, s), s) for s in here), reverse=True)
             if scored[0][0] >= 2 and (len(scored) == 1 or scored[1][0] < scored[0][0]):

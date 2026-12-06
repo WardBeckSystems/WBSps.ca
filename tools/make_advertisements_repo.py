@@ -42,6 +42,6 @@ open(os.path.join(OUT, 'README.md'), 'w').write(
     'its note (date, where it ran, the text read from it). The timeline of them is on '
     '[WBSps.ca](https://wardbecksystems.github.io/WBSps.ca/ADVERTISEMENTS/).\n\n---\n'
     '© Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca) · archive by Anthony Peter Kuzub · '
-    '[WBSps.ca](https://WBSps.ca) · [WBSps.Kuzub.com](https://WBSps.Kuzub.com)\n')
+    '[WBSps.ca](https://WBSps.ca)\n')
 shutil.copy2(os.path.join(TOP, 'tools', 'module.gitignore'), os.path.join(OUT, '.gitignore'))
 print(f'{n} pictures with their notes, {skipped} banned/private left out -> {OUT}')

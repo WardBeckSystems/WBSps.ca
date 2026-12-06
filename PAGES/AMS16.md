@@ -15,7 +15,7 @@ tags: ["product", "metering", "2010s"]
 |---|---|
 | Type | product |
 | Series | [METERING](Series-METERING.md) |
-| Try it | [full simulation: AMS16](../siumulation.html?plugin=ams16) · [full simulation: RD23AMS163GSDIUpgrade](../siumulation.html?plugin=rd23-ams16-3g) · [KiCad symbol generator](../kicad.html?m=AMS16) · [download package (zip)](../_packages/AMS16.zip) |
+| Try it | [full simulation: AMS16](../siumulation.html?plugin=ams16) · [full simulation: RD23AMS163GSDIUpgrade](../siumulation.html?plugin=rd23-ams16-3g) · [KiCad symbol generator](../kicad.html?m=AMS16) · [download package (zip)](https://github.com/WardBeckSystems/PRODUCTS.AMS/archive/refs/heads/main.zip) |
 | Earliest dated evidence | [2013\|46](Year-2013.md) — dated folder |
 | Evidence | in "WBS PRODUCTS 2013 - documents-export-2013-03-08" |
 | Confidence | low (named by) |

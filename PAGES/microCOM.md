@@ -14,7 +14,7 @@ tags: ["product", "micro-series", "1980s"]
 |---|---|
 | Type | product |
 | Series | [MICRO SERIES](Series-MICRO-SERIES.md) |
-| Try it | [KiCad symbol generator](../kicad.html?m=microCOM) · [download package (zip)](../_packages/microCOM.zip) |
+| Try it | [KiCad symbol generator](../kicad.html?m=microCOM) · [download package (zip)](https://github.com/WardBeckSystems/Microcom-Simulator/archive/refs/heads/main.zip) |
 | Earliest dated evidence | [1981\|14](Year-1981.md) — written date |
 | Evidence | "07/13/81" in PUBLIC/Manuals + tech DOCUMENTS/Intercom/microcom/WBS MicroCOM Inst Man p49.JPG |
 | Confidence | medium |

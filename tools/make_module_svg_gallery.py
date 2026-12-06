@@ -213,7 +213,7 @@ details[open]{{grid-column:1/-1}}.mod:has(details[open]){{grid-column:1/-1}}.mod
 <option value="nopanel">no front panel yet</option><option value="untraced">drawings not traced yet</option></select></div>
 <div class="nav">{nav}</div>
 {body}
-<div class="foot">An archive by Anthony Peter Kuzub · <a href="https://wbsps.kuzub.com">WBSps.Kuzub.com</a> · <a href="https://wbsps.ca">WBSps.ca</a></div>
+<div class="foot">An archive by Anthony Peter Kuzub · <a href="https://wbsps.ca">WBSps.ca</a></div>
 </article><script>
 (function(){{var q=document.getElementById('q'),f=document.getElementById('f'),mods=[].slice.call(document.querySelectorAll('.mod'));
 function go(){{var t=q.value.trim().toLowerCase(),k=f.value;mods.forEach(function(m){{var ok=(!t||m.dataset.name.indexOf(t)>=0)&&

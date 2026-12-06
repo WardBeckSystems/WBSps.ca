@@ -6,7 +6,7 @@
 
 Audits (each one passes or fails, with every finding listed):
 
-  doors     the front doors answer: wbsps.ca, www.wbsps.ca, WBSps.Kuzub.com, the GitHub Pages site,
+  doors     the front doors answer: wbsps.ca, www.wbsps.ca, the GitHub Pages site,
             xtm.wbsps.ca, ward-beck.ca; and wbsps.ca keeps the path when it redirects (wbsps.ca/X -> Pages/X)
   build     the last GitHub Pages build succeeded and was built from what is on main now
   offline   every published page (git ls-files *.html) and every link in it, checked on disk, no network:
@@ -44,7 +44,6 @@ REPO = 'WardBeckSystems/WBSps.ca'
 DOORS = [
     ('https://wbsps.ca/', SITE),
     ('https://www.wbsps.ca/', SITE),
-    ('https://WBSps.Kuzub.com/', None),
     (SITE, None),
     ('https://xtm.wbsps.ca/', None),
     ('https://ward-beck.ca/', None),
