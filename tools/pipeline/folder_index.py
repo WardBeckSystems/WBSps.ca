@@ -16,7 +16,7 @@ not walked.
 
 Reads:   the folders under ROOT/<tree>; data/banned.json; tools/module_names.tsv (module functions); board.json
 Writes:  ROOT/<tree>/**/index.html, only where there is none or where this script wrote the old one
-Status:  active (run_all.sh, before page_chrome.py; folder_watch.py also runs it)
+Status:  active (run_all.sh at the root with --tree PAGES, before page_chrome.py; folder_watch.py also runs it)
 Rerun:   idempotent, but every page it ever wrote is rewritten WITHOUT the skin link and page script that
          page_chrome.py adds afterwards. On 2026-12-06 a run on the repo root rewrote every folder page there and
          dropped their skin; page_chrome.py had to put it back. So: scope it with --tree, and always run
@@ -24,15 +24,16 @@ Rerun:   idempotent, but every page it ever wrote is rewritten WITHOUT the skin 
 Needs:   standard library only; tools/module_layout.py
 
 ROOT is the folder the trees sit in, and the folder the pages' links climb back to (index.html, viewer.html,
-WBS_Logo.svg). run_all.sh passes WBSps.ca/2026, the pipeline's untracked working tree (tools/pipeline/../../2026). The
-published site is the WBSps.ca repo root, which holds Engineering/, PAGES/ and YOU_TUBE/ too: pass "." from the repo
-root to refresh those pages (Consoles/, Modules/, Products/ ... are gone there and are skipped).
+WBS_Logo.svg). The published site is the WBSps.ca repo root; of its trees only PAGES/ is still a folder of the root
+(Engineering/ was emptied into the repos and YOU_TUBE/ is a submodule, 2026-12-06), so run_all.sh runs it as
+`folder_index.py . --tree PAGES`, then page_chrome.py --only PAGES/index.html (root mode). Pass WBSps.ca/2026, the
+pipeline's untracked working tree, to refresh the working tree's own folder pages.
 
 Usage:
     python3 tools/pipeline/folder_index.py --help
-    python3 tools/pipeline/folder_index.py . --tree Engineering --dry-run   # how many pages it would write, nothing written
-    python3 tools/pipeline/folder_index.py . --tree Engineering             # rewrite the Engineering folder pages
-    python3 tools/pipeline/folder_index.py 2026                             # every tree under 2026 (what run_all.sh does)
+    python3 tools/pipeline/folder_index.py . --tree PAGES --dry-run   # how many pages it would write, nothing written
+    python3 tools/pipeline/folder_index.py . --tree PAGES             # rewrite PAGES/index.html at the site root (run_all.sh)
+    python3 tools/pipeline/folder_index.py 2026                       # every tree under the 2026 working tree
 
 Tutorial:
     1. Decide which folders changed and limit the run to their trees: --tree NAME (repeatable, top-level folder names
