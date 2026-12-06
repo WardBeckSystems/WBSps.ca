@@ -20,7 +20,7 @@ changing a tool (`python3 tools/make_tools_readme.py`).
   *one-off* — a finished migration, kept as the record of what was done; *broken* — needs work before use.
 
 
-178 tools: 113 active · 28 one-off · 25 library · 9 runtime · 2 — · 1 broken.
+179 tools: 114 active · 28 one-off · 25 library · 9 runtime · 2 — · 1 broken.
 
 ## Contents
 
@@ -38,73 +38,74 @@ Site, wiki, repo and archive tools: each reads the data (catalogues, the repos, 
 
 | Tool | Status | Purpose | Result | History |
 |---|---|---|---|---|
-| [`apply_audit.py`](#t-tools-apply-audit-py) | active | Apply the picture audit (tools/audit_images.py) to the repo clones: the highest resolution wins, then the sharpest. | in each repo clone: pictures removed or replaced, notes moved or extended, one commit, a push | 2 commits, 2026-11-26 – 2026-11-26 |
-| [`apply_dwg_names.py`](#t-tools-apply-dwg-names-py) | active | Put the drawing number in every drawing's file name as [DWG ##-###-##-###], the sign that the file is a drawing. | tools/dwg_renames.tsv (the plan, also on --dry-run); the renamed files in the clones; rewritten pages in the clones and in PAGES/; tools/dwg_touched.txt (every file changed, for each repo's commit) | 2 commits, 2026-11-27 – 2026-11-28 |
-| [`apply_module_moves.py`](#t-tools-apply-module-moves-py) | active | Make the archive pipeline follow moved module files: every path that named a moved file names its new place. | the database rows, 2026/_catalog/drive/*.json and traces/*.json, the text files under 2026/ (in place) | 2 commits, 2026-11-25 – 2026-11-27 |
-| [`audit_dwg_numbers.py`](#t-tools-audit-dwg-numbers-py) | active | Audit whether every schematic and mechanical drawing carries its drawing number in its name as [DWG ##-###-##-###]. | tools/dwg_number_audit.tsv (one row per drawing), tools/DWG-NUMBER-AUDIT.md (summary and lists) | 2 commits, 2026-11-27 – 2026-11-28 |
-| [`audit_images.py`](#t-tools-audit-images-py) | active | Find thumbnails and duplicate pictures, and say which copy wins: the highest resolution, then the sharpest. | OUT_DIR/audit.json (every group, winner first), OUT_DIR/losers.tsv (loser, winner, kind, loser_in, winner_in), OUT_DIR/similar.tsv (look-alikes kept apart), OUT_DIR/index.html (the report, thumbnails of each group side by side), OUT_DIR/thumbs/, OUT_DIR/cache.json (the measurements, keyed by path, size and mtime) | 2 commits, 2026-11-26 – 2026-11-28 |
-| [`audit_site.py`](#t-tools-audit-site-py) | active | Check that the links and sub-links of WBSps.ca work, offline on disk and politely on the live site. | OUT/audit.json (everything), OUT/report.html (the report); default OUT is logs/site_audit/ | 2 commits, 2026-11-26 – 2026-12-06 |
-| [`build_plugins.py`](#t-tools-build-plugins-py) | active | Build, test and deploy every module plugin, then prove REAPER boots and loads each one. | each crate's target/ (cargo), ~/.vst3/<crate>.vst3 and ~/.clap/<crate>.clap (replaced), a temporary REAPER project and script (removed after) | 5 commits, 2026-11-26 – 2026-12-03 |
-| [`create_module_repos.sh`](#t-tools-create-module-repos-sh) | one-off | Make every module folder of the old 2026/Modules/<CATEGORY>/<Mxxx> layout its own GitHub repo, MODULES.<CAT>.<Mxxx>. | a git repo in each module folder, the GitHub repos, .gitmodules + submodule links in WBSps.ca (committed and pushed), logs/create_module_repos.log | 1 commit, 2026-11-25 – 2026-11-25 |
-| [`create_repos.py`](#t-tools-create-repos-py) | active | Create the queued WardBeckSystems repos on GitHub and push their local clones, one at a time. | the GitHub repos (gh repo create), each clone's origin remote and its push, "done" marks in the queue | 2 commits, 2026-11-27 – 2026-11-27 |
-| [`deploy.sh`](#t-tools-deploy-sh) | active | Deploy the XTM console to its web host in one step, then check that the public sites still answer. | the XTM's version bump (package.json), its build, the files on the FTP site; logs/smoke_test.log | 2 commits, 2026-11-22 – 2026-12-06 |
+| [`apply_audit.py`](#t-tools-apply-audit-py) | active | Apply the picture audit (tools/audit_images.py) to the repo clones: the highest resolution wins, then the sharpest. | in each repo clone: pictures removed or replaced, notes moved or extended, one commit, a push | 3 commits, 2026-11-26 – 2026-12-06 |
+| [`apply_dwg_names.py`](#t-tools-apply-dwg-names-py) | active | Put the drawing number in every drawing's file name as [DWG ##-###-##-###], the sign that the file is a drawing. | tools/dwg_renames.tsv (the plan, also on --dry-run); the renamed files in the clones; rewritten pages in the clones and in PAGES/; tools/dwg_touched.txt (every file changed, for each repo's commit) | 3 commits, 2026-11-27 – 2026-12-06 |
+| [`apply_module_moves.py`](#t-tools-apply-module-moves-py) | active | Make the archive pipeline follow moved module files: every path that named a moved file names its new place. | the database rows, 2026/_catalog/drive/*.json and traces/*.json, the text files under 2026/ (in place) | 3 commits, 2026-11-25 – 2026-12-06 |
+| [`audit_dwg_numbers.py`](#t-tools-audit-dwg-numbers-py) | active | Audit whether every schematic and mechanical drawing carries its drawing number in its name as [DWG ##-###-##-###]. | tools/dwg_number_audit.tsv (one row per drawing), tools/DWG-NUMBER-AUDIT.md (summary and lists) | 3 commits, 2026-11-27 – 2026-12-06 |
+| [`audit_images.py`](#t-tools-audit-images-py) | active | Find thumbnails and duplicate pictures, and say which copy wins: the highest resolution, then the sharpest. | OUT_DIR/audit.json (every group, winner first), OUT_DIR/losers.tsv (loser, winner, kind, loser_in, winner_in), OUT_DIR/similar.tsv (look-alikes kept apart), OUT_DIR/index.html (the report, thumbnails of each group side by side), OUT_DIR/thumbs/, OUT_DIR/cache.json (the measurements, keyed by path, size and mtime) | 3 commits, 2026-11-26 – 2026-12-06 |
+| [`audit_site.py`](#t-tools-audit-site-py) | active | Check that the links and sub-links of WBSps.ca work, offline on disk and politely on the live site. | OUT/audit.json (everything), OUT/report.html (the report); default OUT is logs/site_audit/ | 3 commits, 2026-11-26 – 2026-12-06 |
+| [`build_plugins.py`](#t-tools-build-plugins-py) | active | Build, test and deploy every module plugin, then prove REAPER boots and loads each one. | each crate's target/ (cargo), ~/.vst3/<crate>.vst3 and ~/.clap/<crate>.clap (replaced), a temporary REAPER project and script (removed after) | 6 commits, 2026-11-26 – 2026-12-06 |
+| [`create_module_repos.sh`](#t-tools-create-module-repos-sh) | one-off | Make every module folder of the old 2026/Modules/<CATEGORY>/<Mxxx> layout its own GitHub repo, MODULES.<CAT>.<Mxxx>. | a git repo in each module folder, the GitHub repos, .gitmodules + submodule links in WBSps.ca (committed and pushed), logs/create_module_repos.log | 2 commits, 2026-11-25 – 2026-12-06 |
+| [`create_repos.py`](#t-tools-create-repos-py) | active | Create the queued WardBeckSystems repos on GitHub and push their local clones, one at a time. | the GitHub repos (gh repo create), each clone's origin remote and its push, "done" marks in the queue | 3 commits, 2026-11-27 – 2026-12-06 |
+| [`deploy.sh`](#t-tools-deploy-sh) | active | Deploy the XTM console to its web host in one step, then check that the public sites still answer. | the XTM's version bump (package.json), its build, the files on the FTP site; logs/smoke_test.log | 3 commits, 2026-11-22 – 2026-12-06 |
 | [`disperse_documents.py`](#t-tools-disperse-documents-py) | one-off | Empty the DOCUMENTS repo: every file moved into the repo it is about (user, 2026-12-06: "i want it emptied and all the shmooo inside dispersed to the repo of meningfulness"). | the files moved into the clones, committed (explicit paths) and pushed, in commits under 1.5 GB; new job clones + tools/repo_queue.json entries; _catalog/documents_dispersed.tsv (old path -> repo, path); _catalog/moved/ (viewer: DOCUMENTS/<old path> -> the clone path); the site's github.com/…/DOCUMENTS links | not in git history |
-| [`distribute_to_repo.py`](#t-tools-distribute-to-repo-py) | active | Move a local folder's files into its repo clone in WBSps.ca/Github.WardBeckSystems, commit, push, slim .git. | the files moved from SRC into the clone (SRC's emptied folders removed), the clone's .gitignore and .gitattributes, its commits and pushes, a new blobless .git (unless --no-slim) | 6 commits, 2026-11-26 – 2026-11-28 |
-| [`drop_thumbnails.py`](#t-tools-drop-thumbnails-py) | one-off | Take web thumbnails ('<name>_small.jpg') off the wiki pages when the full-size '<name>' is on the same page. | the same pages, rewritten in place without the thumbnail entries | 1 commit, 2026-11-27 – 2026-11-27 |
-| [`eagle2kicad_pcb.py`](#t-tools-eagle2kicad-pcb-py) | active | Turn an Eagle XML board (.brd) into a KiCad board (.kicad_pcb) with KiCad's own importer, headless. | the .kicad_pcb named on the command line (its folder is made if needed); KiCad may write the .kicad_pro beside it when the project is loaded | 1 commit, 2026-11-27 – 2026-11-27 |
-| [`explode_manual.py`](#t-tools-explode-manual-py) | active | Split big PDF manual packages into a folder per section, each piece under 1 MB, with its OCR beside it. | in each clone, <folder>/<section>/*.pdf + .md and <folder>/README.md, and `git rm` of the package (staged in the clone, not committed); _catalog/exploded.json | 1 commit, 2026-12-06 – 2026-12-06 |
-| [`export_cpp_modules.py`](#t-tools-export-cpp-modules-py) | one-off | File each module's part of the earlier C++ plugin suite (2030.env/vst, CLAP) into the module's own repo. | <module clone>/SOFTWARE/cpp/ for each module (found through tools/modules_home.py), replaced whole | 3 commits, 2026-11-26 – 2026-11-27 |
-| [`fix_link_parens.py`](#t-tools-fix-link-parens-py) | one-off | Encode ( ) and ' again in markdown links: move_relink.py once wrote them literally, which breaks the links. | those pages, in place, where a markdown link was re-encoded | 1 commit, 2026-11-27 – 2026-11-27 |
-| [`fix_module_pages.py`](#t-tools-fix-module-pages-py) | one-off | Bring the site's module pages in line after modules changed category or moved into their repo clones. | PAGES/<M>.*, PAGES/Category-*.*, PAGES/Modules.*, viewer links in PAGES/*; Products/Modules/**/index.html only if Products/Modules is there | 1 commit, 2026-11-27 – 2026-11-27 |
-| [`forum_quotes.py`](#t-tools-forum-quotes-py) | active | File what the WBSps.ca forum (Simple Machines, 2006\|39 - 2014\|47) said about each module in the module's repo. | <module>/FORUM.md (whole, every run) and <module>/PHOTOS/FORUM/<year> - forum <id> - <name> (new attachments, kept when already there); the OCR rows ocr_media.py adds to wbs_timeline.db | 4 commits, 2026-11-26 – 2026-12-06 |
-| [`internal_parts.py`](#t-tools-internal-parts-py) | active | Publish Ward-Beck's own internal parts: the WBS 10-0XX potentiometers, the Elma knobs and caps, the switch caps. | PARTS.md, PARTS.html (the section); PAGES/Potentiometers.md/.html; WBS-10SeriesPotentiometers.htm; PAGES/Register-Potentiometers-10-0XX.md/.html; PAGES/Registers.md/.html; index.html, Home.md, Home.html (a link, once); the Potentiometers clone (wbs_home.repo_dir('Potentiometers')): README.md, <pn>/README.md, drawings and their notes | 6 commits, 2026-12-06 – 2026-12-06 |
-| [`kicad_checks.py`](#t-tools-kicad-checks-py) | active | Run KiCad's own checks on every KiCad file of the archive: ERC on each schematic, DRC on each board. | _catalog/kicad_checks/index.json (one row per file: repo, folder, path, blob, check, counts by severity, the commonest kinds, KiCad version) and _catalog/kicad_checks/<repo>.json (every violation of that repo's files); a repo's file is removed when it has no checked files left | 2 commits, 2026-11-28 – 2026-11-28 |
-| [`make_advertisements_repo.py`](#t-tools-make-advertisements-repo-py) | one-off | Fill the ADVERTISEMENTS repo clone with the ads, brochures and press, each picture with its note beside it. | the ADVERTISEMENTS clone (wbs_home.repo_dir('ADVERTISEMENTS')): the pictures (hard links), <file>.md notes, README.md, .gitignore | 4 commits, 2026-11-27 – 2026-12-06 |
-| [`make_console_series_pages.py`](#t-tools-make-console-series-pages-py) | active | Write the console series pages, PAGES/Series-<name>.md and .html, for Renaissance, R2K and R2K Cool Grey. | PAGES/Series-Renaissance, Series-R2K, Series-R2K-Cool-Grey (.md and .html); PAGES/Consoles.md/.html (the section); index.html (series rows); PAGES/Project-Renaisance.* and Project-R2K.* (a link, once); README.md of the CONSOLE.MODEL.R2K clone (the block between <!-- console: --> markers) | 4 commits, 2026-11-27 – 2026-12-06 |
-| [`make_job_repos.py`](#t-tools-make-job-repos-py) | library | Sort every Ward-Beck console and intercom job in 2026/Consoles by job number, into the Console and Intercom repos. | (old layout) Console/ and Intercom/ at the WBSps.ca root: every job folder, README.md, jobs.csv, .gitignore, after emptying them (only .git, .gitignore, .gitmodules are kept) | 3 commits, 2026-11-26 – 2026-12-06 |
-| [`make_module_readmes.py`](#t-tools-make-module-readmes-py) | active | Write the README.md of each module repo: its folders, its data, and every picture shown from Google Drive. | <module>/README.md (whole; with --insert only the block between the module-data markers) | 10 commits, 2026-11-25 – 2026-12-06 |
-| [`make_module_svg_gallery.py`](#t-tools-make-module-svg-gallery-py) | broken | svg.html: every module and its SVGs on one page, with the PODs and R2K modules from their simulator art. | the page, by default Products/Modules/svg.html (or --out PATH) | 7 commits, 2026-11-25 – 2026-12-06 |
-| [`make_panels.py`](#t-tools-make-panels-py) | active | A front panel as vectors for every module: 2026/_catalog/panels/<M>.svg (module_extras.py links each one into the module repo as MECHANICAL/<M> - front panel.svg). | 2026/_catalog/panels/<M>.svg (only when it changed); --report a TSV; --sheet contact-sheet PNGs; --propose numbered candidate PNGs and a JSON of boxes for tools/panels.json | 5 commits, 2026-11-25 – 2026-12-06 |
-| [`make_project_repos.py`](#t-tools-make-project-repos-py) | one-off | Every console and intercom project in 2026/Consoles as its own repository, like the MODULES.<CAT>.<M> repos. | GitHub repos CONSOLE.* / INTERCOM.* / CONSOLE.MODEL.* (created, committed, pushed) and their clones under Github.WardBeckSystems; tools/project_repos.json (repo -> kind, title, folders, files, sha); with --index the Console and Intercom clones (README.md, jobs.csv, .gitmodules, gitlinks: committed and pushed) | 5 commits, 2026-11-26 – 2026-12-06 |
-| [`make_subassemblies.py`](#t-tools-make-subassemblies-py) | active | Sub-assemblies: every SA14-nnn board assembly its own repo, SUBASSEMBLY.SA14-nnn-<Title>, with a README. | each SUBASSEMBLY.SA14-nnn-<Title> clone: README.md, .gitignore (when missing), the clone folder renamed when the title changed; tools/subassemblies.json (repo -> sa, title, used, boards, orcad: read by tools/engineering/link_subassemblies.py); with --copy-drawings the copied files and tools/subassembly_copies.tsv | 7 commits, 2026-11-27 – 2026-12-06 |
-| [`make_symbol_showcase.py`](#t-tools-make-symbol-showcase-py) | active | PAGES/Symbols.html: the showcase of every module's synthesized drawings (tools/symbol_synth.py). | PAGES/Symbols.html | 1 commit, 2026-11-28 – 2026-11-28 |
-| [`make_tools_readme.py`](#t-tools-make-tools-readme-py) | active | Write tools/README.md: the catalogue of every tool that builds the site, with a tutorial for each. | tools/README.md (only that file) | 1 commit, 2026-12-06 – 2026-12-06 |
-| [`make_transformers.py`](#t-tools-make-transformers-py) | active | The Transformers repo (WardBeckSystems/Transformers): every Ward-Beck transformer type, a folder each. | in the Transformers clone: <group>/<type>/README.md and the drawings (+ .md notes), FOOTPRINTS/, README.md, .gitignore (only when missing) | 3 commits, 2026-11-27 – 2026-12-06 |
-| [`mech_parts.py`](#t-tools-mech-parts-py) | active | Mechanical (Metal Shop) parts filed into each product's repo, and its parts table synthesized from them. | <repo>/MECHANICAL/parts.json (--import only), <repo>/MECHANICAL/README.md, the <!-- mechanical --> block of <repo>/README.md (added before "Part of the Ward-Beck..." or the closing ---, else at the end) | 1 commit, 2026-12-05 – 2026-12-05 |
-| [`merge_folders.py`](#t-tools-merge-folders-py) | one-off | Merge the split Google Drive download folders (WBSps.ca-20260906T145600Z-1-*) into one WBSps.ca folder. | <repo root>/WBSps.ca/ (the merged tree); deletes the merged part folders and the smaller duplicates | 2 commits, 2026-11-18 – 2026-12-06 |
-| [`module_extras.py`](#t-tools-module-extras-py) | active | What the pipeline knows about a module, filed into the module's own repo. | in each module clone: the (EXTRACTED).svg links, KICAD/, PINOUTS/, MECHANICAL/<M> - front panel.svg, RTO.json; 2026/timelines/logs/kicad_pairs.json, then the KiCad schematics node trace_cad.cjs makes from it | 6 commits, 2026-11-25 – 2026-12-06 |
-| [`module_layout.py`](#t-tools-module-layout-py) | library | Where a file goes inside a module folder: the one shared rule for every archive script. | nothing (a library: it only answers where things go) | 4 commits, 2026-11-25 – 2026-11-27 |
-| [`module_models.py`](#t-tools-module-models-py) | active | A 3-D model (JSON, then STL) of every module whose front panel or mechanics are drawn in the archive. | <module>/MECHANICAL/<M>.model.json and the "## 3-D model" section of <module>/README.md in each clone; 2026/_catalog/models/<CAT>.<M>-<Function>.json and index.json (the STL viewer's data, 2026/stl.html) | 2 commits, 2026-11-27 – 2026-11-28 |
-| [`module_repo_names.py`](#t-tools-module-repo-names-py) | library | Module repo names: WardBeckSystems/MODULES.<CAT>.<M>-<Function-Words>, from the module's function. | remote: each module repo's name and description on GitHub. --local: .gitmodules, the submodule.<path>.url git config of WBSps.ca, and the origin URL of each clone (renaming the clone folder is tools/wbs_home.py's and tools/nest_home.py's job, not this one's) | 4 commits, 2026-11-26 – 2026-11-28 |
-| [`module_specs.py`](#t-tools-module-specs-py) | active | A module's TECHNICAL DATA and CIRCUIT DESCRIPTION, read from its own manuals, as data in its repo. | <module>/Specifications.json and <module>/CircuitDescription.json in each module clone (only where one is found) | 3 commits, 2026-11-26 – 2026-11-27 |
-| [`modules_home.py`](#t-tools-modules-home-py) | library | The list of module repos, and the 2026/Modules/<CAT>/<M> link farm that lets the pipeline find them. | 2026/Modules/<CAT>/<M> symbolic links to the clones (and nothing else: a real folder there stops it) | 2 commits, 2026-11-27 – 2026-11-28 |
-| [`move_relink.py`](#t-tools-move-relink-py) | active | After a folder of the site moved, fix every link the move broke. | the changed pages, in place (WBSps.ca's own, and with --in the pages inside submodules) | 5 commits, 2026-11-27 – 2026-11-27 |
-| [`move_submodules_home.py`](#t-tools-move-submodules-home-py) | one-off | Register submodules at their clone in WBSps.ca/Github.WardBeckSystems/ (the one local copy, tools/wbs_home.py). | .gitmodules (staged), the index (gitlinks moved), tools/submodule_moves.json {old path: new path} | 3 commits, 2026-11-27 – 2026-11-28 |
-| [`nest_home.py`](#t-tools-nest-home-py) | active | Re-file the clones in WBSps.ca/Github.WardBeckSystems where tools/wbs_home.py says they belong. | moves clone folders; the index (gitlinks), .gitmodules, .gitignore, the relinked text files, tools/nest_moves.json | 1 commit, 2026-11-28 – 2026-11-28 |
-| [`pages_build.py`](#t-tools-pages-build-py) | active | Build the published site: WBSps.ca and every public submodule at its recorded commit, small files only. | OUT/ (the site tree, plus OUT/.nojekyll); prints the file count and size of the build | 5 commits, 2026-11-27 – 2026-12-04 |
-| [`pinout_build.py`](#t-tools-pinout-build-py) | active | Build each module's RTO.json (its pinout) and KiCad symbol from the readings of its pinout pictures. | per module: RTO.json, README.md (pinout section), KICAD/ (via symbol_synth); full run: Engineering/PINOUTS.md and Engineering/PINOUTS.html at the site root | 7 commits, 2026-11-26 – 2026-12-06 |
-| [`place_wp_manuals.py`](#t-tools-place-wp-manuals-py) | one-off | Render the H drive's Word Perfect manuals to PDF and file each with the sub-assemblies and modules it belongs to. | <repo>/MANUALS/YEAR - CODE - TITLE.{pdf,wp} in each repo named; tools/wp_manuals_placed.txt (every file written) | 2 commits, 2026-11-27 – 2026-11-28 |
-| [`psd_sweep.sh`](#t-tools-psd-sweep-sh) | one-off | Turn the PSDs a repo already holds into JPEGs, then commit and push that repo. | X.jpg beside each X.psd (the PSD deleted), notes renamed .psd.md -> .jpg.md; a commit pushed in each CLONE | 1 commit, 2026-11-26 – 2026-11-26 |
-| [`psd_to_jpg.py`](#t-tools-psd-to-jpg-py) | active | Turn every Photoshop .psd into a .jpg of its flattened image, so the archive holds no PSDs. | X.jpg beside each X.psd; deletes X.psd; renames X.psd.md -> X.jpg.md; with --git, stages in the file's repo | 2 commits, 2026-11-26 – 2026-11-28 |
-| [`public_links.py`](#t-tools-public-links-py) | active | Point every link on the repos' own pages at the public site, at each file's place now. | the .html pages inside the submodules, in place (left for each repo to commit); logs/public_links.repos.txt | 2 commits, 2026-12-04 – 2026-12-04 |
-| [`qc_links.py`](#t-tools-qc-links-py) | active | QC test for links: every link in the given HTML / Markdown pages leads somewhere real, or the test fails. | nothing, unless --json FILE (every finding); prints a summary and each failure | not in git history |
-| [`recategorize_modules.py`](#t-tools-recategorize-modules-py) | one-off | Move modules to another category: the GitHub repo, its clone, the submodule, and the text that names the category. | GitHub (repo rename / archive / description), the clones (moved, committed, pushed), WBSps.ca's index and .gitmodules (staged), tools/module_category_moves.tsv (appended), tools/submodule_moves.json, tools/trash_log.csv | 2 commits, 2026-11-27 – 2026-11-28 |
-| [`regen_module_readmes.py`](#t-tools-regen-module-readmes-py) | active | Rebuild every module repo's README from its files, then commit and push each clone. | README.md in each module clone (drive-only kind READMEs removed), a commit in each changed clone, pushed | 2 commits, 2026-11-27 – 2026-11-27 |
-| [`relink_media.py`](#t-tools-relink-media-py) | active | Point the site's broken links at where the files live now. | the pages with broken links, in place; _catalog/moved/<0-f>.json; with --report, a JSON of fixed / left links | 6 commits, 2026-11-26 – 2026-12-06 |
-| [`render_cad_pdfs.py`](#t-tools-render-cad-pdfs-py) | active | Render a PDF beside every CAD file in the archive, so each one can be read without the CAD program. | FOO.pdf (or <job> GERBERS.pdf) beside each source, FOO.pdf.md sidecars, a line in the source's .md; one row per item appended to render_cad_pdfs.log.tsv at the WBSps.ca root | 4 commits, 2026-11-18 – 2026-12-06 |
-| [`run_suite.py`](#t-tools-run-suite-py) | active | Smoke-test the Rust image and data suite end to end, then open its web dashboard. | rust_image_data_suite/data_samples.txt, test_image.png (or .ppm), report_output.json; the release binary when it has to build; starts a background server process | 2 commits, 2026-11-18 – 2026-12-06 |
-| [`screenshot.mjs`](#t-tools-screenshot-mjs) | active | Screenshot a page in headless Chrome, safely next to other sessions: look at what you built before calling it done. | the PNG given by --out (default ./screenshot.png); a temporary profile, removed afterwards | not in git history |
-| [`scrub_tracked.py`](#t-tools-scrub-tracked-py) | one-off | Scrub the text files WBSps.ca still tracks under 2026/, the way the site build scrubs the site copy. | the scrubbed text files in place; .gitignore (banned paths appended); the git index (git rm --cached) | 2 commits, 2026-11-27 – 2026-12-06 |
-| [`shrink_jpegs.py`](#t-tools-shrink-jpegs-py) | active | Bring JPEGs that are too big down to about 1 MB each (the user: "they should be 1 MB"). | the JPEGs in place (a .shrink.jpg temp beside each while it works); a commit in every repo touched, pushed unless --no-push | 1 commit, 2026-11-28 – 2026-11-28 |
-| [`sim_home.py`](#t-tools-sim-home-py) | active | Keep each device simulation in its device's repository, and the simulator's catalogue pointing at it. | _manifest.json ("dir" of every entry); move: the plugins, previews and art into <repo>/SIMULATION/ (git init of a repo not cloned yet); move and readme: the Simulations section of each repo's README.md (between the <!-- simulations --> markers) | 3 commits, 2026-12-04 – 2026-12-06 |
-| [`smoke_test.py`](#t-tools-smoke-test-py) | active | Check that the live sites answer after a deploy: WBSps.ca, XTM.WBSps.ca and the GitHub Pages mirror. | logs/smoke_test.log (appended; git-ignored) | 4 commits, 2026-11-22 – 2026-11-22 |
-| [`sort_module_folders.py`](#t-tools-sort-module-folders-py) | one-off | Sort the loose files of each module folder into its kind folders. | with --apply: the moved files and fixed notes in each module repo (git mv stages them there), tools/module_moves.tsv (appended). Even without --apply, tools/modules_home.py refreshes the 2026/Modules links | 4 commits, 2026-11-25 – 2026-11-27 |
-| [`sort_rd_drive.py`](#t-tools-sort-rd-drive-py) | one-off | Sort folders of the R&D drive repos (ENGINEERING.RD-H-Drive, ENGINEERING.RD-APK) into the repos they belong to. | copied files + a commit in each target repo (pushed when safe); with --rm, a removal commit in the R&D repo | 4 commits, 2026-11-27 – 2026-11-28 |
-| [`split_parts.py`](#t-tools-split-parts-py) | active | Split the long lists of PARTS onto their own wiki sheets, so PARTS.html stays a small page (user, 2026-12-06). | PAGES/Parts-by-device.md/.html, PAGES/Parts-<category>.md/.html; PARTS.md and PARTS.html rewritten in place | 2 commits, 2026-12-06 – 2026-12-06 |
-| [`symbol_sheets.py`](#t-tools-symbol-sheets-py) | library | Draw a module's pages (symbol, front panel, back panel) as SVG, a PowerPoint deck and a Visio document. | the .pptx / .vsdx at the path it is given (svg() returns text; the caller writes it) | 1 commit, 2026-11-28 – 2026-11-28 |
-| [`symbol_synth.py`](#t-tools-symbol-synth-py) | active | Synthesize every module's symbol and panels from its repository's own data: KiCad, SVG, DXF, PowerPoint and Visio. | RTO.json (filled, when it changed) and in KICAD/: <M>.kicad_sym, <M>.pptx and <M>.vsdx (symbol, front panel, back panel), <M>-symbol.svg, <M>-symbol.dxf, <M>-front-panel.svg, <M>-back-panel.svg. The first outputs' <M>-symbol.pptx/.vsdx are removed, and an output that was a link (into Engineering) becomes the module's own file | 3 commits, 2026-11-28 – 2026-11-28 |
-| [`verify_repos.py`](#t-tools-verify-repos-py) | active | Check that every file of every WardBeckSystems clone is on GitHub, and count what is still left in the source folders. | nothing in the repos (git fetch updates their origin refs); --out FILE.tsv when given | 4 commits, 2026-11-26 – 2026-11-28 |
-| [`wbs_home.py`](#t-tools-wbs-home-py) | library | Where each WardBeckSystems repository lives in the official local copy, WBSps.ca/Github.WardBeckSystems. | nothing | 1 commit, 2026-11-28 – 2026-11-28 |
+| [`distribute_to_repo.py`](#t-tools-distribute-to-repo-py) | active | Move a local folder's files into its repo clone in WBSps.ca/Github.WardBeckSystems, commit, push, slim .git. | the files moved from SRC into the clone (SRC's emptied folders removed), the clone's .gitignore and .gitattributes, its commits and pushes, a new blobless .git (unless --no-slim) | 7 commits, 2026-11-26 – 2026-12-06 |
+| [`drop_thumbnails.py`](#t-tools-drop-thumbnails-py) | one-off | Take web thumbnails ('<name>_small.jpg') off the wiki pages when the full-size '<name>' is on the same page. | the same pages, rewritten in place without the thumbnail entries | 2 commits, 2026-11-27 – 2026-12-06 |
+| [`eagle2kicad_pcb.py`](#t-tools-eagle2kicad-pcb-py) | active | Turn an Eagle XML board (.brd) into a KiCad board (.kicad_pcb) with KiCad's own importer, headless. | the .kicad_pcb named on the command line (its folder is made if needed); KiCad may write the .kicad_pro beside it when the project is loaded | 2 commits, 2026-11-27 – 2026-12-06 |
+| [`explode_manual.py`](#t-tools-explode-manual-py) | active | Split big PDF manual packages into a folder per section, each piece under 1 MB, with its OCR beside it. | in each clone, <folder>/<section>/*.pdf + .md and <folder>/README.md, and `git rm` of the package (staged in the clone, not committed); _catalog/exploded.json | 2 commits, 2026-12-06 – 2026-12-06 |
+| [`export_cpp_modules.py`](#t-tools-export-cpp-modules-py) | one-off | File each module's part of the earlier C++ plugin suite (2030.env/vst, CLAP) into the module's own repo. | <module clone>/SOFTWARE/cpp/ for each module (found through tools/modules_home.py), replaced whole | 4 commits, 2026-11-26 – 2026-12-06 |
+| [`fix_link_parens.py`](#t-tools-fix-link-parens-py) | one-off | Encode ( ) and ' again in markdown links: move_relink.py once wrote them literally, which breaks the links. | those pages, in place, where a markdown link was re-encoded | 2 commits, 2026-11-27 – 2026-12-06 |
+| [`fix_module_pages.py`](#t-tools-fix-module-pages-py) | one-off | Bring the site's module pages in line after modules changed category or moved into their repo clones. | PAGES/<M>.*, PAGES/Category-*.*, PAGES/Modules.*, viewer links in PAGES/*; Products/Modules/**/index.html only if Products/Modules is there | 2 commits, 2026-11-27 – 2026-12-06 |
+| [`forum_quotes.py`](#t-tools-forum-quotes-py) | active | File what the WBSps.ca forum (Simple Machines, 2006\|39 - 2014\|47) said about each module in the module's repo. | <module>/FORUM.md (whole, every run) and <module>/PHOTOS/FORUM/<year> - forum <id> - <name> (new attachments, kept when already there); the OCR rows ocr_media.py adds to wbs_timeline.db | 5 commits, 2026-11-26 – 2026-12-06 |
+| [`internal_parts.py`](#t-tools-internal-parts-py) | active | Publish Ward-Beck's own internal parts: the WBS 10-0XX potentiometers, the Elma knobs and caps, the switch caps. | PARTS.md, PARTS.html (the section); PAGES/Potentiometers.md/.html; WBS-10SeriesPotentiometers.htm; PAGES/Register-Potentiometers-10-0XX.md/.html; PAGES/Registers.md/.html; index.html, Home.md, Home.html (a link, once); the Potentiometers clone (wbs_home.repo_dir('Potentiometers')): README.md, <pn>/README.md, drawings and their notes | 7 commits, 2026-12-06 – 2026-12-06 |
+| [`kicad_checks.py`](#t-tools-kicad-checks-py) | active | Run KiCad's own checks on every KiCad file of the archive: ERC on each schematic, DRC on each board. | _catalog/kicad_checks/index.json (one row per file: repo, folder, path, blob, check, counts by severity, the commonest kinds, KiCad version) and _catalog/kicad_checks/<repo>.json (every violation of that repo's files); a repo's file is removed when it has no checked files left | 3 commits, 2026-11-28 – 2026-12-06 |
+| [`make_advertisements_repo.py`](#t-tools-make-advertisements-repo-py) | one-off | Fill the ADVERTISEMENTS repo clone with the ads, brochures and press, each picture with its note beside it. | the ADVERTISEMENTS clone (wbs_home.repo_dir('ADVERTISEMENTS')): the pictures (hard links), <file>.md notes, README.md, .gitignore | 5 commits, 2026-11-27 – 2026-12-06 |
+| [`make_console_series_pages.py`](#t-tools-make-console-series-pages-py) | active | Write the console series pages, PAGES/Series-<name>.md and .html, for Renaissance, R2K and R2K Cool Grey. | PAGES/Series-Renaissance, Series-R2K, Series-R2K-Cool-Grey (.md and .html); PAGES/Consoles.md/.html (the section); index.html (series rows); PAGES/Project-Renaisance.* and Project-R2K.* (a link, once); README.md of the CONSOLE.MODEL.R2K clone (the block between <!-- console: --> markers) | 5 commits, 2026-11-27 – 2026-12-06 |
+| [`make_job_repos.py`](#t-tools-make-job-repos-py) | library | Sort every Ward-Beck console and intercom job in 2026/Consoles by job number, into the Console and Intercom repos. | (old layout) Console/ and Intercom/ at the WBSps.ca root: every job folder, README.md, jobs.csv, .gitignore, after emptying them (only .git, .gitignore, .gitmodules are kept) | 4 commits, 2026-11-26 – 2026-12-06 |
+| [`make_module_readmes.py`](#t-tools-make-module-readmes-py) | active | Write the README.md of each module repo: its folders, its data, and every picture shown from Google Drive. | <module>/README.md (whole; with --insert only the block between the module-data markers) | 11 commits, 2026-11-25 – 2026-12-06 |
+| [`make_module_svg_gallery.py`](#t-tools-make-module-svg-gallery-py) | broken | svg.html: every module and its SVGs on one page, with the PODs and R2K modules from their simulator art. | the page, by default Products/Modules/svg.html (or --out PATH) | 8 commits, 2026-11-25 – 2026-12-06 |
+| [`make_panels.py`](#t-tools-make-panels-py) | active | A front panel as vectors for every module: 2026/_catalog/panels/<M>.svg (module_extras.py links each one into the module repo as MECHANICAL/<M> - front panel.svg). | 2026/_catalog/panels/<M>.svg (only when it changed); --report a TSV; --sheet contact-sheet PNGs; --propose numbered candidate PNGs and a JSON of boxes for tools/panels.json | 6 commits, 2026-11-25 – 2026-12-06 |
+| [`make_project_repos.py`](#t-tools-make-project-repos-py) | one-off | Every console and intercom project in 2026/Consoles as its own repository, like the MODULES.<CAT>.<M> repos. | GitHub repos CONSOLE.* / INTERCOM.* / CONSOLE.MODEL.* (created, committed, pushed) and their clones under Github.WardBeckSystems; tools/project_repos.json (repo -> kind, title, folders, files, sha); with --index the Console and Intercom clones (README.md, jobs.csv, .gitmodules, gitlinks: committed and pushed) | 6 commits, 2026-11-26 – 2026-12-06 |
+| [`make_subassemblies.py`](#t-tools-make-subassemblies-py) | active | Sub-assemblies: every SA14-nnn board assembly its own repo, SUBASSEMBLY.SA14-nnn-<Title>, with a README. | each SUBASSEMBLY.SA14-nnn-<Title> clone: README.md, .gitignore (when missing), the clone folder renamed when the title changed; tools/subassemblies.json (repo -> sa, title, used, boards, orcad: read by tools/engineering/link_subassemblies.py); with --copy-drawings the copied files and tools/subassembly_copies.tsv | 8 commits, 2026-11-27 – 2026-12-06 |
+| [`make_symbol_showcase.py`](#t-tools-make-symbol-showcase-py) | active | PAGES/Symbols.html: the showcase of every module's synthesized drawings (tools/symbol_synth.py). | PAGES/Symbols.html | 2 commits, 2026-11-28 – 2026-12-06 |
+| [`make_tools_readme.py`](#t-tools-make-tools-readme-py) | active | Write tools/README.md: the catalogue of every tool that builds the site, with a tutorial for each. | tools/README.md (only that file) | 2 commits, 2026-12-06 – 2026-12-06 |
+| [`make_transformers.py`](#t-tools-make-transformers-py) | active | The Transformers repo (WardBeckSystems/Transformers): every Ward-Beck transformer type, a folder each. | in the Transformers clone: <group>/<type>/README.md and the drawings (+ .md notes), FOOTPRINTS/, README.md, .gitignore (only when missing) | 4 commits, 2026-11-27 – 2026-12-06 |
+| [`mech_parts.py`](#t-tools-mech-parts-py) | active | Mechanical (Metal Shop) parts filed into each product's repo, and its parts table synthesized from them. | <repo>/MECHANICAL/parts.json (--import only), <repo>/MECHANICAL/README.md, the <!-- mechanical --> block of <repo>/README.md (added before "Part of the Ward-Beck..." or the closing ---, else at the end) | 2 commits, 2026-12-05 – 2026-12-06 |
+| [`merge_folders.py`](#t-tools-merge-folders-py) | one-off | Merge the split Google Drive download folders (WBSps.ca-20260906T145600Z-1-*) into one WBSps.ca folder. | <repo root>/WBSps.ca/ (the merged tree); deletes the merged part folders and the smaller duplicates | 3 commits, 2026-11-18 – 2026-12-06 |
+| [`module_extras.py`](#t-tools-module-extras-py) | active | What the pipeline knows about a module, filed into the module's own repo. | in each module clone: the (EXTRACTED).svg links, KICAD/, PINOUTS/, MECHANICAL/<M> - front panel.svg, RTO.json; 2026/timelines/logs/kicad_pairs.json, then the KiCad schematics node trace_cad.cjs makes from it | 7 commits, 2026-11-25 – 2026-12-06 |
+| [`module_layout.py`](#t-tools-module-layout-py) | library | Where a file goes inside a module folder: the one shared rule for every archive script. | nothing (a library: it only answers where things go) | 5 commits, 2026-11-25 – 2026-12-06 |
+| [`module_models.py`](#t-tools-module-models-py) | active | A 3-D model (JSON, then STL) of every module whose front panel or mechanics are drawn in the archive. | <module>/MECHANICAL/<M>.model.json and the "## 3-D model" section of <module>/README.md in each clone; 2026/_catalog/models/<CAT>.<M>-<Function>.json and index.json (the STL viewer's data, 2026/stl.html) | 3 commits, 2026-11-27 – 2026-12-06 |
+| [`module_repo_names.py`](#t-tools-module-repo-names-py) | library | Module repo names: WardBeckSystems/MODULES.<CAT>.<M>-<Function-Words>, from the module's function. | remote: each module repo's name and description on GitHub. --local: .gitmodules, the submodule.<path>.url git config of WBSps.ca, and the origin URL of each clone (renaming the clone folder is tools/wbs_home.py's and tools/nest_home.py's job, not this one's) | 5 commits, 2026-11-26 – 2026-12-06 |
+| [`module_specs.py`](#t-tools-module-specs-py) | active | A module's TECHNICAL DATA and CIRCUIT DESCRIPTION, read from its own manuals, as data in its repo. | <module>/Specifications.json and <module>/CircuitDescription.json in each module clone (only where one is found) | 4 commits, 2026-11-26 – 2026-12-06 |
+| [`modules_home.py`](#t-tools-modules-home-py) | library | The list of module repos, and the 2026/Modules/<CAT>/<M> link farm that lets the pipeline find them. | 2026/Modules/<CAT>/<M> symbolic links to the clones (and nothing else: a real folder there stops it) | 3 commits, 2026-11-27 – 2026-12-06 |
+| [`move_relink.py`](#t-tools-move-relink-py) | active | After a folder of the site moved, fix every link the move broke. | the changed pages, in place (WBSps.ca's own, and with --in the pages inside submodules) | 6 commits, 2026-11-27 – 2026-12-06 |
+| [`move_submodules_home.py`](#t-tools-move-submodules-home-py) | one-off | Register submodules at their clone in WBSps.ca/Github.WardBeckSystems/ (the one local copy, tools/wbs_home.py). | .gitmodules (staged), the index (gitlinks moved), tools/submodule_moves.json {old path: new path} | 4 commits, 2026-11-27 – 2026-12-06 |
+| [`nest_home.py`](#t-tools-nest-home-py) | active | Re-file the clones in WBSps.ca/Github.WardBeckSystems where tools/wbs_home.py says they belong. | moves clone folders; the index (gitlinks), .gitmodules, .gitignore, the relinked text files, tools/nest_moves.json | 2 commits, 2026-11-28 – 2026-12-06 |
+| [`pages_build.py`](#t-tools-pages-build-py) | active | Build the published site: WBSps.ca and every public submodule at its recorded commit, small files only. | OUT/ (the site tree, plus OUT/.nojekyll); prints the file count and size of the build | 6 commits, 2026-11-27 – 2026-12-06 |
+| [`pinout_build.py`](#t-tools-pinout-build-py) | active | Build each module's RTO.json (its pinout) and KiCad symbol from the readings of its pinout pictures. | per module: RTO.json, README.md (pinout section), KICAD/ (via symbol_synth); full run: Engineering/PINOUTS.md and Engineering/PINOUTS.html at the site root | 8 commits, 2026-11-26 – 2026-12-06 |
+| [`place_wp_manuals.py`](#t-tools-place-wp-manuals-py) | one-off | Render the H drive's Word Perfect manuals to PDF and file each with the sub-assemblies and modules it belongs to. | <repo>/MANUALS/YEAR - CODE - TITLE.{pdf,wp} in each repo named; tools/wp_manuals_placed.txt (every file written) | 3 commits, 2026-11-27 – 2026-12-06 |
+| [`psd_sweep.sh`](#t-tools-psd-sweep-sh) | one-off | Turn the PSDs a repo already holds into JPEGs, then commit and push that repo. | X.jpg beside each X.psd (the PSD deleted), notes renamed .psd.md -> .jpg.md; a commit pushed in each CLONE | 2 commits, 2026-11-26 – 2026-12-06 |
+| [`psd_to_jpg.py`](#t-tools-psd-to-jpg-py) | active | Turn every Photoshop .psd into a .jpg of its flattened image, so the archive holds no PSDs. | X.jpg beside each X.psd; deletes X.psd; renames X.psd.md -> X.jpg.md; with --git, stages in the file's repo | 3 commits, 2026-11-26 – 2026-12-06 |
+| [`public_links.py`](#t-tools-public-links-py) | active | Point every link on the repos' own pages at the public site, at each file's place now. | the .html pages inside the submodules, in place (left for each repo to commit); logs/public_links.repos.txt | 3 commits, 2026-12-04 – 2026-12-06 |
+| [`qc_links.py`](#t-tools-qc-links-py) | active | QC test for links: every link in the given HTML / Markdown pages leads somewhere real, or the test fails. | nothing, unless --json FILE (every finding); prints a summary and each failure | 1 commit, 2026-12-06 – 2026-12-06 |
+| [`recategorize_modules.py`](#t-tools-recategorize-modules-py) | one-off | Move modules to another category: the GitHub repo, its clone, the submodule, and the text that names the category. | GitHub (repo rename / archive / description), the clones (moved, committed, pushed), WBSps.ca's index and .gitmodules (staged), tools/module_category_moves.tsv (appended), tools/submodule_moves.json, tools/trash_log.csv | 3 commits, 2026-11-27 – 2026-12-06 |
+| [`regen_module_readmes.py`](#t-tools-regen-module-readmes-py) | active | Rebuild every module repo's README from its files, then commit and push each clone. | README.md in each module clone (drive-only kind READMEs removed), a commit in each changed clone, pushed | 3 commits, 2026-11-27 – 2026-12-06 |
+| [`relink_media.py`](#t-tools-relink-media-py) | active | Point the site's broken links at where the files live now. | the pages with broken links, in place; _catalog/moved/<0-f>.json; with --report, a JSON of fixed / left links | 7 commits, 2026-11-26 – 2026-12-06 |
+| [`render_cad_pdfs.py`](#t-tools-render-cad-pdfs-py) | active | Render a PDF beside every CAD file in the archive, so each one can be read without the CAD program. | FOO.pdf (or <job> GERBERS.pdf) beside each source, FOO.pdf.md sidecars, a line in the source's .md; one row per item appended to render_cad_pdfs.log.tsv at the WBSps.ca root | 5 commits, 2026-11-18 – 2026-12-06 |
+| [`run_suite.py`](#t-tools-run-suite-py) | active | Smoke-test the Rust image and data suite end to end, then open its web dashboard. | rust_image_data_suite/data_samples.txt, test_image.png (or .ppm), report_output.json; the release binary when it has to build; starts a background server process | 3 commits, 2026-11-18 – 2026-12-06 |
+| [`screenshot.mjs`](#t-tools-screenshot-mjs) | active | Screenshot a page in headless Chrome, safely next to other sessions: look at what you built before calling it done. | the PNG given by --out (default ./screenshot.png); a temporary profile, removed afterwards | 1 commit, 2026-12-06 – 2026-12-06 |
+| [`scrub_tracked.py`](#t-tools-scrub-tracked-py) | one-off | Scrub the text files WBSps.ca still tracks under 2026/, the way the site build scrubs the site copy. | the scrubbed text files in place; .gitignore (banned paths appended); the git index (git rm --cached) | 3 commits, 2026-11-27 – 2026-12-06 |
+| [`shrink_jpegs.py`](#t-tools-shrink-jpegs-py) | active | Bring JPEGs that are too big down to about 1 MB each (the user: "they should be 1 MB"). | the JPEGs in place (a .shrink.jpg temp beside each while it works); a commit in every repo touched, pushed unless --no-push | 2 commits, 2026-11-28 – 2026-12-06 |
+| [`sim_home.py`](#t-tools-sim-home-py) | active | Keep each device simulation in its device's repository, and the simulator's catalogue pointing at it. | _manifest.json ("dir" of every entry); move: the plugins, previews and art into <repo>/SIMULATION/ (git init of a repo not cloned yet); move and readme: the Simulations section of each repo's README.md (between the <!-- simulations --> markers) | 4 commits, 2026-12-04 – 2026-12-06 |
+| [`smoke_test.py`](#t-tools-smoke-test-py) | active | Check that the live sites answer after a deploy: WBSps.ca, XTM.WBSps.ca and the GitHub Pages mirror. | logs/smoke_test.log (appended; git-ignored) | 5 commits, 2026-11-22 – 2026-12-06 |
+| [`sort_module_folders.py`](#t-tools-sort-module-folders-py) | one-off | Sort the loose files of each module folder into its kind folders. | with --apply: the moved files and fixed notes in each module repo (git mv stages them there), tools/module_moves.tsv (appended). Even without --apply, tools/modules_home.py refreshes the 2026/Modules links | 5 commits, 2026-11-25 – 2026-12-06 |
+| [`sort_rd_drive.py`](#t-tools-sort-rd-drive-py) | one-off | Sort folders of the R&D drive repos (ENGINEERING.RD-H-Drive, ENGINEERING.RD-APK) into the repos they belong to. | copied files + a commit in each target repo (pushed when safe); with --rm, a removal commit in the R&D repo | 5 commits, 2026-11-27 – 2026-12-06 |
+| [`split_parts.py`](#t-tools-split-parts-py) | active | Split the long lists of PARTS onto their own wiki sheets, so PARTS.html stays a small page (user, 2026-12-06). | PAGES/Parts-by-device.md/.html, PAGES/Parts-<category>.md/.html; PARTS.md and PARTS.html rewritten in place | 3 commits, 2026-12-06 – 2026-12-06 |
+| [`symbol_sheets.py`](#t-tools-symbol-sheets-py) | library | Draw a module's pages (symbol, front panel, back panel) as SVG, a PowerPoint deck and a Visio document. | the .pptx / .vsdx at the path it is given (svg() returns text; the caller writes it) | 2 commits, 2026-11-28 – 2026-12-06 |
+| [`symbol_synth.py`](#t-tools-symbol-synth-py) | active | Synthesize every module's symbol and panels from its repository's own data: KiCad, SVG, DXF, PowerPoint and Visio. | RTO.json (filled, when it changed) and in KICAD/: <M>.kicad_sym, <M>.pptx and <M>.vsdx (symbol, front panel, back panel), <M>-symbol.svg, <M>-symbol.dxf, <M>-front-panel.svg, <M>-back-panel.svg. The first outputs' <M>-symbol.pptx/.vsdx are removed, and an output that was a link (into Engineering) becomes the module's own file | 4 commits, 2026-11-28 – 2026-12-06 |
+| [`tools_repo.sh`](#t-tools-tools-repo-sh) | active | Keep tools/ and its private home repo, "WBSps.ca Site building tools", in step. | push: the private repo's main; pull: a merge commit in WBSps.ca bringing its changes into tools/ | not in git history |
+| [`verify_repos.py`](#t-tools-verify-repos-py) | active | Check that every file of every WardBeckSystems clone is on GitHub, and count what is still left in the source folders. | nothing in the repos (git fetch updates their origin refs); --out FILE.tsv when given | 5 commits, 2026-11-26 – 2026-12-06 |
+| [`wbs_home.py`](#t-tools-wbs-home-py) | library | Where each WardBeckSystems repository lives in the official local copy, WBSps.ca/Github.WardBeckSystems. | nothing | 2 commits, 2026-11-28 – 2026-12-06 |
 
 Notes here: [DWG-NUMBER-AUDIT.md](DWG-NUMBER-AUDIT.md), [REORGANIZE.md](REORGANIZE.md), [pinout_schema.md](pinout_schema.md).
 
@@ -114,88 +115,88 @@ The archive pipeline (was 2026/timelines/): OCR, dates, traces, the timeline dat
 
 | Tool | Status | Purpose | Result | History |
 |---|---|---|---|---|
-| [`archive_store.py`](#t-tools-pipeline-archive-store-py) | active | Keep 2026/ the master copy of the archive, with WBSps.env only a drop folder that is empty between runs. | view: hard links in ENV; settle: new homes in ROOT, ROOT/_sidecars, table originals, 2026/timelines/data/originals.csv; clear: deletes files (and empty folders) from ENV; check: nothing | 1 commit, 2026-12-06 – 2026-12-06 |
-| [`audio_catalog.py`](#t-tools-pipeline-audio-catalog-py) | active | Catalogue the archive's audio recordings so the wiki can list them: table `audio` and data/audio.csv. | DB table audio (replaced), OUT_DIR/data/audio.csv (OUT_DIR is tools/pipeline, so 2026/timelines/data/audio.csv) | 1 commit, 2026-12-06 – 2026-12-06 |
-| [`audit_rotation.py`](#t-tools-pipeline-audit-rotation-py) | active | Find the drawing scans that are turned on their side or upside down, so they can be shown upright. Rotates nothing. | DB table rotation_audit (sha256, dest, width, height, boxes, tall, verdict, rotate, scores, margin, sample), tools/pipeline/data/rotation_audit.csv, ROOT_2026/rotation_audit.html (every suspect shown turned, to check by eye) | 1 commit, 2026-12-06 – 2026-12-06 |
-| [`bom_ocr.py`](#t-tools-pipeline-bom-ocr-py) | active | Turn the parts lists in scanned manuals into structured rows (ref, part, value, part number) for the BOM table. | DB tables ocr_boxes (word boxes per page) and bom_ocr (board, device, source "sha#page", ref, part, value, manufacturer, mpn, line); make_bom.py merges bom_ocr into bom | 1 commit, 2026-12-06 – 2026-12-06 |
-| [`build.py`](#t-tools-pipeline-build-py) | active | File every archive copy under its module, product, console or job, named YEAR - CODE - title, and record it all. | with --apply: files + .md notes under OUT_ROOT; DB tables modules, jobs, job_modules, files, projects (dropped and rebuilt), documents.path for PDFs. --db-only: the tables, no files. Neither: a plan printed, nothing written | 1 commit, 2026-12-06 – 2026-12-06 |
-| [`cam.js`](#t-tools-pipeline-cam-js) | runtime | cam.js: draw Ward-Beck's board manufacturing files and pen plots live in the browser, with no stored renders. | nothing; returns SVG markup to the page | 1 commit, 2026-12-06 – 2026-12-06 |
-| [`convert_media.py`](#t-tools-pipeline-convert-media-py) | active | Convert the archive images OCR cannot open (Photoshop, PICT, Canon raw, WordPerfect and CorelDRAW art) into PNGs. | OUT_DIR/<sha12>.png (normally tools/pipeline/data/converted, i.e. 2026/timelines/data/converted), DB table converted (orig_sha, orig_path relative to ARCHIVE_DIR, png_path, png_sha) | 1 commit, 2026-12-06 – 2026-12-06 |
-| [`drive_lookup.js`](#t-tools-pipeline-drive-lookup-js) | runtime | drive_lookup.js: find a file's copy on the archive's Google Drive lazily, so pages can show scans the site does not carry. | nothing; changes the <img> elements it is given | 1 commit, 2026-12-06 – 2026-12-06 |
-| [`extract_cad.py`](#t-tools-pipeline-extract-cad-py) | active | Read the text inside the archive's CAD / EDA files (labels, title blocks, part values) into the timeline database, without OCR. | DB tables documents (category 'cad') and pages (method 'cad'); new files only | 1 commit, 2026-12-06 – 2026-12-06 |
-| [`extract_docs.py`](#t-tools-pipeline-extract-docs-py) | active | Read the text of every Word (.docx) document in the archive into the timeline database, so it can be dated and searched. | DB tables documents (category 'docx') and pages (method 'docx'); new documents only | 1 commit, 2026-12-06 – 2026-12-06 |
-| [`extract_office.py`](#t-tools-pipeline-extract-office-py) | active | Read the text of every non-PDF document in the archive (WordPerfect, Word, spreadsheets, web pages, email, code) into the database. | DB tables documents (category 'office') and pages (method 'office'); new files only | 1 commit, 2026-12-06 – 2026-12-06 |
-| [`extract_text.py`](#t-tools-pipeline-extract-text-py) | active | Stage 1: pull the page text out of every module and product PDF into the timeline database, OCR where there is none. | DB tables documents and pages (created if missing); new pages only | 1 commit, 2026-12-06 – 2026-12-06 |
-| [`extractors.py`](#t-tools-pipeline-extractors-py) | active | List the archive's extractors in run_all.sh order, with what each does and what it has found so far, as JSON. | nothing; JSON on stdout: [{step, script, what, count, unit}, ...] | 1 commit, 2026-12-06 – 2026-12-06 |
-| [`file_dates.py`](#t-tools-pipeline-file-dates-py) | one-off | Recover the original modification dates of archive files from their Google Drive downloads, matched by SHA-256. | DB table file_mtimes (created if missing; rows added, never removed) | 1 commit, 2026-12-06 – 2026-12-06 |
-| [`file_facts.py`](#t-tools-pipeline-file-facts-py) | active | Show everything the archive's extractors know about one filed file, as JSON, for the extractor suite's inspector. | nothing; JSON on stdout | 1 commit, 2026-12-06 – 2026-12-06 |
-| [`final_queue.sh`](#t-tools-pipeline-final-queue-sh) | one-off | After the archive-wide GPU OCR: the photos inside zips, prices, title-block parsing, then the full rebuild (run_all.sh). | wbs_timeline.db (pages, prices, title_blocks ...); logs/ocr_unzipped.log, prices.log, title_blocks_parse.log, run_all.log (and everything run_all.sh writes) | 1 commit, 2026-12-06 – 2026-12-06 |
-| [`final_queue2.sh`](#t-tools-pipeline-final-queue2-sh) | one-off | Second pass, after both the GPU OCR and the first rebuild: the photos inside zips, prices, title blocks, rebuild again. | wbs_timeline.db (pages, prices, title_blocks ...); logs/ocr_unzipped.log, prices.log, title_blocks_parse.log, run_all.log (and everything run_all.sh writes) | 1 commit, 2026-12-06 – 2026-12-06 |
-| [`final_queue3.sh`](#t-tools-pipeline-final-queue3-sh) | one-off | Final pass, after every OCR process (GPU forwards, CPU backwards) and any rebuild: title blocks, prices, rebuild. | wbs_timeline.db (pages, title_blocks, prices ...); logs/ocr_unzipped.log, title_blocks_ocr3.log, prices.log, title_blocks_parse.log, run_all.log (and everything run_all.sh writes) | 1 commit, 2026-12-06 – 2026-12-06 |
-| [`find_dates.py`](#t-tools-pipeline-find-dates-py) | active | Stage 2: find every date written in the stored page text and score how much it can be trusted. | DB table dates (doc_id, page, kind, score, year, month, raw, context), dropped and rebuilt | 1 commit, 2026-12-06 – 2026-12-06 |
-| [`folder_index.py`](#t-tools-pipeline-folder-index-py) | active | Give every archive folder an index.html, so a folder link works on GitHub Pages (Pages does not list folders). | ROOT/<tree>/**/index.html, only where there is none or where this script wrote the old one | 1 commit, 2026-12-06 – 2026-12-06 |
-| [`folder_watch.py`](#t-tools-pipeline-folder-watch-py) | active | Keep the folder pages up to date while the archive is being worked on, without running the whole pipeline. | through folder_index.py and page_chrome.py: the folder pages under ROOT; logs/folder_watch.pid and logs/folder_watch.log (one line per round that rewrote pages) | 1 commit, 2026-12-06 – 2026-12-06 |
-| [`hotspots.py`](#t-tools-pipeline-hotspots-py) | active | Hover links in the viewer: where a module number is printed on a drawing, scan or manual page, link it to its wiki page. | DB table hot_boxes (new pages added); ROOT/_catalog/hotspots.js: window.HOTSPOTS = {dest: [[page, x0, y0, x1, y1, code], ...]} with coordinates as fractions of the page | 1 commit, 2026-12-06 – 2026-12-06 |
-| [`import_cam.py`](#t-tools-pipeline-import-cam-py) | active | Bring Ward-Beck's board manufacturing files out of the archive so they can be drawn live in the browser. | ROOT/Engineering/CAM/<board>/ (the files and cam.json), ROOT/Engineering/CAM/cam_index.json and index.html, ROOT/Engineering/Plots/<folder>/ (the .PLT files), ROOT/_catalog/cam.js | 1 commit, 2026-12-06 – 2026-12-06 |
-| [`import_orcad.py`](#t-tools-pipeline-import-orcad-py) | active | Bring Ward-Beck's OrCAD (SDT, DOS) schematics, netlists and bills of materials out of the archive, drawn live. | ROOT/Engineering/ORCAD/<project>/ (the files and orcad.json), ROOT/Engineering/ORCAD/orcad_index.json and index.html (the live drawing page) | 1 commit, 2026-12-06 – 2026-12-06 |
-| [`ingest_json.py`](#t-tools-pipeline-ingest-json-py) | active | Keep every JSON record about an archive file in one place, in the order things happened to that file. | DB table blobs and view file_history (dropped and made again) | 1 commit, 2026-12-06 – 2026-12-06 |
-| [`make_ad_timeline.py`](#t-tools-pipeline-make-ad-timeline-py) | active | Show Ward-Beck's ads, brochures and press as one timeline of pictures, oldest first. | ROOT/ADVERTISEMENTS/index.html; ROOT/_previews/ADVERTISEMENTS/**.jpg (previews, only when stale) | 1 commit, 2026-12-06 – 2026-12-06 |
-| [`make_binders.py`](#t-tools-pipeline-make-binders-py) | active | Put every Ward-Beck job binder photographed on the shelf into the project list, named from its spine. | ROOT/Consoles/<decade>/<job folder>/<photo> and <photo>.md (only when missing); DB tables files, jobs, job_modules (rows added or replaced) | 1 commit, 2026-12-06 – 2026-12-06 |
-| [`make_bom.py`](#t-tools-pipeline-make-bom-py) | active | Turn the parts lists (bills of materials) found in the archive's documents into one table of components. | DB table bom (dropped and made again); OUT_DIR/data/bom.csv | 1 commit, 2026-12-06 – 2026-12-06 |
-| [`make_consoles.py`](#t-tools-pipeline-make-consoles-py) | active | Console lives: carry a console's story on after it is re-homed, into the hands of the users who keep it running. | DB tables consoles(name, model, owner, kind, note, modules, folders, files) and console_life(name, seq, year, what, place, source) (both dropped and made again) | 1 commit, 2026-12-06 – 2026-12-06 |
-| [`make_contents.py`](#t-tools-pipeline-make-contents-py) | active | Say what each archive file holds, in the order it holds it: a "Contents (JSON)" block at the end of every note. | the notes (.md) of every filed file and ROOT/PAGES/<code>.md, in place (their Contents block only) | 1 commit, 2026-12-06 – 2026-12-06 |
-| [`make_curve_notes.py`](#t-tools-pipeline-make-curve-notes-py) | active | Explain each traced drawing's vectors in a machine-readable sidecar beside the drawing, and in brief in its note. | "<name> (traced).json" beside each traced drawing under ROOT; the drawings' notes (their Vectors section); through trace_drawings.py: new traces | 1 commit, 2026-12-06 – 2026-12-06 |
-| [`make_dates_infer.py`](#t-tools-pipeline-make-dates-infer-py) | active | Give a year to the models, projects and console folders the build left undated, traced through everything linked. | DB tables modules (year, year_source, year_detail, confidence, all_years) and projects (year_from, year_to, years_from); tools/pipeline/data/inferred_years.json (console_folders, merged with earlier runs) | 1 commit, 2026-12-06 – 2026-12-06 |
-| [`make_drive_links.py`](#t-tools-pipeline-make-drive-links-py) | active | Find the Google Drive copy of every archive file, so the site can show a file from Drive when it is not on the site. | DB tables file_md5 (cache, added to) and drive_links (dropped and made again); ROOT/_catalog/drive.js (window.DRIVE = {...}), ROOT/_catalog/drive/xx.json (the 256 slices, the folder emptied first) and ROOT/_catalog/drive_lookup.js (a copy of tools/pipeline/drive_lookup.js) | 1 commit, 2026-12-06 – 2026-12-06 |
-| [`make_everything.py`](#t-tools-pipeline-make-everything-py) | active | An archive-wide finder: one page listing every distinct file in the archive, whether or not it was filed in 2026/. | ROOT/_catalog/everything.js (window.EVERYTHING = [...]) and ROOT/everything.html | 1 commit, 2026-12-06 – 2026-12-06 |
-| [`make_html.py`](#t-tools-pipeline-make-html-py) | active | Render the Markdown wiki to HTML pages styled as typed binder sheets, so the archive reads in any browser. | <page>.html beside every wiki .md; index.html in each device / job folder; ROOT_2026/_catalog/wbs_reels.js, wbs_scan.js, wbs_live_panel.js, wbs_drawings.js, wbs_panel.js (all overwritten) | 1 commit, 2026-12-06 – 2026-12-06 |
-| [`make_io.py`](#t-tools-pipeline-make-io-py) | active | Read every device's inputs, outputs, power and control from its own documents, for devices without an RTO-144 sheet. | DB tables io_ports and io_pins (dropped and rebuilt); ROOT_2026/Engineering/IO/<CODE>.io.json (RTO-144 sheet shape, derived: true) and <CODE>.pins.json; the old *.io.json / *.pins.json there are removed first | 1 commit, 2026-12-06 – 2026-12-06 |
-| [`make_mentions.py`](#t-tools-pipeline-make-mentions-py) | active | Find modules named inside other files, so device pages can say "shown in other drawings" and consoles know their modules. | DB tables mentions(sha256, page, code, owner) and connected(job, code, dest, page), both dropped and rebuilt; new rows in job_modules (INSERT OR IGNORE, never removed) | 1 commit, 2026-12-06 – 2026-12-06 |
-| [`make_packages.py`](#t-tools-pipeline-make-packages-py) | active | Build one downloadable zip per model, so a visitor can take a device's documents and drawings home in one file. | ROOT_2026/_packages/<code>.zip (written as .zip.part, then moved into place) | 1 commit, 2026-12-06 – 2026-12-06 |
-| [`make_parts.py`](#t-tools-pipeline-make-parts-py) | one-off | Turn the WBS-INVENTORY spreadsheets into one parts page, PARTS.md, and keep the source files beside it in PARTS/. | OUT_ROOT/PARTS.md (overwritten) and OUT_ROOT/PARTS/ (the folder copied in, existing files overwritten) | 1 commit, 2026-12-06 – 2026-12-06 |
-| [`make_previews.py`](#t-tools-pipeline-make-previews-py) | active | Make a browser-viewable preview of every archive file a browser can't show by itself. | ROOT_2026/_previews/<2026 path>.<pdf\|png\|svg\|html\|txt>; ROOT_2026/_previews/manifest.js (window.PREVIEWS = {"<path>": "<preview path>"}, works over file://) and manifest.json (both replaced) | 1 commit, 2026-12-06 – 2026-12-06 |
-| [`make_registers.py`](#t-tools-pipeline-make-registers-py) | active | Build Ward-Beck's part-number registers and where each item is used, so the wiki can list a module's sub-items. | DB tables reg_items(item, family, title, year, drawn, files) and reg_used(item, code, evidence, weight), both dropped and rebuilt | 1 commit, 2026-12-06 – 2026-12-06 |
-| [`make_rotation.py`](#t-tools-pipeline-make-rotation-py) | active | Decide which drawings are shown turned, and by how much, so scans filed on their side are seen upright. | DB table rotation(dest, rotate, how), dropped and rebuilt; ROOT_2026/_catalog/rotation.js (window.ROTATE = {"<2026 path>": degrees counter-clockwise}); ROOT_2026 is WBSps.ca/2026 by default | 1 commit, 2026-12-06 – 2026-12-06 |
-| [`make_sections.py`](#t-tools-pipeline-make-sections-py) | active | Split every device manual into sections and store the boilerplate repeated across manuals once. | DB tables sections(sha256, device, kind, heading, page, text, own_text, shared_ids) and shared_text(id, kind, text, devices, docs), both dropped and rebuilt | 1 commit, 2026-12-06 – 2026-12-06 |
-| [`make_sim.py`](#t-tools-pipeline-make-sim-py) | active | Keep old simulator.html links working: write the retired generic simulator as a page that forwards to the device simulations. | ROOT_2026/simulator.html (one file, overwritten); ROOT_2026 is the archive working tree, WBSps.ca/2026 | 1 commit, 2026-12-06 – 2026-12-06 |
-| [`make_site.py`](#t-tools-pipeline-make-site-py) | active | Build site/, the local public copy of the archive's pages: the pages and their meta links, no scans, nothing private. | SITE_DIR (default WBSps.ca/site): everything in it except .git, CNAME and README.md is deleted first, then written again; README.md (pointing to the hosted site) and .nojekyll are rewritten | 1 commit, 2026-12-06 – 2026-12-06 |
-| [`make_timeline.py`](#t-tools-pipeline-make-timeline-py) | active | Export the timeline database as data files and build the self-contained timeline page. | OUT_DIR/data/modules.csv, jobs.csv, job_modules.csv, files.csv, dates.csv, timeline.json and OUT_DIR/timeline.html (all replaced). OUT_DIR is 2026/timelines: given tools/pipeline (as run_all.sh does), it follows the data/ link there, so the page lands in 2026/timelines/timeline.html where make_site.py looks | 1 commit, 2026-12-06 – 2026-12-06 |
-| [`make_training.py`](#t-tools-pipeline-make-training-py) | active | Build the training set for the extractor suite's SVG tracer: every Ward-Beck drawing, labelled, so schematics trace clean. | ROOT_2026/extractors/training/drawings.json, pages.json, annotations.json, summary.json (replaced); with --detect also DB tables training_boxes and training_pages (word boxes added, kept between runs) | 1 commit, 2026-12-06 – 2026-12-06 |
-| [`make_viewer.py`](#t-tools-pipeline-make-viewer-py) | active | Write the universal file viewer and its folder lists, so every archive file opens in the browser with its neighbours. | ROOT_2026/viewer.html, ROOT_2026/FILE-TYPES.md, ROOT_2026/_catalog/folders/<fnv1a of folder>.js (all replaced) | 1 commit, 2026-12-06 – 2026-12-06 |
-| [`make_wiki.py`](#t-tools-pipeline-make-wiki-py) | active | Turn the timeline database and the archive tree into a Markdown wiki: one page per device, job, year, person and register. | ROOT_2026/Home.md, ROOT_2026/PAGES/*.md and PAGES/wbs_spice.js (overwritten); Engineering/IO pinout SVGs; DB column modules.name; tools/pipeline/data/software.json | 1 commit, 2026-12-06 – 2026-12-06 |
-| [`ocr_everything.sh`](#t-tools-pipeline-ocr-everything-sh) | one-off | Read the text of every picture and PDF in the archive drop folder on the GPU, so dates and drawing numbers can be found. | wbs_timeline.db tables documents and pages (OCR text added, nothing removed); logs/ocr_everything.log; logs/ocr_everything.progress ("<done> <total>", shown on 2026/status.html) | 1 commit, 2026-12-06 – 2026-12-06 |
-| [`ocr_everything_cpu.sh`](#t-tools-pipeline-ocr-everything-cpu-sh) | one-off | Help the GPU OCR pass finish sooner: read the same pictures and PDFs on the CPU, starting from the other end of the list. | wbs_timeline.db tables documents and pages (OCR text added); logs/ocr_everything_cpu.log; logs/ocr_everything_cpu.progress ("<done> <total>") | 1 commit, 2026-12-06 – 2026-12-06 |
-| [`ocr_media.py`](#t-tools-pipeline-ocr-media-py) | active | Read the text of every picture and every PDF page under the given folders into the timeline database. | DB tables documents and pages (rows added or replaced, never removed); OCR_PROGRESS file if set | 1 commit, 2026-12-06 – 2026-12-06 |
-| [`ocr_queue.sh`](#t-tools-pipeline-ocr-queue-sh) | one-off | Second OCR round, queued behind extract_text.py --all: drawing title blocks, the unsorted scans, then prices and parsing. | wbs_timeline.db (title_blocks, documents, pages, prices); logs/title_blocks_ocr.log, scans_ocr.log, prices.log, title_blocks_parse.log | 1 commit, 2026-12-06 – 2026-12-06 |
-| [`ocr_queue2.sh`](#t-tools-pipeline-ocr-queue2-sh) | one-off | Third OCR round, queued behind ocr_queue.sh: every page of the module and product PDFs, a second title-block pass, prices. | wbs_timeline.db (documents, pages, title_blocks, prices); logs/extract_all2.log, title_blocks_ocr2.log, prices.log, title_blocks_parse.log | 1 commit, 2026-12-06 – 2026-12-06 |
-| [`ocr_spell.py`](#t-tools-pipeline-ocr-spell-py) | active | Spell-check every OCR page: a corrected copy beside the text as read, never in place of it. | DB table pages_spell(doc_id, page, text, fixes) (created if missing; rows replaced); nothing with --sample | 1 commit, 2026-12-06 – 2026-12-06 |
-| [`page_chrome.py`](#t-tools-pipeline-page-chrome-py) | active | Give every archive page the shared page script and the shared look, so the whole site behaves as one. | the pages it changes, in place; copies wbs_scan.js and wbs_skin.css into ROOT/_catalog/ | 1 commit, 2026-12-06 – 2026-12-06 |
-| [`pcb_render.py`](#t-tools-pipeline-pcb-render-py) | library | Render old PCB layout files to layered SVG, so a board can be looked at in the browser without its CAD program. | OUT_SVG (overwritten) when run on its own; nothing when imported | 1 commit, 2026-12-06 – 2026-12-06 |
-| [`prices.py`](#t-tools-pipeline-prices-py) | active | Collect prices per model and year into the `prices` table, so each device page can show what it cost. | wbs_timeline.db table prices (dropped and rebuilt) and ocr_boxes (word boxes added for pages not cached) | 1 commit, 2026-12-06 – 2026-12-06 |
-| [`refresh_notes.py`](#t-tools-pipeline-refresh-notes-py) | active | Put the full recovered text of each archive file into its .md note, so the note can be read and searched. | the "## Full text" section of each note (everything before it is kept) | 1 commit, 2026-12-06 – 2026-12-06 |
-| [`reread_turned.py`](#t-tools-pipeline-reread-turned-py) | active | Read the title blocks of turned drawings again, the right way up, so they are named from what they really say. | wbs_timeline.db tables tb_ocr (rows replaced) and tb_reread | 1 commit, 2026-12-06 – 2026-12-06 |
-| [`run_all.sh`](#t-tools-pipeline-run-all-sh) | active | Rebuild the whole archive from its files: the sorted 2026 tree, the timeline database, the data exports, the wiki and every page, end to end, in the one order that works. | 2026/ (re-sorted tree, notes, wiki PAGES/, HTML, _catalog/, _traces/, Engineering/IO, CAM, ORCAD ...), wbs_timeline.db, 2026/timelines/data/*.csv\|json and timeline.html, site/ (make_site.py), tools/pipeline/trace_cad.js\|cjs and cam.js (copied from the build:cad output in 2026/timelines/) | 1 commit, 2026-12-06 – 2026-12-06 |
-| [`scan_one.py`](#t-tools-pipeline-scan-one-py) | active | Run the archive's extractors on new scans, so a fresh upload is identified and filed like the rest of the archive. | nothing (JSON to stdout) | 1 commit, 2026-12-06 – 2026-12-06 |
-| [`sim_links.py`](#t-tools-pipeline-sim-links-py) | active | Connect the device simulations with the wiki's device pages, both ways, so each can link to the other. | tools/pipeline/data/sim_links.json ({"plugins": {id: [page]}, "pages": {page: [id]}}; data/ is 2026/timelines/data), read by make_wiki.py, make_sim.py and sim_pages.py; ROOT/siumulation-plugins/wiki_links.js (window.SIM_WIKI = {id: [page]}), read by the simulator and its index | 1 commit, 2026-12-06 – 2026-12-06 |
-| [`sim_pages.py`](#t-tools-pipeline-sim-pages-py) | active | Give every device simulation a wiki device page when the archive has none, so no simulated product is orphaned. | ROOT/PAGES/<product>.md (only its own marked pages; removes its own stale ones and their .html) | 1 commit, 2026-12-06 – 2026-12-06 |
-| [`software_listings.py`](#t-tools-pipeline-software-listings-py) | library | Turn Ward-Beck's engineering software listings into firmware, versions and change notes, device by device. | OUT.json (default tools/pipeline/data/software.json, overwritten); nothing when imported | 1 commit, 2026-12-06 – 2026-12-06 |
-| [`stats.py`](#t-tools-pipeline-stats-py) | active | Show how far the archive work has got: a live status sheet, refreshed every minute while long jobs run. | ROOT/STATUS.md and ROOT/status.html (overwritten each run) | 1 commit, 2026-12-06 – 2026-12-06 |
-| [`stats_loop.sh`](#t-tools-pipeline-stats-loop-sh) | active | Keep the archive status sheet fresh while long jobs run. | 2026/STATUS.md and 2026/status.html (through stats.py); logs/stats.log (errors) | 1 commit, 2026-12-06 – 2026-12-06 |
-| [`title_blocks.py`](#t-tools-pipeline-title-blocks-py) | active | Read Ward-Beck drawing title blocks, so each drawing can be named and dated from what it says. | wbs_timeline.db tables tb_ocr (ocr; adds rows), title_blocks and people (parse; dropped and rebuilt); logs/title_blocks_progress.log (ocr) | 1 commit, 2026-12-06 – 2026-12-06 |
-| [`trace_cad.cjs`](#t-tools-pipeline-trace-cad-cjs) | library | trace_cad.cjs: turns the tracer's SVGs into CAD files on the command line (DXF, KiCad schematic, DWG). | .dxf / .kicad_sch / .dwg files (beside the SVGs, in --out DIR, or at each pair's path) | 1 commit, 2026-12-06 – 2026-12-06 |
-| [`trace_cad.js`](#t-tools-pipeline-trace-cad-js) | runtime | trace_cad.js: the tracer's CAD converter for the browser (window.TraceCad), so the viewer can save a traced drawing as DXF / KiCad. | nothing on the server; downloads in the visitor's browser | 1 commit, 2026-12-06 – 2026-12-06 |
-| [`trace_drawings.py`](#t-tools-pipeline-trace-drawings-py) | active | Trace every Ward-Beck drawing into vectors, upright, so the scans can be laid over, searched and turned into CAD. | 2026/_traces/<sha16>[-p<N>].svg; "<name> (traced).dxf" beside each drawing in 2026/; wbs_timeline.db tables traces and trace_pages; 2026/_catalog/traces/xx.json (256 slices, rewritten whole) read by trace_overlay.js; copies of trace_overlay.js, trace_cad.js and pdf.js into 2026/_catalog/ | 1 commit, 2026-12-06 – 2026-12-06 |
-| [`trace_overlay.js`](#t-tools-pipeline-trace-overlay-js) | runtime | trace_overlay.js: the drawing tracer's vectors laid over the drawing in the browser, so a scan can be read as a drawing. | nothing on the server; the page's DOM, and CAD downloads the visitor asks for | 1 commit, 2026-12-06 – 2026-12-06 |
-| [`trace_svg.cjs`](#t-tools-pipeline-trace-svg-cjs) | library | trace_svg.cjs: the drawing tracer's batch worker, so trace_drawings.py can turn ink-on-paper sheets into layered SVG. | each job's out SVG (2026/_traces/<sha16>.svg); deletes the raw temp file | 1 commit, 2026-12-06 – 2026-12-06 |
-| [`unzip_all.py`](#t-tools-pipeline-unzip-all-py) | active | Unpack every .zip in the archive (once per distinct zip) so its contents can be read and OCR'd. | OUT_DIR/<sha12>/<members> (data/unzipped in run_all.sh); wbs_timeline.db table zip_members (rows added) | 1 commit, 2026-12-06 – 2026-12-06 |
-| [`wbs_drawings.js`](#t-tools-pipeline-wbs-drawings-js) | runtime | wbs_drawings.js: a wiki page's Drawings gallery, each scan with its traced SVG laid over it, so the drawings read as one set. | nothing on the server; the page's DOM | 1 commit, 2026-12-06 – 2026-12-06 |
-| [`wbs_live_panel.js`](#t-tools-pipeline-wbs-live-panel-js) | runtime | wbs_live_panel.js: a Ward-Beck module's front panel, live, so a visitor can turn its knobs on the device page. | nothing on the server; draws into the div | 1 commit, 2026-12-06 – 2026-12-06 |
-| [`wbs_panel.js`](#t-tools-pipeline-wbs-panel-js) | runtime | wbs_panel.js: a Ward-Beck module's front panel drawn as a CAD line drawing, live in the page, from the simulator's layouts. | nothing on the server; draws into the <svg> | 1 commit, 2026-12-06 – 2026-12-06 |
-| [`wbs_pinout.py`](#t-tools-pipeline-wbs-pinout-py) | library | Draw a device's pinout and connections as plain SVG (no script), so every device page can show how to wire it. | nothing when imported (returns SVG text); run on its own, the pinout SVG of one pins.json | 1 commit, 2026-12-06 – 2026-12-06 |
-| [`wbs_reels.js`](#t-tools-pipeline-wbs-reels-js) | runtime | wbs_reels.js: a wiki page's pictures as two slide shows in the margins, so a page's photos play beside its text. | nothing on the server; the page's DOM | 1 commit, 2026-12-06 – 2026-12-06 |
+| [`archive_store.py`](#t-tools-pipeline-archive-store-py) | active | Keep 2026/ the master copy of the archive, with WBSps.env only a drop folder that is empty between runs. | view: hard links in ENV; settle: new homes in ROOT, ROOT/_sidecars, table originals, 2026/timelines/data/originals.csv; clear: deletes files (and empty folders) from ENV; check: nothing | 2 commits, 2026-12-06 – 2026-12-06 |
+| [`audio_catalog.py`](#t-tools-pipeline-audio-catalog-py) | active | Catalogue the archive's audio recordings so the wiki can list them: table `audio` and data/audio.csv. | DB table audio (replaced), OUT_DIR/data/audio.csv (OUT_DIR is tools/pipeline, so 2026/timelines/data/audio.csv) | 2 commits, 2026-12-06 – 2026-12-06 |
+| [`audit_rotation.py`](#t-tools-pipeline-audit-rotation-py) | active | Find the drawing scans that are turned on their side or upside down, so they can be shown upright. Rotates nothing. | DB table rotation_audit (sha256, dest, width, height, boxes, tall, verdict, rotate, scores, margin, sample), tools/pipeline/data/rotation_audit.csv, ROOT_2026/rotation_audit.html (every suspect shown turned, to check by eye) | 2 commits, 2026-12-06 – 2026-12-06 |
+| [`bom_ocr.py`](#t-tools-pipeline-bom-ocr-py) | active | Turn the parts lists in scanned manuals into structured rows (ref, part, value, part number) for the BOM table. | DB tables ocr_boxes (word boxes per page) and bom_ocr (board, device, source "sha#page", ref, part, value, manufacturer, mpn, line); make_bom.py merges bom_ocr into bom | 2 commits, 2026-12-06 – 2026-12-06 |
+| [`build.py`](#t-tools-pipeline-build-py) | active | File every archive copy under its module, product, console or job, named YEAR - CODE - title, and record it all. | with --apply: files + .md notes under OUT_ROOT; DB tables modules, jobs, job_modules, files, projects (dropped and rebuilt), documents.path for PDFs. --db-only: the tables, no files. Neither: a plan printed, nothing written | 2 commits, 2026-12-06 – 2026-12-06 |
+| [`cam.js`](#t-tools-pipeline-cam-js) | runtime | cam.js: draw Ward-Beck's board manufacturing files and pen plots live in the browser, with no stored renders. | nothing; returns SVG markup to the page | 2 commits, 2026-12-06 – 2026-12-06 |
+| [`convert_media.py`](#t-tools-pipeline-convert-media-py) | active | Convert the archive images OCR cannot open (Photoshop, PICT, Canon raw, WordPerfect and CorelDRAW art) into PNGs. | OUT_DIR/<sha12>.png (normally tools/pipeline/data/converted, i.e. 2026/timelines/data/converted), DB table converted (orig_sha, orig_path relative to ARCHIVE_DIR, png_path, png_sha) | 2 commits, 2026-12-06 – 2026-12-06 |
+| [`drive_lookup.js`](#t-tools-pipeline-drive-lookup-js) | runtime | drive_lookup.js: find a file's copy on the archive's Google Drive lazily, so pages can show scans the site does not carry. | nothing; changes the <img> elements it is given | 2 commits, 2026-12-06 – 2026-12-06 |
+| [`extract_cad.py`](#t-tools-pipeline-extract-cad-py) | active | Read the text inside the archive's CAD / EDA files (labels, title blocks, part values) into the timeline database, without OCR. | DB tables documents (category 'cad') and pages (method 'cad'); new files only | 2 commits, 2026-12-06 – 2026-12-06 |
+| [`extract_docs.py`](#t-tools-pipeline-extract-docs-py) | active | Read the text of every Word (.docx) document in the archive into the timeline database, so it can be dated and searched. | DB tables documents (category 'docx') and pages (method 'docx'); new documents only | 2 commits, 2026-12-06 – 2026-12-06 |
+| [`extract_office.py`](#t-tools-pipeline-extract-office-py) | active | Read the text of every non-PDF document in the archive (WordPerfect, Word, spreadsheets, web pages, email, code) into the database. | DB tables documents (category 'office') and pages (method 'office'); new files only | 2 commits, 2026-12-06 – 2026-12-06 |
+| [`extract_text.py`](#t-tools-pipeline-extract-text-py) | active | Stage 1: pull the page text out of every module and product PDF into the timeline database, OCR where there is none. | DB tables documents and pages (created if missing); new pages only | 2 commits, 2026-12-06 – 2026-12-06 |
+| [`extractors.py`](#t-tools-pipeline-extractors-py) | active | List the archive's extractors in run_all.sh order, with what each does and what it has found so far, as JSON. | nothing; JSON on stdout: [{step, script, what, count, unit}, ...] | 2 commits, 2026-12-06 – 2026-12-06 |
+| [`file_dates.py`](#t-tools-pipeline-file-dates-py) | one-off | Recover the original modification dates of archive files from their Google Drive downloads, matched by SHA-256. | DB table file_mtimes (created if missing; rows added, never removed) | 2 commits, 2026-12-06 – 2026-12-06 |
+| [`file_facts.py`](#t-tools-pipeline-file-facts-py) | active | Show everything the archive's extractors know about one filed file, as JSON, for the extractor suite's inspector. | nothing; JSON on stdout | 2 commits, 2026-12-06 – 2026-12-06 |
+| [`final_queue.sh`](#t-tools-pipeline-final-queue-sh) | one-off | After the archive-wide GPU OCR: the photos inside zips, prices, title-block parsing, then the full rebuild (run_all.sh). | wbs_timeline.db (pages, prices, title_blocks ...); logs/ocr_unzipped.log, prices.log, title_blocks_parse.log, run_all.log (and everything run_all.sh writes) | 2 commits, 2026-12-06 – 2026-12-06 |
+| [`final_queue2.sh`](#t-tools-pipeline-final-queue2-sh) | one-off | Second pass, after both the GPU OCR and the first rebuild: the photos inside zips, prices, title blocks, rebuild again. | wbs_timeline.db (pages, prices, title_blocks ...); logs/ocr_unzipped.log, prices.log, title_blocks_parse.log, run_all.log (and everything run_all.sh writes) | 2 commits, 2026-12-06 – 2026-12-06 |
+| [`final_queue3.sh`](#t-tools-pipeline-final-queue3-sh) | one-off | Final pass, after every OCR process (GPU forwards, CPU backwards) and any rebuild: title blocks, prices, rebuild. | wbs_timeline.db (pages, title_blocks, prices ...); logs/ocr_unzipped.log, title_blocks_ocr3.log, prices.log, title_blocks_parse.log, run_all.log (and everything run_all.sh writes) | 2 commits, 2026-12-06 – 2026-12-06 |
+| [`find_dates.py`](#t-tools-pipeline-find-dates-py) | active | Stage 2: find every date written in the stored page text and score how much it can be trusted. | DB table dates (doc_id, page, kind, score, year, month, raw, context), dropped and rebuilt | 2 commits, 2026-12-06 – 2026-12-06 |
+| [`folder_index.py`](#t-tools-pipeline-folder-index-py) | active | Give every archive folder an index.html, so a folder link works on GitHub Pages (Pages does not list folders). | ROOT/<tree>/**/index.html, only where there is none or where this script wrote the old one | 2 commits, 2026-12-06 – 2026-12-06 |
+| [`folder_watch.py`](#t-tools-pipeline-folder-watch-py) | active | Keep the folder pages up to date while the archive is being worked on, without running the whole pipeline. | through folder_index.py and page_chrome.py: the folder pages under ROOT; logs/folder_watch.pid and logs/folder_watch.log (one line per round that rewrote pages) | 2 commits, 2026-12-06 – 2026-12-06 |
+| [`hotspots.py`](#t-tools-pipeline-hotspots-py) | active | Hover links in the viewer: where a module number is printed on a drawing, scan or manual page, link it to its wiki page. | DB table hot_boxes (new pages added); ROOT/_catalog/hotspots.js: window.HOTSPOTS = {dest: [[page, x0, y0, x1, y1, code], ...]} with coordinates as fractions of the page | 2 commits, 2026-12-06 – 2026-12-06 |
+| [`import_cam.py`](#t-tools-pipeline-import-cam-py) | active | Bring Ward-Beck's board manufacturing files out of the archive so they can be drawn live in the browser. | ROOT/Engineering/CAM/<board>/ (the files and cam.json), ROOT/Engineering/CAM/cam_index.json and index.html, ROOT/Engineering/Plots/<folder>/ (the .PLT files), ROOT/_catalog/cam.js | 2 commits, 2026-12-06 – 2026-12-06 |
+| [`import_orcad.py`](#t-tools-pipeline-import-orcad-py) | active | Bring Ward-Beck's OrCAD (SDT, DOS) schematics, netlists and bills of materials out of the archive, drawn live. | ROOT/Engineering/ORCAD/<project>/ (the files and orcad.json), ROOT/Engineering/ORCAD/orcad_index.json and index.html (the live drawing page) | 2 commits, 2026-12-06 – 2026-12-06 |
+| [`ingest_json.py`](#t-tools-pipeline-ingest-json-py) | active | Keep every JSON record about an archive file in one place, in the order things happened to that file. | DB table blobs and view file_history (dropped and made again) | 2 commits, 2026-12-06 – 2026-12-06 |
+| [`make_ad_timeline.py`](#t-tools-pipeline-make-ad-timeline-py) | active | Show Ward-Beck's ads, brochures and press as one timeline of pictures, oldest first. | ROOT/ADVERTISEMENTS/index.html; ROOT/_previews/ADVERTISEMENTS/**.jpg (previews, only when stale) | 2 commits, 2026-12-06 – 2026-12-06 |
+| [`make_binders.py`](#t-tools-pipeline-make-binders-py) | active | Put every Ward-Beck job binder photographed on the shelf into the project list, named from its spine. | ROOT/Consoles/<decade>/<job folder>/<photo> and <photo>.md (only when missing); DB tables files, jobs, job_modules (rows added or replaced) | 2 commits, 2026-12-06 – 2026-12-06 |
+| [`make_bom.py`](#t-tools-pipeline-make-bom-py) | active | Turn the parts lists (bills of materials) found in the archive's documents into one table of components. | DB table bom (dropped and made again); OUT_DIR/data/bom.csv | 2 commits, 2026-12-06 – 2026-12-06 |
+| [`make_consoles.py`](#t-tools-pipeline-make-consoles-py) | active | Console lives: carry a console's story on after it is re-homed, into the hands of the users who keep it running. | DB tables consoles(name, model, owner, kind, note, modules, folders, files) and console_life(name, seq, year, what, place, source) (both dropped and made again) | 2 commits, 2026-12-06 – 2026-12-06 |
+| [`make_contents.py`](#t-tools-pipeline-make-contents-py) | active | Say what each archive file holds, in the order it holds it: a "Contents (JSON)" block at the end of every note. | the notes (.md) of every filed file and ROOT/PAGES/<code>.md, in place (their Contents block only) | 2 commits, 2026-12-06 – 2026-12-06 |
+| [`make_curve_notes.py`](#t-tools-pipeline-make-curve-notes-py) | active | Explain each traced drawing's vectors in a machine-readable sidecar beside the drawing, and in brief in its note. | "<name> (traced).json" beside each traced drawing under ROOT; the drawings' notes (their Vectors section); through trace_drawings.py: new traces | 2 commits, 2026-12-06 – 2026-12-06 |
+| [`make_dates_infer.py`](#t-tools-pipeline-make-dates-infer-py) | active | Give a year to the models, projects and console folders the build left undated, traced through everything linked. | DB tables modules (year, year_source, year_detail, confidence, all_years) and projects (year_from, year_to, years_from); tools/pipeline/data/inferred_years.json (console_folders, merged with earlier runs) | 2 commits, 2026-12-06 – 2026-12-06 |
+| [`make_drive_links.py`](#t-tools-pipeline-make-drive-links-py) | active | Find the Google Drive copy of every archive file, so the site can show a file from Drive when it is not on the site. | DB tables file_md5 (cache, added to) and drive_links (dropped and made again); ROOT/_catalog/drive.js (window.DRIVE = {...}), ROOT/_catalog/drive/xx.json (the 256 slices, the folder emptied first) and ROOT/_catalog/drive_lookup.js (a copy of tools/pipeline/drive_lookup.js) | 2 commits, 2026-12-06 – 2026-12-06 |
+| [`make_everything.py`](#t-tools-pipeline-make-everything-py) | active | An archive-wide finder: one page listing every distinct file in the archive, whether or not it was filed in 2026/. | ROOT/_catalog/everything.js (window.EVERYTHING = [...]) and ROOT/everything.html | 2 commits, 2026-12-06 – 2026-12-06 |
+| [`make_html.py`](#t-tools-pipeline-make-html-py) | active | Render the Markdown wiki to HTML pages styled as typed binder sheets, so the archive reads in any browser. | <page>.html beside every wiki .md; index.html in each device / job folder; ROOT_2026/_catalog/wbs_reels.js, wbs_scan.js, wbs_live_panel.js, wbs_drawings.js, wbs_panel.js (all overwritten) | 2 commits, 2026-12-06 – 2026-12-06 |
+| [`make_io.py`](#t-tools-pipeline-make-io-py) | active | Read every device's inputs, outputs, power and control from its own documents, for devices without an RTO-144 sheet. | DB tables io_ports and io_pins (dropped and rebuilt); ROOT_2026/Engineering/IO/<CODE>.io.json (RTO-144 sheet shape, derived: true) and <CODE>.pins.json; the old *.io.json / *.pins.json there are removed first | 2 commits, 2026-12-06 – 2026-12-06 |
+| [`make_mentions.py`](#t-tools-pipeline-make-mentions-py) | active | Find modules named inside other files, so device pages can say "shown in other drawings" and consoles know their modules. | DB tables mentions(sha256, page, code, owner) and connected(job, code, dest, page), both dropped and rebuilt; new rows in job_modules (INSERT OR IGNORE, never removed) | 2 commits, 2026-12-06 – 2026-12-06 |
+| [`make_packages.py`](#t-tools-pipeline-make-packages-py) | active | Build one downloadable zip per model, so a visitor can take a device's documents and drawings home in one file. | ROOT_2026/_packages/<code>.zip (written as .zip.part, then moved into place) | 2 commits, 2026-12-06 – 2026-12-06 |
+| [`make_parts.py`](#t-tools-pipeline-make-parts-py) | one-off | Turn the WBS-INVENTORY spreadsheets into one parts page, PARTS.md, and keep the source files beside it in PARTS/. | OUT_ROOT/PARTS.md (overwritten) and OUT_ROOT/PARTS/ (the folder copied in, existing files overwritten) | 2 commits, 2026-12-06 – 2026-12-06 |
+| [`make_previews.py`](#t-tools-pipeline-make-previews-py) | active | Make a browser-viewable preview of every archive file a browser can't show by itself. | ROOT_2026/_previews/<2026 path>.<pdf\|png\|svg\|html\|txt>; ROOT_2026/_previews/manifest.js (window.PREVIEWS = {"<path>": "<preview path>"}, works over file://) and manifest.json (both replaced) | 2 commits, 2026-12-06 – 2026-12-06 |
+| [`make_registers.py`](#t-tools-pipeline-make-registers-py) | active | Build Ward-Beck's part-number registers and where each item is used, so the wiki can list a module's sub-items. | DB tables reg_items(item, family, title, year, drawn, files) and reg_used(item, code, evidence, weight), both dropped and rebuilt | 2 commits, 2026-12-06 – 2026-12-06 |
+| [`make_rotation.py`](#t-tools-pipeline-make-rotation-py) | active | Decide which drawings are shown turned, and by how much, so scans filed on their side are seen upright. | DB table rotation(dest, rotate, how), dropped and rebuilt; ROOT_2026/_catalog/rotation.js (window.ROTATE = {"<2026 path>": degrees counter-clockwise}); ROOT_2026 is WBSps.ca/2026 by default | 2 commits, 2026-12-06 – 2026-12-06 |
+| [`make_sections.py`](#t-tools-pipeline-make-sections-py) | active | Split every device manual into sections and store the boilerplate repeated across manuals once. | DB tables sections(sha256, device, kind, heading, page, text, own_text, shared_ids) and shared_text(id, kind, text, devices, docs), both dropped and rebuilt | 2 commits, 2026-12-06 – 2026-12-06 |
+| [`make_sim.py`](#t-tools-pipeline-make-sim-py) | active | Keep old simulator.html links working: write the retired generic simulator as a page that forwards to the device simulations. | ROOT_2026/simulator.html (one file, overwritten); ROOT_2026 is the archive working tree, WBSps.ca/2026 | 2 commits, 2026-12-06 – 2026-12-06 |
+| [`make_site.py`](#t-tools-pipeline-make-site-py) | active | Build site/, the local public copy of the archive's pages: the pages and their meta links, no scans, nothing private. | SITE_DIR (default WBSps.ca/site): everything in it except .git, CNAME and README.md is deleted first, then written again; README.md (pointing to the hosted site) and .nojekyll are rewritten | 2 commits, 2026-12-06 – 2026-12-06 |
+| [`make_timeline.py`](#t-tools-pipeline-make-timeline-py) | active | Export the timeline database as data files and build the self-contained timeline page. | OUT_DIR/data/modules.csv, jobs.csv, job_modules.csv, files.csv, dates.csv, timeline.json and OUT_DIR/timeline.html (all replaced). OUT_DIR is 2026/timelines: given tools/pipeline (as run_all.sh does), it follows the data/ link there, so the page lands in 2026/timelines/timeline.html where make_site.py looks | 2 commits, 2026-12-06 – 2026-12-06 |
+| [`make_training.py`](#t-tools-pipeline-make-training-py) | active | Build the training set for the extractor suite's SVG tracer: every Ward-Beck drawing, labelled, so schematics trace clean. | ROOT_2026/extractors/training/drawings.json, pages.json, annotations.json, summary.json (replaced); with --detect also DB tables training_boxes and training_pages (word boxes added, kept between runs) | 2 commits, 2026-12-06 – 2026-12-06 |
+| [`make_viewer.py`](#t-tools-pipeline-make-viewer-py) | active | Write the universal file viewer and its folder lists, so every archive file opens in the browser with its neighbours. | ROOT_2026/viewer.html, ROOT_2026/FILE-TYPES.md, ROOT_2026/_catalog/folders/<fnv1a of folder>.js (all replaced) | 2 commits, 2026-12-06 – 2026-12-06 |
+| [`make_wiki.py`](#t-tools-pipeline-make-wiki-py) | active | Turn the timeline database and the archive tree into a Markdown wiki: one page per device, job, year, person and register. | ROOT_2026/Home.md, ROOT_2026/PAGES/*.md and PAGES/wbs_spice.js (overwritten); Engineering/IO pinout SVGs; DB column modules.name; tools/pipeline/data/software.json | 2 commits, 2026-12-06 – 2026-12-06 |
+| [`ocr_everything.sh`](#t-tools-pipeline-ocr-everything-sh) | one-off | Read the text of every picture and PDF in the archive drop folder on the GPU, so dates and drawing numbers can be found. | wbs_timeline.db tables documents and pages (OCR text added, nothing removed); logs/ocr_everything.log; logs/ocr_everything.progress ("<done> <total>", shown on 2026/status.html) | 2 commits, 2026-12-06 – 2026-12-06 |
+| [`ocr_everything_cpu.sh`](#t-tools-pipeline-ocr-everything-cpu-sh) | one-off | Help the GPU OCR pass finish sooner: read the same pictures and PDFs on the CPU, starting from the other end of the list. | wbs_timeline.db tables documents and pages (OCR text added); logs/ocr_everything_cpu.log; logs/ocr_everything_cpu.progress ("<done> <total>") | 2 commits, 2026-12-06 – 2026-12-06 |
+| [`ocr_media.py`](#t-tools-pipeline-ocr-media-py) | active | Read the text of every picture and every PDF page under the given folders into the timeline database. | DB tables documents and pages (rows added or replaced, never removed); OCR_PROGRESS file if set | 2 commits, 2026-12-06 – 2026-12-06 |
+| [`ocr_queue.sh`](#t-tools-pipeline-ocr-queue-sh) | one-off | Second OCR round, queued behind extract_text.py --all: drawing title blocks, the unsorted scans, then prices and parsing. | wbs_timeline.db (title_blocks, documents, pages, prices); logs/title_blocks_ocr.log, scans_ocr.log, prices.log, title_blocks_parse.log | 2 commits, 2026-12-06 – 2026-12-06 |
+| [`ocr_queue2.sh`](#t-tools-pipeline-ocr-queue2-sh) | one-off | Third OCR round, queued behind ocr_queue.sh: every page of the module and product PDFs, a second title-block pass, prices. | wbs_timeline.db (documents, pages, title_blocks, prices); logs/extract_all2.log, title_blocks_ocr2.log, prices.log, title_blocks_parse.log | 2 commits, 2026-12-06 – 2026-12-06 |
+| [`ocr_spell.py`](#t-tools-pipeline-ocr-spell-py) | active | Spell-check every OCR page: a corrected copy beside the text as read, never in place of it. | DB table pages_spell(doc_id, page, text, fixes) (created if missing; rows replaced); nothing with --sample | 2 commits, 2026-12-06 – 2026-12-06 |
+| [`page_chrome.py`](#t-tools-pipeline-page-chrome-py) | active | Give every archive page the shared page script and the shared look, so the whole site behaves as one. | the pages it changes, in place; copies wbs_scan.js and wbs_skin.css into ROOT/_catalog/ | 2 commits, 2026-12-06 – 2026-12-06 |
+| [`pcb_render.py`](#t-tools-pipeline-pcb-render-py) | library | Render old PCB layout files to layered SVG, so a board can be looked at in the browser without its CAD program. | OUT_SVG (overwritten) when run on its own; nothing when imported | 2 commits, 2026-12-06 – 2026-12-06 |
+| [`prices.py`](#t-tools-pipeline-prices-py) | active | Collect prices per model and year into the `prices` table, so each device page can show what it cost. | wbs_timeline.db table prices (dropped and rebuilt) and ocr_boxes (word boxes added for pages not cached) | 2 commits, 2026-12-06 – 2026-12-06 |
+| [`refresh_notes.py`](#t-tools-pipeline-refresh-notes-py) | active | Put the full recovered text of each archive file into its .md note, so the note can be read and searched. | the "## Full text" section of each note (everything before it is kept) | 2 commits, 2026-12-06 – 2026-12-06 |
+| [`reread_turned.py`](#t-tools-pipeline-reread-turned-py) | active | Read the title blocks of turned drawings again, the right way up, so they are named from what they really say. | wbs_timeline.db tables tb_ocr (rows replaced) and tb_reread | 2 commits, 2026-12-06 – 2026-12-06 |
+| [`run_all.sh`](#t-tools-pipeline-run-all-sh) | active | Rebuild the whole archive from its files: the sorted 2026 tree, the timeline database, the data exports, the wiki and every page, end to end, in the one order that works. | 2026/ (re-sorted tree, notes, wiki PAGES/, HTML, _catalog/, _traces/, Engineering/IO, CAM, ORCAD ...), wbs_timeline.db, 2026/timelines/data/*.csv\|json and timeline.html, site/ (make_site.py), tools/pipeline/trace_cad.js\|cjs and cam.js (copied from the build:cad output in 2026/timelines/) | 2 commits, 2026-12-06 – 2026-12-06 |
+| [`scan_one.py`](#t-tools-pipeline-scan-one-py) | active | Run the archive's extractors on new scans, so a fresh upload is identified and filed like the rest of the archive. | nothing (JSON to stdout) | 2 commits, 2026-12-06 – 2026-12-06 |
+| [`sim_links.py`](#t-tools-pipeline-sim-links-py) | active | Connect the device simulations with the wiki's device pages, both ways, so each can link to the other. | tools/pipeline/data/sim_links.json ({"plugins": {id: [page]}, "pages": {page: [id]}}; data/ is 2026/timelines/data), read by make_wiki.py, make_sim.py and sim_pages.py; ROOT/siumulation-plugins/wiki_links.js (window.SIM_WIKI = {id: [page]}), read by the simulator and its index | 2 commits, 2026-12-06 – 2026-12-06 |
+| [`sim_pages.py`](#t-tools-pipeline-sim-pages-py) | active | Give every device simulation a wiki device page when the archive has none, so no simulated product is orphaned. | ROOT/PAGES/<product>.md (only its own marked pages; removes its own stale ones and their .html) | 2 commits, 2026-12-06 – 2026-12-06 |
+| [`software_listings.py`](#t-tools-pipeline-software-listings-py) | library | Turn Ward-Beck's engineering software listings into firmware, versions and change notes, device by device. | OUT.json (default tools/pipeline/data/software.json, overwritten); nothing when imported | 2 commits, 2026-12-06 – 2026-12-06 |
+| [`stats.py`](#t-tools-pipeline-stats-py) | active | Show how far the archive work has got: a live status sheet, refreshed every minute while long jobs run. | ROOT/STATUS.md and ROOT/status.html (overwritten each run) | 2 commits, 2026-12-06 – 2026-12-06 |
+| [`stats_loop.sh`](#t-tools-pipeline-stats-loop-sh) | active | Keep the archive status sheet fresh while long jobs run. | 2026/STATUS.md and 2026/status.html (through stats.py); logs/stats.log (errors) | 2 commits, 2026-12-06 – 2026-12-06 |
+| [`title_blocks.py`](#t-tools-pipeline-title-blocks-py) | active | Read Ward-Beck drawing title blocks, so each drawing can be named and dated from what it says. | wbs_timeline.db tables tb_ocr (ocr; adds rows), title_blocks and people (parse; dropped and rebuilt); logs/title_blocks_progress.log (ocr) | 2 commits, 2026-12-06 – 2026-12-06 |
+| [`trace_cad.cjs`](#t-tools-pipeline-trace-cad-cjs) | library | trace_cad.cjs: turns the tracer's SVGs into CAD files on the command line (DXF, KiCad schematic, DWG). | .dxf / .kicad_sch / .dwg files (beside the SVGs, in --out DIR, or at each pair's path) | 2 commits, 2026-12-06 – 2026-12-06 |
+| [`trace_cad.js`](#t-tools-pipeline-trace-cad-js) | runtime | trace_cad.js: the tracer's CAD converter for the browser (window.TraceCad), so the viewer can save a traced drawing as DXF / KiCad. | nothing on the server; downloads in the visitor's browser | 2 commits, 2026-12-06 – 2026-12-06 |
+| [`trace_drawings.py`](#t-tools-pipeline-trace-drawings-py) | active | Trace every Ward-Beck drawing into vectors, upright, so the scans can be laid over, searched and turned into CAD. | 2026/_traces/<sha16>[-p<N>].svg; "<name> (traced).dxf" beside each drawing in 2026/; wbs_timeline.db tables traces and trace_pages; 2026/_catalog/traces/xx.json (256 slices, rewritten whole) read by trace_overlay.js; copies of trace_overlay.js, trace_cad.js and pdf.js into 2026/_catalog/ | 2 commits, 2026-12-06 – 2026-12-06 |
+| [`trace_overlay.js`](#t-tools-pipeline-trace-overlay-js) | runtime | trace_overlay.js: the drawing tracer's vectors laid over the drawing in the browser, so a scan can be read as a drawing. | nothing on the server; the page's DOM, and CAD downloads the visitor asks for | 2 commits, 2026-12-06 – 2026-12-06 |
+| [`trace_svg.cjs`](#t-tools-pipeline-trace-svg-cjs) | library | trace_svg.cjs: the drawing tracer's batch worker, so trace_drawings.py can turn ink-on-paper sheets into layered SVG. | each job's out SVG (2026/_traces/<sha16>.svg); deletes the raw temp file | 2 commits, 2026-12-06 – 2026-12-06 |
+| [`unzip_all.py`](#t-tools-pipeline-unzip-all-py) | active | Unpack every .zip in the archive (once per distinct zip) so its contents can be read and OCR'd. | OUT_DIR/<sha12>/<members> (data/unzipped in run_all.sh); wbs_timeline.db table zip_members (rows added) | 2 commits, 2026-12-06 – 2026-12-06 |
+| [`wbs_drawings.js`](#t-tools-pipeline-wbs-drawings-js) | runtime | wbs_drawings.js: a wiki page's Drawings gallery, each scan with its traced SVG laid over it, so the drawings read as one set. | nothing on the server; the page's DOM | 2 commits, 2026-12-06 – 2026-12-06 |
+| [`wbs_live_panel.js`](#t-tools-pipeline-wbs-live-panel-js) | runtime | wbs_live_panel.js: a Ward-Beck module's front panel, live, so a visitor can turn its knobs on the device page. | nothing on the server; draws into the div | 2 commits, 2026-12-06 – 2026-12-06 |
+| [`wbs_panel.js`](#t-tools-pipeline-wbs-panel-js) | runtime | wbs_panel.js: a Ward-Beck module's front panel drawn as a CAD line drawing, live in the page, from the simulator's layouts. | nothing on the server; draws into the <svg> | 2 commits, 2026-12-06 – 2026-12-06 |
+| [`wbs_pinout.py`](#t-tools-pipeline-wbs-pinout-py) | library | Draw a device's pinout and connections as plain SVG (no script), so every device page can show how to wire it. | nothing when imported (returns SVG text); run on its own, the pinout SVG of one pins.json | 2 commits, 2026-12-06 – 2026-12-06 |
+| [`wbs_reels.js`](#t-tools-pipeline-wbs-reels-js) | runtime | wbs_reels.js: a wiki page's pictures as two slide shows in the margins, so a page's photos play beside its text. | nothing on the server; the page's DOM | 2 commits, 2026-12-06 – 2026-12-06 |
 | [`wbs_scan.js`](#t-tools-pipeline-wbs-scan-js) | — | wbs_scan.js — the photocopier's scanner bar, passing down the paper as the reader scrolls down to it. | — | 2 commits, 2026-12-06 – 2026-12-06 |
-| [`wbs_spice.js`](#t-tools-pipeline-wbs-spice-js) | runtime | wbs_spice.js: each wiki device page draws its module live as a SPICE subcircuit on the typed sheet, so its signal path can be tried. | nothing on the server; draws into the div | 1 commit, 2026-12-06 – 2026-12-06 |
-| [`xlsx_read.py`](#t-tools-pipeline-xlsx-read-py) | library | Read .xlsx workbooks without openpyxl, so the pipeline can read spreadsheets with the standard library alone. | nothing (prints to the screen when run on its own) | 1 commit, 2026-12-06 – 2026-12-06 |
+| [`wbs_spice.js`](#t-tools-pipeline-wbs-spice-js) | runtime | wbs_spice.js: each wiki device page draws its module live as a SPICE subcircuit on the typed sheet, so its signal path can be tried. | nothing on the server; draws into the div | 2 commits, 2026-12-06 – 2026-12-06 |
+| [`xlsx_read.py`](#t-tools-pipeline-xlsx-read-py) | library | Read .xlsx workbooks without openpyxl, so the pipeline can read spreadsheets with the standard library alone. | nothing (prints to the screen when run on its own) | 2 commits, 2026-12-06 – 2026-12-06 |
 
 ## tools/engineering/
 
@@ -203,16 +204,16 @@ Engineering tools (was _tools/ in the Engineering repo): the archive index, the 
 
 | Tool | Status | Purpose | Result | History |
 |---|---|---|---|---|
-| [`build_kicad_libraries.py`](#t-tools-engineering-build-kicad-libraries-py) | active | KiCad symbol libraries for every Ward-Beck module, laid out to the KiCad Library Convention, for the site. | Engineering/KICAD/<CODE>.kicad_sym, WBS_<CATEGORY>.kicad_sym, WBS_RTO144_Modules.kicad_sym, WBS_All_Modules.kicad_sym, index.html; Engineering/WBS_All_Modules.kicad_sym; Engineering/RTO-144/WBS_Modules.kicad_sym and <CODE>/<CODE>.kicad_sym (where that folder exists); _catalog/wbs_symbols.js | 6 commits, 2026-11-18 – 2026-12-06 |
-| [`convert_boards.py`](#t-tools-engineering-convert-boards-py) | active | Every PCB in an archive folder converted to KiCad, with top and bottom renders and a summary per board. | <output>/<board>/ (<stem>.kicad_pcb, <stem>-top.svg, <stem>-bottom.svg, README.md, board.json, <stem>.convert.json), <output>/boards.json, <output>/index.html; then link_subassemblies.py's edits. Default output: Engineering/PCB at the site root. | 5 commits, 2026-11-18 – 2026-12-06 |
-| [`link_subassemblies.py`](#t-tools-engineering-link-subassemblies-py) | active | Each converted board linked to its sub-assembly's repo, and each sub-assembly's repo to its boards. | Engineering/PCB/<board>/board.json ("subassembly": {sa, title, repo, url}); Engineering/PCB/<board>/README.md (a "Sub-assembly:" line under the title, to the repo on GitHub); Engineering/PCB/index.html (the SA14-nnn under each board's card); <SA repo>/README.md (its boards linked) | 1 commit, 2026-12-06 – 2026-12-06 |
-| [`make_catalog.py`](#t-tools-engineering-make-catalog-py) | active | The site's search: a catalogue of every archive file, and search.html that searches it in the browser. | _catalog/catalog.json (every record with its text); _catalog/catalog.js (the records without text, as window.WBS_CATALOG); _catalog/text/NN.js (the text in 32 slices, loaded once someone types); _catalog/thumbs/*.jpg; search.html | 6 commits, 2026-11-18 – 2026-12-06 |
-| [`make_index.py`](#t-tools-engineering-make-index-py) | active | The archive's front page, index.html: a typed index of every model, styled as a 1970s Ward-Beck manual. | <tree>/index.html; <tree>/_catalog/panels/<code>.svg (the checked traced panels) | 10 commits, 2026-11-18 – 2026-12-06 |
-| [`make_rto144.py`](#t-tools-engineering-make-rto144-py) | active | RTO-144 connection sheets for every module in the RTO-144 jumper calculator workbook. | <output>/<CODE>/: "<CODE> - RTO-144 Connections.html" (and .pdf with --pdf), connector.svg, io.svg, <CODE>.rto144.json / .yaml / .md, <CODE>.kicad_sym; <output>/WBS_Modules.kicad_sym; <output>/index.html. Default output: Engineering/RTO-144 at the site root. | 5 commits, 2026-11-18 – 2026-12-06 |
-| [`panel_tpl.js`](#t-tools-engineering-panel-tpl-js) | library | Module panel layouts for the index's margin simulator: the controls each kind of Ward-Beck module shows. | nothing | 5 commits, 2026-11-18 – 2026-12-06 |
-| [`scan_ingest.py`](#t-tools-engineering-scan-ingest-py) | active | OCR, tag, plot and propose a home for every file in an unsorted folder, with a contact sheet to review it. | <out>/scans.db (table scans: text, tags, kind, proposed home, confidence, reasons; table meta); <out>/ocr/<rel>.ocr.json (OCR with boxes); <out>/render/<rel>.svg (HPGL plots); <out>/thumbs/ (320 px); <out>/index.html (contact sheet grouped by proposed home; assign homes by hand there and export assignments.json). The one run kept is the Engineering repo's Scans/wbsPS-NOT-UPLOADED (1,047 files, source "wbsPS-NOT UPLOADED", now the RECOVERY.WBSPS-Not-Uploaded repo). | 5 commits, 2026-11-18 – 2026-12-06 |
-| [`tango2kicad.py`](#t-tools-engineering-tango2kicad-py) | active | Convert one Tango-PCB Plus V2.02 ASCII board (.PCB) to KiCad (.kicad_pcb). | <out folder>/<board>.kicad_pcb and <board>.convert.json (source, layers used, counts, net match); prints the summary | 5 commits, 2026-11-18 – 2026-12-06 |
-| [`titles.py`](#t-tools-engineering-titles-py) | library | Read a WBS drawing title block (or a document's heading) into drawing number, device, title and type. | nothing (run on its own, it prints what it reads from a text file) | 5 commits, 2026-11-18 – 2026-12-06 |
+| [`build_kicad_libraries.py`](#t-tools-engineering-build-kicad-libraries-py) | active | KiCad symbol libraries for every Ward-Beck module, laid out to the KiCad Library Convention, for the site. | Engineering/KICAD/<CODE>.kicad_sym, WBS_<CATEGORY>.kicad_sym, WBS_RTO144_Modules.kicad_sym, WBS_All_Modules.kicad_sym, index.html; Engineering/WBS_All_Modules.kicad_sym; Engineering/RTO-144/WBS_Modules.kicad_sym and <CODE>/<CODE>.kicad_sym (where that folder exists); _catalog/wbs_symbols.js | 7 commits, 2026-11-18 – 2026-12-06 |
+| [`convert_boards.py`](#t-tools-engineering-convert-boards-py) | active | Every PCB in an archive folder converted to KiCad, with top and bottom renders and a summary per board. | <output>/<board>/ (<stem>.kicad_pcb, <stem>-top.svg, <stem>-bottom.svg, README.md, board.json, <stem>.convert.json), <output>/boards.json, <output>/index.html; then link_subassemblies.py's edits. Default output: Engineering/PCB at the site root. | 6 commits, 2026-11-18 – 2026-12-06 |
+| [`link_subassemblies.py`](#t-tools-engineering-link-subassemblies-py) | active | Each converted board linked to its sub-assembly's repo, and each sub-assembly's repo to its boards. | Engineering/PCB/<board>/board.json ("subassembly": {sa, title, repo, url}); Engineering/PCB/<board>/README.md (a "Sub-assembly:" line under the title, to the repo on GitHub); Engineering/PCB/index.html (the SA14-nnn under each board's card); <SA repo>/README.md (its boards linked) | 2 commits, 2026-12-06 – 2026-12-06 |
+| [`make_catalog.py`](#t-tools-engineering-make-catalog-py) | active | The site's search: a catalogue of every archive file, and search.html that searches it in the browser. | _catalog/catalog.json (every record with its text); _catalog/catalog.js (the records without text, as window.WBS_CATALOG); _catalog/text/NN.js (the text in 32 slices, loaded once someone types); _catalog/thumbs/*.jpg; search.html | 7 commits, 2026-11-18 – 2026-12-06 |
+| [`make_index.py`](#t-tools-engineering-make-index-py) | active | The archive's front page, index.html: a typed index of every model, styled as a 1970s Ward-Beck manual. | <tree>/index.html; <tree>/_catalog/panels/<code>.svg (the checked traced panels) | 11 commits, 2026-11-18 – 2026-12-06 |
+| [`make_rto144.py`](#t-tools-engineering-make-rto144-py) | active | RTO-144 connection sheets for every module in the RTO-144 jumper calculator workbook. | <output>/<CODE>/: "<CODE> - RTO-144 Connections.html" (and .pdf with --pdf), connector.svg, io.svg, <CODE>.rto144.json / .yaml / .md, <CODE>.kicad_sym; <output>/WBS_Modules.kicad_sym; <output>/index.html. Default output: Engineering/RTO-144 at the site root. | 6 commits, 2026-11-18 – 2026-12-06 |
+| [`panel_tpl.js`](#t-tools-engineering-panel-tpl-js) | library | Module panel layouts for the index's margin simulator: the controls each kind of Ward-Beck module shows. | nothing | 6 commits, 2026-11-18 – 2026-12-06 |
+| [`scan_ingest.py`](#t-tools-engineering-scan-ingest-py) | active | OCR, tag, plot and propose a home for every file in an unsorted folder, with a contact sheet to review it. | <out>/scans.db (table scans: text, tags, kind, proposed home, confidence, reasons; table meta); <out>/ocr/<rel>.ocr.json (OCR with boxes); <out>/render/<rel>.svg (HPGL plots); <out>/thumbs/ (320 px); <out>/index.html (contact sheet grouped by proposed home; assign homes by hand there and export assignments.json). The one run kept is the Engineering repo's Scans/wbsPS-NOT-UPLOADED (1,047 files, source "wbsPS-NOT UPLOADED", now the RECOVERY.WBSPS-Not-Uploaded repo). | 6 commits, 2026-11-18 – 2026-12-06 |
+| [`tango2kicad.py`](#t-tools-engineering-tango2kicad-py) | active | Convert one Tango-PCB Plus V2.02 ASCII board (.PCB) to KiCad (.kicad_pcb). | <out folder>/<board>.kicad_pcb and <board>.convert.json (source, layers used, counts, net match); prints the summary | 6 commits, 2026-11-18 – 2026-12-06 |
+| [`titles.py`](#t-tools-engineering-titles-py) | library | Read a WBS drawing title block (or a document's heading) into drawing number, device, title and type. | nothing (run on its own, it prints what it reads from a text file) | 6 commits, 2026-11-18 – 2026-12-06 |
 
 ## tools/simulation/
 
@@ -220,11 +221,11 @@ Device simulator tools (was siumulation-plugins/tools/): the plugin catalogue, t
 
 | Tool | Status | Purpose | Result | History |
 |---|---|---|---|---|
-| [`abs1_panel_extract.py`](#t-tools-simulation-abs1-panel-extract-py) | one-off | ABS-1 panel artwork for the device simulator (abs1.js), lifted from the line art in the ABS-1 manual. | OUTDIR/abs1-front-black.png, abs1-front-white.png, abs1-rear-black.png, abs1-rear-white.png (default OUTDIR: PRODUCTS.BITBUDDY/SIMULATION/assets/); SCRATCH/man600-1.png (the 600 dpi render, reused if present) | 2 commits, 2026-12-04 – 2026-12-06 |
-| [`build_catalog.js`](#t-tools-simulation-build-catalog-js) | active | The device simulator's plugin catalogue, siumulation-plugins/plugins.js, rebuilt from _manifest.json and the plugins. | siumulation-plugins/plugins.js (window.SIM_CATALOG and window.SIM_PLUGIN_FILES) | 2 commits, 2026-12-04 – 2026-12-06 |
-| [`dms-mpasm.py`](#t-tools-simulation-dms-mpasm-py) | one-off | A minimal MPASM-compatible assembler for the DMS-1 front-panel PIC sources (PIC16C73B / PIC16F73). | nothing (prints the word count, last address, RAM use, and the differences against the hex) | 2 commits, 2026-12-04 – 2026-12-06 |
-| [`make_previews.js`](#t-tools-simulation-make-previews-js) | active | Preview pictures for siumulation-index.html: one PNG per ready plugin, its front panel as the simulator draws it. | <repo>/SIMULATION/<id>.png beside each plugin, in its device's repository | 2 commits, 2026-12-04 – 2026-12-06 |
-| [`silk_extract.py`](#t-tools-simulation-silk-extract-py) | active | Cut real panel silkscreen out of a Ward-Beck "... SILK (CURVE).pdf" for the device simulator. | OUTDIR/<name>.png for each NAME:BOX:COLOUR given (the device repo's SIMULATION/assets/); --marks writes nothing | 2 commits, 2026-12-04 – 2026-12-06 |
+| [`abs1_panel_extract.py`](#t-tools-simulation-abs1-panel-extract-py) | one-off | ABS-1 panel artwork for the device simulator (abs1.js), lifted from the line art in the ABS-1 manual. | OUTDIR/abs1-front-black.png, abs1-front-white.png, abs1-rear-black.png, abs1-rear-white.png (default OUTDIR: PRODUCTS.BITBUDDY/SIMULATION/assets/); SCRATCH/man600-1.png (the 600 dpi render, reused if present) | 3 commits, 2026-12-04 – 2026-12-06 |
+| [`build_catalog.js`](#t-tools-simulation-build-catalog-js) | active | The device simulator's plugin catalogue, siumulation-plugins/plugins.js, rebuilt from _manifest.json and the plugins. | siumulation-plugins/plugins.js (window.SIM_CATALOG and window.SIM_PLUGIN_FILES) | 3 commits, 2026-12-04 – 2026-12-06 |
+| [`dms-mpasm.py`](#t-tools-simulation-dms-mpasm-py) | one-off | A minimal MPASM-compatible assembler for the DMS-1 front-panel PIC sources (PIC16C73B / PIC16F73). | nothing (prints the word count, last address, RAM use, and the differences against the hex) | 3 commits, 2026-12-04 – 2026-12-06 |
+| [`make_previews.js`](#t-tools-simulation-make-previews-js) | active | Preview pictures for siumulation-index.html: one PNG per ready plugin, its front panel as the simulator draws it. | <repo>/SIMULATION/<id>.png beside each plugin, in its device's repository | 3 commits, 2026-12-04 – 2026-12-06 |
+| [`silk_extract.py`](#t-tools-simulation-silk-extract-py) | active | Cut real panel silkscreen out of a Ward-Beck "... SILK (CURVE).pdf" for the device simulator. | OUTDIR/<name>.png for each NAME:BOX:COLOUR given (the device repo's SIMULATION/assets/); --marks writes nothing | 3 commits, 2026-12-04 – 2026-12-06 |
 
 Notes here: [BUILD_BRIEF.md](simulation/BUILD_BRIEF.md), [CDR_PASS.md](simulation/CDR_PASS.md), [CORRECTIONS.md](simulation/CORRECTIONS.md).
 
@@ -234,19 +235,19 @@ The Data Shuffler collation: a `.md` sidecar beside every file of WBS - DATA SHU
 
 | Tool | Status | Purpose | Result | History |
 |---|---|---|---|---|
-| [`core.py`](#t-tools-shuffler-sidecars-core-py) | library | Shared helpers for the WBS - DATA SHUFFLER sidecar generator (run.py) and its extractors. | nothing | 2 commits, 2026-11-18 – 2026-12-06 |
-| [`extractors/__init__.py`](#t-tools-shuffler-sidecars-extractors-init-py) | — | The sidecar extractors, one module per file family; run.py loads each and core.py states their contract. | — | 2 commits, 2026-11-18 – 2026-12-06 |
-| [`extractors/asm.py`](#t-tools-shuffler-sidecars-extractors-asm-py) | library | Sidecar text for assembly sources, compiler and assembler listings, linker scripts and maps, and firmware images. | nothing (run.py writes the sidecar from the dict extract() returns; see core.py for its keys) | 2 commits, 2026-11-18 – 2026-12-06 |
-| [`extractors/csource.py`](#t-tools-shuffler-sidecars-extractors-csource-py) | library | Sidecar text for C-family and other high-level sources: each function with its signature, comment, parameters and calls. | nothing (run.py writes the sidecar from the dict extract() returns; see core.py for its keys) | 2 commits, 2026-11-18 – 2026-12-06 |
-| [`extractors/eda_cad.py`](#t-tools-shuffler-sidecars-extractors-eda-cad-py) | library | Sidecar text for PCB, schematic and mechanical-CAD files: the design's parts, nets, layers and labels, not raw dumps. | nothing (run.py writes the sidecar from the dict extract() returns; see core.py for its keys) | 2 commits, 2026-11-18 – 2026-12-06 |
-| [`extractors/fpga_project.py`](#t-tools-shuffler-sidecars-extractors-fpga-project-py) | library | Sidecar text for FPGA project, constraint, script and schematic-symbol files: devices, pins, sources, settings. | nothing (run.py writes the sidecar from the dict extract() returns; see core.py for its keys) | 2 commits, 2026-11-18 – 2026-12-06 |
-| [`extractors/misc.py`](#t-tools-shuffler-sidecars-extractors-misc-py) | library | Sidecar text for archives, Java bytecode, images, audio and video, build and shell scripts, and files with no extension. | nothing (run.py writes the sidecar from the dict extract() returns; see core.py for its keys) | 2 commits, 2026-11-18 – 2026-12-06 |
-| [`extractors/office.py`](#t-tools-shuffler-sidecars-extractors-office-py) | library | Sidecar text for office documents and spreadsheets: Word, RTF, WordPerfect, PowerPoint, Excel, CSV, Access and more. | nothing (run.py writes the sidecar from the dict extract() returns; see core.py for its keys) | 2 commits, 2026-11-18 – 2026-12-06 |
-| [`extractors/pdf.py`](#t-tools-shuffler-sidecars-extractors-pdf-py) | library | Sidecar text for PDFs: every page's text in reading order, running headers and footers dropped. | nothing (run.py writes the sidecar from the dict extract() returns; see core.py for its keys) | 2 commits, 2026-11-18 – 2026-12-06 |
-| [`extractors/textdocs.py`](#t-tools-shuffler-sidecars-extractors-textdocs-py) | library | Sidecar text for plain text, markup, logs, reports and config files, typed by their content. | nothing (run.py writes the sidecar from the dict extract() returns; see core.py for its keys) | 2 commits, 2026-11-18 – 2026-12-06 |
-| [`extractors/verilog.py`](#t-tools-shuffler-sidecars-extractors-verilog-py) | library | Sidecar text for Verilog and SystemVerilog: modules with ports and parameters, functions, tasks, blocks, instances. | nothing (run.py writes the sidecar from the dict extract() returns; see core.py for its keys) | 2 commits, 2026-11-18 – 2026-12-06 |
-| [`extractors/vhdl.py`](#t-tools-shuffler-sidecars-extractors-vhdl-py) | library | Sidecar text for VHDL: entities, architectures, processes, functions, components, packages, signals, instances. | nothing (run.py writes the sidecar from the dict extract() returns; see core.py for its keys) | 2 commits, 2026-11-18 – 2026-12-06 |
-| [`run.py`](#t-tools-shuffler-sidecars-run-py) | one-off | Write a <file>.md sidecar beside every file in WBS - DATA SHUFFLER, so each file can be searched and read as text. | hash: tools/shuffler_sidecars/hashes.tsv; write: <file>.md beside every file in the archive, and write_log.tsv (files that failed); test: <out>/<rel>.md and <out>/_test_log.tsv (default out: preview/) | 2 commits, 2026-11-18 – 2026-12-06 |
+| [`core.py`](#t-tools-shuffler-sidecars-core-py) | library | Shared helpers for the WBS - DATA SHUFFLER sidecar generator (run.py) and its extractors. | nothing | 3 commits, 2026-11-18 – 2026-12-06 |
+| [`extractors/__init__.py`](#t-tools-shuffler-sidecars-extractors-init-py) | — | The sidecar extractors, one module per file family; run.py loads each and core.py states their contract. | — | 3 commits, 2026-11-18 – 2026-12-06 |
+| [`extractors/asm.py`](#t-tools-shuffler-sidecars-extractors-asm-py) | library | Sidecar text for assembly sources, compiler and assembler listings, linker scripts and maps, and firmware images. | nothing (run.py writes the sidecar from the dict extract() returns; see core.py for its keys) | 3 commits, 2026-11-18 – 2026-12-06 |
+| [`extractors/csource.py`](#t-tools-shuffler-sidecars-extractors-csource-py) | library | Sidecar text for C-family and other high-level sources: each function with its signature, comment, parameters and calls. | nothing (run.py writes the sidecar from the dict extract() returns; see core.py for its keys) | 3 commits, 2026-11-18 – 2026-12-06 |
+| [`extractors/eda_cad.py`](#t-tools-shuffler-sidecars-extractors-eda-cad-py) | library | Sidecar text for PCB, schematic and mechanical-CAD files: the design's parts, nets, layers and labels, not raw dumps. | nothing (run.py writes the sidecar from the dict extract() returns; see core.py for its keys) | 3 commits, 2026-11-18 – 2026-12-06 |
+| [`extractors/fpga_project.py`](#t-tools-shuffler-sidecars-extractors-fpga-project-py) | library | Sidecar text for FPGA project, constraint, script and schematic-symbol files: devices, pins, sources, settings. | nothing (run.py writes the sidecar from the dict extract() returns; see core.py for its keys) | 3 commits, 2026-11-18 – 2026-12-06 |
+| [`extractors/misc.py`](#t-tools-shuffler-sidecars-extractors-misc-py) | library | Sidecar text for archives, Java bytecode, images, audio and video, build and shell scripts, and files with no extension. | nothing (run.py writes the sidecar from the dict extract() returns; see core.py for its keys) | 3 commits, 2026-11-18 – 2026-12-06 |
+| [`extractors/office.py`](#t-tools-shuffler-sidecars-extractors-office-py) | library | Sidecar text for office documents and spreadsheets: Word, RTF, WordPerfect, PowerPoint, Excel, CSV, Access and more. | nothing (run.py writes the sidecar from the dict extract() returns; see core.py for its keys) | 3 commits, 2026-11-18 – 2026-12-06 |
+| [`extractors/pdf.py`](#t-tools-shuffler-sidecars-extractors-pdf-py) | library | Sidecar text for PDFs: every page's text in reading order, running headers and footers dropped. | nothing (run.py writes the sidecar from the dict extract() returns; see core.py for its keys) | 3 commits, 2026-11-18 – 2026-12-06 |
+| [`extractors/textdocs.py`](#t-tools-shuffler-sidecars-extractors-textdocs-py) | library | Sidecar text for plain text, markup, logs, reports and config files, typed by their content. | nothing (run.py writes the sidecar from the dict extract() returns; see core.py for its keys) | 3 commits, 2026-11-18 – 2026-12-06 |
+| [`extractors/verilog.py`](#t-tools-shuffler-sidecars-extractors-verilog-py) | library | Sidecar text for Verilog and SystemVerilog: modules with ports and parameters, functions, tasks, blocks, instances. | nothing (run.py writes the sidecar from the dict extract() returns; see core.py for its keys) | 3 commits, 2026-11-18 – 2026-12-06 |
+| [`extractors/vhdl.py`](#t-tools-shuffler-sidecars-extractors-vhdl-py) | library | Sidecar text for VHDL: entities, architectures, processes, functions, components, packages, signals, instances. | nothing (run.py writes the sidecar from the dict extract() returns; see core.py for its keys) | 3 commits, 2026-11-18 – 2026-12-06 |
+| [`run.py`](#t-tools-shuffler-sidecars-run-py) | one-off | Write a <file>.md sidecar beside every file in WBS - DATA SHUFFLER, so each file can be searched and read as text. | hash: tools/shuffler_sidecars/hashes.tsv; write: <file>.md beside every file in the archive, and write_log.tsv (files that failed); test: <out>/<rel>.md and <out>/_test_log.tsv (default out: preview/) | 3 commits, 2026-11-18 – 2026-12-06 |
 
 ## tools/stl/
 
@@ -254,7 +255,7 @@ The Data Shuffler collation: a `.md` sidecar beside every file of WBS - DATA SHU
 
 | Tool | Status | Purpose | Result | History |
 |---|---|---|---|---|
-| [`make_stl.mjs`](#t-tools-stl-make-stl-mjs) | active | STL files of the modules: <module repo>/MECHANICAL/<Mxxx>.stl from its <Mxxx>.model.json. | <module repo>/MECHANICAL/<Mxxx>.stl | 1 commit, 2026-11-27 – 2026-11-27 |
+| [`make_stl.mjs`](#t-tools-stl-make-stl-mjs) | active | STL files of the modules: <module repo>/MECHANICAL/<Mxxx>.stl from its <Mxxx>.model.json. | <module repo>/MECHANICAL/<Mxxx>.stl | 2 commits, 2026-11-27 – 2026-12-06 |
 
 ## Tutorials
 
@@ -273,7 +274,7 @@ From AUDIT_DIR/losers.tsv, for each loser inside a repo clone under G_DIR (the c
 - **Needs:** git (push rights to the WardBeckSystems repos), standard library only
 - **Related:** tools/audit_images.py, tools/wbs_home.py
 
-- **Did:** 2 commits, 2026-11-26 to 2026-11-26. Latest — 2026-11-26: tools: audit_images.py (thumbnails and duplicate pictures; the highest resolution wins, then the sharpest), apply_audit.py; 2026-11-26: apply_audit.py: copy the winner before removing the loser, skip files moved since the audit; distribute_to_repo.py: plugin target/ (cargo build output…
+- **Did:** 3 commits, 2026-11-26 to 2026-12-06. Latest — 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills; 2026-11-26: tools: audit_images.py (thumbnails and duplicate pictures; the highest resolution wins, then the sharpest), apply_audit.py
 
 Usage:
 
@@ -308,7 +309,7 @@ It reads the drawing-number audit (tools/audit_dwg_numbers.py). For each drawing
 - **Needs:** standard library only
 - **Related:** tools/audit_dwg_numbers.py, tools/wbs_home.py, tools/audit_site.py
 
-- **Did:** 2 commits, 2026-11-27 to 2026-11-28. Latest — 2026-11-28: Github.WardBeckSystems: names repeated ten or more times in a folder (user): MODULES/<CAT>/, CONSOLE/(MODEL/), INTERCOM/, SUBASSEMBLY/, PRODUCTS/; 2026-11-27: Drawings named [DWG ##-###-##-###]: tools/apply_dwg_names.py (plan tools/dwg_renames.tsv) renames 1,718 drawings and what was made from them in the re…
+- **Did:** 3 commits, 2026-11-27 to 2026-12-06. Latest — 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills; 2026-11-28: Github.WardBeckSystems: names repeated ten or more times in a folder (user): MODULES/<CAT>/, CONSOLE/(MODEL/), INTERCOM/, SUBASSEMBLY/, PRODUCTS/
 
 Usage:
 
@@ -341,7 +342,7 @@ The pipeline still thinks in 2026-relative module paths (Modules/<CAT>/<M>/...; 
 - **Needs:** standard library only (sqlite3)
 - **Related:** tools/sort_module_folders.py, tools/recategorize_modules.py, tools/modules_home.py, tools/relink_media.py
 
-- **Did:** 2 commits, 2026-11-25 to 2026-11-27. Latest — 2026-11-27: make_subassemblies.py --copy-drawings: every sub-assembly's drawings duplicated into its repo from the repos they come from (tools/subassembly_copies.…; 2026-11-25: Module folders sorted by kind: SCHEMATICS / MECHANICAL / PINOUTS / MANUALS / PHOTOS / SOFTWARE / KICAD / OCR
+- **Did:** 3 commits, 2026-11-25 to 2026-12-06. Latest — 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills; 2026-11-27: make_subassemblies.py --copy-drawings: every sub-assembly's drawings duplicated into its repo from the repos they come from (tools/subassembly_copies.…
 
 Usage:
 
@@ -375,7 +376,7 @@ Read-only for the archive. It walks every clone in WBSps.ca/Github.WardBeckSyste
 - **Needs:** pdftotext (poppler-utils) for PDF text; otherwise standard library
 - **Related:** tools/apply_dwg_names.py, tools/wbs_home.py
 
-- **Did:** 2 commits, 2026-11-27 to 2026-11-28. Latest — 2026-11-28: Github.WardBeckSystems: names repeated ten or more times in a folder (user): MODULES/<CAT>/, CONSOLE/(MODEL/), INTERCOM/, SUBASSEMBLY/, PRODUCTS/; 2026-11-27: Drawing numbers: tools/audit_dwg_numbers.py audits every drawing for 14-nnn-tt-sss (DWG-NUMBER-AUDIT.md, dwg_number_audit.tsv); make_subassemblies.py …
+- **Did:** 3 commits, 2026-11-27 to 2026-12-06. Latest — 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills; 2026-11-28: Github.WardBeckSystems: names repeated ten or more times in a folder (user): MODULES/<CAT>/, CONSOLE/(MODEL/), INTERCOM/, SUBASSEMBLY/, PRODUCTS/
 
 Usage:
 
@@ -406,7 +407,7 @@ Every picture under the ROOTs (hard links count once) is measured once: its size
 - **Needs:** Pillow, numpy; 12 worker processes; a first run over the whole home folder takes a long time
 - **Related:** tools/apply_audit.py, tools/wbs_home.py, tools/drop_thumbnails.py
 
-- **Did:** 2 commits, 2026-11-26 to 2026-11-28. Latest — 2026-11-28: Github.WardBeckSystems: names repeated ten or more times in a folder (user): MODULES/<CAT>/, CONSOLE/(MODEL/), INTERCOM/, SUBASSEMBLY/, PRODUCTS/; 2026-11-26: tools: audit_images.py (thumbnails and duplicate pictures; the highest resolution wins, then the sharpest), apply_audit.py
+- **Did:** 3 commits, 2026-11-26 to 2026-12-06. Latest — 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills; 2026-11-28: Github.WardBeckSystems: names repeated ten or more times in a folder (user): MODULES/<CAT>/, CONSOLE/(MODEL/), INTERCOM/, SUBASSEMBLY/, PRODUCTS/
 
 Usage:
 
@@ -441,7 +442,7 @@ Five audits, each passes or fails with every finding listed: doors the front doo
 - **Needs:** standard library; git; gh (logged in) for the build audit; network for doors, crawl and external
 - **Related:** tools/relink_media.py, tools/smoke_test.py, tools/pages_build.py
 
-- **Did:** 2 commits, 2026-11-26 to 2026-12-06. Latest — 2026-12-06: Links: every link on the site delivers something; 2026-11-26: tools/audit_site.py: site audits (front doors, Pages build, every published page's links offline, a polite live crawl of links and sub-links, a sample…
+- **Did:** 3 commits, 2026-11-26 to 2026-12-06. Latest — 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills; 2026-12-06: Links: every link on the site delivers something
 
 Usage:
 
@@ -476,7 +477,7 @@ Plugins come from three places: every module clone with a SOFTWARE/plugin crate 
 - **Needs:** cargo (Rust) with the nih-plug xtask, the Linux build shims of Ward-Beck-Plugin-Core, REAPER (~/opt/REAPER/reaper, /opt/REAPER/reaper or on /usr), network for cargo's first fetch
 - **Related:** tools/modules_home.py, tools/wbs_home.py, Ward-Beck-Plugin-Core/
 
-- **Did:** 5 commits, 2026-11-26 to 2026-12-03. Latest — 2026-12-03: MXL bridge: Plugin-Core gains wbs-mxl and the WBS MXL Bridge plugin (VST3 / CLAP conduit to MXL); the Tap meters external flows at MXL media time; bui…; 2026-11-30: build_plugins.py: plugin repos that are not a module's too (PLUGIN_REPOS: Ward-Beck-Watermark, code WATERMARK); XTM 2.0.211: Nielsen watermark on the …
+- **Did:** 6 commits, 2026-11-26 to 2026-12-06. Latest — 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills; 2026-12-03: MXL bridge: Plugin-Core gains wbs-mxl and the WBS MXL Bridge plugin (VST3 / CLAP conduit to MXL); the Tap meters external flows at MXL media time; bui…
 
 Usage:
 
@@ -513,7 +514,7 @@ For each module folder it writes the README (tools/make_module_readmes.py), comm
 - **Needs:** bash, git, gh (logged in to an account that can create repos in WardBeckSystems), flock, python3
 - **Related:** tools/make_module_readmes.py, tools/modules_home.py, tools/create_repos.py, tools/wbs_home.py
 
-- **Did:** 1 commit, 2026-11-25 to 2026-11-25. Latest — 2026-11-25: Module folders sorted by kind: SCHEMATICS / MECHANICAL / PINOUTS / MANUALS / PHOTOS / SOFTWARE / KICAD / OCR
+- **Did:** 2 commits, 2026-11-25 to 2026-12-06. Latest — 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills; 2026-11-25: Module folders sorted by kind: SCHEMATICS / MECHANICAL / PINOUTS / MANUALS / PHOTOS / SOFTWARE / KICAD / OCR
 
 Usage:
 
@@ -549,7 +550,7 @@ The queue is tools/repo_queue.json: a list of {"name", "path" (the local clone, 
 - **Needs:** git, gh (logged in to an account that can create repos in WardBeckSystems), network
 - **Related:** tools/wbs_home.py, tools/make_project_repos.py, tools/create_module_repos.sh
 
-- **Did:** 2 commits, 2026-11-27 to 2026-11-27. Latest — 2026-11-27: Transformers repo (tools/make_transformers.py: a folder per type, drawings with their notes beside them); tools/create_repos.py + repo_queue.json: the…; 2026-11-27: No empty folders (user: 'an empty folder is not data'): module_files skips a kind folder's own page, the README lists only folders that hold something…
+- **Did:** 3 commits, 2026-11-27 to 2026-12-06. Latest — 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills; 2026-11-27: Transformers repo (tools/make_transformers.py: a folder per type, drawings with their notes beside them); tools/create_repos.py + repo_queue.json: the…
 
 Usage:
 
@@ -582,7 +583,7 @@ It runs XTM.WBSps.ca/deploy.py (which bumps the XTM version, builds it and uploa
 - **Needs:** bash, python3, npm (the XTM build), FTP credentials (docker/.env or the environment), network
 - **Related:** XTM.WBSps.ca/deploy.py, tools/smoke_test.py, tools/audit_site.py
 
-- **Did:** 2 commits, 2026-11-22 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-11-22: feat(deploy): add root deploy.sh coordinating XTM build/deploy with ecosystem smoke test check-in
+- **Did:** 3 commits, 2026-11-22 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -605,7 +606,7 @@ Source: [deploy.sh](deploy.sh)
 
 <details id="t-tools-disperse-documents-py"><summary><code>disperse_documents.py</code> — Empty the DOCUMENTS repo: every file moved into the repo it is about (user, 2026-12-06: "i want it emptied and all the shmooo inside dispersed to the repo of meningfulness").</summary>
 
-A file goes, with its note (.md) and its tracings ("<name> (traced).dxf/.json"), to the first of: sub-assembly a drawing number 14-nnn-tt-sss or "SA14-nnn" in its name -> SUBASSEMBLY.SA14-nnn job a job number (YY### / YY####, as in 94022-01-002) in its name -> CONSOLE.<job>… / INTERCOM.<job>… module "Mnnn" or a module drawing number nnn-tt-sss in its name -> MODULES.<CAT>.Mnnn… console model a model (L1202A, R1400, ST3642 …) in its name -> CONSOLE.MODEL.<model> its note the same, read from the note's "job number" line and summary (scans named 2021-3-16-23-40-9.jpg) its folder _catalog/documents_routes.tsv (members' photos, ads, papers, unidentified drawings …) A job with no repo yet gets one (CONSOLE.<job>-<client> or INTERCOM.<job>-<client>, the client from 2026/timelines/data/jobs.csv, intercom when its drawings say IFB / matrix / MicroCOM …): made locally here and queued in tools/repo_queue.json for tools/create_repos.py. In a MODULES / SUBASSEMBLY repo a file goes into its kind folder (tools/module_layout.py kind_of), its note into OCR/. A note's relative wiki links are made absolute (the site). The DOCUMENTS folder pages (index.html, made by the old site build) go to the Trash (tools/trash_log.csv).
+A file goes, with its note (.md) and its tracings ("<name> (traced).dxf/.json"), to the first of: sub-assembly a drawing number 14-nnn-tt-sss or "SA14-nnn" in its name -> SUBASSEMBLY.SA14-nnn job a job number (YY### / YY####, as in 94022-01-002) in its name -> CONSOLE.<job>… / INTERCOM.<job>… module "Mnnn" or a module drawing number nnn-tt-sss in its name -> MODULES.<CAT>.Mnnn… console model a model (L1202A, R1400, ST3642 …) in its name -> CONSOLE.MODEL.<model> its note the same, read from the note's "job number" line and summary (scans named 2021-3-16-23-40-9.jpg) its folder _catalog/documents_routes.tsv (members' photos, ads, papers, unidentified drawings …) A job with no repo yet gets one (CONSOLE.<job>-<client> or INTERCOM.<job>-<client>, the client from 2026/timelines/data/jobs.csv, intercom when its drawings say IFB / matrix / MicroCOM …): made locally here and queued in tools/repo_queue.json for tools/create_repos.py. In a MODULES / SUBASSEMBLY repo a file goes into its kind folder (tools/module_layout.py kind_of), its note into OCR/. A note's relative wiki links are made absolute (the site). The DOCUMENTS folder pages (index.html, made by the old site build) go to the Trash (tools/trash_log.csv). Most of DOCUMENTS was copies: a file already in a public repo byte for byte, or the same original (its note's SHA-256) as another version there, is not moved again. Its group (file, note, tracings) is removed from DOCUMENTS (git history keeps it) and its old path points at the copy. When the DOCUMENTS version is the bigger picture (more pixels), it replaces the repo's copy under the repo's name first (highest resolution wins).
 
 - **Reads:** the DOCUMENTS clone (git ls-files), _catalog/documents_routes.tsv, 2026/timelines/data/jobs.csv, the repo clones (tools/wbs_home.py)
 - **Writes:** the files moved into the clones, committed (explicit paths) and pushed, in commits under 1.5 GB; new job clones + tools/repo_queue.json entries; _catalog/documents_dispersed.tsv (old path -> repo, path); _catalog/moved/ (viewer: DOCUMENTS/<old path> -> the clone path); the site's github.com/…/DOCUMENTS links
@@ -647,7 +648,7 @@ Files are MOVED (same disk, no extra space); a file already in the clone with th
 - **Needs:** git, git-lfs (for files over 100 MB), zip (--zip-big), push rights to the repo; tools/psd_to_jpg.py (Pillow)
 - **Related:** tools/wbs_home.py, tools/psd_to_jpg.py, tools/relink_media.py, tools/make_project_repos.py
 
-- **Did:** 6 commits, 2026-11-26 to 2026-11-28. Latest — 2026-11-28: Github.WardBeckSystems: names repeated ten or more times in a folder (user): MODULES/<CAT>/, CONSOLE/(MODEL/), INTERCOM/, SUBASSEMBLY/, PRODUCTS/; 2026-11-27: Products/Modules: the 382 module repos moved from 2026/Modules into Products/Modules/<CATEGORY>/<Mxxx> (submodules); 147,661 links pointed there (tool…
+- **Did:** 7 commits, 2026-11-26 to 2026-12-06. Latest — 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills; 2026-11-28: Github.WardBeckSystems: names repeated ten or more times in a folder (user): MODULES/<CAT>/, CONSOLE/(MODEL/), INTERCOM/, SUBASSEMBLY/, PRODUCTS/
 
 Usage:
 
@@ -683,7 +684,7 @@ The _small copies were the old website's thumbnails of the pictures beside them.
 - **Needs:** standard library only
 - **Related:** tools/make_module_readmes.py (leaves the thumbnails out of the module READMEs), tools/audit_images.py
 
-- **Did:** 1 commit, 2026-11-27 to 2026-11-27. Latest — 2026-11-27: Web thumbnails left out: _small copies of a picture shown beside them removed from 146 wiki pages (668 entries, tools/drop_thumbnails.py) and every mo…
+- **Did:** 2 commits, 2026-11-27 to 2026-12-06. Latest — 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills; 2026-11-27: Web thumbnails left out: _small copies of a picture shown beside them removed from 146 wiki pages (668 entries, tools/drop_thumbnails.py) and every mo…
 
 Usage:
 
@@ -716,7 +717,7 @@ KiCad has no fixed target for some Eagle layers (Pads, Vias, Origins, Test, Rest
 - **Needs:** KiCad 9 with its Python module (pcbnew), run with the python that KiCad's pcbnew is installed for
 - **Related:** tools/kicad_checks.py, tools/wbs_home.py
 
-- **Did:** 1 commit, 2026-11-27 to 2026-11-27. Latest — 2026-11-27: tools: eagle2kicad_pcb.py (Eagle .brd -> .kicad_pcb headless: layers KiCad cannot auto-map crash the importer, so their items are moved first; project…
+- **Did:** 2 commits, 2026-11-27 to 2026-12-06. Latest — 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills; 2026-11-27: tools: eagle2kicad_pcb.py (Eagle .brd -> .kicad_pcb headless: layers KiCad cannot auto-map crash the importer, so their items are moved first; project…
 
 Usage:
 
@@ -749,7 +750,7 @@ For each package listed in _catalog/manual_sections.json (repo, file, folder, ti
 - **Needs:** Ghostscript (gs), poppler-utils (pdfseparate, pdfunite), git
 - **Related:** tools/relink_media.py, tools/make_console_series_pages.py, tools/wbs_home.py
 
-- **Did:** 1 commit, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: R2K: the manuals exploded by section, and the console on the index
+- **Did:** 2 commits, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills; 2026-12-06: R2K: the manuals exploded by section, and the console on the index
 
 Usage:
 
@@ -783,7 +784,7 @@ For each module in MODULES (its index in the suite, its vst/ folder, CLAP descri
 - **Needs:** standard library only
 - **Related:** tools/modules_home.py, tools/build_plugins.py
 
-- **Did:** 3 commits, 2026-11-26 to 2026-11-27. Latest — 2026-11-27: Products/Modules: the 382 module repos moved from 2026/Modules into Products/Modules/<CATEGORY>/<Mxxx> (submodules); 147,661 links pointed there (tool…; 2026-11-27: Modules at home: the 382 module submodules registered at their clones, WBSps.ca/Github.WardBeckSystems/MODULES.<CAT>.<M>-<Function> (the one local cop…
+- **Did:** 4 commits, 2026-11-26 to 2026-12-06. Latest — 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills; 2026-11-27: Products/Modules: the 382 module repos moved from 2026/Modules into Products/Modules/<CATEGORY>/<Mxxx> (submodules); 147,661 links pointed there (tool…
 
 Usage:
 
@@ -816,7 +817,7 @@ Every markdown and HTML page git knows in the site (tracked, or untracked and no
 - **Needs:** standard library only; git
 - **Related:** tools/move_relink.py, tools/relink_media.py
 
-- **Did:** 1 commit, 2026-11-27 to 2026-11-27. Latest — 2026-11-27: Products/Modules: the 382 module repos moved from 2026/Modules into Products/Modules/<CATEGORY>/<Mxxx> (submodules); 147,661 links pointed there (tool…
+- **Did:** 2 commits, 2026-11-27 to 2026-12-06. Latest — 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills; 2026-11-27: Products/Modules: the 382 module repos moved from 2026/Modules into Products/Modules/<CATEGORY>/<Mxxx> (submodules); 147,661 links pointed there (tool…
 
 Usage:
 
@@ -848,7 +849,7 @@ Four passes, each writing a page only when its text changes. 1. PAGES/<M>.md/.ht
 - **Needs:** standard library only
 - **Related:** tools/modules_home.py, tools/relink_media.py, tools/wbs_home.py
 
-- **Did:** 1 commit, 2026-11-27 to 2026-11-27. Latest — 2026-11-27: make_subassemblies.py --copy-drawings: every sub-assembly's drawings duplicated into its repo from the repos they come from (tools/subassembly_copies.…
+- **Did:** 2 commits, 2026-11-27 to 2026-12-06. Latest — 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills; 2026-11-27: make_subassemblies.py --copy-drawings: every sub-assembly's drawings duplicated into its repo from the repos they come from (tools/subassembly_copies.…
 
 Usage:
 
@@ -881,7 +882,7 @@ The forum's MySQL dumps are parsed without a database (newest dump first; an old
 - **Needs:** standard library; for OCR the archive's OCR venv (public/extractors/ocr_tool/venv-gpu, easyocr + torch) or --no-ocr
 - **Related:** tools/make_module_readmes.py, tools/module_specs.py, tools/pipeline/ocr_media.py, tools/modules_home.py
 
-- **Did:** 4 commits, 2026-11-26 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-11-27: Products/Modules: the 382 module repos moved from 2026/Modules into Products/Modules/<CATEGORY>/<Mxxx> (submodules); 147,661 links pointed there (tool…
+- **Did:** 5 commits, 2026-11-26 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -914,7 +915,7 @@ The data, _catalog/internal_parts.json, was gathered from every parts list, sche
 - **Needs:** standard library only (imports tools/pipeline/make_html.py, which needs its own packages)
 - **Related:** tools/split_parts.py, tools/pipeline/make_parts.py, tools/pipeline/make_html.py, tools/wbs_home.py
 
-- **Did:** 6 commits, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: WBS 10 Series Potentiometers: own sheet (WBS-10SeriesPotentiometers.htm) and repo WardBeckSystems/Potentiometers, a folder per number like the Transfo…; 2026-12-06: WBS 10 Series Potentiometers done like the Transformers: wiki sheet PAGES/Potentiometers.md → .html (site renderer + chrome), the same sheet at WBS-10…
+- **Did:** 7 commits, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: WBS 10 Series Potentiometers: own sheet (WBS-10SeriesPotentiometers.htm) and repo WardBeckSystems/Potentiometers, a folder per number like the Transfo…; 2026-12-06: WBS 10 Series Potentiometers done like the Transformers: wiki sheet PAGES/Potentiometers.md → .html (site renderer + chrome), the same sheet at WBS-10…
 
 Usage:
 
@@ -947,7 +948,7 @@ The public repos are the submodules registered in .gitmodules under the home fol
 - **Needs:** KiCad 9 (kicad-cli on PATH), git
 - **Related:** tools/eagle2kicad_pcb.py, tools/symbol_synth.py, tools/wbs_home.py, viewer.html
 
-- **Did:** 2 commits, 2026-11-28 to 2026-11-28. Latest — 2026-11-28: KiCad files drawn on the site (KiCanvas) with KiCad's own checks: ERC on 1,810 schematics, DRC on 67 boards (kicad-cli, tools/kicad_checks.py); 2026-11-28: Github.WardBeckSystems: names repeated ten or more times in a folder (user): MODULES/<CAT>/, CONSOLE/(MODEL/), INTERCOM/, SUBASSEMBLY/, PRODUCTS/
+- **Did:** 3 commits, 2026-11-28 to 2026-12-06. Latest — 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills; 2026-11-28: KiCad files drawn on the site (KiCanvas) with KiCad's own checks: ERC on 1,810 schematics, DRC on 67 boards (kicad-cli, tools/kicad_checks.py)
 
 Usage:
 
@@ -982,7 +983,7 @@ Walks the archive's 2026/ADVERTISEMENTS folder (the pipeline's working tree) for
 - **Needs:** standard library only (imports tools/pipeline/make_site.py)
 - **Related:** tools/pipeline/make_site.py, tools/pipeline/make_ad_timeline.py, tools/wbs_home.py
 
-- **Did:** 4 commits, 2026-11-27 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Links: every link on the site delivers something
+- **Did:** 5 commits, 2026-11-27 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -1014,7 +1015,7 @@ The facts of each series (what it is, read from its manuals; dated evidence; siz
 - **Needs:** python package markdown
 - **Related:** tools/explode_manual.py, tools/make_project_repos.py, tools/pipeline/make_drive_links.py, tools/wbs_home.py
 
-- **Did:** 4 commits, 2026-11-27 to 2026-12-06. Latest — 2026-12-06: R2K: the manuals exploded by section, and the console on the index; 2026-12-06: Links: every link on the site delivers something
+- **Did:** 5 commits, 2026-11-27 to 2026-12-06. Latest — 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills; 2026-12-06: R2K: the manuals exploded by section, and the console on the index
 
 Usage:
 
@@ -1046,7 +1047,7 @@ Jobs are named YY#### (two-digit year, four-digit number): 5-digit numbers as wr
 - **Needs:** standard library only; git
 - **Related:** tools/make_project_repos.py, tools/make_console_series_pages.py, tools/wbs_home.py
 
-- **Did:** 3 commits, 2026-11-26 to 2026-12-06. Latest — 2026-12-06: Links: every link on the site delivers something; 2026-11-27: Products/Modules: the 382 module repos moved from 2026/Modules into Products/Modules/<CATEGORY>/<Mxxx> (submodules); 147,661 links pointed there (tool…
+- **Did:** 4 commits, 2026-11-26 to 2026-12-06. Latest — 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills; 2026-12-06: Links: every link on the site delivers something
 
 Usage:
 
@@ -1079,7 +1080,7 @@ For a module folder (2026/Modules/<CAT>/<M>, a link into the module's clone; a c
 - **Needs:** standard library only
 - **Related:** tools/regen_module_readmes.py, tools/module_layout.py, tools/modules_home.py, tools/pinout_build.py, tools/forum_quotes.py, tools/module_specs.py
 
-- **Did:** 10 commits, 2026-11-25 to 2026-12-06. Latest — 2026-12-06: Links: every link on the site delivers something; 2026-11-27: Web thumbnails left out: _small copies of a picture shown beside them removed from 146 wiki pages (668 entries, tools/drop_thumbnails.py) and every mo…
+- **Did:** 11 commits, 2026-11-25 to 2026-12-06. Latest — 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills; 2026-12-06: Links: every link on the site delivers something
 
 Usage:
 
@@ -1115,7 +1116,7 @@ Each module shows its front panel (MECHANICAL/<M> - front panel.svg, from 2026/_
 - **Needs:** standard library
 - **Related:** tools/make_panels.py, tools/module_extras.py, tools/modules_home.py, tools/make_symbol_showcase.py
 
-- **Did:** 7 commits, 2026-11-25 to 2026-12-06. Latest — 2026-12-06: Links: every link on the site delivers something; 2026-12-04: Device simulations live in their device repos (SIMULATION/), 29 repos registered
+- **Did:** 8 commits, 2026-11-25 to 2026-12-06. Latest — 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills; 2026-12-06: Links: every link on the site delivers something
 
 Usage:
 
@@ -1148,7 +1149,7 @@ Each panel comes from the best thing in the archive that shows the module's face
 - **Needs:** numpy, opencv-python (cv2), Pillow, cairosvg (--sheet); node (tools/pipeline/trace_svg.cjs, for untraced drawings)
 - **Related:** tools/module_extras.py, tools/module_models.py, tools/symbol_synth.py, tools/panels.json, tools/m900_series.json, tools/pipeline/trace_svg.cjs, tools/make_module_svg_gallery.py
 
-- **Did:** 5 commits, 2026-11-25 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-11-27: Products/Modules: the 382 module repos moved from 2026/Modules into Products/Modules/<CATEGORY>/<Mxxx> (submodules); 147,661 links pointed there (tool…
+- **Did:** 6 commits, 2026-11-25 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -1186,7 +1187,7 @@ The projects come from tools/make_job_repos.py (job numbers YY####, merged): CON
 - **Needs:** gh (logged in as WardBeckSystems), git, tools/distribute_to_repo.py; network
 - **Related:** tools/make_job_repos.py, tools/distribute_to_repo.py, tools/wbs_home.py, tools/project_repos.json
 
-- **Did:** 5 commits, 2026-11-26 to 2026-12-06. Latest — 2026-12-06: Links: every link on the site delivers something; 2026-11-28: Github.WardBeckSystems: names repeated ten or more times in a folder (user): MODULES/<CAT>/, CONSOLE/(MODEL/), INTERCOM/, SUBASSEMBLY/, PRODUCTS/
+- **Did:** 6 commits, 2026-11-26 to 2026-12-06. Latest — 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills; 2026-12-06: Links: every link on the site delivers something
 
 Usage:
 
@@ -1221,7 +1222,7 @@ gather() puts together everything known of each SA14-nnn (issues A, B ... are th
 - **Needs:** standard library
 - **Related:** tools/engineering/link_subassemblies.py, tools/audit_dwg_numbers.py, tools/apply_dwg_names.py, tools/wbs_home.py, tools/make_transformers.py
 
-- **Did:** 7 commits, 2026-11-27 to 2026-12-06. Latest — 2026-12-06: PCB boards ↔ sub-assembly repos: each board's page, README and card link its SUBASSEMBLY.SA14-nnn repo; each repo's boards link their pages; 2026-12-06: Links: every link on the site delivers something
+- **Did:** 8 commits, 2026-11-27 to 2026-12-06. Latest — 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills; 2026-12-06: PCB boards ↔ sub-assembly repos: each board's page, README and card link its SUBASSEMBLY.SA14-nnn repo; each repo's boards link their pages
 
 Usage:
 
@@ -1257,7 +1258,7 @@ It lists every module repo whose KICAD/ folder holds the synthesized <M>.pptx, w
 - **Needs:** standard library (imports tools/symbol_synth.py)
 - **Related:** tools/symbol_synth.py, tools/kicad_checks.py, tools/make_panels.py
 
-- **Did:** 1 commit, 2026-11-28 to 2026-11-28. Latest — 2026-11-28: Home page: Symbols, a showcase of every module's synthesized symbol with its front and back panels (PAGES/Symbols.html)
+- **Did:** 2 commits, 2026-11-28 to 2026-12-06. Latest — 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills; 2026-11-28: Home page: Symbols, a showcase of every module's synthesized symbol with its front and back panels (PAGES/Symbols.html)
 
 Usage:
 
@@ -1289,7 +1290,7 @@ Each tool documents itself in one shape (a purpose line, a function paragraph, t
 - **Needs:** standard library only; git
 - **Related:** tools/wbs_home.py, RULEBOOK.md
 
-- **Did:** 1 commit, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 2 commits, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -1320,7 +1321,7 @@ It reads the three transformer registers (PAGES/Register-*-transformers-*.md): f
 - **Needs:** standard library
 - **Related:** tools/wbs_home.py, PAGES/Transformers.html, tools/make_subassemblies.py
 
-- **Did:** 3 commits, 2026-11-27 to 2026-12-06. Latest — 2026-12-06: Links: every link on the site delivers something; 2026-11-28: Github.WardBeckSystems: names repeated ten or more times in a folder (user): MODULES/<CAT>/, CONSOLE/(MODEL/), INTERCOM/, SUBASSEMBLY/, PRODUCTS/
+- **Did:** 4 commits, 2026-11-27 to 2026-12-06. Latest — 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills; 2026-12-06: Links: every link on the site delivers something
 
 Usage:
 
@@ -1352,7 +1353,7 @@ The data is <repo>/MECHANICAL/parts.json: one entry per WBS-CUSTOM / Metal Shop 
 - **Needs:** standard library
 - **Related:** tools/wbs_home.py, tools/make_subassemblies.py
 
-- **Did:** 1 commit, 2026-12-05 to 2026-12-05. Latest — 2026-12-05: tools/mech_parts.py: Metal Shop parts filed into each product's repo (MECHANICAL/parts.json → MECHANICAL/README.md)
+- **Did:** 2 commits, 2026-12-05 to 2026-12-06. Latest — 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills; 2026-12-05: tools/mech_parts.py: Metal Shop parts filed into each product's repo (MECHANICAL/parts.json → MECHANICAL/README.md)
 
 Usage:
 
@@ -1388,7 +1389,7 @@ Google Drive delivered the archive as 35 zip parts, each unpacked into its own W
 - **Needs:** standard library
 - **Related:** tools/apply_audit.py, tools/audit_images.py
 
-- **Did:** 2 commits, 2026-11-18 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-11-18: Add archive metadata and project files (no media, no scans)
+- **Did:** 3 commits, 2026-11-18 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -1421,7 +1422,7 @@ For each module (the 2026/Modules/<CAT>/<M> links to the clones, tools/modules_h
 - **Needs:** node (tools/pipeline/trace_cad.cjs, for the KiCad schematics); standard library otherwise
 - **Related:** tools/modules_home.py, tools/module_layout.py, tools/make_panels.py, tools/pinout_build.py, tools/symbol_synth.py, tools/pipeline/trace_cad.cjs, tools/pipeline/run_all.sh
 
-- **Did:** 6 commits, 2026-11-25 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-11-27: Products/Modules: the 382 module repos moved from 2026/Modules into Products/Modules/<CATEGORY>/<Mxxx> (submodules); 147,661 links pointed there (tool…
+- **Did:** 7 commits, 2026-11-25 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -1457,7 +1458,7 @@ A module repo (MODULES.<CAT>.<M>-<Function>) keeps its files in kind folders. ki
 - **Needs:** standard library; Pillow for colourful() (without it every picture counts as a scan)
 - **Related:** tools/sort_module_folders.py, tools/modules_home.py, tools/wbs_home.py, tools/module_extras.py
 
-- **Did:** 4 commits, 2026-11-25 to 2026-11-27. Latest — 2026-11-27: Products/Modules: the 382 module repos moved from 2026/Modules into Products/Modules/<CATEGORY>/<Mxxx> (submodules); 147,661 links pointed there (tool…; 2026-11-27: No empty folders (user: 'an empty folder is not data'): module_files skips a kind folder's own page, the README lists only folders that hold something…
+- **Did:** 5 commits, 2026-11-25 to 2026-12-06. Latest — 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills; 2026-11-27: Products/Modules: the 382 module repos moved from 2026/Modules into Products/Modules/<CATEGORY>/<Mxxx> (submodules); 147,661 links pointed there (tool…
 
 Usage:
 
@@ -1491,7 +1492,7 @@ A module is taken when its MECHANICAL folder holds a traced mechanical drawing (
 - **Needs:** python packages cairosvg, opencv-python (cv2), numpy, Pillow; node for tools/stl/make_stl.mjs afterwards
 - **Related:** tools/stl/make_stl.mjs, tools/make_panels.py, tools/module_specs.py, tools/regen_module_readmes.py, tools/pipeline/make_wiki.py (reads index.json)
 
-- **Did:** 2 commits, 2026-11-27 to 2026-11-28. Latest — 2026-11-28: Github.WardBeckSystems: names repeated ten or more times in a folder (user): MODULES/<CAT>/, CONSOLE/(MODEL/), INTERCOM/, SUBASSEMBLY/, PRODUCTS/; 2026-11-27: Module STL Viewer (2026/stl.html): a 3-D model of every module drawn in a mechanical drawing, turned, changed and downloaded as STL (tools/module_mode…
+- **Did:** 3 commits, 2026-11-27 to 2026-12-06. Latest — 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills; 2026-11-28: Github.WardBeckSystems: names repeated ten or more times in a folder (user): MODULES/<CAT>/, CONSOLE/(MODEL/), INTERCOM/, SUBASSEMBLY/, PRODUCTS/
 
 Usage:
 
@@ -1526,7 +1527,7 @@ The function of each module lives in tools/module_names.tsv (module<TAB>function
 - **Needs:** gh, logged in as an account that may rename WardBeckSystems repos (the remote rename only); git
 - **Related:** tools/make_module_readmes.py, tools/modules_home.py, tools/wbs_home.py, tools/module_names.tsv
 
-- **Did:** 4 commits, 2026-11-26 to 2026-11-28. Latest — 2026-11-28: Github.WardBeckSystems: names repeated ten or more times in a folder (user): MODULES/<CAT>/, CONSOLE/(MODEL/), INTERCOM/, SUBASSEMBLY/, PRODUCTS/; 2026-11-27: Products/Modules: the 382 module repos moved from 2026/Modules into Products/Modules/<CATEGORY>/<Mxxx> (submodules); 147,661 links pointed there (tool…
+- **Did:** 5 commits, 2026-11-26 to 2026-12-06. Latest — 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills; 2026-11-28: Github.WardBeckSystems: names repeated ten or more times in a folder (user): MODULES/<CAT>/, CONSOLE/(MODEL/), INTERCOM/, SUBASSEMBLY/, PRODUCTS/
 
 Usage:
 
@@ -1561,7 +1562,7 @@ For each module it finds the module's documents in the archive's OCR database (t
 - **Needs:** standard library; /usr/share/dict/american-english or british-english (wamerican / wbritish) for the word checks
 - **Related:** tools/make_module_readmes.py, tools/modules_home.py, tools/forum_quotes.py, tools/module_models.py
 
-- **Did:** 3 commits, 2026-11-26 to 2026-11-27. Latest — 2026-11-27: Products/Modules: the 382 module repos moved from 2026/Modules into Products/Modules/<CATEGORY>/<Mxxx> (submodules); 147,661 links pointed there (tool…; 2026-11-27: Modules at home: the 382 module submodules registered at their clones, WBSps.ca/Github.WardBeckSystems/MODULES.<CAT>.<M>-<Function> (the one local cop…
+- **Did:** 4 commits, 2026-11-26 to 2026-12-06. Latest — 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills; 2026-11-27: Products/Modules: the 382 module repos moved from 2026/Modules into Products/Modules/<CATEGORY>/<Mxxx> (submodules); 147,661 links pointed there (tool…
 
 Usage:
 
@@ -1594,7 +1595,7 @@ Every module repo is a submodule cloned in WBSps.ca/Github.WardBeckSystems/MODUL
 - **Needs:** standard library
 - **Related:** tools/wbs_home.py, tools/module_layout.py, tools/module_repo_names.py
 
-- **Did:** 2 commits, 2026-11-27 to 2026-11-28. Latest — 2026-11-28: Github.WardBeckSystems: names repeated ten or more times in a folder (user): MODULES/<CAT>/, CONSOLE/(MODEL/), INTERCOM/, SUBASSEMBLY/, PRODUCTS/; 2026-11-27: Modules at home: the 382 module submodules registered at their clones, WBSps.ca/Github.WardBeckSystems/MODULES.<CAT>.<M>-<Function> (the one local cop…
+- **Did:** 3 commits, 2026-11-27 to 2026-12-06. Latest — 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills; 2026-11-28: Github.WardBeckSystems: names repeated ten or more times in a folder (user): MODULES/<CAT>/, CONSOLE/(MODEL/), INTERCOM/, SUBASSEMBLY/, PRODUCTS/
 
 Usage:
 
@@ -1627,7 +1628,7 @@ OLD NEW pairs (paths from the WBSps.ca root) are moves that happened: a page now
 - **Needs:** git; standard library only
 - **Related:** tools/relink_media.py, tools/audit_site.py, tools/fix_link_parens.py, tools/move_submodules_home.py
 
-- **Did:** 5 commits, 2026-11-27 to 2026-11-27. Latest — 2026-11-27: Viewer links through 2026/viewer.html: f= paths are from the viewer's folder (47,730 module links ../Products/Modules/…, 344 console links back to Con…; 2026-11-27: Products/Modules: the 382 module repos moved from 2026/Modules into Products/Modules/<CATEGORY>/<Mxxx> (submodules); 147,661 links pointed there (tool…
+- **Did:** 6 commits, 2026-11-27 to 2026-12-06. Latest — 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills; 2026-11-27: Viewer links through 2026/viewer.html: f= paths are from the viewer's folder (47,730 module links ../Products/Modules/…, 344 console links back to Con…
 
 Usage:
 
@@ -1660,7 +1661,7 @@ For every submodule whose path is under a PREFIX: find its clone (the repo name,
 - **Needs:** git; standard library only
 - **Related:** tools/wbs_home.py, tools/nest_home.py, tools/move_relink.py, tools/public_links.py
 
-- **Did:** 3 commits, 2026-11-27 to 2026-11-28. Latest — 2026-11-28: Github.WardBeckSystems: names repeated ten or more times in a folder (user): MODULES/<CAT>/, CONSOLE/(MODEL/), INTERCOM/, SUBASSEMBLY/, PRODUCTS/; 2026-11-27: Modules at home: the 382 module submodules registered at their clones, WBSps.ca/Github.WardBeckSystems/MODULES.<CAT>.<M>-<Function> (the one local cop…
+- **Did:** 4 commits, 2026-11-27 to 2026-12-06. Latest — 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills; 2026-11-28: Github.WardBeckSystems: names repeated ten or more times in a folder (user): MODULES/<CAT>/, CONSOLE/(MODEL/), INTERCOM/, SUBASSEMBLY/, PRODUCTS/
 
 Usage:
 
@@ -1693,7 +1694,7 @@ Names repeated ten or more times are kept in a folder (MODULES/<CAT>/, CONSOLE/,
 - **Needs:** git; standard library only
 - **Related:** tools/wbs_home.py, tools/move_submodules_home.py, tools/public_links.py, tools/sim_home.py
 
-- **Did:** 1 commit, 2026-11-28 to 2026-11-28. Latest — 2026-11-28: Github.WardBeckSystems: names repeated ten or more times in a folder (user): MODULES/<CAT>/, CONSOLE/(MODEL/), INTERCOM/, SUBASSEMBLY/, PRODUCTS/
+- **Did:** 2 commits, 2026-11-28 to 2026-12-06. Latest — 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills; 2026-11-28: Github.WardBeckSystems: names repeated ten or more times in a folder (user): MODULES/<CAT>/, CONSOLE/(MODEL/), INTERCOM/, SUBASSEMBLY/, PRODUCTS/
 
 Usage:
 
@@ -1726,7 +1727,7 @@ GitHub Pages cannot take the whole archive (the module repos alone are 36 GB; a 
 - **Needs:** git; network for submodules with no local clone
 - **Related:** tools/public_links.py (imports SITE_PART), tools/audit_site.py, 404.html, .github/workflows/pages.yml
 
-- **Did:** 5 commits, 2026-11-27 to 2026-12-04. Latest — 2026-12-04: Pages: only SIMULATION/ of the PRODUCTS repos registered for the simulations; 2026-12-04: Device simulations live in their device repos (SIMULATION/), 29 repos registered
+- **Did:** 6 commits, 2026-11-27 to 2026-12-06. Latest — 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills; 2026-12-04: Pages: only SIMULATION/ of the PRODUCTS repos registered for the simulations
 
 Usage:
 
@@ -1761,7 +1762,7 @@ Every pinout picture has a reading beside it, `<picture>.pinout.json` (format: t
 - **Needs:** python packages that tools/symbol_synth.py needs for its outputs (python-pptx, ezdxf ...); KiCad to check symbols
 - **Related:** tools/symbol_synth.py, tools/pinout_schema.md, tools/make_module_readmes.py, tools/kicad_checks.py, tools/wbs_home.py
 
-- **Did:** 7 commits, 2026-11-26 to 2026-12-06. Latest — 2026-12-06: Links: every link on the site delivers something; 2026-11-28: Module symbols synthesized from each repo's RTO.json (tools/symbol_synth.py): KiCad, SVG, DXF, PowerPoint, Visio, coloured by category; 170 modules
+- **Did:** 8 commits, 2026-11-26 to 2026-12-06. Latest — 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills; 2026-12-06: Links: every link on the site delivers something
 
 Usage:
 
@@ -1795,7 +1796,7 @@ Every .WP file in the ENGINEERING.RD-H-Drive repo's "Word Perfect Manuals" folde
 - **Needs:** LibreOffice (soffice) on PATH
 - **Related:** tools/wbs_home.py, tools/module_layout.py
 
-- **Did:** 2 commits, 2026-11-27 to 2026-11-28. Latest — 2026-11-28: Github.WardBeckSystems: names repeated ten or more times in a folder (user): MODULES/<CAT>/, CONSOLE/(MODEL/), INTERCOM/, SUBASSEMBLY/, PRODUCTS/; 2026-11-27: tools/place_wp_manuals.py: the H drive Word Perfect manuals rendered to PDF and put with their sub-assemblies, modules and products
+- **Did:** 3 commits, 2026-11-27 to 2026-12-06. Latest — 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills; 2026-11-28: Github.WardBeckSystems: names repeated ten or more times in a folder (user): MODULES/<CAT>/, CONSOLE/(MODEL/), INTERCOM/, SUBASSEMBLY/, PRODUCTS/
 
 Usage:
 
@@ -1827,7 +1828,7 @@ For each CLONE given: if it holds any .psd, tools/psd_to_jpg.py --git converts e
 - **Needs:** ImageMagick (convert, identify), git with push rights to the repos
 - **Related:** tools/psd_to_jpg.py, tools/distribute_to_repo.py, tools/shrink_jpegs.py
 
-- **Did:** 1 commit, 2026-11-26 to 2026-11-26. Latest — 2026-11-26: PSDs are dead: every console PSD is a JPEG of its flattened image (notes renamed .psd.md -> .jpg.md); tools/psd_to_jpg.py, psd_sweep.sh; distribute_to…
+- **Did:** 2 commits, 2026-11-26 to 2026-12-06. Latest — 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills; 2026-11-26: PSDs are dead: every console PSD is a JPEG of its flattened image (notes renamed .psd.md -> .jpg.md); tools/psd_to_jpg.py, psd_sweep.sh; distribute_to…
 
 Usage:
 
@@ -1859,7 +1860,7 @@ Each X.psd under the PATHs becomes X.jpg (X (from psd).jpg when an X.jpg is alre
 - **Needs:** ImageMagick (convert, identify); git for --git
 - **Related:** tools/psd_sweep.sh, tools/distribute_to_repo.py, tools/shrink_jpegs.py
 
-- **Did:** 2 commits, 2026-11-26 to 2026-11-28. Latest — 2026-11-28: Big files to 1 MB (user): tools/shrink_jpegs.py, psd_to_jpg.py makes JPEGs at most 4000 px and 1 MB; hard drive recovery done and trashed (logged); 2026-11-26: PSDs are dead: every console PSD is a JPEG of its flattened image (notes renamed .psd.md -> .jpg.md); tools/psd_to_jpg.py, psd_sweep.sh; distribute_to…
+- **Did:** 3 commits, 2026-11-26 to 2026-12-06. Latest — 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills; 2026-11-28: Big files to 1 MB (user): tools/shrink_jpegs.py, psd_to_jpg.py makes JPEGs at most 4000 px and 1 MB; hard drive recovery done and trashed (logged)
 
 Usage:
 
@@ -1891,7 +1892,7 @@ The pages inside WBSps.ca's public submodules (module, console, product repos: t
 - **Needs:** git; standard library only
 - **Related:** tools/pages_build.py, tools/nest_home.py, tools/relink_media.py, tools/audit_site.py
 
-- **Did:** 2 commits, 2026-12-04 to 2026-12-04. Latest — 2026-12-04: Links: the repos' pages link the public site, at each file's place now (tools/public_links.py); 2026-12-04: Links: public_links.py leaves a relative link alone when it already reaches its file
+- **Did:** 3 commits, 2026-12-04 to 2026-12-06. Latest — 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills; 2026-12-04: Links: the repos' pages link the public site, at each file's place now (tools/public_links.py)
 
 Usage:
 
@@ -1925,7 +1926,7 @@ Generic: works on any static site or docs tree, not only WBSps.ca. Each page's l
 - **Needs:** standard library only; git for --changed / --since / the unpublished check (skipped outside a git repo)
 - **Related:** tools/audit_site.py, tools/public_links.py, tools/relink_media.py
 
-- **Did:** not in git history
+- **Did:** 1 commit, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -1963,7 +1964,7 @@ Each row (code, from, to) of tools/module_categories.tsv is one module. Two case
 - **Needs:** git, gh (logged in as WardBeckSystems, network), gio (trash)
 - **Related:** tools/modules_home.py, tools/wbs_home.py, tools/apply_module_moves.py, tools/move_relink.py, tools/make_category_pages.py
 
-- **Did:** 2 commits, 2026-11-27 to 2026-11-28. Latest — 2026-11-28: Github.WardBeckSystems: names repeated ten or more times in a folder (user): MODULES/<CAT>/, CONSOLE/(MODEL/), INTERCOM/, SUBASSEMBLY/, PRODUCTS/; 2026-11-27: Modules re-sorted: 107 UNSORTED modules into their categories (tools/module_categories.tsv, tools/recategorize_modules.py)
+- **Did:** 3 commits, 2026-11-27 to 2026-12-06. Latest — 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills; 2026-11-28: Github.WardBeckSystems: names repeated ten or more times in a folder (user): MODULES/<CAT>/, CONSOLE/(MODEL/), INTERCOM/, SUBASSEMBLY/, PRODUCTS/
 
 Usage:
 
@@ -1996,7 +1997,7 @@ For each module (tools/modules_home.py module_dirs(), or only the CODEs given): 
 - **Needs:** git with push rights to the WardBeckSystems module repos (network)
 - **Related:** tools/make_module_readmes.py, tools/module_models.py, tools/modules_home.py, tools/pinout_build.py
 
-- **Did:** 2 commits, 2026-11-27 to 2026-11-27. Latest — 2026-11-27: One page per module: PAGES/<module>.html and .md (710) are redirects to the module's own page in its repo (M923A-H to M923), the full copies trashed; …; 2026-11-27: No empty folders (user: 'an empty folder is not data'): module_files skips a kind folder's own page, the README lists only folders that hold something…
+- **Did:** 3 commits, 2026-11-27 to 2026-12-06. Latest — 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills; 2026-11-27: One page per module: PAGES/<module>.html and .md (710) are redirects to the module's own page in its repo (M923A-H to M923), the full copies trashed; …
 
 Usage:
 
@@ -2030,7 +2031,7 @@ The media of WBSps.ca (photos, scans, drawings, PDFs, zips) was moved into the W
 - **Needs:** git, gh (logged in, network: repo visibility)
 - **Related:** tools/audit_site.py, tools/move_relink.py, tools/public_links.py, tools/explode_manual.py, viewer.html
 
-- **Did:** 6 commits, 2026-11-26 to 2026-12-06. Latest — 2026-12-06: Viewer: every file opens, wherever it lives now; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 7 commits, 2026-11-26 to 2026-12-06. Latest — 2026-12-06: Viewer: every file opens, wherever it lives now; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
 
 Usage:
 
@@ -2062,7 +2063,7 @@ FOO.DWG -> FOO.pdf AutoCAD DWG (R12..2010) : LibreDWG dwg2dxf -> ezdxf -> PDF FO
 - **Needs:** LibreDWG dwg2dxf, LibreOffice (cdr), a venv with ezdxf>=1.3, gerbonara, olefile, PyMuPDF (made by --setup; the script re-runs itself under it); network once for --setup
 - **Related:** tools/module_layout.py (note_for), tools/kicad_checks.py, tools/engineering/ (KiCad conversions)
 
-- **Did:** 4 commits, 2026-11-18 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Links: every link on the site delivers something
+- **Did:** 5 commits, 2026-11-18 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -2096,7 +2097,7 @@ Builds rust_image_data_suite (cargo build --release) when its binary is missing,
 - **Needs:** cargo (Rust) to build; Pillow optional (PPM fallback); a browser
 - **Related:** rust_image_data_suite/, public/extractors/
 
-- **Did:** 2 commits, 2026-11-18 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-11-18: Add archive metadata and project files (no media, no scans)
+- **Did:** 3 commits, 2026-11-18 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -2127,7 +2128,7 @@ Starts its own Chrome on a random DevTools port with a fresh profile (so no shar
 - **Needs:** Node 22+ (built-in fetch / WebSocket); google-chrome or chromium (or CHROME=/path); python3 for --serve
 - **Related:** tools/qc_links.py, tools/audit_site.py
 
-- **Did:** not in git history
+- **Did:** 1 commit, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -2162,7 +2163,7 @@ It borrows the ban list and scrub() of tools/pipeline/make_site.py. Every file g
 - **Needs:** git; tools/pipeline/make_site.py (imported)
 - **Related:** tools/pipeline/make_site.py
 
-- **Did:** 2 commits, 2026-11-27 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-11-27: Products/Console and Products/Intercom: the submodule indexes moved into Products; 2026/ scrubbed like the site copy (tools/scrub_tracked.py: 90 files…
+- **Did:** 3 commits, 2026-11-27 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -2194,7 +2195,7 @@ For each path in a list file, a JPEG over 1,000,000 bytes is resized to at most 
 - **Needs:** ImageMagick (convert), git; push rights to the repos (as WardBeckSystems)
 - **Related:** tools/psd_to_jpg.py, tools/audit_images.py, tools/apply_audit.py
 
-- **Did:** 1 commit, 2026-11-28 to 2026-11-28. Latest — 2026-11-28: Big files to 1 MB (user): tools/shrink_jpegs.py, psd_to_jpg.py makes JPEGs at most 4000 px and 1 MB; hard drive recovery done and trashed (logged)
+- **Did:** 2 commits, 2026-11-28 to 2026-12-06. Latest — 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills; 2026-11-28: Big files to 1 MB (user): tools/shrink_jpegs.py, psd_to_jpg.py makes JPEGs at most 4000 px and 1 MB; hard drive recovery done and trashed (logged)
 
 Usage:
 
@@ -2228,7 +2229,7 @@ The user (2026-12-04): "these simulations should live on the repo of the device"
 - **Needs:** standard library only (git for a new repo); node to rebuild the catalogue afterwards
 - **Related:** tools/wbs_home.py, tools/nest_home.py, tools/simulation/build_catalog.js, tools/simulation/make_previews.js
 
-- **Did:** 3 commits, 2026-12-04 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Links: every link on the site delivers something
+- **Did:** 4 commits, 2026-12-04 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -2264,7 +2265,7 @@ It looks up the three host names, then fetches a fixed list of pages and files (
 - **Needs:** standard library only; network access
 - **Related:** tools/deploy.sh, tools/audit_site.py
 
-- **Did:** 4 commits, 2026-11-22 to 2026-11-22. Latest — 2026-11-22: refactor(test): streamline smoke test into a lean ~80-line runner with concise check-in log; 2026-11-22: feat(test): add production smoke test suite with console check-in log and file logging
+- **Did:** 5 commits, 2026-11-22 to 2026-12-06. Latest — 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills; 2026-11-22: refactor(test): streamline smoke test into a lean ~80-line runner with concise check-in log
 
 Usage:
 
@@ -2295,7 +2296,7 @@ The kind folders are SCHEMATICS/ MECHANICAL/ PINOUTS/ MANUALS/ PHOTOS/ SOFTWARE/
 - **Needs:** git; tools/module_layout.py, tools/modules_home.py
 - **Related:** tools/module_layout.py, tools/modules_home.py, tools/apply_module_moves.py, tools/make_module_readmes.py
 
-- **Did:** 4 commits, 2026-11-25 to 2026-11-27. Latest — 2026-11-27: Products/Modules: the 382 module repos moved from 2026/Modules into Products/Modules/<CATEGORY>/<Mxxx> (submodules); 147,661 links pointed there (tool…; 2026-11-27: No empty folders (user: 'an empty folder is not data'): module_files skips a kind folder's own page, the README lists only folders that hold something…
+- **Did:** 5 commits, 2026-11-25 to 2026-12-06. Latest — 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills; 2026-11-27: Products/Modules: the 382 module repos moved from 2026/Modules into Products/Modules/<CATEGORY>/<Mxxx> (submodules); 147,661 links pointed there (tool…
 
 Usage:
 
@@ -2329,7 +2330,7 @@ Each rule in RULES names a source folder (a repo and a path in it) and maps each
 - **Needs:** git; push rights to the target repos (as WardBeckSystems)
 - **Related:** tools/wbs_home.py, tools/create_repos.py, tools/distribute_to_repo.py
 
-- **Did:** 4 commits, 2026-11-27 to 2026-11-28. Latest — 2026-11-28: Github.WardBeckSystems: names repeated ten or more times in a folder (user): MODULES/<CAT>/, CONSOLE/(MODEL/), INTERCOM/, SUBASSEMBLY/, PRODUCTS/; 2026-11-27: tools/sort_rd_drive.py: POD_OLD -> PRODUCTS.PODS, D2000 Digital rack -> PRODUCTS.D2000, D8212F -> PRODUCTS.D8212F; commits without pushing where the r…
+- **Did:** 5 commits, 2026-11-27 to 2026-12-06. Latest — 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills; 2026-11-28: Github.WardBeckSystems: names repeated ten or more times in a folder (user): MODULES/<CAT>/, CONSOLE/(MODEL/), INTERCOM/, SUBASSEMBLY/, PRODUCTS/
 
 Usage:
 
@@ -2364,7 +2365,7 @@ From PARTS.md (made by the inventory pipeline, tools/pipeline/make_parts.py, and
 - **Needs:** standard library only; tools/internal_parts.py and tools/pipeline/make_html.py (the wiki renderer)
 - **Related:** tools/internal_parts.py, tools/pipeline/make_parts.py, tools/pipeline/make_html.py
 
-- **Did:** 2 commits, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: PARTS: the page was too big (485 KB, now 49 KB) — its long lists on their own sheets
+- **Did:** 3 commits, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -2396,7 +2397,7 @@ tools/symbol_synth.py builds each page as a list of primitives in millimetres, y
 - **Needs:** python-pptx (pptx only); everything else standard library
 - **Related:** tools/symbol_synth.py, tools/make_symbol_showcase.py
 
-- **Did:** 1 commit, 2026-11-28 to 2026-11-28. Latest — 2026-11-28: Each module's KICAD/: beside the symbol, a PowerPoint deck and a Visio document of the symbol, front panel and back panel, with SVGs (170 modules)
+- **Did:** 2 commits, 2026-11-28 to 2026-12-06. Latest — 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills; 2026-11-28: Each module's KICAD/: beside the symbol, a PowerPoint deck and a Visio document of the symbol, front panel and back panel, with SVGs (170 modules)
 
 Usage:
 
@@ -2432,7 +2433,7 @@ Two steps, both per module repository (WBSps.ca/Github.WardBeckSystems/MODULES/�
 - **Needs:** ezdxf, python-pptx; Inkscape (front panel PNG, run with a clean environment); tools/wbs_home.py, tools/symbol_sheets.py
 - **Related:** tools/symbol_sheets.py, tools/pinout_build.py, tools/make_panels.py, tools/kicad_checks.py, tools/make_symbol_showcase.py, tools/wbs_home.py
 
-- **Did:** 3 commits, 2026-11-28 to 2026-11-28. Latest — 2026-11-28: Module symbols synthesized from each repo's RTO.json (tools/symbol_synth.py): KiCad, SVG, DXF, PowerPoint, Visio, coloured by category; 170 modules; 2026-11-28: Github.WardBeckSystems: names repeated ten or more times in a folder (user): MODULES/<CAT>/, CONSOLE/(MODEL/), INTERCOM/, SUBASSEMBLY/, PRODUCTS/
+- **Did:** 4 commits, 2026-11-28 to 2026-12-06. Latest — 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills; 2026-11-28: Module symbols synthesized from each repo's RTO.json (tools/symbol_synth.py): KiCad, SVG, DXF, PowerPoint, Visio, coloured by category; 170 modules
 
 Usage:
 
@@ -2458,6 +2459,41 @@ Source: [symbol_synth.py](symbol_synth.py)
 
 </details>
 
+<details id="t-tools-tools-repo-sh"><summary><code>tools_repo.sh</code> — Keep tools/ and its private home repo, "WBSps.ca Site building tools", in step.</summary>
+
+The private repo WardBeckSystems/WBSps.ca-Site-building-tools is the home of every site-building tool (user, 2026-12-06); WBSps.ca keeps tools/ as a public mirror, because the GitHub Pages build runs tools/pages_build.py and a private repo cannot be a submodule of the public site. git subtree carries tools/ and its history both ways.
+
+- **Reads:** WBSps.ca's history of tools/; the private repo on GitHub (network)
+- **Writes:** push: the private repo's main; pull: a merge commit in WBSps.ca bringing its changes into tools/
+- **Status:** active
+- **Rerun:** safe: push only adds commits (fails if the private repo has changes WBSps.ca lacks: pull first)
+- **Needs:** git (with subtree), network, the WardBeckSystems GitHub login
+- **Related:** tools/make_tools_readme.py, tools/README.md, .github/workflows/pages.yml
+
+- **Did:** not in git history
+
+Usage:
+
+```sh
+tools/tools_repo.sh --help
+tools/tools_repo.sh status      # what each side has that the other lacks
+tools/tools_repo.sh push        # WBSps.ca tools/ -> the private repo (after committing tool changes here)
+tools/tools_repo.sh pull        # the private repo -> WBSps.ca tools/ (after edits made in its own clone)
+```
+
+Tutorial:
+
+1. Change tools in WBSps.ca/tools as usual; regenerate the catalogue (python3 tools/make_tools_readme.py);
+   commit with explicit paths and push WBSps.ca.
+2. Run `tools/tools_repo.sh push`: the private repo gets the same commits (only their tools/ part).
+3. Edited a clone of the private repo instead? Push it there, then `tools/tools_repo.sh pull` here (a merge
+   commit touching only tools/), check `git show --stat HEAD`, push WBSps.ca.
+4. `status` first when unsure; never force-push either side.
+
+Source: [tools_repo.sh](tools_repo.sh)
+
+</details>
+
 <details id="t-tools-verify-repos-py"><summary><code>verify_repos.py</code> — Check that every file of every WardBeckSystems clone is on GitHub, and count what is still left in the source folders.</summary>
 
 For each clone (eight at a time) it fetches origin and compares: files in the folder, files in GitHub's main, uncommitted changes, commits not pushed, ignored files (kept on disk only) and LFS objects not uploaded. OK means local HEAD is origin's main, nothing is uncommitted and no LFS object is waiting (GitHub refuses a push with missing content, so HEAD == origin/main means GitHub holds every committed file). A repo that is not OK is BUSY if a distribute/build run is working in it right now (or its index is locked), else CHECK. Then, for each source folder in SOURCES that still exists, it counts the files not yet in a repo.
@@ -2469,7 +2505,7 @@ For each clone (eight at a time) it fetches origin and compares: files in the fo
 - **Needs:** git, git-lfs (for repos with LFS), pgrep; network access to GitHub
 - **Related:** tools/wbs_home.py, tools/modules_home.py, tools/distribute_to_repo.py, tools/REORGANIZE.md
 
-- **Did:** 4 commits, 2026-11-26 to 2026-11-28. Latest — 2026-11-28: Github.WardBeckSystems: names repeated ten or more times in a folder (user): MODULES/<CAT>/, CONSOLE/(MODEL/), INTERCOM/, SUBASSEMBLY/, PRODUCTS/; 2026-11-27: Products/Modules: the 382 module repos moved from 2026/Modules into Products/Modules/<CATEGORY>/<Mxxx> (submodules); 147,661 links pointed there (tool…
+- **Did:** 5 commits, 2026-11-26 to 2026-12-06. Latest — 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills; 2026-11-28: Github.WardBeckSystems: names repeated ten or more times in a folder (user): MODULES/<CAT>/, CONSOLE/(MODEL/), INTERCOM/, SUBASSEMBLY/, PRODUCTS/
 
 Usage:
 
@@ -2504,7 +2540,7 @@ Every tool that needs a clone asks here instead of building the path by hand. It
 - **Needs:** standard library only
 - **Related:** tools/nest_home.py, tools/modules_home.py, tools/module_layout.py, tools/sim_home.py
 
-- **Did:** 1 commit, 2026-11-28 to 2026-11-28. Latest — 2026-11-28: Github.WardBeckSystems: names repeated ten or more times in a folder (user): MODULES/<CAT>/, CONSOLE/(MODEL/), INTERCOM/, SUBASSEMBLY/, PRODUCTS/
+- **Did:** 2 commits, 2026-11-28 to 2026-12-06. Latest — 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills; 2026-11-28: Github.WardBeckSystems: names repeated ten or more times in a folder (user): MODULES/<CAT>/, CONSOLE/(MODEL/), INTERCOM/, SUBASSEMBLY/, PRODUCTS/
 
 Usage:
 
@@ -2546,7 +2582,7 @@ Every original file the archive ever held keeps its archive path (the key the da
 - **Needs:** standard library only
 - **Related:** tools/pipeline/run_all.sh, tools/pipeline/build.py, tools/pipeline/make_everything.py
 
-- **Did:** 1 commit, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 2 commits, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -2579,7 +2615,7 @@ Walks the archive for .wav and .mp3 files (each distinct file once, by SHA-256) 
 - **Needs:** standard library only
 - **Related:** tools/pipeline/run_all.sh, tools/pipeline/archive_store.py, tools/pipeline/make_wiki.py
 
-- **Did:** 1 commit, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 2 commits, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -2610,7 +2646,7 @@ For every drawing image (a drawing number in its name, or filed in a module's SC
 - **Needs:** the OCR venv: easyocr, torch, numpy, Pillow (2026/extractors/ocr_tool/venv-gpu); OCR_GPU=1 for the GPU
 - **Related:** tools/pipeline/make_rotation.py, tools/pipeline/reread_turned.py, tools/pipeline/scan_one.py
 
-- **Did:** 1 commit, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 2 commits, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -2643,7 +2679,7 @@ It picks the OCR'd pages whose text has a parts-list heading (PARTS LIST, REFERE
 - **Needs:** the OCR venv (easyocr, torch, Pillow; public/extractors/ocr_tool/venv-gpu), pdftoppm (poppler-utils); OCR_GPU=1 for the GPU
 - **Related:** tools/pipeline/make_bom.py, tools/pipeline/ocr_media.py, tools/pipeline/run_all.sh
 
-- **Did:** 1 commit, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 2 commits, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -2674,7 +2710,7 @@ Stage 3 of the pipeline. It walks the archive view (WBSps.env, laid out by archi
 - **Needs:** standard library; tools/module_layout.py
 - **Related:** tools/pipeline/run_all.sh, tools/pipeline/archive_store.py, tools/pipeline/find_dates.py, tools/module_layout.py
 
-- **Did:** 1 commit, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 2 commits, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -2706,7 +2742,7 @@ window.WbsCam, bundled by esbuild from 2026/extractors/src/camDraw.ts (npm run b
 - **Needs:** a browser; to rebuild, Node and esbuild in 2026/extractors
 - **Related:** tools/pipeline/import_cam.py, tools/pipeline/cam_template.html, tools/pipeline/make_site.py
 
-- **Did:** 1 commit, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 2 commits, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -2737,7 +2773,7 @@ ImageMagick converts .psd .pct .pict .cr2 .bmp (first layer, flattened, at most 
 - **Needs:** ImageMagick (convert), LibreOffice (libreoffice --headless)
 - **Related:** tools/pipeline/ocr_media.py, tools/pipeline/archive_store.py
 
-- **Did:** 1 commit, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 2 commits, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -2768,7 +2804,7 @@ Only the 1-in-256 slice of the Drive map that holds a path is fetched (_catalog/
 - **Needs:** a browser
 - **Related:** tools/pipeline/make_drive_links.py, tools/engineering/make_catalog.py, tools/pipeline/wbs_drawings.js
 
-- **Did:** 1 commit, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 2 commits, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -2799,7 +2835,7 @@ Each kind is read its own way: .dxf TEXT / MTEXT / ATTRIB / block-attribute valu
 - **Needs:** ezdxf (python package) for DXF; otherwise standard library
 - **Related:** tools/pipeline/extract_office.py, tools/pipeline/unzip_all.py, tools/pipeline/import_cam.py, tools/pipeline/import_orcad.py
 
-- **Did:** 1 commit, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 2 commits, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -2831,7 +2867,7 @@ A .docx is a zip: the text of word/document.xml, then its headers and footers, i
 - **Needs:** standard library only
 - **Related:** tools/pipeline/extract_office.py, tools/pipeline/extract_cad.py, tools/pipeline/find_dates.py
 
-- **Did:** 1 commit, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 2 commits, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -2862,7 +2898,7 @@ No OCR is needed for these. WordPerfect .wp/.wpd, Word .doc, .rtf and Excel .xls
 - **Needs:** LibreOffice (libreoffice --headless) for .wp/.wpd/.doc/.rtf/.xls; tools/pipeline/xlsx_read.py
 - **Related:** tools/pipeline/extract_docs.py, tools/pipeline/extract_cad.py, tools/pipeline/xlsx_read.py, tools/pipeline/unzip_all.py
 
-- **Did:** 1 commit, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 2 commits, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -2894,7 +2930,7 @@ A PDF whose first three pages give more than 300 letters and digits has a text l
 - **Needs:** pdfinfo, pdftotext, pdftoppm (poppler-utils); for OCR the OCR venv (easyocr, torch)
 - **Related:** tools/pipeline/ocr_media.py, tools/pipeline/ocr_queue2.sh, tools/pipeline/find_dates.py
 
-- **Did:** 1 commit, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 2 commits, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -2925,7 +2961,7 @@ Each step has its script, a plain description and a count query against the time
 - **Needs:** standard library only
 - **Related:** tools/pipeline/run_all.sh, tools/pipeline/file_facts.py, tools/pipeline/scan_one.py
 
-- **Did:** 1 commit, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 2 commits, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -2956,7 +2992,7 @@ The copies in WBSps.env were re-copied and show 2026, but a Google Drive downloa
 - **Needs:** standard library only
 - **Related:** tools/pipeline/build.py, tools/pipeline/make_dates_infer.py
 
-- **Did:** 1 commit, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 2 commits, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -2987,7 +3023,7 @@ Given a path relative to 2026/ (the pipeline's working tree, as in the files tab
 - **Needs:** standard library only
 - **Related:** tools/pipeline/extractors.py, tools/pipeline/build.py, tools/pipeline/scan_one.py
 
-- **Did:** 1 commit, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 2 commits, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -3018,7 +3054,7 @@ Waits until no GPU ocr_media.py is running, then runs in turn: ocr_media.py on d
 - **Needs:** public/extractors/ocr_tool/venv-gpu (EasyOCR on the GPU), pgrep, everything run_all.sh needs
 - **Related:** tools/pipeline/final_queue2.sh, tools/pipeline/final_queue3.sh, tools/pipeline/ocr_media.py, tools/pipeline/run_all.sh
 
-- **Did:** 1 commit, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 2 commits, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -3049,7 +3085,7 @@ Waits two minutes, then until neither the GPU ocr_media.py nor run_all.sh is run
 - **Needs:** public/extractors/ocr_tool/venv-gpu (EasyOCR on the GPU), pgrep, everything run_all.sh needs
 - **Related:** tools/pipeline/final_queue.sh, tools/pipeline/final_queue3.sh, tools/pipeline/run_all.sh
 
-- **Did:** 1 commit, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 2 commits, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -3080,7 +3116,7 @@ Waits five minutes, then until no ocr_media.py, run_all.sh or ocr_everything*.sh
 - **Needs:** public/extractors/ocr_tool/venv-gpu (EasyOCR on the GPU), pgrep, everything run_all.sh needs
 - **Related:** tools/pipeline/final_queue.sh, tools/pipeline/ocr_everything.sh, tools/pipeline/title_blocks.py, tools/pipeline/run_all.sh
 
-- **Did:** 1 commit, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 2 commits, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -3111,7 +3147,7 @@ Each page's text (whitespace flattened) is searched with six patterns, strongest
 - **Needs:** standard library only
 - **Related:** tools/pipeline/build.py, tools/pipeline/make_dates_infer.py, tools/pipeline/scan_one.py
 
-- **Did:** 1 commit, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 2 commits, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -3142,7 +3178,7 @@ Walks the archive trees under ROOT (TREES: Consoles, Modules, Products, DOCUMENT
 - **Needs:** standard library only; tools/module_layout.py
 - **Related:** tools/pipeline/page_chrome.py, tools/pipeline/folder_watch.py, tools/pipeline/make_html.py, tools/engineering/link_subassemblies.py, tools/module_layout.py, tools/pipeline/run_all.sh
 
-- **Did:** 1 commit, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 2 commits, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -3180,7 +3216,7 @@ A background watcher. Every 30 s (at the lowest priority, nice 19) it takes each
 - **Needs:** standard library only; tools/pipeline/folder_index.py and page_chrome.py
 - **Related:** tools/pipeline/folder_index.py, tools/pipeline/page_chrome.py, tools/pipeline/run_all.sh
 
-- **Did:** 1 commit, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 2 commits, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -3213,7 +3249,7 @@ The pages that name a module (the mentions table, from make_mentions.py) are rea
 - **Needs:** easyocr, Pillow, torch (the OCR venv: public/extractors/ocr_tool/venv-gpu); pdftoppm (poppler-utils); a GPU when OCR_GPU=1. Only the standard library with --no-ocr.
 - **Related:** tools/pipeline/make_mentions.py, tools/pipeline/make_contents.py (uses hot_boxes), tools/pipeline/run_all.sh
 
-- **Did:** 1 commit, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 2 commits, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -3246,7 +3282,7 @@ Gerber photoplots, NC drill tapes, aperture lists and HPGL pen plots are found b
 - **Needs:** standard library only; unzip (for imploded ZIP members)
 - **Related:** tools/pipeline/import_orcad.py, tools/pipeline/cam.js, tools/pipeline/cam_template.html, tools/pipeline/archive_store.py, tools/pipeline/run_all.sh
 
-- **Did:** 1 commit, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 2 commits, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -3277,7 +3313,7 @@ Every .SCH, .NET, .BOM and .LIB file is found in the archive folders and inside 
 - **Needs:** standard library only; unzip (for imploded ZIP members)
 - **Related:** tools/pipeline/import_cam.py, tools/pipeline/orcad_template.html, tools/pipeline/archive_store.py, tools/pipeline/run_all.sh
 
-- **Did:** 1 commit, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 2 commits, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -3309,7 +3345,7 @@ Each record goes into the database as a blob (JSON as UTF-8), tagged with the fi
 - **Needs:** standard library only
 - **Related:** tools/pipeline/build.py, tools/pipeline/archive_store.py, tools/pipeline/find_dates.py, tools/pipeline/run_all.sh
 
-- **Did:** 1 commit, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 2 commits, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -3339,7 +3375,7 @@ Walks ROOT/ADVERTISEMENTS for pictures (.jpg .jpeg .png; folders starting with .
 - **Needs:** Pillow (for the previews; a failed preview is reported and skipped)
 - **Related:** tools/pipeline/ad_dates.json, tools/pipeline/ad_timeline_template.html, tools/pipeline/build.py, tools/pipeline/folder_index.py (leaves this page alone), tools/pipeline/run_all.sh
 
-- **Did:** 1 commit, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 2 commits, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -3371,7 +3407,7 @@ The spine photos sit in WBSps.env/Binder Spines, each named from its spine: "860
 - **Needs:** standard library only
 - **Related:** tools/pipeline/build.py, tools/pipeline/make_wiki.py, tools/pipeline/make_timeline.py, tools/pipeline/run_all.sh
 
-- **Did:** 1 commit, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 2 commits, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -3403,7 +3439,7 @@ A parts list is any page whose text has a "Parts List" / "PARTS LIST" / "Referen
 - **Needs:** standard library only
 - **Related:** tools/pipeline/bom_ocr.py, tools/pipeline/make_wiki.py, tools/pipeline/make_contents.py, tools/pipeline/make_registers.py, tools/pipeline/run_all.sh
 
-- **Did:** 1 commit, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 2 commits, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -3433,7 +3469,7 @@ Two sources. console_lives.json holds what the archivist knows (WILMA ...): each
 - **Needs:** standard library only
 - **Related:** tools/pipeline/console_lives.json, tools/pipeline/make_wiki.py, tools/pipeline/make_timeline.py, tools/pipeline/make_dates_infer.py, tools/pipeline/run_all.sh
 
-- **Did:** 1 commit, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 2 commits, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -3464,7 +3500,7 @@ For every filed file with a note (<file>.md beside it, or <M>/OCR/<file>.md in a
 - **Needs:** standard library only; tools/module_layout.py
 - **Related:** tools/pipeline/make_html.py, tools/pipeline/trace_drawings.py, tools/pipeline/make_mentions.py, tools/pipeline/make_io.py, tools/module_layout.py, tools/pipeline/run_all.sh
 
-- **Did:** 1 commit, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 2 commits, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -3496,7 +3532,7 @@ For every trace listed in _catalog/traces/xx.json (the SVG _traces/<sha16>.svg, 
 - **Needs:** numpy; trace_drawings.py's own needs when something is left to trace (use the OCR venv: 2026/extractors/ocr_tool/venv-gpu/bin/python, as run_all.sh does)
 - **Related:** tools/pipeline/trace_drawings.py, tools/pipeline/make_training.py, tools/pipeline/refresh_notes.py, tools/pipeline/make_contents.py, tools/module_layout.py, tools/pipeline/run_all.sh
 
-- **Did:** 1 commit, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 2 commits, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -3530,7 +3566,7 @@ Models with no year, or a year only borrowed from a sibling ("family"), are date
 - **Needs:** standard library only
 - **Related:** tools/pipeline/build.py (reads inferred_years.json), tools/pipeline/console_lives.json, tools/pipeline/make_consoles.py, tools/pipeline/make_timeline.py, tools/pipeline/run_all.sh
 
-- **Did:** 1 commit, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 2 commits, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -3562,7 +3598,7 @@ The Drive listing (data/drive_listing.csv, the "files" tab of the sheet drive/dr
 - **Needs:** standard library only; a fresh drive_listing.csv downloaded by hand from the Apps Script sheet
 - **Related:** tools/pipeline/drive_lookup.js, tools/pipeline/drive/drive_listing.gs, tools/make_module_readmes.py, tools/pipeline/trace_drawings.py (same 256-slice hash), tools/pipeline/run_all.sh
 
-- **Did:** 1 commit, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 2 commits, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -3595,7 +3631,7 @@ Walks the archive (sidecars and Thumbs.db left out), hashes each file (SHA-256; 
 - **Needs:** standard library only
 - **Related:** tools/pipeline/everything_template.html, tools/pipeline/archive_store.py, tools/pipeline/make_sections.py, tools/pipeline/run_all.sh
 
-- **Did:** 1 commit, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 2 commits, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -3626,7 +3662,7 @@ Every PAGES/*.md (and Home.md, PARTS.md, STATUS.md, FILE-TYPES.md) becomes an .h
 - **Needs:** python markdown package (the user's install: run with python3, not python3 -I)
 - **Related:** tools/pipeline/make_wiki.py, tools/pipeline/make_contents.py, tools/pipeline/make_rotation.py, tools/pipeline/folder_index.py, tools/internal_parts.py
 
-- **Did:** 1 commit, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 2 commits, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -3662,7 +3698,7 @@ Ward-Beck's manuals and connector-layout sheets name every pin's signal ("600 OH
 - **Needs:** standard library only
 - **Related:** tools/pipeline/wbs_pinout.py, tools/pipeline/make_wiki.py, tools/pipeline/make_contents.py, tools/pipeline/ocr_spell.py
 
-- **Did:** 1 commit, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 2 commits, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -3695,7 +3731,7 @@ Reads the text of every page (OCR, text layers, Word text) and looks for module 
 - **Needs:** standard library only
 - **Related:** tools/pipeline/hotspots.py, tools/pipeline/make_wiki.py, tools/engineering/make_index.py
 
-- **Did:** 1 commit, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 2 commits, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -3727,7 +3763,7 @@ For every model filed under Modules/, Products/ or Consoles/Models/ in the archi
 - **Needs:** standard library only
 - **Related:** tools/pipeline/make_wiki.py, tools/pipeline/make_site.py, tools/module_layout.py
 
-- **Did:** 1 commit, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 2 commits, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -3759,7 +3795,7 @@ Reads the inventory download's workbooks (xlsx_read.py): the MiSys part naming c
 - **Needs:** standard library only (xlsx_read.py here)
 - **Related:** tools/pipeline/xlsx_read.py, tools/split_parts.py, tools/internal_parts.py
 
-- **Did:** 1 commit, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 2 commits, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -3791,7 +3827,7 @@ For each filed copy in the database: Word / WordPerfect / Excel / CorelDRAW / RT
 - **Needs:** libreoffice, ImageMagick (convert), python ezdxf; pcb_render.py (here)
 - **Related:** tools/pipeline/pcb_render.py, tools/pipeline/make_html.py, tools/pipeline/make_viewer.py, tools/pipeline/make_site.py
 
-- **Did:** 1 commit, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 2 commits, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -3824,7 +3860,7 @@ Finds part numbers of six families in file names and drawing title blocks: 60-n 
 - **Needs:** standard library only
 - **Related:** tools/pipeline/make_bom.py, tools/pipeline/title_blocks.py, tools/pipeline/make_wiki.py
 
-- **Did:** 1 commit, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 2 commits, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -3855,7 +3891,7 @@ Takes the rotation audit's clear verdicts (audit_rotation.py: "rotate 90 / 180 /
 - **Needs:** standard library only
 - **Related:** tools/pipeline/audit_rotation.py, tools/pipeline/make_html.py, tools/pipeline/make_training.py
 
-- **Did:** 1 commit, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 2 commits, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -3887,7 +3923,7 @@ Sections are found by their headings in capitals (CIRCUIT DESCRIPTION, SPECIFICA
 - **Needs:** standard library only
 - **Related:** tools/pipeline/make_wiki.py, tools/module_specs.py
 
-- **Did:** 1 commit, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 2 commits, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -3918,7 +3954,7 @@ The old page drew one generic front panel and audio model for every model in the
 - **Needs:** standard library only
 - **Related:** tools/pipeline/sim_links.py, tools/pipeline/sim_pages.py, tools/sim_home.py
 
-- **Did:** 1 commit, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 2 commits, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -3949,7 +3985,7 @@ Walks the archive working tree and copies what a website may show: the index bin
 - **Needs:** standard library only
 - **Related:** tools/scrub_tracked.py, tools/make_advertisements_repo.py, tools/pages_build.py, tools/pipeline/page_chrome.py
 
-- **Did:** 1 commit, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 2 commits, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -3984,7 +4020,7 @@ Dumps modules, jobs, job_modules, files and the dates found in documents as CSV.
 - **Needs:** standard library only
 - **Related:** tools/pipeline/timeline_template.html, tools/pipeline/make_consoles.py, tools/pipeline/software_listings.py, tools/pipeline/make_site.py
 
-- **Did:** 1 commit, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 2 commits, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -4015,7 +4051,7 @@ One record per drawing image: a drawing number in its name, or filed in a module
 - **Needs:** Pillow + numpy (photo check); with --detect easyocr (public/extractors/ocr_tool/venv-gpu, OCR_GPU=1) and poppler-utils (pdfinfo, pdftotext, pdftoppm)
 - **Related:** tools/pipeline/trace_drawings.py, tools/pipeline/make_curve_notes.py, tools/pipeline/make_rotation.py, tools/module_layout.py
 
-- **Did:** 1 commit, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 2 commits, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -4049,7 +4085,7 @@ viewer.html is viewer_template.html with the table of file types filled in (what
 - **Needs:** standard library only
 - **Related:** tools/pipeline/viewer_template.html, tools/pipeline/make_previews.py, tools/pipeline/make_html.py
 
-- **Did:** 1 commit, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 2 commits, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -4081,7 +4117,7 @@ Writes, in the archive working tree: Home.md (start page); PAGES/Timeline.md (ev
 - **Needs:** standard library; openpyxl / xlrd for the software listings (without them, as under python3 -I, the last data/software.json is used)
 - **Related:** tools/pipeline/make_html.py, tools/pipeline/make_contents.py, tools/pipeline/wbs_pinout.py, tools/pipeline/software_listings.py, tools/pipeline/sim_links.py, tools/pipeline/make_packages.py
 
-- **Did:** 1 commit, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 2 commits, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -4113,7 +4149,7 @@ Runs ocr_media.py once over WBSps.env plus the converted images (data/converted)
 - **Needs:** public/extractors/ocr_tool/venv-gpu (EasyOCR + CUDA torch), poppler-utils (pdfinfo, pdftotext, pdftoppm)
 - **Related:** tools/pipeline/ocr_media.py, tools/pipeline/ocr_everything_cpu.sh, tools/pipeline/final_queue3.sh
 
-- **Did:** 1 commit, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 2 commits, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -4145,7 +4181,7 @@ Runs ocr_media.py with OCR_REVERSE=1 and three workers at low priority (nice 10)
 - **Needs:** public/extractors/ocr_tool/venv (EasyOCR, CPU torch), poppler-utils
 - **Related:** tools/pipeline/ocr_everything.sh, tools/pipeline/ocr_media.py
 
-- **Did:** 1 commit, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 2 commits, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -4176,7 +4212,7 @@ Walks each folder (skipping thumbnail, compiled and Trash folders). Each distinc
 - **Needs:** easyocr + torch + Pillow (public/extractors/ocr_tool/venv or venv-gpu), poppler-utils (pdfinfo, pdftotext, pdftoppm). Environment: OCR_GPU=1 (use the GPU), OCR_REVERSE=1 (work from the end), OCR_PROGRESS=<file> ("<done> <total>")
 - **Related:** tools/pipeline/ocr_everything.sh, tools/pipeline/extract_text.py, tools/pipeline/ocr_spell.py, tools/forum_quotes.py
 
-- **Did:** 1 commit, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 2 commits, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -4210,7 +4246,7 @@ Waits until no extract_text.py is running, then in turn: title_blocks.py ocr (ti
 - **Needs:** public/extractors/ocr_tool/venv (EasyOCR), poppler-utils; WBSps.env laid out (archive_store.py view)
 - **Related:** tools/pipeline/ocr_queue2.sh, tools/pipeline/title_blocks.py, tools/pipeline/prices.py, tools/pipeline/ocr_media.py
 
-- **Did:** 1 commit, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 2 commits, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -4241,7 +4277,7 @@ Waits until ocr_queue.sh has finished, then runs extract_text.py --all over 2026
 - **Needs:** public/extractors/ocr_tool/venv (EasyOCR), poppler-utils
 - **Related:** tools/pipeline/ocr_queue.sh, tools/pipeline/extract_text.py, tools/pipeline/title_blocks.py
 
-- **Did:** 1 commit, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 2 commits, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -4272,7 +4308,7 @@ The dictionary is the archive's own clean text (PDF text layers, Word and Office
 - **Needs:** standard library only (the wamerican / wbritish word lists help)
 - **Related:** tools/pipeline/ocr_media.py, tools/pipeline/refresh_notes.py, tools/pipeline/make_io.py
 
-- **Did:** 1 commit, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 2 commits, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -4303,7 +4339,7 @@ Walks a folder for .html pages. Each page gets <script src="…/_catalog/wbs_sca
 - **Needs:** standard library only
 - **Related:** tools/pipeline/wbs_scan.js, tools/pipeline/wbs_skin.css, tools/pipeline/folder_index.py, tools/pipeline/run_all.sh
 
-- **Did:** 1 commit, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 2 commits, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -4342,7 +4378,7 @@ Reads Tango-PCB PLUS ASCII (.pcb, 1980s, units = mils) and Eagle 6+ XML (.brd, u
 - **Needs:** standard library only
 - **Related:** tools/pipeline/make_previews.py, tools/pipeline/import_cam.py
 
-- **Did:** 1 commit, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 2 commits, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -4374,7 +4410,7 @@ Two kinds. List price: original Ward-Beck price schedules found in the OCR'd pag
 - **Needs:** the OCR venv (easyocr) for pages not yet cached; pdftoppm (poppler)
 - **Related:** tools/pipeline/ocr_queue.sh, tools/pipeline/make_wiki.py, tools/pipeline/make_dates_infer.py
 
-- **Did:** 1 commit, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 2 commits, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -4406,7 +4442,7 @@ For every file in the database that has recovered pages and a note, the note's "
 - **Needs:** standard library only (tools/module_layout.py)
 - **Related:** tools/pipeline/ocr_spell.py, tools/module_layout.py, tools/pipeline/make_curve_notes.py
 
-- **Did:** 1 commit, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 2 commits, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -4438,7 +4474,7 @@ The first title-block pass read every scan as it lay, so a drawing on its side o
 - **Needs:** the OCR venv (easyocr, torch, Pillow); OCR_GPU=1 to use the GPU
 - **Related:** tools/pipeline/title_blocks.py, tools/pipeline/audit_rotation.py, tools/pipeline/make_rotation.py
 
-- **Did:** 1 commit, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 2 commits, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -4470,7 +4506,7 @@ Run after OCR (extract_text.py / ocr_media.py) has filled wbs_timeline.db. 2026/
 - **Needs:** python3 (with the user's markdown package for make_html.py), the OCR venv (easyocr, torch, numpy, Pillow, scikit-image, scipy), node + npm (2026/extractors), poppler (pdftoppm, pdftotext), unzip
 - **Related:** tools/pipeline/archive_store.py, tools/pipeline/build.py, tools/pipeline/make_wiki.py, tools/pipeline/page_chrome.py, tools/pipeline/make_site.py, tools/pipeline/stats_loop.sh
 
-- **Did:** 1 commit, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 2 commits, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -4505,7 +4541,7 @@ The scanner page of the WBSps extractor suite (2026/extractors) calls this for e
 - **Needs:** the OCR venv (easyocr, torch, numpy, Pillow); pdftotext and pdftoppm (poppler); OCR_GPU=1 to use the GPU
 - **Related:** tools/pipeline/title_blocks.py, tools/pipeline/build.py, tools/pipeline/find_dates.py, tools/pipeline/audit_rotation.py, tools/pipeline/extractors.py
 
-- **Did:** 1 commit, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 2 commits, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -4537,7 +4573,7 @@ A simulation plugin (siumulation-plugins/_manifest.json) matches a device page (
 - **Needs:** standard library only
 - **Related:** tools/pipeline/sim_pages.py, tools/pipeline/make_wiki.py, tools/pipeline/make_sim.py, tools/pipeline/run_all.sh
 
-- **Did:** 1 commit, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 2 commits, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -4571,7 +4607,7 @@ For each ready plugin in the simulator catalogue (window.SIM_CATALOG in siumulat
 - **Needs:** standard library only
 - **Related:** tools/pipeline/sim_links.py, tools/pipeline/make_wiki.py, tools/pipeline/make_html.py
 
-- **Did:** 1 commit, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 2 commits, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -4604,7 +4640,7 @@ Sources (WBS - DATA SHUFFLER/): "WBS - #SOFTWARE LISTINGS OFFICIAL - FULL HISTOR
 - **Needs:** openpyxl (the .xlsx); xlrd (the .xls copy, optional). Not in `python3 -I`: run with the user's python3.
 - **Related:** tools/pipeline/make_wiki.py, tools/pipeline/make_timeline.py
 
-- **Did:** 1 commit, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 2 commits, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -4638,7 +4674,7 @@ Measures progress in the timeline database itself (logs are buffered until a ste
 - **Needs:** standard library only; `ps`
 - **Related:** tools/pipeline/stats_loop.sh, tools/pipeline/run_all.sh, tools/pipeline/title_blocks.py
 
-- **Did:** 1 commit, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 2 commits, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -4670,7 +4706,7 @@ Runs stats.py on the archive tree every 60 seconds at the lowest priority (nice 
 - **Needs:** bash, python3, nice
 - **Related:** tools/pipeline/stats.py, tools/pipeline/run_all.sh
 
-- **Did:** 1 commit, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 2 commits, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -4702,7 +4738,7 @@ Drawing numbers are [size] <job or model>-<type>-<sheet>, e.g. B 72032-02-001 (j
 - **Needs:** parse: standard library only. ocr: the OCR venv (easyocr, torch, Pillow); OCR_GPU=1 to use the GPU
 - **Related:** tools/pipeline/reread_turned.py, tools/pipeline/build.py, tools/pipeline/scan_one.py, tools/pipeline/people.json
 
-- **Did:** 1 commit, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 2 commits, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -4736,7 +4772,7 @@ GENERATED: an esbuild bundle of 2026/extractors/scripts/traceCadCli.ts + src/tra
 - **Needs:** node; ODAFileConverter (optional, for DWG)
 - **Related:** tools/pipeline/trace_drawings.py, tools/pipeline/trace_cad.js, tools/pipeline/trace_svg.cjs, tools/module_extras.py
 
-- **Did:** 1 commit, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 2 commits, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -4766,7 +4802,7 @@ GENERATED: an esbuild bundle (IIFE, global TraceCad) of 2026/extractors/src/trac
 - **Needs:** a browser
 - **Related:** tools/pipeline/trace_cad.cjs, tools/pipeline/trace_overlay.js, tools/pipeline/trace_drawings.py
 
-- **Did:** 1 commit, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 2 commits, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -4795,7 +4831,7 @@ For each drawing in extractors/training/drawings.json (make_training.py), one fi
 - **Needs:** the OCR venv (numpy, Pillow, scikit-image, scipy); node; pdftoppm (poppler); TRACE_JOBS (default 6) worker processes
 - **Related:** tools/pipeline/make_training.py, tools/pipeline/trace_svg.cjs, tools/pipeline/trace_cad.cjs, tools/pipeline/trace_overlay.js, tools/pipeline/make_curve_notes.py
 
-- **Did:** 1 commit, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 2 commits, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -4831,7 +4867,7 @@ traceLookup(path) finds a file's trace in _catalog/traces/xx.json (1-in-256 slic
 - **Needs:** a browser with fetch, DecompressionStream and ES modules (pdf.js)
 - **Related:** tools/pipeline/trace_drawings.py, tools/pipeline/trace_cad.js, tools/pipeline/wbs_drawings.js, tools/pipeline/make_viewer.py
 
-- **Did:** 1 commit, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 2 commits, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -4861,7 +4897,7 @@ trace_drawings.py starts it once and feeds it jobs on stdin, one JSON per line: 
 - **Needs:** node; npm install in 2026/extractors (imagetracerjs)
 - **Related:** tools/pipeline/trace_drawings.py, tools/pipeline/trace_cad.cjs
 
-- **Did:** 1 commit, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 2 commits, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -4891,7 +4927,7 @@ Walks ARCHIVE_DIR for .zip files (forum attachments, galleries and compiled outp
 - **Needs:** standard library only; `unzip` (Info-ZIP) for old PKZIP methods
 - **Related:** tools/pipeline/extract_office.py, tools/pipeline/extract_cad.py, tools/pipeline/run_all.sh
 
-- **Did:** 1 commit, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 2 commits, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -4923,7 +4959,7 @@ A card is <figure class="dw" data-f="<2026 path>" data-t="<sha16>" data-made="sv
 - **Needs:** a browser; trace_overlay.js and drive_lookup.js loaded before it
 - **Related:** tools/pipeline/trace_overlay.js, tools/pipeline/make_wiki.py, tools/pipeline/make_html.py, tools/pipeline/drive_lookup.js
 
-- **Did:** 1 commit, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 2 commits, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -4953,7 +4989,7 @@ Built from OPEN-AIR's controls (libControl: WBS-ELMA knobs, LTP fader, wink and 
 - **Needs:** a browser; loaded before it: _catalog/libcontrol/react.js, react-dom.js, libcontrol.js (+ libcontrol.css) and _catalog/wbs_panel.js (for the layouts)
 - **Related:** tools/pipeline/wbs_panel.js, tools/pipeline/make_html.py, tools/pipeline/simulator_template.html
 
-- **Did:** 1 commit, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 2 commits, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -4983,7 +5019,7 @@ The layouts are the simulator's own (TPL and tplFor): make_html.py fills them in
 - **Needs:** a browser
 - **Related:** tools/pipeline/wbs_live_panel.js, tools/pipeline/make_html.py, tools/pipeline/simulator_template.html, tools/engineering/make_index.py
 
-- **Did:** 1 commit, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 2 commits, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -5013,7 +5049,7 @@ pinout: the connector as Ward-Beck drew it in its rear views, a column of contac
 - **Needs:** standard library only
 - **Related:** tools/pipeline/make_wiki.py, tools/pipeline/make_io.py, tools/pipeline/wbs_spice.js
 
-- **Did:** 1 commit, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 2 commits, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -5045,7 +5081,7 @@ The pictures are the page's Pictures grid (.thumbs, make_html.py): alternately i
 - **Needs:** a browser; drive_lookup.js loaded before it
 - **Related:** tools/pipeline/make_html.py, tools/pipeline/drive_lookup.js, tools/pipeline/wbs_drawings.js
 
-- **Did:** 1 commit, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 2 commits, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -5085,7 +5121,7 @@ In the spirit of the Balanced Audio engine (spice-view.js, floating-meters.js): 
 - **Needs:** a browser
 - **Related:** tools/pipeline/make_wiki.py, tools/pipeline/make_html.py, tools/pipeline/make_io.py, tools/pipeline/wbs_pinout.py
 
-- **Did:** 1 commit, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 2 commits, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -5115,7 +5151,7 @@ read(path) opens the workbook as the zip it is, takes the shared strings, follow
 - **Needs:** standard library only
 - **Related:** tools/pipeline/extract_office.py, tools/pipeline/make_parts.py
 
-- **Did:** 1 commit, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 2 commits, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -5152,7 +5188,7 @@ Reads each module from the pipeline database (code, category, year, name, docume
 - **Needs:** standard library only (sqlite3)
 - **Related:** tools/symbol_synth.py, tools/kicad_checks.py, tools/engineering/make_rto144.py, kicad.html
 
-- **Did:** 6 commits, 2026-11-18 to 2026-12-06. Latest — 2026-12-06: _tools moved to the site's tools/engineering (WBSps.ca): everything that builds the site lives in tools/; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 7 commits, 2026-11-18 to 2026-12-06. Latest — 2026-12-06: _tools moved to the site's tools/engineering (WBSps.ca): everything that builds the site lives in tools/; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
 
 Usage:
 
@@ -5185,7 +5221,7 @@ It walks a source folder (read-only) for .PCB and .BRD files and groups identica
 - **Needs:** KiCad 9 (kicad-cli, and its pcbnew Python module for Eagle boards); tools/engineering/tango2kicad.py, titles.py
 - **Related:** tools/engineering/tango2kicad.py, tools/engineering/titles.py, tools/engineering/link_subassemblies.py, tools/engineering/scan_ingest.py, tools/make_subassemblies.py
 
-- **Did:** 5 commits, 2026-11-18 to 2026-12-06. Latest — 2026-12-06: _tools moved to the site's tools/engineering (WBSps.ca): everything that builds the site lives in tools/; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 6 commits, 2026-11-18 to 2026-12-06. Latest — 2026-12-06: _tools moved to the site's tools/engineering (WBSps.ca): everything that builds the site lives in tools/; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
 
 Usage:
 
@@ -5218,7 +5254,7 @@ It reads which boards belong to which SUBASSEMBLY.SA14-nnn repo (tools/subassemb
 - **Needs:** standard library only
 - **Related:** tools/make_subassemblies.py, tools/engineering/convert_boards.py, tools/pipeline/folder_index.py, tools/wbs_home.py
 
-- **Did:** 1 commit, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: PCB boards ↔ sub-assembly repos: each board's page, README and card link its SUBASSEMBLY.SA14-nnn repo; each repo's boards link their pages
+- **Did:** 2 commits, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills; 2026-12-06: PCB boards ↔ sub-assembly repos: each board's page, README and card link its SUBASSEMBLY.SA14-nnn repo; each repo's boards link their pages
 
 Usage:
 
@@ -5251,7 +5287,7 @@ It walks the site folder and writes one record per file: path, name, kind, size,
 - **Needs:** pdftoppm (poppler-utils) and Pillow for thumbnails (not needed with --no-thumbs)
 - **Related:** tools/module_layout.py, tools/pipeline/page_chrome.py, tools/pipeline/make_viewer.py (uses the thumbnails)
 
-- **Did:** 6 commits, 2026-11-18 to 2026-12-06. Latest — 2026-12-06: _tools moved to the site's tools/engineering (WBSps.ca): everything that builds the site lives in tools/; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 7 commits, 2026-11-18 to 2026-12-06. Latest — 2026-12-06: _tools moved to the site's tools/engineering (WBSps.ca): everything that builds the site lives in tools/; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
 
 Usage:
 
@@ -5285,7 +5321,7 @@ A black vinyl binder with a typed spine card; inside, typewritten letter pages o
 - **Needs:** standard library only
 - **Related:** tools/engineering/panel_tpl.js, tools/pipeline/page_chrome.py, tools/engineering/make_catalog.py (search.html)
 
-- **Did:** 10 commits, 2026-11-18 to 2026-12-06. Latest — 2026-12-06: _tools moved to the site's tools/engineering (WBSps.ca): everything that builds the site lives in tools/; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 11 commits, 2026-11-18 to 2026-12-06. Latest — 2026-12-06: _tools moved to the site's tools/engineering (WBSps.ca): everything that builds the site lives in tools/; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
 
 Usage:
 
@@ -5319,7 +5355,7 @@ It reads each module row of the workbook's Database tab (rear connector pins, au
 - **Needs:** openpyxl, PyYAML; google-chrome for --pdf
 - **Related:** tools/engineering/rto144_verified.yaml, tools/engineering/build_kicad_libraries.py, tools/pipeline/page_chrome.py
 
-- **Did:** 5 commits, 2026-11-18 to 2026-12-06. Latest — 2026-12-06: _tools moved to the site's tools/engineering (WBSps.ca): everything that builds the site lives in tools/; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 6 commits, 2026-11-18 to 2026-12-06. Latest — 2026-12-06: _tools moved to the site's tools/engineering (WBSps.ca): everything that builds the site lives in tools/; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
 
 Usage:
 
@@ -5352,7 +5388,7 @@ TPL maps a module kind (input, eq, comp, sum, select, monitor, meter, da, amp, o
 - **Needs:** a browser (inlined into a page script); node --check to test the syntax
 - **Related:** tools/engineering/make_index.py
 
-- **Did:** 5 commits, 2026-11-18 to 2026-12-06. Latest — 2026-12-06: _tools moved to the site's tools/engineering (WBSps.ca): everything that builds the site lives in tools/; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 6 commits, 2026-11-18 to 2026-12-06. Latest — 2026-12-06: _tools moved to the site's tools/engineering (WBSps.ca): everything that builds the site lives in tools/; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
 
 Usage:
 
@@ -5381,7 +5417,7 @@ It reads every file of a source folder (read-only) and gets its text by type: im
 - **Needs:** the EasyOCR venv (public/extractors/ocr_tool/venv/bin/python), Pillow, PyMuPDF; LibreOffice (soffice), Ghostscript (gs) for those types
 - **Related:** tools/engineering/titles.py, tools/engineering/convert_boards.py, tools/engineering/make_catalog.py
 
-- **Did:** 5 commits, 2026-11-18 to 2026-12-06. Latest — 2026-12-06: _tools moved to the site's tools/engineering (WBSps.ca): everything that builds the site lives in tools/; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 6 commits, 2026-11-18 to 2026-12-06. Latest — 2026-12-06: _tools moved to the site's tools/engineering (WBSps.ca): everything that builds the site lives in tools/; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
 
 Usage:
 
@@ -5416,7 +5452,7 @@ It parses the Tango records (BOARD, COMP, PAD, LINE, ARC, VIA, TEXT, POLY) and b
 - **Needs:** KiCad 9's pcbnew Python module (the system python3 where KiCad is installed)
 - **Related:** tools/engineering/convert_boards.py
 
-- **Did:** 5 commits, 2026-11-18 to 2026-12-06. Latest — 2026-12-06: _tools moved to the site's tools/engineering (WBSps.ca): everything that builds the site lives in tools/; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 6 commits, 2026-11-18 to 2026-12-06. Latest — 2026-12-06: _tools moved to the site's tools/engineering (WBSps.ca): everything that builds the site lives in tools/; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
 
 Usage:
 
@@ -5448,7 +5484,7 @@ The OCR text of a title block (or, for a document, its best heading among the fi
 - **Needs:** standard library only
 - **Related:** tools/engineering/scan_ingest.py, tools/engineering/convert_boards.py
 
-- **Did:** 5 commits, 2026-11-18 to 2026-12-06. Latest — 2026-12-06: _tools moved to the site's tools/engineering (WBSps.ca): everything that builds the site lives in tools/; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 6 commits, 2026-11-18 to 2026-12-06. Latest — 2026-12-06: _tools moved to the site's tools/engineering (WBSps.ca): everything that builds the site lives in tools/; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
 
 Usage:
 
@@ -5482,7 +5518,7 @@ The ABS-1 has no 2016 "SILK (CURVE)" PDF and no product photos in the archive, a
 - **Needs:** pdftoppm (poppler-utils), numpy, scipy, Pillow
 - **Related:** tools/simulation/silk_extract.py, tools/simulation/make_previews.js, tools/sim_home.py
 
-- **Did:** 2 commits, 2026-12-04 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-04: Device simulations live in their device repos (SIMULATION/), 29 repos registered
+- **Did:** 3 commits, 2026-12-04 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -5514,7 +5550,7 @@ For each product in siumulation-plugins/_manifest.json it finds the plugin in it
 - **Needs:** Node 18+ (no packages)
 - **Related:** tools/sim_home.py, tools/simulation/make_previews.js
 
-- **Did:** 2 commits, 2026-12-04 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-04: Device simulations live in their device repos (SIMULATION/), 29 repos registered
+- **Did:** 3 commits, 2026-12-04 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -5546,7 +5582,7 @@ It assembles exactly what the DMS1V100-V102 sources use: #INCLUDE (a P16xxx proc
 - **Needs:** standard library only. The sources (PIC VERSIONS/Dms1v100..Dms1v102 of the DMS archive folder) are not in any clone under WBSps.ca/Github.WardBeckSystems; get them from the archive drive.
 - **Related:** tools/simulation/build_catalog.js, tools/sim_home.py
 
-- **Did:** 2 commits, 2026-12-04 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-04: Device simulations live in their device repos (SIMULATION/), 29 repos registered
+- **Did:** 3 commits, 2026-12-04 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -5578,7 +5614,7 @@ For each "ready" plugin in siumulation-plugins/plugins.js it opens siumulation.h
 - **Needs:** Node 22+ (its own fetch and WebSocket); google-chrome or chromium
 - **Related:** tools/simulation/build_catalog.js, tools/sim_home.py
 
-- **Did:** 2 commits, 2026-12-04 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-04: Device simulations live in their device repos (SIMULATION/), 29 repos registered
+- **Did:** 3 commits, 2026-12-04 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -5610,7 +5646,7 @@ The 2016|49 drafting sets (#ARTWORK #DA #2016) print each panel face as a separa
 - **Needs:** pdftocairo (poppler-utils), numpy, Pillow
 - **Related:** tools/simulation/abs1_panel_extract.py, tools/simulation/make_previews.js, tools/sim_home.py
 
-- **Did:** 2 commits, 2026-12-04 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-04: Device simulations live in their device repos (SIMULATION/), 29 repos registered
+- **Did:** 3 commits, 2026-12-04 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -5646,7 +5682,7 @@ Keywords by frequency (part-number-like tokens weighted up, stop words dropped),
 - **Needs:** standard library only
 - **Related:** tools/shuffler_sidecars/run.py, tools/shuffler_sidecars/extractors/ EXTS = {'pdf', ...}          # lowercase extensions (no dot) this module handles; # use '' for files with no extension NAMES = {'makefile', ...}    # optional: lowercase exact file names handled def extract(path: str) -> dict kind        'document' | 'source' | 'data' | 'binary' type        human description, e.g. 'Verilog HDL source' title       document title if known meta        list of (label, value) facts, e.g. [('Pages', 12), ('Author', 'X')] summary     str: set this only if the format has a better summary than the automatic one (e.g. a header comment). Otherwise core builds one. keywords    list[str]: extra keywords to put first (part numbers, module names) paragraphs  list of str | {'heading': str}: the FULL text in reading order, one paragraph per item. Headings like {'heading': 'Page 3'}. functions   list of dicts: {'name','kind','line','signature','doc', 'params': [(name, type/dir, note)], 'returns': str, 'calls': [names]} outline     list of str | {'heading': str}: other structure (modules, ports, sheets, archive entries ...) rendered as a list code_lang   language tag used for signature code fences ('c','verilog','vhdl'...) notes       list[str]: caveats ('No text layer - needs OCR', 'truncated' ...)
 
-- **Did:** 2 commits, 2026-11-18 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-11-18: Add archive metadata and project files (no media, no scans)
+- **Did:** 3 commits, 2026-11-18 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -5669,7 +5705,7 @@ Source: [shuffler_sidecars/core.py](shuffler_sidecars/core.py)
 <details id="t-tools-shuffler-sidecars-extractors-init-py"><summary><code>shuffler_sidecars/extractors/__init__.py</code> — The sidecar extractors, one module per file family; run.py loads each and core.py states their contract.</summary>
 
 
-- **Did:** 2 commits, 2026-11-18 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-11-18: Add archive metadata and project files (no media, no scans)
+- **Did:** 3 commits, 2026-11-18 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Source: [shuffler_sidecars/extractors/__init__.py](shuffler_sidecars/extractors/__init__.py)
 
@@ -5686,7 +5722,7 @@ Assembly, compiler/assembler listings, linker scripts/maps and firmware images. 
 - **Needs:** standard library only
 - **Related:** tools/shuffler_sidecars/core.py, tools/shuffler_sidecars/run.py
 
-- **Did:** 2 commits, 2026-11-18 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-11-18: Add archive metadata and project files (no media, no scans)
+- **Did:** 3 commits, 2026-11-18 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -5717,7 +5753,7 @@ C-like and high-level source extractor: C/C++ (incl. preprocessed .i), Java, C#,
 - **Needs:** standard library only
 - **Related:** tools/shuffler_sidecars/core.py, tools/shuffler_sidecars/run.py
 
-- **Did:** 2 commits, 2026-11-18 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-11-18: Add archive metadata and project files (no media, no scans)
+- **Did:** 3 commits, 2026-11-18 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -5748,7 +5784,7 @@ PCB / EDA / mechanical-CAD extractor for the WBS - DATA SHUFFLER sidecars. Detec
 - **Needs:** olefile for Altium and OrCAD OLE files (optional: without it those fall back to strings)
 - **Related:** tools/shuffler_sidecars/core.py, tools/shuffler_sidecars/run.py
 
-- **Did:** 2 commits, 2026-11-18 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-11-18: Add archive metadata and project files (no media, no scans)
+- **Did:** 3 commits, 2026-11-18 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -5779,7 +5815,7 @@ FPGA project / constraint / script / schematic-symbol files. Altera Quartus II &
 - **Needs:** standard library only
 - **Related:** tools/shuffler_sidecars/core.py, tools/shuffler_sidecars/run.py
 
-- **Did:** 2 commits, 2026-11-18 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-11-18: Add archive metadata and project files (no media, no scans)
+- **Did:** 3 commits, 2026-11-18 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -5810,7 +5846,7 @@ Misc extractor: archives, Java bytecode, images, audio/video, build/shell script
 - **Needs:** Pillow for image facts (optional); other families' extractors for archive members it hands on
 - **Related:** tools/shuffler_sidecars/core.py, tools/shuffler_sidecars/run.py
 
-- **Did:** 2 commits, 2026-11-18 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-11-18: Add archive metadata and project files (no media, no scans)
+- **Did:** 3 commits, 2026-11-18 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -5841,7 +5877,7 @@ Office documents and spreadsheets. Word (.doc/.dot/.wbk via catdoc, .docx/.docm 
 - **Needs:** catdoc and catppt (old Word and PowerPoint), xlrd (.xls), openpyxl (.xlsx), olefile (.msg, OLE); each optional
 - **Related:** tools/shuffler_sidecars/core.py, tools/shuffler_sidecars/run.py
 
-- **Did:** 2 commits, 2026-11-18 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-11-18: Add archive metadata and project files (no media, no scans)
+- **Did:** 3 commits, 2026-11-18 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -5872,7 +5908,7 @@ PDF extractor (PyMuPDF / fitz). Per page: a {'heading': 'Page N'} followed by th
 - **Needs:** PyMuPDF (fitz)
 - **Related:** tools/shuffler_sidecars/core.py, tools/shuffler_sidecars/run.py
 
-- **Did:** 2 commits, 2026-11-18 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-11-18: Add archive metadata and project files (no media, no scans)
+- **Did:** 3 commits, 2026-11-18 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -5903,7 +5939,7 @@ Text, markup, logs, reports and config files. HTML (generic, Doxygen, Javadoc, A
 - **Needs:** standard library only
 - **Related:** tools/shuffler_sidecars/core.py, tools/shuffler_sidecars/run.py
 
-- **Did:** 2 commits, 2026-11-18 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-11-18: Add archive metadata and project files (no media, no scans)
+- **Did:** 3 commits, 2026-11-18 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -5934,7 +5970,7 @@ Verilog / SystemVerilog extractor. Breaks a Verilog-family file into modules (po
 - **Needs:** standard library only
 - **Related:** tools/shuffler_sidecars/core.py, tools/shuffler_sidecars/run.py
 
-- **Did:** 2 commits, 2026-11-18 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-11-18: Add archive metadata and project files (no media, no scans)
+- **Did:** 3 commits, 2026-11-18 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -5965,7 +6001,7 @@ VHDL extractor: entities, architectures, processes, functions/procedures, compon
 - **Needs:** standard library only
 - **Related:** tools/shuffler_sidecars/core.py, tools/shuffler_sidecars/run.py
 
-- **Did:** 2 commits, 2026-11-18 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-11-18: Add archive metadata and project files (no media, no scans)
+- **Did:** 3 commits, 2026-11-18 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -5996,7 +6032,7 @@ Pass 1 (hash) takes the SHA-256 of every file into hashes.tsv, so each sidecar c
 - **Needs:** python3; extractors use PyMuPDF (pdf), openpyxl / python-docx / olefile (office) when installed and fall back to the generic reader without them
 - **Related:** tools/shuffler_sidecars/core.py, tools/shuffler_sidecars/extractors/
 
-- **Did:** 2 commits, 2026-11-18 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-11-18: Add archive metadata and project files (no media, no scans)
+- **Did:** 3 commits, 2026-11-18 to 2026-12-06. Latest — 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -6033,7 +6069,7 @@ tools/module_models.py writes a 3-D model description (<Mxxx>.model.json) into e
 - **Needs:** Node 18+, python3 (for tools/wbs_home.py), three.js: cd tools/stl && npm install
 - **Related:** tools/module_models.py, tools/wbs_home.py
 
-- **Did:** 1 commit, 2026-11-27 to 2026-11-27. Latest — 2026-11-27: Module STL Viewer (2026/stl.html): a 3-D model of every module drawn in a mechanical drawing, turned, changed and downloaded as STL (tools/module_mode…
+- **Did:** 2 commits, 2026-11-27 to 2026-12-06. Latest — 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills; 2026-11-27: Module STL Viewer (2026/stl.html): a 3-D model of every module drawn in a mechanical drawing, turned, changed and downloaded as STL (tools/module_mode…
 
 Usage:
 
