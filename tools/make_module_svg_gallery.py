@@ -100,7 +100,7 @@ def best_drawing(traced):
 def card(m):
     """One module's card: its front panel (or a stand-in), the source line, and its drawings folded under it."""
     base = os.path.relpath(m['real'], MODS).replace(os.sep, '/')          # the clone, from this page
-    froot = os.path.relpath(m['real'], ROOT).replace(os.sep, '/')         # the clone, from the root viewer
+    froot = os.path.relpath(m['real'], os.path.join(ROOT, 'WBSps.ca')).replace(os.sep, '/')         # the clone, from the root viewer
     state = 'blank' if m['blank'] else 'panel' if m['panel'] else 'nopanel'
     if m['panel']:
         fig = (f'<a href="{u(base)}/MECHANICAL/{u(m["code"])}%20-%20front%20panel.svg"><img decoding="async" alt="{e(m["code"])} '
@@ -123,7 +123,7 @@ def card(m):
         label = n[:-len(' (EXTRACTED).svg')]
         items.append(f'<li><a href="{href}"><img loading="lazy" alt="" src="{href}"></a><span><small>{k}</small> {e(label)}</span></li>')
     for k, n in m['untraced']:
-        items.append(f'<li class="todo"><a href="{u(up(ROOT))}viewer.html?f={u(froot)}/{k}/{u(n)}"><div class="none">not traced yet</div>'
+        items.append(f'<li class="todo"><a href="{u(up(os.path.join(ROOT, 'WBSps.ca')))}viewer.html?f={u(froot)}/{k}/{u(n)}"><div class="none">not traced yet</div>'
                      f'</a><span><small>{k}</small> {e(n)}</span></li>')
     total = len(m['traced']) + len(m['untraced'])
     drawings = ''
@@ -243,7 +243,7 @@ def main():
         f'<a href="#{e(n)}">{e(n)}</a>' for n, *_ in extra)
     prod_line = ' · '.join(f'{n}: {k} of {t} drawn' for n, _, k, t in extra)
     page = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Module SVGs · WBSps.ca Archive</title><link rel="icon" href="{u(up(ROOT))}WBS_Logo.svg">
+<title>Module SVGs · WBSps.ca Archive</title><link rel="icon" href="{u(up(os.path.join(ROOT, 'WBSps.ca')))}WBS_Logo.svg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&display=swap">
 <style>:root{{--desk:#2b2a27;--paper:#fbfaf4;--ink:#1f1e1c;--faint:#6d6a63;--rule:#cfcabc;--link:#1f3f6b;--hl:#efe9d2}}*{{box-sizing:border-box}}
 html{{background:var(--desk)}}body{{margin:0;padding:28px 16px 60px;color:var(--ink);font:15px/1.55 "Courier Prime","Courier New",Courier,monospace}}
@@ -268,7 +268,7 @@ details[open]{{grid-column:1/-1}}.mod:has(details[open]){{grid-column:1/-1}}.mod
 .grid.wide{{grid-template-columns:repeat(auto-fill,minmax(340px,1fr))}}
 .mod figure.faces{{height:auto;min-height:120px;flex-direction:column;gap:4px;padding:6px}}.mod figure.faces img{{height:auto;max-height:240px;width:100%}}
 .hide{{display:none}}.foot{{margin-top:30px;text-align:center;color:var(--faint);font-size:13px}}</style></head><body><article class="sheet">
-<div class="crumbs"><a href="{u(up(ROOT))}index.html">Index</a><a href="{e(os.path.basename(OUT))}">SVGs</a></div>
+<div class="crumbs"><a href="{u(up(os.path.join(ROOT, 'WBSps.ca')))}index.html">Index</a><a href="{e(os.path.basename(OUT))}">SVGs</a></div>
 <h1>Module SVGs</h1>
 <p><small>{len(mods)} modules · {n_panel} front panels drawn{f" · {n_blank} outline only (no panel art in the archive)" if n_blank else ""} · {n_tr} drawings traced, {n_un} not traced yet · {prod_line}</small></p>
 <div class="bar"><input id="q" type="search" placeholder="M460, FILTERS …" aria-label="Find a module">

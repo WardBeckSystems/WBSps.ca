@@ -49,7 +49,7 @@ def main():
         kd = os.path.join(repo, 'KICAD')
         if not os.path.exists(os.path.join(kd, f'{code}.pptx')):
             continue
-        base = '../' + ss.rel(repo) + '/KICAD/'
+        base = '../' + os.path.relpath(repo, os.path.join(ss.TOP, 'WBSps.ca')).replace(os.sep, '/') + '/KICAD/'   # from PAGES/ in the site root
         with open(os.path.join(repo, 'RTO.json'), encoding='utf-8') as fh:
             pins = json.load(fh).get('pins', [])
         rows.append({'c': code, 't': ss.title_of(repo, code), 'k': cat, 'b': base,
