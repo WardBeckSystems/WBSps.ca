@@ -26,3 +26,5 @@ PKG_CONFIG_PATH = { value = "Ward-Beck-Plugin-Core/build-shims/linux", relative 
 LIBRARY_PATH = { value = "Ward-Beck-Plugin-Core/build-shims/linux/lib", relative = true }
 [patch."https://github.com/WardBeckSystems/MODULES.FILTERS.M402B-Effects-Equalizer"]
 wbs-m402b = { path = "2026/Modules/FILTERS/M402B/SOFTWARE/plugin" }
+[patch."https://github.com/WardBeckSystems/MODULES.DYNAMICS.M406B-Compressor-Limiter"]
+wbs-m406b = { path = "2026/Modules/DYNAMICS/M406B/SOFTWARE/plugin" }
