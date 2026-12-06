@@ -7,7 +7,10 @@ through tools/wbs_home.py):
 
 1. Data. RTO.json in the repo is the module's pinout. When it lacks a connector on its pins (the older, derived files)
    or the repo has none, it is filled from the archive's other readings of the same connector: the RTO-144 sheet
-   (Engineering/RTO-144/<M>/<M>.rto144.json, checked against the schematics) and the I/O pin readings (Engineering/IO).
+   (<M>.rto144.json, checked against the schematics) and the I/O pin reading (<M>.pins.json). Each is read from the
+   module repo's own PINOUTS/ folder, where the sheets now live; the Engineering repo's RTO-144/<M>/ and IO/ copies
+   are only a fallback for a module whose sheet has not been moved yet. A variant (variant_of) takes its base
+   module's sheet, from that module's repo.
    Each pin then has connector, pin, signal, kind, port and polarity. A newer RTO.json (made by tools/pinout_build.py
    from the pinout pictures) is kept as it is: it is the best reading.
 2. Drawings, from RTO.json alone, all from one layout (inputs left, outputs right, power top, grounds bottom, each
@@ -17,14 +20,15 @@ through tools/wbs_home.py):
 Every output says it was synthesized and from what. Edit RTO.json (or the readings it is made from), never the outputs.
 A module with no pinout read anywhere gets no symbol; it is listed (RULEBOOK 2.4: never invent pins).
 
-Reads:   each module repo's RTO.json and MECHANICAL/<M> - front panel.svg (tools/make_panels.py);
-         Engineering/RTO-144/<M>/<M>.rto144.json and Engineering/IO/<M>.pins.json
+Reads:   each module repo's RTO.json, PINOUTS/<M>.rto144.json, PINOUTS/<M>.pins.json and MECHANICAL/<M> - front
+         panel.svg (tools/make_panels.py); fallback: Engineering/RTO-144/<M>/<M>.rto144.json, Engineering/IO/<M>.pins.json
 Writes:  RTO.json (filled, when it changed) and in KICAD/: <M>.kicad_sym, <M>.pptx and <M>.vsdx (symbol, front panel,
          back panel), <M>-symbol.svg, <M>-symbol.dxf, <M>-front-panel.svg, <M>-back-panel.svg. The first outputs'
          <M>-symbol.pptx/.vsdx are removed, and an output that was a link (into Engineering) becomes the module's own file
 Status:  active (the one symbol generator, RULEBOOK 2.2; synth_one is also called by tools/pinout_build.py, and
          tools/make_symbol_showcase.py imports modules, title_of, rel, CATEGORY_COLOURS)
-Rerun:   safe; the outputs are rewritten from the data each time. Nothing is committed: commit in each module repo
+Rerun:   safe; the outputs are rewritten from the data each time. Nothing is committed: commit in each module repo.
+         The .dxf and .pptx carry a fresh timestamp / GUIDs each run: when nothing else changed, git checkout them
 Needs:   ezdxf, python-pptx; Inkscape (front panel PNG, run with a clean environment); tools/wbs_home.py, tools/symbol_sheets.py
 
 Usage:
@@ -117,10 +121,33 @@ def split_addr(a):
     return (m.group(1), m.group(2)) if m else ('', str(a or '').strip())
 
 
+def reading(code, name, eng_path):
+    """(path, source as written in RTO.json) of a reading: the module repo's own copy in PINOUTS/ first (the sheets were
+    moved there from the Engineering repo, RULEBOOK 2.1), else the Engineering repo's; (None, None) when neither has it."""
+    for repo in repos_of(code):
+        p = os.path.join(repo, 'PINOUTS', name)
+        if os.path.exists(p):
+            return p, rel(p)
+    if os.path.exists(eng_path):
+        return eng_path, os.path.relpath(eng_path, HOME).replace(os.sep, '/')
+    return None, None
+
+
+_REPOS = {}
+
+
+def repos_of(code):
+    """Every repo folder of a module code (a code may have a repo in two categories)."""
+    if not _REPOS:
+        for c, _, d in modules():
+            _REPOS.setdefault(c, []).append(d)
+    return _REPOS.get(code, [])
+
+
 def from_sheet(code):
     """Pins from the RTO-144 sheet: [(connector, pin, signal, kind, port, polarity)]."""
-    p = os.path.join(ENG, 'RTO-144', code, code + '.rto144.json')
-    if not os.path.exists(p):
+    p, src = reading(code, code + '.rto144.json', os.path.join(ENG, 'RTO-144', code, code + '.rto144.json'))
+    if not p:
         return None, None
     with open(p, encoding='utf-8') as fh:
         d = json.load(fh)
@@ -149,12 +176,13 @@ def from_sheet(code):
     for j in d.get('jumpers') or []:      # strap points not otherwise named
         for e in (j.get('from'), j.get('to')):
             add(e, j['designation'], 'strap')
-    return pins, os.path.relpath(p, HOME).replace(os.sep, '/')
+    return pins, src
 
 
 def from_io(code):
-    p = os.path.join(ENG, 'IO', code + '.pins.json')
-    if not os.path.exists(p):
+    """Pins from the I/O pin reading (<M>.pins.json), the same shape as from_sheet."""
+    p, src = reading(code, code + '.pins.json', os.path.join(ENG, 'IO', code + '.pins.json'))
+    if not p:
         return None, None
     with open(p, encoding='utf-8') as fh:
         d = json.load(fh)
@@ -165,7 +193,7 @@ def from_io(code):
             k = 'out' if re.search(r'\bOUT', x.get('signal') or '', re.I) else 'in'
         pins.append({'connector': x.get('conn') or '', 'pin': str(x.get('pin')), 'signal': x.get('signal') or '', 'kind': k,
                      'port': x.get('pair'), 'polarity': x.get('pol')})
-    return pins, os.path.relpath(p, HOME).replace(os.sep, '/')
+    return pins, src
 
 
 def merge(pins):
