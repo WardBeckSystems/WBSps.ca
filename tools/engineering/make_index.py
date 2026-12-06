@@ -179,9 +179,25 @@ def engineering_pages():
     return out
 
 
+_homed = None
+
+
 def wiki_page(code):
-    """The model's wiki sheet, PAGES/<code>.html (a name with spaces is written with dashes there)."""
+    """The model's wiki sheet, PAGES/<code>.html (a name with spaces is written with dashes there), or its page in its
+    own repo when tools/device_pages_home.py moved it there (PAGES/<code>.html is then only a redirect)."""
+    global _homed
+    if _homed is None:
+        _homed = {}
+        tsv = os.path.join(TOOLS, 'device_pages_home.tsv')
+        if os.path.exists(tsv):
+            for l in open(tsv, encoding='utf-8'):
+                x = l.rstrip('\n').split('\t')
+                if not l.startswith('#') and len(x) >= 2 and x[0].endswith('.html'):
+                    _homed[os.path.relpath(x[0], 'WBSps.ca')] = os.path.relpath(x[1], 'WBSps.ca')
     for name in (code, code.replace(' ', '-')):
+        own = _homed.get('PAGES/' + name + '.html')
+        if own and published(*own.split('/')):
+            return href(*own.split('/'))
         if published('PAGES', name + '.html'):
             return href('PAGES', name + '.html')
     return None
