@@ -1,0 +1,49 @@
+{
+  "_about": "PDF packages split into a folder per section by tools/explode_manual.py. Pages from the SECTION n divider sheets in each file's OCR note.",
+  "manuals": [
+    {
+      "repo": "CONSOLE.MODEL.R-series-Renaissance",
+      "file": "R2K/1994 - R2K - Manual.pdf",
+      "folder": "R2K/Manual",
+      "title": "R2K Renaissance console manual (as of May 1st 2007)",
+      "about": "The manual came as one 126-page package of sub-documents, text and drawings for each module",
+      "sections": [
+        ["00 - Cover", 1, 1, ""],
+        ["01 - R201 R221 R207 Stereo Input Modules", 2, 19, "DIP switch settings, modes of operation, drawings"],
+        ["02 - R202 Stereo Output Module", 20, 24, ""],
+        ["03 - R203 Control Room Monitor Module", 25, 33, ""],
+        ["04 - R204 Studio Monitor Module", 34, 42, ""],
+        ["05 - R205 8x2 Stereo Line Selector", 43, 51, ""],
+        ["06 - R206 R206A Utility Modules", 52, 67, "configuration recall"],
+        ["07 - R208 Equalizer Module", 68, 71, ""],
+        ["08 - R209 R209A Clean Feed Modules", 72, 79, ""],
+        ["09 - R210 Studio Monitor Module", 80, 88, ""],
+        ["10 - Console Diagrams", 89, 103, ""],
+        ["11 - R257 Turret", 104, 115, "module slot addresses, with the warranty"],
+        ["12 - Torpey Clock CPU-7B DSP-17", 116, 126, ""]
+      ]
+    },
+    {
+      "repo": "CONSOLE.MODEL.R-series-Renaissance",
+      "file": "R2K/1994 - R2K - ConsoleManual2.pdf",
+      "folder": "R2K/Console Manual 2",
+      "title": "R2K Renaissance console manual, text edition (as of May 1st 2007)",
+      "about": "The same manual as a 46-page package without the drawings (sections 10 to 12 are their divider sheets only)",
+      "sections": [
+        ["00 - Cover", 1, 2, ""],
+        ["01 - R201 R221 R207 Stereo Input Modules", 3, 13, ""],
+        ["02 - R202 Stereo Output Module", 14, 16, ""],
+        ["03 - R203 Control Room Monitor Module", 17, 19, ""],
+        ["04 - R204 Studio Monitor Module", 20, 22, ""],
+        ["05 - R205 8x2 Stereo Line Selector", 23, 25, ""],
+        ["06 - R206 R206A Utility Modules", 26, 32, ""],
+        ["07 - R208 Equalizer Module", 33, 35, ""],
+        ["08 - R209 R209A Clean Feed Modules", 36, 40, ""],
+        ["09 - R210 Studio Monitor Module", 41, 43, ""],
+        ["10 - Console Diagrams", 44, 44, "divider sheet only"],
+        ["11 - R257 Turret", 45, 45, "divider sheet only"],
+        ["12 - Torpey Clock CPU-7B DSP-17", 46, 46, "divider sheet only"]
+      ]
+    }
+  ]
+}

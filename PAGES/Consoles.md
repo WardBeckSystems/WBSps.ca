@@ -365,7 +365,7 @@ _Console folders with no job number in their path, dated by their files._
 | Series | What it is | Files |
 |---|---|---|
 | [Renaissance](Series-Renaissance.md) | Stereo Radio Audio Console | 51 |
-| [R2K](Series-R2K.md) | Renaissance R2K Audio Console | 89 |
+| [R2K](Series-R2K.md) | Renaissance R2K Audio Console | 87 |
 | [R2K Cool Grey](Series-R2K-Cool-Grey.md) | Radio Audio Console | 21 |
 
 ## Console models

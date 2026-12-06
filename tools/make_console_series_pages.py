@@ -205,7 +205,7 @@ def tile(d, n, rel, p, dv):
 
 
 def viewer(rel):
-    return '../2026/viewer.html?f=' + quote(rel)
+    return '../viewer.html?f=' + quote('2026/' + rel, safe='/()')   # the site's viewer (2026/ is not published)
 
 
 def files_of(s):
@@ -242,6 +242,33 @@ def label(n, d):
     return re.sub(r'^\d{4} - (?:' + re.escape(d) + r'|R2K|Renaisance) - ', '', stem) + tag
 
 
+CLONE = os.path.join(ROOT, 'WBSps.ca', 'Github.WardBeckSystems', 'CONSOLE', 'MODEL', 'CONSOLE.MODEL.R-series-Renaissance')
+EXPLODED = os.path.join(ROOT, '_catalog', 'exploded.json')
+
+
+def exploded(s):
+    """The manuals split into a folder per section (tools/explode_manual.py), in this series' folders: [(title, folder
+    rel to the clone, [(section, pages, note, first piece rel to the site)])]."""
+    out = []
+    for d in s['dirs']:
+        for sub in sorted(os.listdir(os.path.join(CLONE, d))) if os.path.isdir(os.path.join(CLONE, d)) else []:
+            rd = os.path.join(CLONE, d, sub, 'README.md')
+            if not os.path.exists(rd) or not s['take'](f'{RS}/{d}/{sub}'):
+                continue
+            txt = open(rd, encoding='utf-8').read()
+            if '| Section | Pages |' not in txt:
+                continue
+            title = re.search(r'^# (.+)$', txt, re.M).group(1)
+            rows = []
+            for m in re.finditer(r'^\| \[([^\]]+)\]\([^)]*\) \| ([^|]*) \| ([^|]*) \|$', txt, re.M):
+                sec = m.group(1)
+                pdfs = sorted(f for f in os.listdir(os.path.join(CLONE, d, sub, sec)) if f.endswith('.pdf'))
+                first = os.path.relpath(os.path.join(CLONE, d, sub, sec, pdfs[0]), ROOT).replace(os.sep, '/') if pdfs else None
+                rows.append((sec, m.group(2).strip(), m.group(3).strip(), first))
+            out.append((title, f'{d}/{sub}', rows))
+    return out
+
+
 def page(key, s, drive):
     files = files_of(s)
     name = key.replace('-', ' ')
@@ -257,6 +284,8 @@ def page(key, s, drive):
     md += [f'| Folder | [{d}](../2026/{quote(RS + "/" + d)}/) |' for d in s['dirs']]
     md += [f'| Files | {len(files)} |', '']
     groups = {'photo': [], 'manual': [], 'drawing': []}
+    gone = set(json.load(open(EXPLODED, encoding='utf-8'))) if os.path.exists(EXPLODED) else set()
+    files = [f for f in files if f[1] not in gone]   # a package split into sections is shown by section below
     for d, n, rel, p in files:
         groups[kind(d, n)].append((d, n, rel, p, drive_of(rel, p, drive)))
     every = groups['photo'] + groups['drawing'] + groups['manual']
@@ -269,6 +298,11 @@ def page(key, s, drive):
                'onerror="wbsOff(this)" style="display:block;width:100%;max-height:560px;object-fit:contain;'
                'background:#fff;border:1px solid var(--rule)"></a>'
                f'<small>{H.escape(label(n, d))}</small></p>', '']
+    for title, folder, rows in exploded(s):
+        gh = 'https://github.com/WardBeckSystems/CONSOLE.MODEL.R-series-Renaissance/tree/main/' + quote(folder)
+        md += [f'## {title}', '', f'By section, a folder each ([on GitHub]({gh})):', '', '| Section | Pages | |', '|---|---|---|']
+        md += [f'| [{sec}](../viewer.html?f={quote(first)}) | {pg} | {what} |' if first else f'| {sec} | {pg} | {what} |'
+               for sec, pg, what, first in rows] + ['']
     for k, title in (('photo', 'Photos'), ('drawing', 'Drawings'), ('manual', 'Manuals and documents')):
         if groups[k]:
             md += [f'## {title} ({len(groups[k])})', '',
@@ -327,6 +361,17 @@ def link_index(made):
     part = re.sub(r'href="([^"#:]+)\.md', r'href="\1.html', markdown.markdown(sec, extensions=['tables']))
     s = s.replace('<h2>Console models</h2>', part + '\n<h2>Console models</h2>', 1)
     open(f, 'w', encoding='utf-8').write(s)
+    f = os.path.join(ROOT, 'index.html')
+    s = open(f, encoding='utf-8').read()
+    s = re.sub(r'<li class="row" data-code="[^"]*" data-m="(?:R2K|R2K Cool Grey)" data-n="[^"]*" data-cat="Models" data-series>.*?</li>', '', s)
+    rows = ''.join(f'<li class="row" data-code="{k.lower().replace("-", " ")}  " data-m="{k.replace("-", " ")}" '
+                   f'data-n="{H.escape(SERIES[k]["title"].split(" — ")[1])}" data-cat="Models" data-series>'
+                   f'<a href="PAGES/Series-{k}.html">{k.replace("-", " ")}</a><span class="ti">{H.escape(SERIES[k]["title"].split(" — ")[1])}</span>'
+                   f'<span class="nm"></span><span class="ctx">{n} files</span><span>{yt(SERIES[k]["evidence"][0][0])}</span></li>'
+                   for k, n in made if k.startswith('R2K'))
+    i = s.index('data-m="R1400"'); j = s.index('</li>', i) + 5
+    s = s[:j] + rows + s[j:]
+    open(f, 'w', encoding='utf-8').write(s)
     for proj, key in (('Project-Renaisance', 'Renaissance'), ('Project-R2K', 'R2K')):
         line = f'Console series: [{key}](Series-{key}.md)' + (' · [R2K Cool Grey](Series-R2K-Cool-Grey.md)' if key == 'R2K' else '')
         for ext in ('.md', '.html'):
@@ -342,6 +387,28 @@ def link_index(made):
             open(f, 'w', encoding='utf-8').write(s)
 
 
+def repo_readme():
+    """CONSOLE.MODEL.R2K (the R2K's own repo, what the index's model list opens): its console page and manuals."""
+    import sys
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import wbs_home
+    f = os.path.join(wbs_home.repos()['CONSOLE.MODEL.R2K'], 'README.md')
+    s = open(f, encoding='utf-8').read()
+    site = 'https://wardbecksystems.github.io/WBSps.ca/PAGES/'
+    gh = 'https://github.com/WardBeckSystems/CONSOLE.MODEL.R-series-Renaissance/tree/main/'
+    blk = ['<!-- console: tools/make_console_series_pages.py -->', '## The console', '',
+           f'The R2K console page: [{SERIES["R2K"]["title"]}]({site}Series-R2K.html) — its manuals by section, drawings, '
+           f'modules and dated evidence; the later [R2K Cool Grey]({site}Series-R2K-Cool-Grey.html).', '',
+           'Manuals, a folder per section:', '']
+    for key in ('R2K', 'R2K-Cool-Grey'):
+        blk += [f'- [{t}]({gh}{quote(folder)})' for t, folder, _ in exploded(SERIES[key])]
+    blk += ['<!-- /console -->']
+    s = re.sub(r'<!-- console: .*?<!-- /console -->\n*', '', s, flags=re.S)
+    i = s.index('<!-- simulations') if '<!-- simulations' in s else len(s)
+    s = s[:i] + '\n'.join(blk) + '\n\n' + s[i:]
+    open(f, 'w', encoding='utf-8').write(s)
+
+
 def main():
     drive = load_drive()
     made = []
@@ -353,6 +420,7 @@ def main():
         made.append((key, n))
         print(f'PAGES/Series-{key}: {n} files')
     link_index(made)
+    repo_readme()
 
 
 if __name__ == '__main__':

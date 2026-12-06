@@ -21,6 +21,15 @@ tags: ["console series", "console", "radio"]
 
 <p class="lead" style="margin:6px 0 18px"><a href="https://drive.google.com/file/d/1SG8R3_uBeS1YxWZ49Dhfou5qgwMWfwGX/view"><img src="https://drive.google.com/thumbnail?sz=w1600&amp;id=1SG8R3_uBeS1YxWZ49Dhfou5qgwMWfwGX" alt="Cool Grey Manualpdf (1)" data-f="Consoles/Models/R series (Renaissance)/R2K/1994 - R2K - Cool Grey Manualpdf (1).pdf" data-size="1200" onerror="wbsOff(this)" style="display:block;width:100%;max-height:560px;object-fit:contain;background:#fff;border:1px solid var(--rule)"></a><small>Cool Grey Manualpdf (1)</small></p>
 
+## R2K "Cool Grey" console manual (1994)
+
+By section, a folder each ([on GitHub](https://github.com/WardBeckSystems/CONSOLE.MODEL.R-series-Renaissance/tree/main/R2K/Cool%20Grey%20Manual)):
+
+| Section | Pages | |
+|---|---|---|
+| [01 - R241 R242 R243 R244 Input Modules](../viewer.html?f=WBSps.ca/Github.WardBeckSystems/CONSOLE/MODEL/CONSOLE.MODEL.R-series-Renaissance/R2K/Cool%20Grey%20Manual/01%20-%20R241%20R242%20R243%20R244%20Input%20Modules/1994%20-%20R2K%20-%20Cool%20Grey%20Manual%20-%20R241%20R242%20R243%20R244%20Input%20Modules%20-%20Drawings.pdf) | 3–18 | text and drawings |
+| [11 - R257 Turret](../viewer.html?f=WBSps.ca/Github.WardBeckSystems/CONSOLE/MODEL/CONSOLE.MODEL.R-series-Renaissance/R2K/Cool%20Grey%20Manual/11%20-%20R257%20Turret/1994%20-%20R2K%20-%20Cool%20Grey%20Manual%20-%20R257%20Turret.pdf) | 107–120 | with the warranty |
+
 ## Drawings (19)
 
 <div class="thumbs" style="grid-template-columns:repeat(auto-fill,minmax(170px,1fr))">

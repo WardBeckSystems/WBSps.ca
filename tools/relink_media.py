@@ -210,6 +210,8 @@ def rel_link(page, target, frag=''):
 
 VIEWER = re.compile(r'(viewer\.html\?f=)((?:[^"\'&#<>\s]|&(?!\w+=))+)')   # a bare & inside a file name is part of it
 MOVED = os.path.join(ROOT, '_catalog', 'moved')
+_ex = os.path.join(ROOT, '_catalog', 'exploded.json')   # tools/explode_manual.py
+EXPLODED = json.load(open(_ex, encoding='utf-8')) if os.path.exists(_ex) else {}
 
 
 def fnv(t):
@@ -245,6 +247,8 @@ def viewer_links(files, by_name, by_lower, dry):
                 entry, reason = locate(t.lstrip('./'), by_name, by_lower)
                 if entry and entry[3] and entry[0] in CLONE_OF:
                     hit = f'{CLONE_OF[entry[0]]}/{entry[2]}'
+                elif os.path.basename(t) in EXPLODED:   # a package split into sections: its first section
+                    hit, entry = EXPLODED[os.path.basename(t)], None
                 moved[t] = hit
                 if not hit:
                     left['private repo' if entry else reason.split(':')[0].split(',')[0]] += 1
