@@ -292,7 +292,39 @@ def wiki_md(data, links):
     open(os.path.join(ROOT, WIKI), 'w', encoding='utf-8').write('\n'.join(L))
 
 
-def render_wiki(out_rel):
+REGISTER = os.path.join('PAGES', 'Register-Potentiometers-10-0XX.md')
+
+
+def register_md(data, links):
+    """PAGES/Register-Potentiometers-10-0XX.md: the register, laid out like the other part-number registers."""
+    def mod(u):
+        code = re.sub(r'^.*/', '', u['module']); m = re.match(r'([A-Z]*\d[A-Z0-9]*)-', code); code = m.group(1) if m else code
+        if code in ('PHOTOS', 'DOCUMENTS', 'Engineering'):
+            return None
+        url = (code + '.md') if os.path.exists(os.path.join(ROOT, 'PAGES', code + '.md')) else (GH + links[code] if code in links else None)
+        return f'[{code}]({url})' if url else code
+    L = ['---', 'type: "register"', 'title: "Potentiometers (WBS 10-0XX)"', '---', '', '# Potentiometers (WBS 10-0XX)', '',
+         '[← Registers](Registers.md) · [WBS 10 Series Potentiometers](Potentiometers.md)', '']
+    for p in data['potentiometers']:
+        L += [f'<a id="{p["pn"]}"></a>', '', f'### {p["pn"]} — {(headline(p) or "no description").upper()}', '']
+        meta = []
+        if p['pn'] in DRAWINGS:
+            meta += ['[1988|21](Year-1988.md)', 'drawn GEB', '1 drawing']
+        meta.append(p.get('maker') or '')
+        L += [' · '.join(x for x in meta if x) or 'In the 1995 item master, no description.', '']
+        uses = sorted({x for x in (mod(u) for u in p.get('used_in') or []) if x})
+        if uses:
+            L += ['Used in: ' + ', '.join(uses), '']
+        if p['pn'] in DRAWINGS:
+            name = os.path.basename(DRAWINGS[p['pn']])
+            raw = f'https://raw.githubusercontent.com/WardBeckSystems/{POT_REPO}/main/{p["pn"]}/' + name.replace(' ', '%20').replace('(', '%28').replace(')', '%29')
+            L += [f'[{name}]({raw})', '']
+    L += ['_Synthesized by `tools/internal_parts.py` from `_catalog/internal_parts.json`._', '']
+    open(os.path.join(ROOT, REGISTER), 'w', encoding='utf-8').write('\n'.join(L))
+    return len(data['potentiometers']), sum(1 for p in data['potentiometers'] if any(mod(u) for u in p.get('used_in') or []))
+
+
+def render_wiki(out_rel, md=None):
     """Render the sheet with the site's own wiki renderer (make_html.render), then the shared chrome as on every sheet."""
     sys.path.insert(0, os.path.join(ROOT, '2026', 'timelines'))
     argv, sys.argv = sys.argv, ['make_html', ROOT]
@@ -301,7 +333,7 @@ def render_wiki(out_rel):
     finally:
         sys.argv = argv
     out = os.path.join(ROOT, out_rel)
-    make_html.render(os.path.join(ROOT, WIKI), out)
+    make_html.render(os.path.join(ROOT, md or WIKI), out)
     ref = open(os.path.join(ROOT, 'PAGES', 'Transformers.html'), encoding='utf-8').read()   # the chrome every sheet has now
     skin = re.search(r'<link rel="stylesheet" href="([^"]*_catalog/wbs_skin\.css[^"]*)" data-wbs-skin>', ref).group(1)
     scan = re.search(r'<script src="([^"]*_catalog/wbs_scan\.js[^"]*)"></script>', ref).group(1)
@@ -343,6 +375,23 @@ def listings():
         open(p, 'w', encoding='utf-8').write(t)
 
 
+def registers_listing(n, used_n):
+    """The line on PAGES/Registers (.md and .html), in its alphabetical place, with the counts."""
+    md_line = f'- [Potentiometers (WBS 10-0XX)](Register-Potentiometers-10-0XX.md) — {n} items, {used_n} with known parent modules'
+    ht_line = (f'<li><a href="Register-Potentiometers-10-0XX.html">Potentiometers (WBS 10-0XX)</a> — {n} items, '
+               f'{used_n} with known parent modules</li>')
+    for name, line, pat in [('Registers.md', md_line, r'^- \[Potentiometers \(WBS 10-0XX\)\].*$'),
+                            ('Registers.html', ht_line, r'<li><a href="Register-Potentiometers-10-0XX\.html">.*?</li>')]:
+        p = os.path.join(ROOT, 'PAGES', name); t = open(p, encoding='utf-8').read()
+        if re.search(pat, t, flags=re.M):
+            t = re.sub(pat, lambda m: line, t, flags=re.M)
+        else:
+            before = '- [Power transformers' if name.endswith('.md') else '<li><a href="Register-Power-transformers'
+            i = t.index(before)
+            t = t[:i] + line + '\n' + t[i:]
+        open(p, 'w', encoding='utf-8').write(t)
+
+
 def pot_page(parts_html, section, data):
     """The potentiometers' own sheet, like the Transformers: PAGES/Potentiometers.md → .html (and the same sheet at
     WBS-10SeriesPotentiometers.htm), the Potentiometers repo, and the listings that name them."""
@@ -350,8 +399,11 @@ def pot_page(parts_html, section, data):
     wiki_md(data, links)
     render_wiki(os.path.join('PAGES', 'Potentiometers.html'))
     render_wiki(POT_PAGE)
+    n, used_n = register_md(data, links)
+    render_wiki(REGISTER.replace('.md', '.html'), REGISTER)
     pot_repo(data, links)
     listings()
+    registers_listing(n, used_n)
 
 
 def main():
