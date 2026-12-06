@@ -94,7 +94,7 @@ The POD4 is not in the engineering [software listings](Software.md) (1998|31 –
 
 | File | Board | Open |
 |---|---|---|
-| [1995 - POD4 - POD4 - 14-306 - PCB.pcb](../Products/PODS/POD4/1995%20-%20POD4%20-%20POD4%20-%2014-306%20-%20PCB.pcb) | POD4 DUAL MICROPHONE PRAMPLIFIER | [interactive viewer](../_previews/Products/PODS/POD4/1995%20-%20POD4%20-%20POD4%20-%2014-306%20-%20PCB.pcb.html) · [KiCad board](../Engineering/PCB/14-306%20-%20POD4%20DUAL%20MICROPHONE%20PRAMPLIFIER/14-306.kicad_pcb) · [top render](../Engineering/PCB/14-306%20-%20POD4%20DUAL%20MICROPHONE%20PRAMPLIFIER/14-306-top.svg) · [bottom render](../Engineering/PCB/14-306%20-%20POD4%20DUAL%20MICROPHONE%20PRAMPLIFIER/14-306-bottom.svg) |
+| [1995 - POD4 - POD4 - 14-306 - PCB.pcb](../Products/PODS/POD4/1995%20-%20POD4%20-%20POD4%20-%2014-306%20-%20PCB.pcb) | POD4 DUAL MICROPHONE PRAMPLIFIER | [interactive viewer](../_previews/Products/PODS/POD4/1995%20-%20POD4%20-%20POD4%20-%2014-306%20-%20PCB.pcb.html) · [KiCad board](https://github.com/WardBeckSystems/SUBASSEMBLY.SA14-306-POD4-Dual-Microphone-Preamplifier/blob/main/KICAD/14-306/14-306.kicad_pcb) · [top render](https://github.com/WardBeckSystems/SUBASSEMBLY.SA14-306-POD4-Dual-Microphone-Preamplifier/blob/main/KICAD/14-306/14-306-top.svg) · [bottom render](https://github.com/WardBeckSystems/SUBASSEMBLY.SA14-306-POD4-Dual-Microphone-Preamplifier/blob/main/KICAD/14-306/14-306-bottom.svg) |
 
 ## Sub-assemblies & parts used (1)
 

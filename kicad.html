@@ -460,8 +460,8 @@ pre.code-view {
   <div class="top-nav">
     <a href="index.html">Index</a> /
     <a href="Home.html">Wiki Home</a> /
-    <a href="Engineering/">Engineering</a> /
-    <a href="Engineering/KICAD/">KiCad Libraries</a> /
+    <a href="PAGES/Engineering.html">Engineering</a> /
+    <a href="https://github.com/WardBeckSystems/KiCad-Symbols">KiCad Libraries</a> /
     <span>KiCad Library Generator</span>
   </div>
 
@@ -487,7 +487,7 @@ pre.code-view {
       </div>
     </div>
     <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center;">
-      <a href="Engineering/KICAD/WBS_All_Modules.kicad_sym" download class="btn-master" title="Export complete consolidated KiCad library of all 526 Ward-Beck symbols">
+      <a href="https://raw.githubusercontent.com/WardBeckSystems/KiCad-Symbols/main/WBS_All_Modules.kicad_sym" download class="btn-master" title="Export complete consolidated KiCad library of all 526 Ward-Beck symbols">
         📦 Export WBS KiCad Library of All Symbols (.kicad_sym)
       </a>
       <select id="sel-cat-export" style="font-size: 13px; padding: 7px 10px; font-weight: 700;">
@@ -507,8 +507,8 @@ pre.code-view {
       <button type="button" class="btn" id="btn-reset" title="Reset changes to original archive specification">🔄 Reset</button>
     </div>
     <div style="margin-left:auto; display:flex; gap:8px;">
-      <a href="Engineering/KICAD/WBS_RTO144_Modules.kicad_sym" download class="btn" style="text-decoration:none;" title="Download verified RTO-144 jumper module library">📦 RTO-144 Symbols (109)</a>
-      <a href="Engineering/KICAD/" class="btn" style="text-decoration:none;">📂 View All 23 Libraries</a>
+      <a href="https://raw.githubusercontent.com/WardBeckSystems/KiCad-Symbols/main/WBS_RTO144_Modules.kicad_sym" download class="btn" style="text-decoration:none;" title="Download verified RTO-144 jumper module library">📦 RTO-144 Symbols (109)</a>
+      <a href="https://github.com/WardBeckSystems/KiCad-Symbols" class="btn" style="text-decoration:none;">📂 View All 23 Libraries</a>
     </div>
   </div>
 
@@ -819,7 +819,7 @@ pre.code-view {
 
     $('prop-info').textContent = `${currentSym.category} · ${currentSym.name}`;
     $('link-wiki').href = `PAGES/${encodeURIComponent(currentSym.code)}.html`;
-    $('link-sheet').href = `Engineering/RTO-144/${encodeURIComponent(currentSym.code.replace(/\//g, '-'))}/${encodeURIComponent(currentSym.code.replace(/\//g, '-'))}%20-%20RTO-144%20Connections.html`;
+    $('link-sheet').href = `PAGES/RTO-144-Connections.html`;   // each module's sheet is in its repo (PINOUTS/), listed there
 
     renderPinTable();
     update();
@@ -1304,7 +1304,7 @@ pre.code-view {
       return;
     }
     const safeCat = selCat.replace(/[\\/*?:"<>| ]/g, '_');
-    const directUrl = `Engineering/KICAD/WBS_${safeCat}.kicad_sym`;
+    const directUrl = `https://raw.githubusercontent.com/WardBeckSystems/KiCad-Symbols/main/WBS_${safeCat}.kicad_sym`;
     const a = document.createElement('a');
     a.href = directUrl;
     a.download = `WBS_${safeCat}.kicad_sym`;

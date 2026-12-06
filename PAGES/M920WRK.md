@@ -36,4 +36,4 @@ tags: ["module", "unsorted", "1980s"]
 
 | File | Board | Open |
 |---|---|---|
-| [1987 - M920WRK - file.pcb](../Modules/UNSORTED/M920WRK/1987%20-%20M920WRK%20-%20file.pcb) | M920WRK - M920 | [interactive viewer](../_previews/Modules/UNSORTED/M920WRK/1987%20-%20M920WRK%20-%20file.pcb.html) · [KiCad board](../Engineering/PCB/M920WRK%20-%20M920/M920WRK.kicad_pcb) · [top render](../Engineering/PCB/M920WRK%20-%20M920/M920WRK-top.svg) · [bottom render](../Engineering/PCB/M920WRK%20-%20M920/M920WRK-bottom.svg) |
+| [1987 - M920WRK - file.pcb](../Modules/UNSORTED/M920WRK/1987%20-%20M920WRK%20-%20file.pcb) | M920WRK - M920 | [interactive viewer](../_previews/Modules/UNSORTED/M920WRK/1987%20-%20M920WRK%20-%20file.pcb.html) · [KiCad board](https://github.com/WardBeckSystems/MODULES.RENAISSANCE.M920/blob/main/KICAD/PCB%20M920WRK%20-%20M920/M920WRK.kicad_pcb) · [top render](https://github.com/WardBeckSystems/MODULES.RENAISSANCE.M920/blob/main/KICAD/PCB%20M920WRK%20-%20M920/M920WRK-top.svg) · [bottom render](https://github.com/WardBeckSystems/MODULES.RENAISSANCE.M920/blob/main/KICAD/PCB%20M920WRK%20-%20M920/M920WRK-bottom.svg) |

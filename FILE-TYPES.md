@@ -18,7 +18,7 @@ Every file can be opened in the browser with `viewer.html?f=<path>` (links in th
 | `.jpeg` | 91 | photo / scan | any browser; Image Viewer; GIMP | native |
 | `.psd` | 75 | Photoshop image | GIMP | PNG via ImageMagick |
 | `.kicad_pro` | 63 | — | — | none |
-| `.kicad_pcb` | 63 | KiCad board | KiCad | SVG renders in Engineering/PCB/ |
+| `.kicad_pcb` | 63 | KiCad board | KiCad | SVG renders beside each board in its sub-assembly repo (KICAD/) |
 | `.kicad_prl` | 63 | — | — | none |
 | `.sch` | 51 | OrCAD SDT schematic (DOS) | OrCAD SDT (not installed) | none yet |
 | `.wp` | 39 | WordPerfect 5 document (original manuals) | LibreOffice Writer (rename to .wpd if it refuses) | PDF via LibreOffice |
@@ -27,7 +27,7 @@ Every file can be opened in the browser with `viewer.html?f=<path>` (links in th
 | `.tif` | 26 | TIFF scan | GIMP; Image Viewer | PNG via ImageMagick |
 | `.dsn` | 24 | OrCAD Capture schematic (binary) | OrCAD Capture (not installed) | recovered text |
 | `.wpd` | 24 | WordPerfect document (original manuals) | LibreOffice Writer | PDF via LibreOffice |
-| `.pcb` | 21 | Tango-PCB PLUS board layout (1980s DOS) | browser viewer here; KiCad after conversion (Engineering/PCB/) | interactive PCB viewer |
+| `.pcb` | 21 | Tango-PCB PLUS board layout (1980s DOS) | browser viewer here; KiCad after conversion (each board in its sub-assembly repo, KICAD/) | interactive PCB viewer |
 | `.cdr` | 16 | CorelDRAW artwork (labels, front panels) | LibreOffice Draw; Inkscape | PDF via LibreOffice |
 | `.bom` | 13 | — | — | none |
 | `.net` | 11 | — | — | none |

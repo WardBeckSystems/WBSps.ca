@@ -4,7 +4,7 @@
  * In the spirit of the Balanced Audio engine (spice-view.js, floating-meters.js): the netlist is generated from the
  * drawing's current values, every probe maps to a SPICE node, and the meters read those probes.
  *
- * With RTO-144 data (Engineering/RTO-144/<code>/<code>.rto144.json): the module is a subcircuit symbol with its balanced
+ * With RTO-144 data (each module repo's PINOUTS/<code>.rto144.json): the module is a subcircuit symbol with its balanced
  * audio pairs on the edge connector (pin numbers), power rails above and logic below. Inside, an ideal model:
  *   generator → R_IN (the RTO line-in impedance) → [60-x input transformer] → ideal E gain stage → [70-x output
  *   transformer] → R_OUT per leg → the rated load.  A VU meter (0 VU = +4 dBu) and a dBu / V readout on each output.
