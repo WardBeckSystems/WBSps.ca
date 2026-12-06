@@ -187,7 +187,7 @@ if ('IntersectionObserver' in window) {
 }
 let timer;
 $('q').addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(run, 150); });
-if (!data.length) $('status').textContent = 'No catalog found. Run Engineering/_tools/make_catalog.py first.';
+if (!data.length) $('status').textContent = 'No catalog found. Run tools/engineering/make_catalog.py first.';
 else {
   // search.html?q=… (404.html sends a lost address here, its name filled in)
   const asked = new URLSearchParams(location.search).get('q');

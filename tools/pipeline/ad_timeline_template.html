@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ward-Beck Advertisements</title>
+<link rel="icon" href="../WBS_Logo.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+:root { --desk:#2b2a27; --paper:#fbfaf4; --ink:#1f1e1c; --faint:#6d6a63; --rule:#d6d0c0; --link:#1f3f6b; --hl:#f3ecd2; --spine:#1f1e1c;
+  --ad:#a8442a; --brochure:#1f3f6b; --press:#3f7f4f; --show:#7a5a2e; --pieces:#5f4f8f; }
+* { box-sizing:border-box }
+html { background:var(--desk); scroll-behavior:smooth }
+body { margin:0; padding:24px 16px 60px; color:var(--ink); font:15px/1.5 "Courier Prime","Courier New",Courier,monospace }
+.sheet { max-width:1180px; margin:0 auto; background:var(--paper); padding:clamp(20px,4vw,48px) clamp(16px,4vw,48px) 48px;
+  box-shadow:0 1px 0 #d8d4c6, 0 18px 40px rgba(0,0,0,.5) }
+.top { display:flex; flex-wrap:wrap; gap:4px 16px; color:var(--faint); margin-bottom:14px }
+a { color:var(--link); text-underline-offset:3px; text-decoration-thickness:1px } a:hover { background:var(--hl) }
+h1 { font-size:22px; margin:0 0 4px; text-transform:uppercase; letter-spacing:.04em; text-decoration:underline; text-underline-offset:6px }
+.lede { color:var(--faint); max-width:78ch; margin:8px 0 16px }
+.bar { position:sticky; top:0; z-index:5; background:var(--paper); padding:10px 0 8px; border-bottom:1px solid var(--rule);
+  display:flex; flex-wrap:wrap; gap:6px 16px; align-items:center }
+.bar .decades { display:flex; flex-wrap:wrap; gap:4px 12px } .bar .decades a { font-weight:700 }
+.bar label { white-space:nowrap; cursor:pointer; font-size:13px } .bar label input { accent-color:var(--ink) }
+.bar .filters { display:flex; flex-wrap:wrap; gap:2px 12px; margin-left:auto }
+/* the timeline: a spine down the middle, a year marker on it, pictures alternating left and right */
+.tl { position:relative; padding:10px 0 20px }
+.tl::before { content:""; position:absolute; left:50%; top:0; bottom:0; width:2px; margin-left:-1px; background:var(--spine) }
+.dec { position:relative; text-align:center; margin:34px 0 10px; font-size:18px; text-transform:uppercase; scroll-margin-top:70px }
+.dec span { position:relative; background:var(--paper); padding:2px 14px; border:2px solid var(--spine); display:inline-block }
+.year { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); column-gap:56px; align-items:start; scroll-margin-top:70px }
+.year .yr { grid-column:1 / -1 }
+.yr { position:relative; text-align:center; margin:22px 0 6px }
+.yr span { position:relative; background:var(--ink); color:var(--paper); font-weight:700; padding:2px 10px; border-radius:3px; font-size:15px }
+.card { position:relative; margin:10px 0 22px; display:flex; gap:14px; align-items:flex-start }
+.card.l { flex-direction:row-reverse; text-align:right }
+.card::before { content:""; position:absolute; top:22px; width:22px; height:2px; background:var(--spine) }
+.card.l::before { right:-28px } .card.r::before { left:-28px }
+.card::after { content:""; position:absolute; top:16px; width:12px; height:12px; border-radius:50%; background:var(--paper); border:3px solid var(--k, var(--ink)) }
+.card.l::after { right:-37px } .card.r::after { left:-37px }
+.card.ad { --k:var(--ad) } .card.brochure { --k:var(--brochure) } .card.press { --k:var(--press) } .card.show { --k:var(--show) } .card.pieces { --k:var(--pieces) }
+.pic { flex:none; width:clamp(150px, 19vw, 230px); padding:0; border:0; background:none; cursor:zoom-in; position:relative; line-height:0 }
+.pic img { width:100%; height:auto; max-height:300px; object-fit:contain; background:#fff; border:1px solid var(--rule);
+  box-shadow:0 3px 10px rgba(0,0,0,.22); transition:transform .15s }
+.pic:hover img, .pic:focus-visible img { transform:translateY(-2px) rotate(-.6deg) }
+.pic.stack::before, .pic.stack::after { content:""; position:absolute; inset:0; background:#fff; border:1px solid var(--rule); z-index:-1 }
+.pic.stack::before { transform:translate(6px, 6px) rotate(1.5deg) } .pic.stack::after { transform:translate(11px, 11px) rotate(3deg); box-shadow:0 3px 8px rgba(0,0,0,.2) }
+.pic.stack { z-index:0; margin:0 12px 12px 0 }
+.est .pic img { outline:2px dashed var(--ink); outline-offset:3px }
+.cap { min-width:0; flex:1 }
+.cap .kind { margin:0; font-size:12px; text-transform:uppercase; letter-spacing:.06em; color:var(--k) ; font-weight:700 }
+.cap h3 { margin:2px 0 4px; font-size:16px; line-height:1.3 }
+.cap .date { margin:0 0 6px } .cap .date b { font-size:15px }
+.est .cap .date b { border:1.5px dashed var(--ink); padding:0 4px }
+.cap .why { display:block; color:var(--faint); font-size:12.5px; line-height:1.35; margin-top:2px }
+.cap .ocr { color:var(--faint); font-size:12px; line-height:1.35; margin:4px 0; font-style:italic; overflow-wrap:anywhere }
+.cap .links { margin:4px 0 0; font-size:12.5px }
+.mini { display:flex; flex-wrap:wrap; gap:4px; margin:6px 0 }
+.card.l .mini { justify-content:flex-end }
+.mini button { padding:0; border:1px solid var(--rule); background:#fff; width:34px; height:44px; cursor:zoom-in; line-height:0 }
+.mini img { width:100%; height:100%; object-fit:cover } .mini span { align-self:center; font-size:12px; color:var(--faint) }
+/* undated: a grid that covers the end of the spine */
+.undated { position:relative; z-index:1; background:var(--paper); display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap:8px 28px; padding-top:8px }
+.undated .card::before, .undated .card::after { display:none }
+.hide { display:none !important }
+.legend { display:flex; flex-wrap:wrap; gap:4px 16px; color:var(--faint); font-size:13px; margin:6px 0 0 }
+.legend i { display:inline-block; width:12px; height:12px; border-radius:50%; border:3px solid; vertical-align:-1px; margin-right:4px }
+.legend .dash { border:1.5px dashed var(--ink); padding:0 4px; color:var(--ink) }
+.foot { margin-top:36px; text-align:center; color:var(--faint) }
+@media (max-width:760px) {
+  .bar { position:static }   /* too tall to keep on a phone screen */
+  .tl::before { left:8px }
+  .dec, .yr { text-align:left; padding-left:0 }
+  .year { grid-template-columns:minmax(0,1fr) }
+  .card, .card.l, .card.r { margin-left:30px; flex-direction:column; text-align:left }
+  .card.l::before, .card.r::before { left:-22px; right:auto; width:16px } .card.l::after, .card.r::after { left:-29px; right:auto }
+  .card.l .mini { justify-content:flex-start }
+  .pic { width:min(100%, 260px) }
+  .undated { margin-left:0 } .undated .card { margin-left:0 }
+}
+/* full size: the page, previous / next, what it says, and a ribbon of every page on the timeline */
+#lb { position:fixed; inset:0; z-index:20; background:#151513f2; color:#ecebe7; display:grid; grid-template-rows:minmax(0,1fr) auto; font-size:14px }
+#lb[hidden] { display:none }
+#lb .stage { display:grid; grid-template-columns:52px minmax(0,1fr) minmax(220px, 340px) 52px; min-height:0 }
+#lb .go { border:0; background:transparent; color:#ecebe7; font:34px/1 system-ui, sans-serif; cursor:pointer }
+#lb .go:hover:not(:disabled) { background:#ffffff14 } #lb .go:disabled { opacity:.2; cursor:default }
+#lb .img { display:grid; place-items:center; min-height:0; padding:16px 8px }
+#lb .img img { max-width:100%; max-height:calc(100vh - 140px); background:#fff; box-shadow:0 6px 30px #000a }
+#lb .side { overflow:auto; padding:70px 6px 16px 10px; border-left:1px solid #ffffff1a }
+#lb .side h3 { margin:0 0 4px; font-size:17px; color:#fff } #lb .side .d { color:#e8c873; font-weight:700 }
+#lb .side .w { color:#b5b2aa; font-size:12.5px; margin:4px 0 10px } #lb .side .t { color:#b5b2aa; font-size:12.5px; white-space:pre-wrap; font-style:italic }
+#lb .side a { color:#9cc4ec } #lb .side .pg { color:#b5b2aa; font-size:12.5px }
+#lb .rib { display:flex; gap:5px; overflow-x:auto; padding:8px 12px; background:#0e0e0d; scrollbar-width:thin }
+#lb .rib button { flex:none; width:46px; height:60px; padding:0; border:1px solid #ffffff22; background:#fff; cursor:pointer; opacity:.55; line-height:0 }
+#lb .rib button:hover { opacity:.9 } #lb .rib button.cur { opacity:1; outline:2.5px solid #e8c873; outline-offset:1px }
+#lb .rib button.gap { margin-left:12px }
+#lb .rib img { width:100%; height:100%; object-fit:cover }
+#lb .x { position:fixed; right:10px; top:60px; z-index:31; width:44px; height:44px; border-radius:50%; border:1px solid #cfcabc; background:#fbfaf4ee;
+  color:#1f1e1c; font:22px/1 system-ui, sans-serif; cursor:pointer; box-shadow:0 2px 8px #0004; padding:0 }
+#lb .x:hover { transform:scale(1.08) }
+body.lb-open { overflow:hidden }
+body.lb-open .wbs-like { bottom:86px !important }
+@media (max-width:760px) { #lb .stage { grid-template-columns:40px minmax(0,1fr) 40px } #lb .side { display:none } }
+@media print { .bar, #lb { display:none } .card { break-inside:avoid } }
+</style>
+</head>
+<body>
+<article class="sheet">
+<div class="top"><a href="../index.html">Index</a><a href="../Home.html">Wiki home</a><a href="../PAGES/Advertisements.html">Advertisements (text)</a><a href="../timeline.html">Timeline</a><a href="../search.html">Search</a></div>
+<h1>Advertisements, brochures &amp; press</h1>
+<p class="lede">{{LEDE}} Click a picture to see it full size.</p>
+<div class="legend"><span><i style="border-color:var(--ad)"></i>advertisement</span><span><i style="border-color:var(--brochure)"></i>brochure</span>
+<span><i style="border-color:var(--press)"></i>press</span><span><i style="border-color:var(--show)"></i>trade show</span><span><i style="border-color:var(--pieces)"></i>ads in pieces</span>
+<span><b class="dash">c.&thinsp;1976|9</b> estimated year</span></div>
+<div class="bar"><nav class="decades">{{DECADES}}</nav><div class="filters">{{FILTERS}}</div></div>
+<div class="tl">
+{{BODY}}
+</div>
+<div class="foot">An archive by Anthony Peter Kuzub · <a href="https://wbsps.kuzub.com">WBSps.Kuzub.com</a> · <a href="https://wbsps.ca">WBSps.ca</a></div>
+</article>
+<div id="lb" hidden role="dialog" aria-modal="true" aria-label="Full size">
+  <div class="stage">
+    <button class="go" data-n="-1" title="Previous (←)">‹</button>
+    <div class="img"><img alt=""></div>
+    <div class="side"></div>
+    <button class="go" data-n="1" title="Next (→)">›</button>
+  </div>
+  <div class="rib"></div>
+  <button class="x" title="Close (Esc)" aria-label="Close">✕</button>
+</div>
+<script>
+const PAGES = /*DATA*/null;
+const enc = p => p.split('/').map(encodeURIComponent).join('/');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const lb = document.getElementById('lb'), big = lb.querySelector('.img img'), side = lb.querySelector('.side'), rib = lb.querySelector('.rib');
+const cards = [...document.querySelectorAll('.card')];
+let cur = -1, ribbonBuilt = false;
+// a picture that is not here (the website has no scans): its title instead
+document.addEventListener('error', e => {
+  const i = e.target;
+  if (i.tagName !== 'IMG' || i.dataset.failed) return;
+  i.dataset.failed = 1;
+  if (i === big && big.dataset.thumb && big.src.indexOf(big.dataset.thumb) < 0) { big.src = big.dataset.thumb; return; }   // full size missing: the 560 px copy
+  i.style.cssText += ';min-height:120px;background:repeating-linear-gradient(45deg,#f1ede0 0 8px,#fbfaf4 8px 16px)';
+  i.alt = i.alt || 'picture kept in the archive';
+}, true);
+function card(i) { return cards[PAGES[i].e]; }
+function visible(i) { return !card(i).classList.contains('hide'); }
+function buildRibbon() {
+  rib.innerHTML = PAGES.map((p, i) => `<button data-i="${i}"${i && PAGES[i - 1].e !== p.e ? ' class="gap"' : ''} title="${esc(p.title)}"><img loading="lazy" src="../${enc(p.t)}" alt=""></button>`).join('');
+  ribbonBuilt = true;
+}
+function show(i) {
+  if (i < 0 || i >= PAGES.length) return;
+  cur = i;
+  const p = PAGES[i], c = card(i);
+  big.dataset.failed = ''; big.dataset.thumb = '../' + enc(p.t); big.src = '../' + enc(p.f);
+  const date = c.querySelector('.date b').textContent, why = c.querySelector('.why');
+  side.innerHTML = `<p class="pg">${esc(c.querySelector('.kind').textContent)}${p.pg ? ' · page ' + p.pg : ''}</p><h3>${esc(c.querySelector('h3').textContent)}</h3>` +
+    (p.pg ? `<p>${esc(p.title)}</p>` : '') + `<p class="d">${esc(date)}</p>${why ? `<p class="w">${esc(why.textContent)}</p>` : ''}` +
+    `<p><a href="../viewer.html?f=${encodeURIComponent(p.f)}">open in the viewer</a> · <a href="../${enc(p.f)}.md">note</a> · <a href="../${enc(p.f)}">original</a></p>` +
+    (p.text ? `<p class="t">${esc(p.text)}</p>` : '');
+  if (!ribbonBuilt) buildRibbon();
+  rib.querySelectorAll('button').forEach(b => { const k = +b.dataset.i; b.classList.toggle('cur', k === i); b.hidden = !visible(k); });
+  lb.querySelector('[data-n="-1"]').disabled = next(i, -1) < 0;
+  lb.querySelector('[data-n="1"]').disabled = next(i, 1) < 0;
+  const opening = lb.hidden;
+  lb.hidden = false; document.body.classList.add('lb-open');
+  const b = rib.querySelector('.cur');   // once it is on screen, so the ribbon has a width
+  if (b) rib.scrollTo({ left: b.offsetLeft - rib.clientWidth / 2 + b.offsetWidth / 2, behavior: opening ? 'auto' : 'smooth' });
+}
+function next(i, d) { for (let k = i + d; k >= 0 && k < PAGES.length; k += d) if (visible(k)) return k; return -1; }
+function close() {
+  lb.hidden = true; document.body.classList.remove('lb-open');
+  if (cur >= 0) card(cur).scrollIntoView({ block: 'center', behavior: 'smooth' });
+}
+document.querySelector('.tl').addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (b) show(+b.dataset.i); });
+lb.addEventListener('click', e => {
+  const g = e.target.closest('.go'), r = e.target.closest('.rib button');
+  if (g) { const k = next(cur, +g.dataset.n); if (k >= 0) show(k); }
+  if (r) show(+r.dataset.i);
+  if (e.target.closest('.x') || e.target === lb.querySelector('.img')) close();
+});
+addEventListener('keydown', e => {
+  if (lb.hidden) return;
+  if (e.key === 'Escape') close();
+  if (e.key === 'ArrowLeft' || e.key === 'PageUp') { const k = next(cur, -1); if (k >= 0) show(k); e.preventDefault(); }
+  if (e.key === 'ArrowRight' || e.key === 'PageDown') { const k = next(cur, 1); if (k >= 0) show(k); e.preventDefault(); }
+  if (e.key === 'Home') show(next(-1, 1)); if (e.key === 'End') show(next(PAGES.length, -1));
+});
+let sx = null;   // swipe on a phone
+lb.addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
+lb.addEventListener('touchend', e => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; sx = null;
+  if (Math.abs(dx) > 50) { const k = next(cur, dx < 0 ? 1 : -1); if (k >= 0) show(k); } });
+// kinds on / off; the choice is remembered on this browser
+const boxes = [...document.querySelectorAll('.filters input')];
+function filter() {
+  const on = new Set(boxes.filter(b => b.checked).map(b => b.value));
+  cards.forEach(c => c.classList.toggle('hide', !on.has(c.dataset.kind)));
+  document.querySelectorAll('.year').forEach(y => y.classList.toggle('hide', !y.querySelector('.card:not(.hide)')));   // a year with nothing left goes too
+  document.querySelectorAll('.dec').forEach(h => {   // and a decade
+    let n = h.nextElementSibling, any = false;
+    for (; n && !n.matches('.dec'); n = n.nextElementSibling) if (n.querySelector('.card:not(.hide)')) { any = true; break; }
+    h.classList.toggle('hide', !any);
+  });
+  try { localStorage.setItem('wbs-ads-off', JSON.stringify(boxes.filter(b => !b.checked).map(b => b.value))); } catch (e) {}
+}
+try { const off = JSON.parse(localStorage.getItem('wbs-ads-off') || '[]'); boxes.forEach(b => b.checked = !off.includes(b.value)); } catch (e) {}
+boxes.forEach(b => b.addEventListener('change', filter));
+filter();
+</script>
+</body>
+</html>

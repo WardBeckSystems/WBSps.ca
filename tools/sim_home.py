@@ -13,7 +13,7 @@ plugin's "repo"; "dir" is that repo's SIMULATION/ folder as the site serves it, 
 A plugin finds its art with SIM.art(id), which reads "dir" from the catalogue, so a repo can move without editing it.
 
     python3 tools/sim_home.py dirs     refresh every "dir" (after tools/nest_home.py moves clones), then run
-                                       node siumulation-plugins/tools/build_catalog.js
+                                       node tools/simulation/build_catalog.js
     python3 tools/sim_home.py move     move plugins, previews and art still in siumulation-plugins/ into their repos
                                        (a repo not cloned yet is made at wbs_home.repo_dir with git init)
     python3 tools/sim_home.py readme   write the Simulations section of each repo's README.md (between the markers)

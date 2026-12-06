@@ -226,3 +226,8 @@ hard drive recovery/
 
 # the pipeline's working tree: not published (the root site is the one copy; 404.html sends /2026/… to /…)
 /2026/
+# tools/pipeline's state stays in the archive working tree (2026/timelines): links to it, not versioned
+/tools/pipeline/data
+/tools/pipeline/logs
+/tools/pipeline/drive
+/tools/pipeline/wbs_timeline.db

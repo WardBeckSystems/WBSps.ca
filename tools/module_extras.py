@@ -31,7 +31,7 @@ Y2026 = os.path.join(ROOT, '2026')
 ENG = os.path.join(Y2026, 'Engineering')
 DB = os.path.join(Y2026, 'timelines', 'wbs_timeline.db')
 TRACES = os.path.join(Y2026, '_traces')
-CAD = os.path.join(Y2026, 'timelines', 'trace_cad.cjs')
+CAD = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'pipeline', 'trace_cad.cjs')
 ELECTRICAL = {'01', '02', '09'}
 DTYPE = re.compile(rb'data-dtype="(\d\d)"')
 

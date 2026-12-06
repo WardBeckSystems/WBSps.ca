@@ -1,0 +1,65 @@
+{
+  "_about": "What the archivist knows that the files cannot say. models: a year for a model (overrides every other date). consoles: a console's whole life; it continues when it is re-homed. Add a console or an event and re-run run_all.sh (or make_consoles.py + make_wiki.py + make_timeline.py).",
+  "models": {
+    "M436L": {
+      "year": 2014,
+      "note": "custom WBS monitor module built for WILMA: 16 fitted by 2014 (wilma for sale.htm); a homage in the 2025 meter bridge (Anthony P. Kuzub)"
+    }
+  },
+  "consoles": [
+    {
+      "name": "WILMA",
+      "model": "L3262",
+      "kind": "split L-series recording console",
+      "owner": "APK",
+      "folders": [
+        "PUBLIC/Members/APK/Wilma RAW",
+        "WBS Photos-1-001"
+      ],
+      "match": [
+        "WILMA",
+        "Project Wilma"
+      ],
+      "note": "The finest Ward-Beck L series console in the world: a joint venture between the Revolution Recording Custom Shop and APKaudio. 32 M470R, 16 M462B, 8 M462A, 8 M462, 4 M466, 16 M436L; full patchbay to EDAC, solo in place, stepped pre-amp gain, Mogami wiring, buffered VU on every input. The last WBS ever, with a custom WBS meter bridge.",
+      "modules": [
+        "M470R",
+        "M462B",
+        "M462A",
+        "M462",
+        "M466",
+        "M436L",
+        "M473A",
+        "M451",
+        "M475",
+        "M475A",
+        "M495"
+      ],
+      "life": [
+        {
+          "year": null,
+          "what": "Built as a news console",
+          "where": "Florida",
+          "source": "wilma for sale.htm"
+        },
+        {
+          "year": 2012,
+          "what": "Project Wilma: re-homed, rewired and redrawn by APKaudio",
+          "where": "Toronto",
+          "source": "Wilma.png, wiring diagram dated 2012-01-13"
+        },
+        {
+          "year": 2014,
+          "what": "Rebuilt with every modification, with 16 custom M436L monitor modules, by Anthony P. Kuzub and Joe Dunphy; recording Sarah Harmer, Whitehorse, Great Lake Swimmers, The Sadies, Buck 65 …; offered for sale",
+          "where": "Revolution Recording, Studio C, Toronto",
+          "source": "wilma for sale.htm, 2014-10-15"
+        },
+        {
+          "year": 2025,
+          "what": "Custom WBS meter bridge, a homage carrying on the M436L monitor modules: the last WBS ever",
+          "where": "",
+          "source": "Anthony P. Kuzub"
+        }
+      ]
+    }
+  ]
+}

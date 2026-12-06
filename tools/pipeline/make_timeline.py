@@ -1,0 +1,156 @@
+"""Stage 4: export the timeline database as data files and a self-contained timeline page.
+
+  timelines/data/modules.csv, jobs.csv, job_modules.csv, files.csv, dates.csv, timeline.json
+  timelines/timeline.html  (open in a browser; links point into ../Modules and ../Consoles)
+
+usage: python3 make_timeline.py DB_PATH OUT_DIR
+"""
+import csv, json, os, re, sqlite3, sys
+from collections import defaultdict
+
+DB, OUT = sys.argv[1], sys.argv[2]
+
+
+def dump(con, name, sql):
+    cur = con.execute(sql)
+    cols = [c[0] for c in cur.description]
+    rows = cur.fetchall()
+    with open(os.path.join(OUT, 'data', name), 'w', newline='', encoding='utf-8') as f:
+        w = csv.writer(f)
+        w.writerow(cols)
+        w.writerows(rows)
+    return cols, rows
+
+
+def main():
+    con = sqlite3.connect(DB)
+    os.makedirs(os.path.join(OUT, 'data'), exist_ok=True)
+    dump(con, 'modules.csv', 'SELECT * FROM modules ORDER BY category, code')
+    dump(con, 'jobs.csv', 'SELECT * FROM jobs ORDER BY year, job')
+    dump(con, 'job_modules.csv', 'SELECT * FROM job_modules ORDER BY job, code')
+    dump(con, 'files.csv', 'SELECT * FROM files ORDER BY dest')
+    dump(con, 'dates.csv', '''SELECT d.path AS document, t.page, t.kind, t.score, t.year, t.month, t.raw, t.context
+                              FROM dates t JOIN documents d ON d.id = t.doc_id ORDER BY t.year, d.path''')
+
+    files_by = defaultdict(list)
+    for dest, kind, item, year in con.execute('SELECT dest, kind, item, year FROM files'):
+        for key in [k.strip() for k in (item or '').split(',') if k.strip()]:
+            files_by[key].append((dest, kind, year))
+    jobs_for = defaultdict(list)
+    mods_for = defaultdict(list)
+    for job, code in con.execute('SELECT job, code FROM job_modules'):
+        jobs_for[code].append(job)
+        mods_for[job].append(code)
+
+    def folder_of(key, prefer):
+        own = [d for d, k, _ in files_by.get(key, []) if k == prefer]
+        return os.path.dirname(own[0]) if own else ''
+
+    def ads_of(key):
+        return sorted({d for d, k, _ in files_by.get(key, []) if k == 'ad' and not d.startswith('ADVERTISEMENTS')})
+
+    items = []
+    has_name = 'name' in [r[1] for r in con.execute('PRAGMA table_info(modules)')]
+    for code, cat, year, src, detail, conf, years, name in con.execute(
+            'SELECT code, category, year, year_source, year_detail, confidence, all_years, '
+            + ('name' if has_name else "''") + ' FROM modules'):
+        items.append({'id': code, 'type': 'model' if cat == 'CONSOLE' else 'module', 'label': code,
+                      'name': name or '', 'category': 'CONSOLE MODELS' if cat == 'CONSOLE' else cat, 'year': year,
+                      'confidence': conf or '', 'source': src or '', 'detail': detail or '',
+                      'years': [int(y) for y in (years or '').split(',') if y], 'jobs': sorted(jobs_for.get(code, [])),
+                      'files': len(files_by.get(code, [])), 'folder': folder_of(code, 'module'), 'ads': ads_of(code)})
+    for job, year, name, n in con.execute('SELECT * FROM jobs'):
+        items.append({'id': job, 'type': 'job', 'label': job, 'name': name or '', 'category': 'CONSOLES & JOBS',
+                      'year': year, 'confidence': 'certain', 'source': 'job number', 'detail':
+                      f'first two digits of {job} = 19{job[:2]}', 'years': [year], 'jobs': [],
+                      'modules': sorted(mods_for.get(job, [])), 'files': len(files_by.get(job, [])),
+                      'folder': folder_of(job, 'job'), 'ads': ads_of(job)})
+    # projects without a job number, and company events (projects.json)
+    have = {r[0] for r in con.execute("SELECT name FROM sqlite_master")}
+    if 'projects' in have:
+        for name, y0, y1, n, mods_s, _ in con.execute('SELECT * FROM projects'):
+            items.append({'id': 'P:' + name, 'type': 'project', 'label': name, 'name': f'{y0}–{y1}' if y0 and y1 and y1 != y0 else '',
+                          'category': 'CONSOLES & JOBS', 'year': y0, 'confidence': 'medium' if y0 else '',
+                          'source': 'dated files in the project', 'detail': f'{n} files', 'years': [y for y in (y0, y1) if y],
+                          'jobs': [], 'modules': [m for m in (mods_s or '').split(', ') if m], 'files': n, 'folder': '', 'ads': []})
+    reg = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'projects.json')
+    if os.path.exists(reg):
+        for y, evs in json.load(open(reg, encoding='utf-8')).get('events', {}).items():
+            for i, ev in enumerate(evs):
+                items.append({'id': f'E:{y}:{i}', 'type': 'event', 'label': ev['what'], 'name': '', 'category': 'EVENTS',
+                              'year': int(y), 'confidence': 'certain', 'source': ev.get('source', ''), 'detail': '',
+                              'years': [int(y)], 'jobs': [], 'files': 0, 'folder': '', 'ads': []})
+    # console lives (make_consoles.py): one entry per dated event, joined into a lifeline as the console is re-homed
+    if 'consoles' in have:
+        cmods = {n: json.loads(m or '[]') for n, m in con.execute('SELECT name, modules FROM consoles')}
+        for n, seq, y, what, place, src in con.execute('SELECT name, seq, year, what, place, source FROM console_life WHERE year IS NOT NULL ORDER BY name, seq'):
+            items.append({'id': f'C:{n}:{seq}', 'type': 'project', 'label': n, 'name': what + (f' — {place}' if place else ''),
+                          'category': 'CONSOLES & JOBS', 'year': y, 'confidence': 'certain', 'source': src or 'console life',
+                          'detail': what, 'years': [y], 'jobs': [], 'modules': cmods.get(n, []), 'files': 0, 'folder': '', 'ads': [],
+                          'life': n, 'page': 'PAGES/Console-' + re.sub(r'[^A-Za-z0-9]+', '-', n).strip('-') + '.html'})
+    # where each item's page is (folder index.html when it exists, else the wiki page)
+    root2026 = os.path.dirname(OUT) if os.path.basename(OUT) == 'timelines' else os.path.dirname(os.path.abspath(OUT))
+    for it in items:
+        slug = re.sub(r'[^A-Za-z0-9]+', '-', it['id'].split(':', 1)[-1]).strip('-')
+        cand = [os.path.join(it['folder'], 'index.html')] if it['folder'] else []
+        cand += ['PAGES/' + ('Job-' if it['type'] == 'job' else 'Project-' if it['type'] == 'project' else '') + slug + '.html']
+        it['page'] = it.get('page') or next((c for c in cand if os.path.exists(os.path.join(root2026, c))), '')
+    # firmware releases (software_listings.py -> data/software.json): every dated version, by device
+    releases = []
+    swp = os.path.join(OUT, 'data', 'software.json')
+    if os.path.exists(swp):
+        sw, seen = json.load(open(swp, encoding='utf-8')), set()
+        for code, v in sw['devices'].items():
+            rows = [(p['date'], p['version'] or p['unreleased'] or p['label'], p['label'] + (f" · {p['chip']}" if p['chip'] else ''), p['note'])
+                    for p in v['parts']]
+            rows += [(r['date'], r['rev'], t['title'], ' · '.join(r['notes'])) for t in v['tables'] for r in t['rows']]
+            for date, ver, where, note in rows:
+                if date and (code, date, ver) not in seen:
+                    seen.add((code, date, ver))
+                    releases.append({'dev': code, 'date': date, 'year': int(date[:4]), 'v': ver, 'where': where, 'note': note or '',
+                                     'page': 'PAGES/' + re.sub(r'[^A-Za-z0-9]+', '-', code).strip('-') + '.html'})
+        releases.sort(key=lambda r: (r['date'], r['dev']))
+    # device simulations (siumulation-plugins/plugins.js): a ▶ on the devices that have one, the rest as their own chips
+    sims = {}
+    cat_js = os.path.join(root2026, 'siumulation-plugins', 'plugins.js')
+    if os.path.exists(cat_js):
+        body = open(cat_js, encoding='utf-8').read()
+        start = body.index('=', body.index('window.SIM_CATALOG'))
+        cat, _ = json.JSONDecoder().raw_decode(body[start + 1:].lstrip())   # the array; SIM_PLUGIN_FILES follows it
+        norm = lambda s: re.sub(r'[^A-Z0-9]', '', (s or '').upper())
+        by_label = {}
+        for it in items:
+            if it['type'] in ('module', 'model'):
+                by_label.setdefault(norm(it['label']), it)
+        for e in cat:
+            if e.get('status') != 'ready':
+                continue
+            prev = f"{e.get('dir') or 'siumulation-plugins/previews/'}{e['id']}.png"   # beside the plugin in its device repo
+            sims[e['id']] = {'id': e['id'], 'name': e.get('name') or e.get('product') or e['id'], 'product': e.get('product') or '',
+                             'year': e.get('year'), 'family': e.get('family') or '', 'summary': e.get('summary') or '',
+                             'depth': e.get('depth') or '', 'tabs': [[t['id'], t['label']] for t in e.get('tabs') or []],
+                             'preview': prev if os.path.exists(os.path.join(root2026, prev)) else ''}
+            key = norm(re.split(r'[ (/]', (e.get('product') or e['id']).strip())[0])
+            it = by_label.get(key)
+            if it:
+                it.setdefault('sims', []).append(e['id'])
+            elif e.get('year'):
+                items.append({'id': 'S:' + e['id'], 'type': 'sim', 'label': e.get('product') or e['id'], 'name': e.get('summary', '')[:140],
+                              'category': 'SIMULATIONS', 'year': e['year'], 'confidence': 'certain', 'source': 'simulation catalogue',
+                              'detail': e.get('family', ''), 'years': [e['year']], 'jobs': [], 'files': 0, 'folder': '', 'ads': [],
+                              'page': '', 'sims': [e['id']]})
+    data = {'items': items, 'releases': releases, 'sims': sims, 'generated_from': os.path.basename(DB)}
+    with open(os.path.join(OUT, 'data', 'timeline.json'), 'w', encoding='utf-8') as f:
+        json.dump(data, f, indent=1)
+
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'timeline_template.html'), encoding='utf-8') as f:
+        page = f.read()
+    page = page.replace('/*DATA*/null', json.dumps(data).replace('</', '<\\/'))
+    with open(os.path.join(OUT, 'timeline.html'), 'w', encoding='utf-8') as f:
+        f.write(page)
+    dated = sum(1 for i in items if i['year'])
+    print(f'{len(items)} items ({dated} dated), {len(releases)} firmware releases, {len(sims)} simulations -> timeline.html + data/')
+
+
+if __name__ == '__main__':
+    main()

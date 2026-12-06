@@ -1,0 +1,97 @@
+"""Hover links in the viewer: where a module number is printed on a drawing, scan or manual page, link it to its wiki page.
+
+Pages that name a module (mentions table, make_mentions.py) are re-read with EasyOCR word boxes (cached in hot_boxes:
+sha256, page, image width/height, boxes JSON). Every box whose text is a known module number becomes a hotspot.
+Output 2026/_catalog/hotspots.js: window.HOTSPOTS = {dest: [[page, x0, y0, x1, y1, code], …]} with coordinates as
+fractions of the page, so they fit the image at any size (PDF pages, which the browser draws itself, are listed by page).
+
+usage: <ocr venv python> hotspots.py DB_PATH ROOT_2026   (OCR_GPU=1 for the GPU; HOTSPOTS_NO_OCR=1 to only write the file)
+"""
+import json, os, re, sqlite3, subprocess, sys, tempfile
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from make_mentions import CODE, canon
+
+DB, ROOT = sys.argv[1], os.path.abspath(sys.argv[2])
+IMG = ('.jpg', '.jpeg', '.png', '.gif', '.tif', '.tiff', '.bmp', '.webp')
+
+
+def main():
+    con = sqlite3.connect(DB, timeout=120)
+    con.execute('CREATE TABLE IF NOT EXISTS hot_boxes (sha256 TEXT, page INTEGER, w INTEGER, h INTEGER, data TEXT, PRIMARY KEY (sha256, page))')
+    known = {c for (c,) in con.execute('SELECT code FROM modules')}
+    dests = {}
+    for d, h in con.execute('SELECT dest, sha256 FROM files'):
+        dests.setdefault(h, []).append(d)
+    done = {(h, p) for h, p in con.execute('SELECT sha256, page FROM hot_boxes')}
+    todo = [(h, p) for h, p in con.execute('SELECT DISTINCT sha256, page FROM mentions ORDER BY sha256, page')
+            if (h, p) not in done and h in dests and dests[h][0].lower().endswith(IMG + ('.pdf',))]
+    print(f'{len(todo)} pages to read for word positions', flush=True)
+    if todo and os.environ.get('HOTSPOTS_NO_OCR') != '1':
+        import easyocr
+        from PIL import Image
+        Image.MAX_IMAGE_PIXELS = None
+        reader = easyocr.Reader(['en'], gpu=os.environ.get('OCR_GPU') == '1', verbose=False)
+        for i, (h, page) in enumerate(todo, 1):
+            src = os.path.join(ROOT, dests[h][0])
+            with tempfile.TemporaryDirectory() as tmp:
+                img = os.path.join(tmp, 'p.png')
+                try:
+                    if src.lower().endswith('.pdf'):
+                        subprocess.run(['pdftoppm', '-r', '150', '-gray', '-png', '-f', str(page), '-l', str(page), '-singlefile', src, img[:-4]],
+                                       capture_output=True, timeout=300)
+                    else:
+                        im = Image.open(src).convert('L')
+                        im.thumbnail((2200, 2200))
+                        im.save(img)
+                    if not os.path.exists(img):
+                        continue
+                    w, hh = Image.open(img).size
+                    try:
+                        res = reader.readtext(img)
+                    except RuntimeError:   # GPU memory: once more, smaller
+                        import torch
+                        torch.cuda.empty_cache()
+                        im = Image.open(img)
+                        im.thumbnail((1400, 1400))
+                        im.save(img)
+                        w, hh = im.size
+                        res = reader.readtext(img)
+                except Exception as e:
+                    print('skip', dests[h][0], page, e, flush=True)
+                    continue
+            boxes = [[[round(float(min(x for x, _ in b))), round(float(min(y for _, y in b))),
+                       round(float(max(x for x, _ in b))), round(float(max(y for _, y in b)))], t] for b, t, c in res]
+            con.execute('INSERT OR REPLACE INTO hot_boxes VALUES (?,?,?,?,?)', (h, page, w, hh, json.dumps(boxes)))
+            con.commit()
+            if i % 50 == 0 or i == len(todo):
+                print(f'word positions {i}/{len(todo)}', flush=True)
+    spots = {}
+    for h, page, w, hh, data in con.execute('SELECT sha256, page, w, h, data FROM hot_boxes'):
+        for (x0, y0, x1, y1), t in json.loads(data):
+            for m in CODE.finditer(t.upper()):
+                c = canon(m.group(1))
+                if c not in known:
+                    c = re.sub(r'[A-Z]+$', '', c)
+                if c not in known:
+                    continue
+                # the box holds the whole OCR phrase: narrow it to the code's share of the characters
+                n = max(1, len(t))
+                a, b = m.start() / n, m.end() / n
+                fx0, fx1 = x0 + (x1 - x0) * a, x0 + (x1 - x0) * b
+                spot = [page, round(fx0 / w, 4), round(y0 / hh, 4), round(fx1 / w, 4), round(y1 / hh, 4), c]
+                for d in dests.get(h, []):
+                    spots.setdefault(d, []).append(spot)
+    # PDF pages and pages not yet read: listed by page, without a position
+    for h, page, c in con.execute('SELECT DISTINCT sha256, page, code FROM mentions'):
+        for d in dests.get(h, []):
+            if not any(s[0] == page and s[5] == c for s in spots.get(d, [])):
+                spots.setdefault(d, []).append([page, None, None, None, None, c])
+    os.makedirs(os.path.join(ROOT, '_catalog'), exist_ok=True)
+    with open(os.path.join(ROOT, '_catalog', 'hotspots.js'), 'w', encoding='utf-8') as f:
+        f.write('window.HOTSPOTS = ' + json.dumps(spots, separators=(',', ':')) + ';\n')
+    placed = sum(1 for v in spots.values() for s in v if s[1] is not None)
+    print(f'hotspots: {placed} placed on the page, {sum(map(len, spots.values())) - placed} by page only, in {len(spots)} files')
+
+
+if __name__ == '__main__':
+    main()

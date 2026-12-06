@@ -18,7 +18,7 @@ does not have. For every published page (git ls-files *.html) and every link too
 A file is found in the repos by its name (exact, then any letter case) and then by the longest run of folder
 names it shares with the old path; a tie between repos, or a match on the name alone when the name is common,
 is left as it is and listed. Private repos are never linked (visitors would get a 404); those links are listed.
-Run after the pages are made (2026/timelines/run_all.sh, after page_chrome.py); it changes only links that are
+Run after the pages are made (tools/pipeline/run_all.sh, after page_chrome.py); it changes only links that are
 broken, so running it again changes nothing.
 """
 import argparse

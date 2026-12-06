@@ -4,7 +4,7 @@
 
     python3 tools/split_parts.py
 
-From PARTS.md (made by the inventory pipeline, 2026/timelines/make_parts.py, and tools/internal_parts.py):
+From PARTS.md (made by the inventory pipeline, tools/pipeline/make_parts.py, and tools/internal_parts.py):
   "Parts by device"   -> PAGES/Parts-by-device.md (.html): a section per device, linked to the device's wiki page
   "Full parts list"   -> PAGES/Parts-<category>.md (.html): one sheet per top category (WBS-CUSTOM, Passive,
                          Electromechanical, Semiconductor, Hardware; the small ones together as Other)

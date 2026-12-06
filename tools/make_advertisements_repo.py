@@ -9,7 +9,7 @@ with its note beside it (the site's scrubbed note when there is one). Banned / p
 import os, shutil, sys
 TOP = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.argv = ['make_site.py', os.path.join(TOP, '2026'), os.path.join(TOP, 'site')]
-sys.path.insert(0, os.path.join(TOP, '2026', 'timelines'))
+sys.path.insert(0, os.path.join(TOP, 'tools', 'pipeline'))
 import make_site as M  # noqa: E402
 sys.path.insert(0, os.path.join(TOP, 'tools'))   # run with -I: the script's folder is not on sys.path
 import wbs_home  # noqa: E402

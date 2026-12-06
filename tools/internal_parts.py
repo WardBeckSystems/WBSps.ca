@@ -327,7 +327,7 @@ def register_md(data, links):
 
 def render_wiki(out_rel, md=None):
     """Render the sheet with the site's own wiki renderer (make_html.render), then the shared chrome as on every sheet."""
-    sys.path.insert(0, os.path.join(ROOT, '2026', 'timelines'))
+    sys.path.insert(0, os.path.join(ROOT, 'tools', 'pipeline'))
     argv, sys.argv = sys.argv, ['make_html', ROOT]
     try:
         import make_html

@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ward-Beck Timeline</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+:root {
+  --desk:#2b2a27; --paper:#fbfaf4; --ink:#1f1e1c; --faint:#6d6a63; --rule:#d6d0c0; --link:#1f3f6b; --hl:#f3ecd2;
+  --job:#a8442a; --project:#7a5a2e; --event:#1f3f6b;
+  --c-in:#2f6f8f; --c-flt:#3f7f4f; --c-dyn:#8f4f2f; --c-sum:#5f4f8f; --c-rte:#2f7f7f; --c-mon:#7f6f2f; --c-met:#8f2f4f;
+  --c-amp:#4f6f2f; --fw:#0f6b6b; --c-sim:#2d6a4f; --c-pow:#6f4f4f; --c-log:#4f5f6f; --c-com:#2f5f9f; --c-con:#6f3f7f; --c-prod:#3f6f8f; --c-oth:#6d6a63;
+}
+* { box-sizing:border-box }
+html { background:var(--desk) }
+body { margin:0; padding:24px 16px 60px; color:var(--ink); font:15px/1.5 "Courier Prime","Courier New",Courier,monospace }
+.sheet { max-width:1100px; margin:0 auto; background:var(--paper); padding:clamp(20px,4vw,48px) clamp(16px,5vw,56px) 48px;
+  box-shadow:0 1px 0 #d8d4c6, 0 18px 40px rgba(0,0,0,.5) }
+.top { display:flex; flex-wrap:wrap; gap:4px 16px; color:var(--faint); margin-bottom:14px }
+a { color:var(--link); text-underline-offset:3px; text-decoration-thickness:1px } a:hover { background:var(--hl) }
+h1 { font-size:22px; margin:0 0 4px; text-transform:uppercase; letter-spacing:.04em; text-decoration:underline; text-underline-offset:6px }
+.lede { color:var(--faint); max-width:78ch; margin:8px 0 16px }
+.bar { position:sticky; top:0; z-index:5; background:var(--paper); padding:10px 0 8px; border-bottom:1px solid var(--rule);
+  display:flex; flex-wrap:wrap; gap:8px 14px; align-items:center }
+.bar input[type=search] { font:inherit; border:0; border-bottom:1.5px solid var(--ink); background:transparent; width:22ch; padding:0 4px }
+.bar label { white-space:nowrap; cursor:pointer } .bar label input { accent-color:var(--ink) }
+.decades { display:flex; flex-wrap:wrap; gap:4px 10px; width:100% } .decades a { font-weight:700 }
+.legend { display:flex; flex-wrap:wrap; gap:4px 14px; color:var(--faint); font-size:13px; margin:12px 0 0 }
+.legend span { display:inline-flex; align-items:center; gap:5px }
+.sw { width:12px; height:12px; border-radius:2px; display:inline-block }
+.sw.est { background:transparent !important; border:1.5px dashed var(--ink) }
+.decade h2 { font-size:18px; margin:30px 0 4px; text-transform:uppercase; text-decoration:underline; text-underline-offset:5px; scroll-margin-top:110px }
+/* a spine down the middle: projects on the left, the year and its events in the centre, devices on the right */
+.year { display:grid; grid-template-columns:minmax(0,1fr) 170px minmax(0,1fr); grid-template-areas:"pj y dv" "pj ev dv" "pj fw dv";
+  grid-template-rows:auto auto 1fr; gap:4px 18px; padding:10px 0; border-bottom:1px dotted var(--rule); scroll-margin-top:110px }
+.year > .y { grid-area:y; font-weight:700; font-size:18px; text-align:center }
+.year > .pj { grid-area:pj; text-align:right } .year > .pj .proj .sub { text-align:right }
+.year > .dv { grid-area:dv } .year > .ev { grid-area:ev; text-align:center; font-size:13px }
+.year > .fw { grid-area:fw; text-align:center } .year > .fw .chips { justify-content:center } .year > .fw .empty { display:none }
+.year > .ev h3 { display:none } .year > .ev .ev::before { content:"" } .year > .ev .empty { display:none }
+#tl:not(:empty) { background:linear-gradient(var(--rule), var(--rule)) center top / 1px 100% no-repeat }
+#tl { position:relative }
+#wires { position:absolute; left:0; top:0; pointer-events:none; overflow:visible; z-index:1 }
+#wires path { fill:none; stroke-width:1.2; opacity:.22; transition:opacity .15s }
+#wires path.lifeline { stroke:var(--project); stroke-width:2.2; stroke-dasharray:6 4; opacity:.75 }
+#wires.focus path { opacity:.04 } #wires.focus path.on { opacity:.95; stroke-width:2 }
+.proj.life b::before { content:"⟲ "; color:var(--faint) }
+.proj.lit, .chip.lit { outline:2px solid var(--ink); outline-offset:1px }
+.col h3 { margin:0 0 4px; font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--faint); font-weight:400 }
+.proj { margin:0 0 5px; cursor:pointer } .proj b { color:var(--job) } .proj.p b { color:var(--project) }
+.proj .sub { display:block; font-size:12.5px; color:var(--faint) }
+.chips { display:flex; flex-wrap:wrap; gap:4px }
+.chip { font:inherit; font-size:12.5px; border:0; border-radius:3px; padding:1px 6px; color:#fff; cursor:pointer; line-height:1.5 }
+.chip.medium { opacity:.82 } .chip.est { background:transparent !important; outline:1.5px dashed currentColor; outline-offset:-1.5px }
+.chip .n { opacity:.85; font-size:11px }
+.chip.fw { background:var(--fw) } .chip.fw .n::before { content:"·" }
+.chip .s { font-size:10px; margin-left:3px; opacity:.9 }   /* ▶ it has a simulation */
+#fwbars { margin:14px 0 0 } #fwbars h3 { margin:0 0 2px; font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--faint); font-weight:400 }
+#fwbars svg { width:100%; height:92px; display:block } #fwbars rect.b { fill:var(--fw); cursor:pointer } #fwbars rect.b:hover { fill:var(--ink) }
+#fwbars rect.s { fill:var(--c-sim); opacity:.35; cursor:pointer } #fwbars text { font:10px "Courier Prime",monospace; fill:var(--faint) }
+#card .prev { display:block; margin:8px 0; background:#26282b; padding:4px; text-align:center } #card .prev img { max-width:100%; max-height:170px }
+#card .tabs a { margin-right:8px; white-space:nowrap } #card ol.rel { margin:6px 0; padding-left:18px } #card ol.rel li { margin:0 0 5px }
+#card ol.rel .d { color:var(--faint); font-size:12.5px }
+.ev { margin:0 0 4px; cursor:pointer } .ev::before { content:"▸ "; color:var(--event) }
+.empty { color:#b9b3a3 }
+.hide { display:none !important }
+details.undated { margin-top:28px } details.undated summary { cursor:pointer; font-weight:700 }
+#card { position:fixed; right:16px; bottom:16px; width:min(380px, calc(100vw - 32px)); max-height:70vh; overflow:auto; background:var(--paper);
+  border:1px solid var(--ink); box-shadow:0 10px 30px rgba(0,0,0,.35); padding:14px 16px; display:none; z-index:10 }
+#card h4 { margin:0 24px 4px 0; font-size:16px } #card .x { position:absolute; right:10px; top:6px; border:0; background:none; font:inherit; font-size:18px; cursor:pointer }
+#card dl { display:grid; grid-template-columns:max-content 1fr; gap:2px 10px; margin:8px 0 } #card dt { color:var(--faint) } #card dd { margin:0; word-break:break-word }
+@media (max-width:760px) { .year { grid-template-columns:1fr; grid-template-areas:"y" "pj" "dv" "ev" "fw"; grid-template-rows:none; gap:6px }
+  .year > .y { font-size:20px; text-align:left } .year > .pj, .year > .pj .proj .sub, .year > .ev { text-align:left } #tl { background:none } }
+.foot { margin-top:36px; text-align:center; color:var(--faint); font-size:13px }
+/* across: the timeline unfolds left to right, one column a year, its projects, devices and events in bands */
+body.across .sheet { max-width:none }
+body.across #tl { display:grid; grid-auto-flow:column; grid-template-rows:repeat(6, auto); grid-auto-columns:minmax(150px, 230px);
+  overflow-x:auto; overscroll-behavior-x:contain; padding-bottom:14px; scroll-snap-type:x proximity }
+body.across .decade { display:contents }
+body.across .decade h2 { grid-row:1; grid-column:var(--c) / span var(--n); margin:18px 0 6px; position:sticky; left:0; justify-self:start; padding-right:12px }
+body.across .year { grid-row:2 / span 5; grid-column:var(--c); display:grid; grid-template-rows:subgrid; grid-template-columns:none; gap:0;
+  padding:0 14px 10px; border-bottom:0; border-left:1px dotted var(--rule); scroll-margin:0; scroll-snap-align:start }
+body.across .year > .col { padding:8px 0; border-top:1px dotted var(--rule) }
+body.across #tl { background:none }
+/* across: projects above the year, devices below it */
+body.across .year > * { grid-area:auto; text-align:left } body.across .year > .pj .proj .sub { text-align:left }
+body.across .year > .pj { grid-row:1 } body.across .year > .y { grid-row:2; padding:6px 0; border-top:2px solid var(--ink) }
+/* the time line stays mid-screen: a busy year's projects and devices scroll inside their own band */
+body.across .year > .pj, body.across .year > .dv { max-height:42vh; overflow-y:auto; scrollbar-width:thin }
+body.across .year > .pj { align-self:end }
+body.across .year > .dv { grid-row:3 } body.across .year > .ev { grid-row:4 } body.across .year > .ev h3 { display:block }
+body.across .year > .fw { grid-row:5; text-align:left; max-height:30vh; overflow-y:auto; scrollbar-width:thin } body.across .year > .fw .chips { justify-content:flex-start }
+body.across .year > .fw .empty { display:inline }
+body.across .year.hide { display:none !important }
+body.across details.undated { margin-top:18px }
+.bar .lay { margin-left:auto }
+</style>
+</head>
+<body>
+<article class="sheet">
+  <div class="top"><a href="../index.html">Index</a><a href="../Home.html">Wiki home</a><a href="../PAGES/Timeline.html">Timeline (text)</a><a href="../search.html">Search</a><a href="../status.html">Status</a></div>
+  <h1>Ward-Beck Systems timeline</h1>
+  <p class="lede" id="lede"></p>
+  <div class="bar">
+    <input type="search" id="q" placeholder="Find M460, CFTO, 1976…" aria-label="Search the timeline">
+    <label><input type="checkbox" data-f="project" checked> Projects</label>
+    <label><input type="checkbox" data-f="module" checked> Modules</label>
+    <label><input type="checkbox" data-f="product" checked> Products</label>
+    <label><input type="checkbox" data-f="model" checked> Console models</label>
+    <label><input type="checkbox" data-f="event" checked> Events</label>
+    <label title="Every dated firmware version in the engineering software listings"><input type="checkbox" data-f="fw" checked> Firmware</label>
+    <label title="Devices with an interactive simulation, and simulated projects"><input type="checkbox" data-f="sim" checked> Simulations</label>
+    <label title="Lines from each project to the modules its drawings use"><input type="checkbox" id="wireson" checked> Lines</label>
+    <label class="lay" title="Years left to right, or down the page"><input type="checkbox" id="across" checked> Left to right</label>
+    <div class="decades" id="decades"></div>
+  </div>
+  <div class="legend" id="legend"></div>
+  <div id="fwbars"></div>
+  <div id="tl"></div>
+  <details class="undated" id="undated"></details>
+  <div class="foot">An archive by Anthony Peter Kuzub · <a href="https://wbsps.kuzub.com">WBSps.Kuzub.com</a> · <a href="https://wbsps.ca">WBSps.ca</a></div>
+</article>
+<aside id="card" role="dialog" aria-label="Details"><button class="x" aria-label="Close">×</button><div id="cardbody"></div></aside>
+<script>
+const DATA = /*DATA*/null;
+const items = DATA.items;
+const byId = Object.fromEntries(items.map(i => [i.id, i]));
+const CAT = { 'INPUT-PRE-AMPS': 'in', FILTERS: 'flt', DYNAMICS: 'dyn', SUMMING: 'sum', ROUTING: 'rte', MONITORING: 'mon', METER: 'met',
+  METERING: 'met', AMPLIFIERS: 'amp', POWER: 'pow', LOGIC: 'log', COMPUTERS: 'log', COMMUNICATION: 'com', 'CONSOLE MODELS': 'con' };
+const PRODUCT_CATS = ['8200 SERIES', 'OPENGEAR', 'PODS', 'METERING', 'MICRO SERIES', 'BUDDIES', 'RTO', 'OTHER SOLUTIONS'];
+const kindOf = i => i.type === 'job' || i.type === 'project' ? 'project' : i.type === 'event' ? 'event' : i.type === 'sim' ? 'sim'
+  : i.type === 'model' ? 'model' : PRODUCT_CATS.includes(i.category) ? 'product' : 'module';
+const color = i => i.type === 'sim' ? 'var(--c-sim)' : `var(--c-${CAT[i.category] || (PRODUCT_CATS.includes(i.category) ? 'prod' : 'oth')})`;
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const rel = p => p ? '../' + p.split('/').map(encodeURIComponent).join('/') : '';
+const family = c => (c.match(/^[A-Za-z]*\d+/) || [c])[0];
+
+const REL = DATA.releases || [], SIMS = DATA.sims || {};
+const dated = items.filter(i => i.year);
+const years = [...new Set(dated.map(i => i.year).concat(REL.map(r => r.year)))].sort((a, b) => a - b);
+const relBy = {}; REL.forEach(r => ((relBy[r.year] = relBy[r.year] || {})[r.dev] = relBy[r.year][r.dev] || []).push(r));
+const nProj = items.filter(i => kindOf(i) === 'project').length;
+document.getElementById('lede').innerHTML =
+  `${nProj} projects and ${items.filter(i => ['module', 'product', 'model'].includes(kindOf(i))).length} modules, products and console models, ` +
+  `${years[0]}–${years[years.length - 1]}. <b>Projects</b> are dated by their job number (certain). <b>Devices</b> show the year of their ` +
+  `<i>earliest dated document</i>: a lower bound that moves as more of the archive is read, not a known build date. Dashed chips are estimates.` +
+  (REL.length ? ` <b>Firmware</b>: ${REL.length} dated releases from the engineering software listings, ${REL[0].year}|${REL[0].year - 1967} – ${REL[REL.length - 1].year}|${REL[REL.length - 1].year - 1967}, each with what changed.` : '') +
+  (Object.keys(SIMS).length ? ` <b>▶</b> marks the ${Object.keys(SIMS).length} devices and projects with an interactive simulation.` : '');
+const LEG = [['Projects (job no.)', 'var(--job)'], ['Projects (dated files)', 'var(--project)'], ['Input', 'var(--c-in)'], ['Filters', 'var(--c-flt)'],
+  ['Dynamics', 'var(--c-dyn)'], ['Summing', 'var(--c-sum)'], ['Routing', 'var(--c-rte)'], ['Monitoring', 'var(--c-mon)'], ['Meters', 'var(--c-met)'],
+  ['Amplifiers', 'var(--c-amp)'], ['Power', 'var(--c-pow)'], ['Logic', 'var(--c-log)'], ['Communication', 'var(--c-com)'], ['Consoles', 'var(--c-con)'],
+  ['Products', 'var(--c-prod)'], ['Firmware releases', 'var(--fw)'], ['Simulated projects', 'var(--c-sim)']];
+document.getElementById('legend').innerHTML = LEG.map(([t, c]) => `<span><i class="sw" style="background:${c}"></i>${t}</span>`).join('')
+  + '<span><i class="sw est"></i>Estimate</span>';
+
+function chipGroups(list) {   // M460, M460A, M460B … become one chip "M460 ×9"; the card lists them all
+  const g = {};
+  list.forEach(i => (g[family(i.label)] = g[family(i.label)] || []).push(i));
+  return Object.entries(g).sort((a, b) => a[0].localeCompare(b[0], undefined, { numeric: true })).map(([f, l]) => {
+    const i = l[0], est = l.every(x => x.confidence === 'family' || /low/.test(x.confidence || ''));
+    const cls = `chip ${est ? 'est' : (l.every(x => x.confidence === 'medium') ? 'medium' : '')}`;
+    const label = (l.length > 1 ? `${esc(f)} <span class="n">×${l.length}</span>` : esc(i.label)) + (l.some(x => x.sims) ? '<span class="s">▶</span>' : '');
+    return `<button class="${cls}" style="background:${color(i)}${est ? `;color:${color(i)}` : ''}" data-ids="${esc(l.map(x => x.id).join('|'))}"
+      data-k="${kindOf(i)}" title="${esc(l.map(x => x.label + (x.name ? ' — ' + x.name : '')).join('\n'))}">${label}</button>`;
+  }).join('');
+}
+function render() {
+  const decs = [...new Set(years.map(y => Math.floor(y / 10) * 10))];
+  document.getElementById('decades').innerHTML = decs.map(d => `<a href="#d${d}">${d}s</a>`).join('');
+  let col = 0;   // across: each year its own grid column
+  document.getElementById('tl').innerHTML = decs.map(d => { const ys = years.filter(y => Math.floor(y / 10) * 10 === d);
+    return `<section class="decade"><h2 id="d${d}" style="--c:${col + 1};--n:${ys.length}">${d}s</h2>` +
+    ys.map(y => {
+      const here = dated.filter(i => i.year === y);
+      const pj = here.filter(i => kindOf(i) === 'project').sort((a, b) => a.label.localeCompare(b.label));
+      const dev = here.filter(i => ['module', 'product', 'model', 'sim'].includes(kindOf(i)));
+      const fw = Object.entries(relBy[y] || {}).sort((a, b) => a[0].localeCompare(b[0], undefined, { numeric: true }));
+      const ev = here.filter(i => kindOf(i) === 'event');
+      const projHtml = pj.map(i => `<div class="proj ${i.type === 'project' ? 'p' : ''}${i.life ? ' life' : ''}" data-ids="${esc(i.id)}" data-k="project"${i.life ? ` data-life="${esc(i.life)}"` : ''}>
+          <b>${esc(i.label)}</b> ${i.type === 'job' ? esc(i.name || '') : ''}<span class="sub">${i.type === 'project'
+            ? (i.life ? esc(i.name) : esc(i.name || 'dated by its files') + ' · no job number')
+            : (i.modules && i.modules.length ? i.modules.length + ' modules referenced' : '')}</span></div>`).join('');
+      return `<div class="year" id="y${y}" style="--c:${++col}"><div class="y">${y}<small>|${y - 1967}</small></div>
+        <div class="col pj"><h3>Projects</h3>${projHtml || '<span class="empty">—</span>'}</div>
+        <div class="col dv"><h3>Devices first documented</h3><div class="chips">${dev.length ? chipGroups(dev) : '<span class="empty">—</span>'}</div></div>
+        <div class="col fw"><h3>Firmware released</h3><div class="chips">${fw.map(([d, rs]) => `<button class="chip fw" data-fw="${y}|${esc(d)}" data-k="fw"
+          title="${esc(rs.map(r => r.date + '  ' + r.v + (r.note ? ' — ' + r.note.slice(0, 80) : '')).join('\n'))}">${esc(d)}${rs.length > 1 ? ` <span class="n">${rs.length}</span>` : ''}</button>`).join('') || '<span class="empty">—</span>'}</div></div>
+        <div class="col ev"><h3>Events</h3>${ev.map(i => `<div class="ev" data-ids="${esc(i.id)}" data-k="event">${esc(i.label)}</div>`).join('') || '<span class="empty">—</span>'}</div>
+      </div>`;
+    }).join('') + '</section>'; }).join('');
+  const und = items.filter(i => !i.year && kindOf(i) !== 'event');
+  // once everything has a year, the box lists the ones dated only by similarity, so they can be checked
+  const est = items.filter(i => i.year && /estimate|existed by|family/.test(i.confidence || '') && kindOf(i) !== 'event');
+  document.getElementById('undated').innerHTML = und.length
+    ? `<summary>Not dated yet (${und.length}) — dates appear as the archive is sorted</summary>
+       <div class="chips" style="margin-top:8px">${chipGroups(und)}</div>`
+    : `<summary>Everything is dated. ${est.length} years are traced from similar models or "existed by" evidence; open one to see how</summary>
+       <div class="chips" style="margin-top:8px">${chipGroups(est)}</div>`;
+}
+render();
+
+// firmware activity: releases per year (bars) and simulations by the year they model (faint bars behind); click a year to go there
+(function fwChart() {
+  const el = document.getElementById('fwbars');
+  if (!REL.length) return;
+  const per = {}, simPer = {};
+  REL.forEach(r => per[r.year] = (per[r.year] || 0) + 1);
+  Object.values(SIMS).forEach(m => { if (m.year) simPer[m.year] = (simPer[m.year] || 0) + 1; });
+  const ys = Object.keys(per).concat(Object.keys(simPer)).map(Number), y0 = Math.min(...ys), y1 = Math.max(...ys);
+  const max = Math.max(...Object.values(per), ...Object.values(simPer)), W = 1000, H = 92, n = y1 - y0 + 1, bw = W / n;
+  const busiest = Object.entries(per).sort((a, b) => b[1] - a[1])[0];
+  let svg = '';
+  for (let y = y0; y <= y1; y++) {
+    const x = (y - y0) * bw, hs = (simPer[y] || 0) / max * (H - 26), hf = (per[y] || 0) / max * (H - 26);
+    if (hs) svg += `<rect class="s" data-jump="${y}" x="${x + 1}" y="${H - 14 - hs}" width="${bw - 2}" height="${hs}"><title>${y}|${y - 1967}: ${simPer[y]} simulation${simPer[y] > 1 ? 's' : ''}</title></rect>`;
+    if (hf) svg += `<rect class="b" data-jump="${y}" x="${x + bw * .22}" y="${H - 14 - hf}" width="${bw * .56}" height="${hf}"><title>${y}|${y - 1967}: ${per[y]} firmware release${per[y] > 1 ? 's' : ''} (${Object.keys((relBy[y] || {})).length} devices)</title></rect>`;
+    if ((y - y0) % 2 === 0 || n < 16) svg += `<text x="${x + bw / 2}" y="${H - 2}" text-anchor="middle">${y}</text>`;
+  }
+  el.innerHTML = `<h3>Firmware releases per year (dark) · simulations by the year they model (light) — busiest: ${busiest[0]}|${busiest[0] - 1967}, ${busiest[1]} releases</h3>
+    <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Firmware releases per year">${svg}</svg>`;
+})();
+
+const card = document.getElementById('card'), body = document.getElementById('cardbody');
+const simHref = (id, tab) => `../siumulation.html?plugin=${encodeURIComponent(id)}${tab ? '#' + encodeURIComponent(tab) : ''}`;
+function simBlock(ids) {   // the device's simulation: its front panel as the simulator draws it, and a way into each view
+  return (ids || []).map(id => SIMS[id]).filter(Boolean).map(m => `
+    <a class="prev" href="${simHref(m.id, (m.tabs[0] || [])[0])}" title="Open the simulation">${m.preview ? `<img src="${rel(m.preview)}" alt="${esc(m.name)} front panel" loading="lazy">` : '▶ simulation'}</a>
+    <p style="margin:4px 0"><b>▶ Simulation</b>${m.depth ? ' · ' + esc(m.depth) : ''}${m.year ? ' · ' + m.year + '|' + (m.year - 1967) : ''}<br>${esc(m.summary)}</p>
+    <p class="tabs">${m.tabs.map(([t, l]) => `<a href="${simHref(m.id, t)}">${esc(l)}</a>`).join(' ')}</p>`).join('');
+}
+function showFw(key) {   // one device's firmware releases in one year, and what changed in each
+  const [y, d] = [key.slice(0, 4), key.slice(5)];
+  const rs = (relBy[y] || {})[d] || [];
+  const dev = byId[d], allN = REL.filter(r => r.dev === d).length;
+  body.innerHTML = `<h4>${esc(d)} — firmware ${y}|${y - 1967}</h4>
+    <ol class="rel">${rs.map(r => `<li><b>${esc(r.v)}</b> <span class="d">${esc(r.date)} · ${esc(r.where)}</span>${r.note ? '<br>' + esc(r.note) : ''}</li>`).join('')}</ol>
+    <p class="d" style="color:var(--faint)">${allN} dated release${allN > 1 ? 's' : ''} of the ${esc(d)} in the software listings, ${
+      [...new Set(REL.filter(r => r.dev === d).map(r => r.year))].map(x => `<a href="#y${x}" data-jump="${x}">${x}</a>`).join(' · ')}</p>
+    ${simBlock(dev && dev.sims)}
+    <p><a href="${rel(rs[0].page)}#software">Software, versions and changes →</a>${dev && dev.page ? ` · <a href="${rel(dev.page)}">device page →</a>` : ''}</p>`;
+  card.style.display = 'block';
+}
+function show(ids) {
+  const list = ids.split('|').map(id => byId[id]).filter(Boolean);
+  body.innerHTML = list.map(i => {
+    const rows = [['Year', i.year ? (i.type === 'job' ? i.year + '|' + (i.year - 1967) + ' (job number)' : i.year + '|' + (i.year - 1967) + ' (earliest evidence)') : 'not dated yet'],
+      ['Category', i.category], ['How dated', [i.source, i.confidence].filter(Boolean).join(' · ')], ['Evidence', i.detail],
+      ['Files', i.files || '']].filter(r => r[1]);
+    const mods = (i.modules || []).slice(0, 30).map(c => byId[c] ? `<a href="#" data-ids="${esc(c)}">${esc(c)}</a>` : esc(c)).join(', ');
+    const jobs = (i.jobs || []).map(j => `<a href="#" data-ids="${esc(j)}">${esc(j)}</a>`).join(', ');
+    return `<h4>${esc(i.label)}${i.name && i.type !== 'project' ? ' — ' + esc(i.name) : ''}</h4>
+      <dl>${rows.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}
+      ${mods ? `<dt>Modules</dt><dd>${mods}</dd>` : ''}${jobs ? `<dt>Used in</dt><dd>${jobs}</dd>` : ''}</dl>
+      ${simBlock(i.sims)}
+      ${REL.some(r => r.dev === i.id) ? `<p>Firmware: ${REL.filter(r => r.dev === i.id).length} dated releases, ${
+        [...new Set(REL.filter(r => r.dev === i.id).map(r => r.year))].map(x => `<a href="#y${x}" data-jump="${x}">${x}</a>`).join(' · ')}</p>` : ''}
+      ${i.page ? `<p><a href="${rel(i.page)}">Open the page →</a></p>` : ''}`;
+  }).join('<hr>');
+  card.style.display = 'block';
+}
+// hover a project or module for its details; a click pins the card so it stays while you read it
+let pinned = false, shown = '';
+const close = () => { card.style.display = 'none'; pinned = false; shown = ''; };
+document.addEventListener('click', e => {
+  const j = e.target.closest('[data-jump]');
+  if (j) { e.preventDefault(); document.getElementById('y' + j.dataset.jump)?.scrollIntoView({ behavior: 'smooth', block: 'start', inline: 'start' }); return; }
+  const f = e.target.closest('[data-fw]');
+  if (f) { showFw(f.dataset.fw); shown = f.dataset.fw; pinned = true; return; }
+  const t = e.target.closest('[data-ids]');
+  if (!t) return;
+  if (t.tagName === 'A') e.preventDefault();
+  show(t.dataset.ids); shown = t.dataset.ids; pinned = true;
+});
+document.getElementById('tl').addEventListener('mouseover', e => {
+  const f = e.target.closest('[data-fw]');
+  if (f) { if (!pinned && f.dataset.fw !== shown) { showFw(f.dataset.fw); shown = f.dataset.fw; } return; }
+  const t = e.target.closest('[data-ids]');
+  if (pinned || !t || t.dataset.ids === shown) return;
+  show(t.dataset.ids); shown = t.dataset.ids;
+});
+document.getElementById('tl').addEventListener('mouseleave', () => { if (!pinned) close(); });
+card.querySelector('.x').onclick = close;
+document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+
+function applyFilters() {
+  const q = document.getElementById('q').value.trim().toLowerCase();
+  const on = new Set([...document.querySelectorAll('.bar input[data-f]')].filter(c => c.checked).map(c => c.dataset.f));
+  document.querySelectorAll('#tl [data-ids], #undated [data-ids]').forEach(el => {
+    const list = el.dataset.ids.split('|').map(id => byId[id]).filter(Boolean);
+    const text = list.map(i => [i.label, i.name, i.category, i.year].join(' ')).join(' ').toLowerCase();
+    el.classList.toggle('hide', !on.has(el.dataset.k) || (q && !text.includes(q)));
+  });
+  document.querySelectorAll('#tl [data-fw]').forEach(el => {
+    const [y, d] = [el.dataset.fw.slice(0, 4), el.dataset.fw.slice(5)];
+    const text = ((relBy[y] || {})[d] || []).map(r => [d, r.v, r.where, r.note, r.date].join(' ')).join(' ').toLowerCase();
+    el.classList.toggle('hide', !on.has('fw') || (q && !text.includes(q)));
+  });
+  document.querySelectorAll('.year').forEach(y => {
+    const any = y.querySelector('[data-ids]:not(.hide), [data-fw]:not(.hide)') || (q && y.querySelector('.y').textContent.includes(q));
+    y.classList.toggle('hide', !any);
+  });
+}
+document.getElementById('q').addEventListener('input', applyFilters);
+document.querySelectorAll('.bar input[data-f]').forEach(c => c.addEventListener('change', applyFilters));
+
+// spaghetti: a line from each project / job to every module it uses (job_modules: listed, or named in its drawings)
+const tl = document.getElementById('tl');
+const NS = 'http://www.w3.org/2000/svg';
+const hue = s => { let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0)) % 360; return h; };
+let chipIndex = null;
+function drawWires() {
+  tl.querySelector('#wires')?.remove();
+  if (!document.getElementById('wireson').checked) return;
+  chipIndex = {};
+  tl.querySelectorAll('.chip[data-ids]').forEach(el => { if (!el.classList.contains('hide') && el.offsetParent) el.dataset.ids.split('|').forEach(id => chipIndex[id] = el); });
+  const svg = document.createElementNS(NS, 'svg');
+  svg.id = 'wires';
+  svg.setAttribute('width', tl.scrollWidth); svg.setAttribute('height', tl.scrollHeight);
+  const box = tl.getBoundingClientRect();
+  tl.querySelectorAll('.proj[data-ids]').forEach(p => {
+    if (p.classList.contains('hide') || !p.offsetParent) return;
+    const i = byId[p.dataset.ids];
+    if (!i || !(i.modules || []).length) return;
+    const a = (p.querySelector(".sub") || p).getBoundingClientRect();
+    const ox = tl.scrollLeft, across = document.body.classList.contains('across');
+    const x1 = (across ? a.left + 20 : Math.min(a.right, a.left + 260)) - box.left + ox, y1 = (across ? a.bottom : a.top + a.height / 2) - box.top;
+    const col = `hsl(${hue(i.id)} 55% 38%)`;
+    new Set(i.modules.map(c => chipIndex[c]).filter(Boolean)).forEach(c => {
+      const b = c.getBoundingClientRect();
+      const path = document.createElementNS(NS, 'path');
+      if (across) {   // down from the project to its modules' chips, in this year or later ones
+        const x2 = b.left + b.width / 2 - box.left + ox, y2 = b.top - box.top, bend = Math.max(40, Math.abs(y2 - y1) * .5);
+        path.setAttribute('d', `M${x1},${y1} C${x1},${y1 + bend} ${x2},${y2 - bend} ${x2},${y2}`);
+      } else {
+        const x2 = b.left - box.left, y2 = b.top + b.height / 2 - box.top, bend = Math.max(60, Math.abs(y2 - y1) * .25);
+        path.setAttribute('d', `M${x1},${y1} C${x1 + bend},${y1} ${x2 - bend},${y2} ${x2},${y2}`);
+      }
+      path.setAttribute('stroke', col);
+      path.dataset.p = p.dataset.ids; path.dataset.c = c.dataset.ids;
+      svg.appendChild(path);
+    });
+  });
+  // lifelines: a console carries on when it is re-homed: join each console's entries, year after year
+  const lives = {};
+  tl.querySelectorAll('.proj[data-life]').forEach(p => { if (!p.classList.contains('hide') && p.offsetParent) (lives[p.dataset.life] = lives[p.dataset.life] || []).push(p); });
+  Object.entries(lives).forEach(([n, ps], lane) => {   // each console its own lane and colour in the margin
+    for (let k = 1; k < ps.length; k++) {
+      const a = ps[k - 1].getBoundingClientRect(), b = ps[k].getBoundingClientRect(), ox = tl.scrollLeft;
+      const path = document.createElementNS(NS, 'path');
+      if (document.body.classList.contains('across')) {   // an arc over the years between, each console its own height
+        const y = Math.min(a.top, b.top) - box.top - 6 - (lane % 6) * 5, x1 = a.left + 10 - box.left + ox, x2 = b.left + 10 - box.left + ox;
+        path.setAttribute('d', `M${x1},${a.top - box.top} C${x1},${y - 16} ${x2},${y - 16} ${x2},${b.top - box.top}`);
+      } else {
+        const x = Math.min(a.left, b.left) - box.left - 8 - (lane % 6) * 5, y1 = a.top + 10 - box.top, y2 = b.top + 10 - box.top;
+        path.setAttribute('d', `M${a.left - box.left},${y1} C${x - 16},${y1} ${x - 16},${y2} ${b.left - box.left},${y2}`);
+      }
+      path.setAttribute('class', 'lifeline');
+      path.style.stroke = `hsl(${hue(n)} 50% 36%)`;
+      path.dataset.p = ps[k].dataset.ids; path.dataset.c = '';
+      svg.appendChild(path);
+    }
+  });
+  tl.appendChild(svg);
+}
+function focusWires(el) {
+  const svg = tl.querySelector('#wires');
+  tl.querySelectorAll('.lit').forEach(x => x.classList.remove('lit'));
+  if (!svg) return;
+  svg.classList.toggle('focus', !!el);
+  svg.querySelectorAll('path').forEach(p => p.classList.remove('on'));
+  if (!el) return;
+  const key = el.dataset.ids, isProj = el.classList.contains('proj');
+  svg.querySelectorAll('path').forEach(p => {
+    if ((isProj ? p.dataset.p : p.dataset.c) !== key) return;
+    p.classList.add('on');
+    tl.querySelectorAll(isProj ? '.chip[data-ids]' : '.proj[data-ids]').forEach(x => { if (x.dataset.ids === (isProj ? p.dataset.c : p.dataset.p)) x.classList.add('lit'); });
+  });
+  el.classList.add('lit');
+}
+tl.addEventListener('mouseover', e => { const t = e.target.closest('.proj[data-ids], .chip[data-ids]'); if (t) focusWires(t); });
+tl.addEventListener('mouseleave', () => focusWires(null));
+let wt; const redraw = () => { clearTimeout(wt); wt = setTimeout(drawWires, 120); };
+window.addEventListener('resize', redraw);
+tl.addEventListener('scroll', redraw, true);   // a band scrolled inside its year: its lines follow
+document.getElementById('wireson').addEventListener('change', drawWires);
+document.getElementById('q').addEventListener('input', redraw);
+document.querySelectorAll('.bar input[data-f]').forEach(c => c.addEventListener('change', redraw));
+// across: the wheel turns the timeline's pages left and right while there is more of it that way
+tl.addEventListener('wheel', e => {
+  if (!document.body.classList.contains('across') || e.shiftKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+  const max = tl.scrollWidth - tl.clientWidth;
+  if ((e.deltaY > 0 && tl.scrollLeft < max - 1) || (e.deltaY < 0 && tl.scrollLeft > 0)) { e.preventDefault(); tl.scrollLeft += e.deltaY; }
+}, { passive: false });
+const lay = document.getElementById('across');
+try { if (localStorage.getItem('wbs-timeline-down') === '1') lay.checked = false; } catch {}
+const setLayout = () => {
+  document.body.classList.toggle('across', lay.checked);
+  try { localStorage.setItem('wbs-timeline-down', lay.checked ? '0' : '1'); } catch {}
+  drawWires();
+};
+lay.addEventListener('change', setLayout);
+document.getElementById('decades').addEventListener('click', e => {   // across: a decade link slides the timeline there
+  const a = e.target.closest('a');
+  if (!a || !lay.checked) return;
+  e.preventDefault();
+  const h = document.getElementById(a.getAttribute('href').slice(1));
+  const first = h ? [...tl.querySelectorAll('.year')].find(x => x.style.getPropertyValue('--c').trim() === h.style.getPropertyValue('--c').trim()) : null;
+  if (first) tl.scrollTo({ left: first.offsetLeft - tl.offsetLeft, behavior: 'smooth' });
+});
+document.body.classList.toggle('across', lay.checked);
+document.fonts?.ready.then(drawWires); drawWires();
+</script>
+</body>
+</html>

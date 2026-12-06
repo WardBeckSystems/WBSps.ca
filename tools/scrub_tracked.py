@@ -9,7 +9,7 @@ import os, subprocess, sys
 TOP = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 dry = '--dry-run' in sys.argv
 sys.argv = ['make_site.py', os.path.join(TOP, '2026'), os.path.join(TOP, 'site')]
-sys.path.insert(0, os.path.join(TOP, '2026', 'timelines'))
+sys.path.insert(0, os.path.join(TOP, 'tools', 'pipeline'))
 import make_site as M  # noqa: E402  (its ban list and scrub())
 
 files = subprocess.run(['git', '-C', TOP, 'ls-files', '-z', '--', '2026'], capture_output=True, text=True).stdout.split('\0')

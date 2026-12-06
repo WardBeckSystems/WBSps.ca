@@ -2,7 +2,7 @@
    TEMPLATE — copy this file to add a product to the WBS Device Simulator.
    1. Copy to SIMULATION/<id>.js in the device's own repository (e.g. PRODUCTS.AMS/SIMULATION/ams82.js), change id/name.
    2. Add {id, file, repo, folder, family, tier, status} to siumulation-plugins/_manifest.json, then run
-      python3 tools/sim_home.py dirs  and  node siumulation-plugins/tools/build_catalog.js.
+      python3 tools/sim_home.py dirs  and  node tools/simulation/build_catalog.js.
    3. Open siumulation.html; the product appears in the "Product plugin" menu.
 
    The core (siumulation.html) gives you:

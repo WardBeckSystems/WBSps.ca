@@ -14,7 +14,7 @@ docker compose down           # stop it
 - `2026/` is the web root. `WBSps.env/` (the originals) is served at `/WBSps.env/`, so the "open original" links work.
 - Both are mounted read-only, so the container can never change the archive.
 - It is bound to 127.0.0.1. To share it on your local network, change the port line in `docker-compose.yml` to `"8067:80"`.
-- Nothing needs rebuilding in the container: re-run `2026/timelines/run_all.sh` and refresh the browser.
+- Nothing needs rebuilding in the container: re-run `tools/pipeline/run_all.sh` and refresh the browser.
 - The timeline database, scripts and `.git` are never served.
 
 ## Local FTP Service

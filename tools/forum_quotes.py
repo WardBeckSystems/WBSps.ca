@@ -14,7 +14,7 @@ taken out. Quoted replies ([quote]) are dropped (the post they quote is there al
 
 Attachments: each is compared first (SHA-256) with every file the archive holds (wbs_timeline.db files / documents);
 one the archive has already links to that copy. The rest are copied into the module's PHOTOS/FORUM/ and OCR'd
-(2026/timelines/ocr_media.py, the archive's OCR, which reads each distinct file once); their text goes under the
+(tools/pipeline/ocr_media.py, the archive's OCR, which reads each distinct file once); their text goes under the
 picture in FORUM.md.
 
     python3 tools/forum_quotes.py [--no-ocr] [M470 ...]
@@ -39,7 +39,7 @@ Y2026 = os.path.join(ROOT, '2026')
 SRC = os.path.join(Y2026, '_private', 'wbsps - website ARCHIVE')
 DB = os.path.join(Y2026, 'timelines', 'wbs_timeline.db')
 OCR_PY = os.path.join(ROOT, 'public', 'extractors', 'ocr_tool', 'venv-gpu', 'bin', 'python')
-OCR = os.path.join(Y2026, 'timelines', 'ocr_media.py')
+OCR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'pipeline', 'ocr_media.py')
 OCR_EXT = {'.jpg', '.jpeg', '.png', '.gif', '.pdf', '.tif', '.tiff', '.bmp'}
 TABLES = ('smf_boards', 'smf_topics', 'smf_messages', 'smf_attachments')
 ESC = {'n': '\n', 'r': '\r', 't': '\t', '0': ''}

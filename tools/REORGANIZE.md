@@ -25,7 +25,8 @@ WBSps.ca/                        the published site (GitHub Pages serves the roo
   PAGES/                         wiki pages that are not one device: years, people, series, transformers, registers
   PHOTOS/ DOCUMENTS/ ADVERTISEMENTS/ Engineering/ "WEBSITE HISTORY"/
                                  submodules -> their repos; every .md sidecar beside its picture IN the repo
-  tools/                         the whole pipeline (today 2026/timelines, 2026/Engineering/_tools, tools/)
+  tools/                         the whole pipeline: tools/pipeline (was 2026/timelines), tools/engineering
+                                 (was Engineering/_tools), tools/ (done 2026-12-06; see tools/README.md)
   WBSps.env/  (gitignored)       pipeline state and private material: _catalog db, _sidecars, _traces,
                                  _previews, _packages, extractors, _inbox, _private
 ```
