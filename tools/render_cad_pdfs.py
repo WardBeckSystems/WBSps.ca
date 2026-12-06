@@ -19,7 +19,7 @@ OrCAD Capture .DSN, OrCAD SDT .sch; kicad-cli 9 opens only native .kicad_sch and
 
 Reads:   every .dwg / .SchDoc / .sch / .cdr / Gerber + drill file under ROOT
 Writes:  FOO.pdf (or <job> GERBERS.pdf) beside each source, FOO.pdf.md sidecars, a line in the source's .md;
-         one row per item appended to render_cad_pdfs.log.tsv at the WBSps.ca root
+         one row per item appended to tools/render_cad_pdfs.log.tsv
 Status:  active
 Rerun:   yes; skips PDFs that are up to date and never overwrites a PDF it did not make (--force redoes its own)
 Needs:   LibreDWG dwg2dxf, LibreOffice (cdr), a venv with ezdxf>=1.3, gerbonara, olefile, PyMuPDF (made by --setup;
@@ -63,7 +63,7 @@ VPY = os.path.join(VENV, 'bin', 'python')
 DWG2DXF = shutil.which('dwg2dxf') or os.path.expanduser('~/.local/bin/dwg2dxf')
 LIBREDWG = '0.13.4'
 CREATOR = 'WBS render_cad_pdfs'
-LOG = os.path.join(HERE, 'render_cad_pdfs.log.tsv')   # at the root, where the script lived until 2026-12-06
+LOG = os.path.join(HERE, 'tools', 'render_cad_pdfs.log.tsv')   # beside the script
 PAGE_L, PAGE_P = (17 * 72, 11 * 72), (11 * 72, 17 * 72)      # 11x17 sheet, landscape / portrait (points)
 
 GERBER_EXT = re.compile(r'\.(gtl|gbl|gto|gbo|gts|gbs|gtp|gbp|gko|gm\d+|gd\d+|gg\d+|g\d+|gp\d+|gpt|gpb|gbr|ger|pho|art|'

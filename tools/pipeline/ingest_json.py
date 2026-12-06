@@ -17,7 +17,7 @@ Paths written when the archive was called WBSps.ca (PROJECT_DIR/WBSps.ca/...) ar
 One file's history:  SELECT seq, stage, json(data) FROM file_history WHERE target = '...';
 
 Reads:   DB tables files, documents, pages, dates; ARCHIVE_DIR's *.meta.json, *.exif.json, *.ocr.json sidecars;
-         PROJECT_DIR/dataset_catalog.json and PROJECT_DIR/manual_inventory.json
+         PROJECT_DIR/tools/pipeline/dataset_catalog.json and manual_inventory.json
 Writes:  DB table blobs and view file_history (dropped and made again)
 Status:  active (run_all.sh)
 Rerun:   safe: the blobs table is rebuilt from scratch every run
@@ -91,7 +91,7 @@ def main():
                      json.dumps(obj, ensure_ascii=False).encode('utf-8')))
 
     # 10: original archive catalogue
-    cat_path = os.path.join(PROJECT, 'dataset_catalog.json')
+    cat_path = os.path.join(PROJECT, 'tools', 'pipeline', 'dataset_catalog.json')
     if os.path.exists(cat_path):
         with open(cat_path, encoding='utf-8') as f:
             cat = json.load(f)
@@ -117,7 +117,7 @@ def main():
     print(n, 'sidecars stored')
 
     # 50: physical manual inventory rows, attached to every copied file that names the same job or module
-    inv_path = os.path.join(PROJECT, 'manual_inventory.json')
+    inv_path = os.path.join(PROJECT, 'tools', 'pipeline', 'manual_inventory.json')
     if os.path.exists(inv_path):
         with open(inv_path, encoding='utf-8') as f:
             inv = json.load(f)

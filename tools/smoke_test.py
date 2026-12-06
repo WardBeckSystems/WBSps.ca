@@ -43,7 +43,7 @@ ENDPOINTS = [
     ("wbsps.ca (HTTP)",            "http://wbsps.ca/"),
     ("wbsps.ca /search.html",      "https://wbsps.ca/search.html"),
     ("wbsps.ca /viewer.html",      "https://wbsps.ca/viewer.html"),
-    ("wbsps.ca /rotation_audit",   "https://wbsps.ca/rotation_audit.html"),
+    ("wbsps.ca /rotation_audit",   "https://wbsps.ca/tools/pipeline/rotation_audit.html"),
     ("wbsps.ca /PARTS",            "https://wbsps.ca/PARTS.html"),
     ("wbsps.ca WBS_Logo.svg",      "https://wbsps.ca/WBS_Logo.svg"),
     ("wbsps.ca wbs_panel.js",      "https://wbsps.ca/_catalog/wbs_panel.js"),

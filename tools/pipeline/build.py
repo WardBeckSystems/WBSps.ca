@@ -19,7 +19,7 @@ their repo; a code with no repo gets a plain folder there.
 
 Reads:   ARCHIVE_DIR (WBSps.ca/WBSps.env), DB tables documents, pages, dates, file_mtimes, prices, title_blocks,
          2026/Engineering/Scans/*/scans.db, data/inferred_years.json, data/wbs_photos_1_001_titleblocks.json,
-         projects.json (here), manual_inventory.json beside WBSps.env
+         projects.json (here), tools/pipeline/manual_inventory.json
 Writes:  with --apply: files + .md notes under OUT_ROOT; DB tables modules, jobs, job_modules, files, projects (dropped
          and rebuilt), documents.path for PDFs. --db-only: the tables, no files. Neither: a plan printed, nothing written
 Status:  active (run_all.sh; scan_one.py imports products_in, codes_in, device_folder, category, safe)
@@ -408,8 +408,8 @@ def main():
         names = [n for n, _ in j['names'].most_common() if n]
         j['name'] = names[0] if names else ''
 
-    # job numbers listed in the physical manual inventory (manual_inventory.json next to WBSps.env)
-    inv_path = os.path.join(os.path.dirname(os.path.abspath(ARCHIVE)), 'manual_inventory.json')
+    # job numbers listed in the physical manual inventory (tools/pipeline/manual_inventory.json)
+    inv_path = os.path.join(HERE, 'manual_inventory.json')
     if os.path.exists(inv_path):
         with open(inv_path, encoding='utf-8') as fh:
             inventory = json.load(fh)

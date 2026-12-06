@@ -15,7 +15,7 @@ Reads:   DB (modules, jobs, job_modules, files, prices, title_blocks, dates, bom
          ROOT_2026 (WBSps.ca/2026, the archive working tree: Engineering/RTO-144, Engineering/IO, Engineering/PCB/boards.json,
          _packages, siumulation-plugins/_manifest.json and plugins.js, _catalog/models/index.json); tools/pipeline/data
          (sim_links.json, device_links.json, names.json, inferred_years.json, software.json), projects.json;
-         PROJECT_DIR/manual_inventory.json (PROJECT_DIR = the WBSps.ca repo)
+         PROJECT_DIR/tools/pipeline/manual_inventory.json (PROJECT_DIR = the WBSps.ca repo)
 Writes:  ROOT_2026/Home.md, ROOT_2026/PAGES/*.md and PAGES/wbs_spice.js (overwritten); Engineering/IO pinout SVGs;
          DB column modules.name; tools/pipeline/data/software.json
 Status:  active (run_all.sh runs it twice: before and after make_packages.py)
@@ -47,7 +47,7 @@ sys.path.insert(0, os.path.join(TOP, 'tools'))
 from module_layout import module_dir_of, note_for  # noqa: E402  module files: note in <M>/OCR/; elsewhere beside the file
 
 # Set by main() from the command line, before build() runs (nothing is read at import).
-DB = ROOT = PROJECT = PAGES = None
+DB = ROOT = PROJECT = PAGES = OUT = None
 SIM_PAGES, SIM_NAMES, MODELS, DEVICE_LINKS, SIM_FOOTNOTES = {}, {}, set(), {}, {}
 
 
@@ -238,14 +238,16 @@ def write(name, text):
 
 
 def main():
-    global DB, ROOT, PROJECT, PAGES, SIM_PAGES, SIM_NAMES, MODELS, DEVICE_LINKS, SIM_FOOTNOTES
+    global DB, ROOT, PROJECT, PAGES, OUT, SIM_PAGES, SIM_NAMES, MODELS, DEVICE_LINKS, SIM_FOOTNOTES
     ap = argparse.ArgumentParser(description=__doc__.split('\n', 1)[0])
     ap.add_argument('db', nargs='?', default=os.path.join(HERE, 'wbs_timeline.db'), help='the timeline database')
     ap.add_argument('root', nargs='?', default=os.path.join(TOP, '2026'), help='the archive working tree (default: WBSps.ca/2026)')
     ap.add_argument('project', nargs='?', default=TOP, help='the folder with manual_inventory.json (default: the WBSps.ca repo)')
+    ap.add_argument('--out', help='where Home.md and PAGES/ are written (default: ROOT_2026)')
     args = ap.parse_args()
     DB, ROOT, PROJECT = args.db, os.path.abspath(args.root), args.project
-    PAGES = os.path.join(ROOT, 'PAGES')
+    OUT = os.path.abspath(args.out or ROOT)
+    PAGES = os.path.join(OUT, 'PAGES')
     # was read from TOP/2026 at import whatever ROOT was; now from the ROOT given
     SIM_PAGES, SIM_NAMES = _sim_links()
     MODELS, DEVICE_LINKS, SIM_FOOTNOTES = _models(), _device_links(), _sim_footnotes()
@@ -564,7 +566,7 @@ def build():
             reg_by_code[code].append((w, item, ev))
 
     inv = defaultdict(list)
-    inv_path = os.path.join(PROJECT, 'manual_inventory.json')
+    inv_path = os.path.join(PROJECT, 'tools', 'pipeline', 'manual_inventory.json')
     if os.path.exists(inv_path):
         for r in _json(inv_path):
             for k in set(re.findall(r'\b(?:R?M\d{3,4}[A-Z]{0,3}|[6-9]\d{4,5}|POD\d+[A-Z]?)\b', r['item'] + ' ' + r['project'])):
@@ -1308,7 +1310,7 @@ def build():
             '| `PARTS/`, `PARTS.md` | inventory and parts |',
             '| `PAGES/` | the wiki pages |',
             '| `timelines/` | database, data exports, scripts, visual timeline |', '']
-    with open(os.path.join(ROOT, 'Home.md'), 'w', encoding='utf-8') as f:
+    with open(os.path.join(OUT, 'Home.md'), 'w', encoding='utf-8') as f:
         f.write('\n'.join(home))
     print(f'wiki: {len(os.listdir(PAGES))} pages in PAGES/ + Home.md')
 
