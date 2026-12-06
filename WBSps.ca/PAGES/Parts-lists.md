@@ -46,7 +46,7 @@ Component lists found in the archive's manuals and engineering files, by board. 
 | 1986 - M463AB - Submaster Module (2) | [M463AB](../Github.WardBeckSystems/MODULES/SUMMING/MODULES.SUMMING.M463AB-Submaster-Module/) | 11 | Ph ilips, Ph il ips, Philips | 1986 - M463AB - Submaster Module (2).pdf |
 | 1986 - M463AC - Master Module (2) | [M463AC](../Github.WardBeckSystems/MODULES/SUMMING/MODULES.SUMMING.M463AC-Master-Module/) | 5 | Phil i ps, Ph il i ps | 1986 - M463AC - Master Module (2).pdf |
 | 3-102 | [M416](../Github.WardBeckSystems/MODULES/AMPLIFIERS/MODULES.AMPLIFIERS.M416-Cue-Amplifier/) | 23 |  | 04a963a4027a0073f2c9253cf8069c0ec451e91dffd63fd54de660eec9df957a#1 |
-| 4-060 | [MP1](MP1.md) | 1 |  | 2e8f6016920a30842fbf6a9e0cc1ce6acea50cae8876ea880ed32e9abec8b65e#1 |
+| 4-060 | [MP1](../Github.WardBeckSystems/PRODUCTS/PRODUCTS.MP-8100/MP1/README.md) | 1 |  | 2e8f6016920a30842fbf6a9e0cc1ce6acea50cae8876ea880ed32e9abec8b65e#1 |
 | 4-109 | [M461](../Github.WardBeckSystems/MODULES/INPUT-PRE-AMPS/MODULES.INPUT-PRE-AMPS.M461-Input-Module/) | 2 |  | 740127a47a940c134f978fb72b9c90ec35c121606b916837853306af1e338118#1 |
 | 4-109 | [M464](../Github.WardBeckSystems/MODULES/FILTERS/MODULES.FILTERS.M464-High-Pass-Low-Pass-Filter/) | 7 |  | 0e20c8a07427a20f685fab8f54dda9e605c0907b97e287fb04132eb00a6b4f32#1 |
 | 4-109 | [M465](../Github.WardBeckSystems/MODULES/DYNAMICS/MODULES.DYNAMICS.M465-Reverb-Module/) | 16 |  | 240bd81366e519ca29efb26aef4ab81480e73e1148aca9ea6eebeec3d3c8ee6c#1 |
@@ -160,7 +160,7 @@ Component lists found in the archive's manuals and engineering files, by board. 
 | M808C | [M808C](../Github.WardBeckSystems/MODULES/AMPLIFIERS/MODULES.AMPLIFIERS.M808C-Relay-Switcher/) | 7 | 1N746A, 2N6731, 4K7 | M808C.WP |
 | M8200 | [M8200](../Github.WardBeckSystems/MODULES/AMPLIFIERS/MODULES.AMPLIFIERS.M8200-Microphone-Preamplifier/) | 15 |  | f3ccece0299f3b1753a9e3083d3a2d4e721a4a1d274260c126fdebef0ac12aab#1 |
 | M8205#6 | [M8205](../Github.WardBeckSystems/MODULES/AMPLIFIERS/MODULES.AMPLIFIERS.M8205-Audio-Distribution-Amplifier/) | 14 | Bourns, Kemet, 2N4401 | M8205#6.WP |
-| M8205B#6 | [M8205B](M8205B.md) | 15 | Bourns, Kemet, 2N4401 | M8205B#6.WP |
+| M8205B#6 | [M8205B](../Github.WardBeckSystems/PRODUCTS/PRODUCTS.MF8200/M8205B/README.md) | 15 | Bourns, Kemet, 2N4401 | M8205B#6.WP |
 | M8207 | [M8207](../Github.WardBeckSystems/MODULES/DYNAMICS/MODULES.DYNAMICS.M8207-Audio-Compressor-Limiter/) | 36 | Piher, 75, 1K | M8207.WP |
 | M8208 | [M8208](../Github.WardBeckSystems/MODULES/AMPLIFIERS/MODULES.AMPLIFIERS.M8208-Remote-Level-Distribution-Amplifier/) | 40 | Piher, 75, ITT | M8208.WP |
 | M901A#5 | [M901A](../Github.WardBeckSystems/MODULES/RENAISSANCE/MODULES.RENAISSANCE.M901A-Universal-Input-Module/) | 112 | Piher, 22K, 929705-01-03 | M901A#5.WP |
@@ -173,8 +173,8 @@ Component lists found in the archive's manuals and engineering files, by board. 
 | M924 | [M924](../Github.WardBeckSystems/MODULES/RENAISSANCE/MODULES.RENAISSANCE.M924-Power-Supply/) | 13 | Wima, 1N1202A, 1N4751A | M924.WP |
 | M924A | [M924A](../Github.WardBeckSystems/MODULES/RENAISSANCE/MODULES.RENAISSANCE.M924A-Power-Supply/) | 13 | Wima, 1N1202A, 1N4751A | M924A.WP |
 | MF82-4 | — | 5 | SA14-288, SA14-289, 307-24-00-02 | MF82-4.WP |
-| MP1 | [MP1](MP1.md) | 2 |  | ff1ec4e4a4567ef3e132e4c9e0ac38a41ca05757e4645dadb9efeb5accc4c172#1 |
-| POD5SRV | [POD5](POD5.md) | 119 | CR25, MRS25F, R01MF | POD5SRV.WPD |
+| MP1 | [MP1](../Github.WardBeckSystems/PRODUCTS/PRODUCTS.MP-8100/MP1/README.md) | 2 |  | ff1ec4e4a4567ef3e132e4c9e0ac38a41ca05757e4645dadb9efeb5accc4c172#1 |
+| POD5SRV | [POD5](../Github.WardBeckSystems/PRODUCTS/PRODUCTS.PODS/POD5/README.md) | 119 | CR25, MRS25F, R01MF | POD5SRV.WPD |
 | RS8216 | — | 4 | SA14-300, SA14-301, MDL.500 | RS8216.WP |
 | SA14-076 | [M521](../Github.WardBeckSystems/MODULES/INPUT-PRE-AMPS/MODULES.INPUT-PRE-AMPS.M521-Stereo-Input-Module/) | 20 |  | 4f77bc512b8994f065daa16cbd2cc11edc14ca5e44380ff286b38812c25fd09e#1 |
 | SA14-077 | [M521](../Github.WardBeckSystems/MODULES/INPUT-PRE-AMPS/MODULES.INPUT-PRE-AMPS.M521-Stereo-Input-Module/) | 9 |  | 6ffbb95c0b60552f7bbc6d4c66e4b1155a9fa9ed787520ece6fe70bb3e977bf2#1 |
@@ -187,7 +187,7 @@ Component lists found in the archive's manuals and engineering files, by board. 
 | SA14-101 | [M609](../Github.WardBeckSystems/MODULES/AMPLIFIERS/MODULES.AMPLIFIERS.M609-Remote-Sensitivity-Distribution-Amplifier/) | 1 |  | 74a385b79730a85dc4ef741dbc20c67f73d961c3897ffded548f39006e6e6351#1 |
 | SA14-109 | [M462C](../Github.WardBeckSystems/MODULES/FILTERS/MODULES.FILTERS.M462C-Stereo-Equalizer-Module/) | 18 |  | cffa0d4c8bf71c833ffa02e3f76f9e016498a13e9fc17bded08e35a33199a402#37 |
 | SA14-109 | [M528](../Github.WardBeckSystems/MODULES/SUMMING/MODULES.SUMMING.M528-Dual-Auxiliary-Module/) | 8 |  | 3f62f40ddd9b116ca28eb7a16703d8fae42c904e577cb5f6ea13c016dc58396c#1 |
-| SA14-121 | [MP1](MP1.md) | 2 |  | b6dbe0e6ea818974f749440e0bdb509ddd0502314d632a1d2ed0527469e99e44#1 |
+| SA14-121 | [MP1](../Github.WardBeckSystems/PRODUCTS/PRODUCTS.MP-8100/MP1/README.md) | 2 |  | b6dbe0e6ea818974f749440e0bdb509ddd0502314d632a1d2ed0527469e99e44#1 |
 | SA14-122 | [M5200A](../Github.WardBeckSystems/MODULES/INPUT-PRE-AMPS/MODULES.INPUT-PRE-AMPS.M5200A-Controller-Module/) | 3 |  | 6c20a764690b138b7e725a94b9bb9732a99a9feba90083a95ba3607eda13bc65#39 |
 | SA14-123 | [M5200A](../Github.WardBeckSystems/MODULES/INPUT-PRE-AMPS/MODULES.INPUT-PRE-AMPS.M5200A-Controller-Module/) | 31 |  | 46f6318cae1f9d4d0c0df5d8dfe5090dcc99637b745a0080bfddddfc986f4370#1 |
 | SA14-124 | [M529](../Github.WardBeckSystems/MODULES/COMMUNICATION/MODULES.COMMUNICATION.M529-Communications-Module/) | 30 |  | 0a8ab500584ef048f9658e4ed4ae4726bbe809f5e752fd33ca12d3673e189f06#25 |

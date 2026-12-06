@@ -71,6 +71,22 @@ SITE_PART = {n: ('SIMULATION/',) for n in (
     'PRODUCTS.QTP', 'PRODUCTS.QUBE', 'PRODUCTS.RLM', 'PRODUCTS.SERIALBOX', 'PRODUCTS.SLM', 'PRODUCTS.XTM4')}
 
 
+def _own_pages():
+    """Each SITE_PART repo's own pages go on the site too (2026-12-06): its root index.html and the device pages
+    tools/device_pages_home.py moved in from PAGES/ (tools/device_pages_home.tsv), where PAGES/<DEVICE>.html redirects."""
+    try:
+        rows = [l.rstrip('\n').split('\t') for l in open(os.path.join(TOP, 'tools', 'device_pages_home.tsv'), encoding='utf-8')
+                if l.strip() and not l.startswith('#')]
+    except OSError:
+        rows = []
+    for name in SITE_PART:
+        own = [r[1].split('/' + name + '/', 1)[1] for r in rows if len(r) > 2 and r[2] == name and '/' + name + '/' in r[1]]
+        SITE_PART[name] = ('SIMULATION/', 'index.html', *sorted(own))
+
+
+_own_pages()
+
+
 def git(d, *a, inp=None):
     r = subprocess.run(['git', '-C', d, *a], capture_output=True, input=inp)
     if r.returncode:

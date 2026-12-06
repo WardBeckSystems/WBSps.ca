@@ -13,7 +13,7 @@ title: "Sub-assemblies (n-nnn)"
 
 [1977|10](Year-1977.md) · 1 drawing
 
-Used in: [M405P](../Github.WardBeckSystems/MODULES/METER/MODULES.METER.M405P-Extended-Range-VU-Meter/), [MP1](MP1.md)
+Used in: [M405P](../Github.WardBeckSystems/MODULES/METER/MODULES.METER.M405P-Extended-Range-VU-Meter/), [MP1](../Github.WardBeckSystems/PRODUCTS/PRODUCTS.MP-8100/MP1/README.md)
 
 [1977 - A 9404 - PC MOUNTING BRKT. PPM-(2-107) - ISS 1.png](../PHOTOS/Drawings/1977%20-%20A%209404%20-%20PC%20MOUNTING%20BRKT.%20PPM-%282-107%29%20-%20ISS%201.png)
 

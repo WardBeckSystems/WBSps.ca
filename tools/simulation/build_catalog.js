@@ -29,7 +29,7 @@
  * Related: tools/sim_home.py, tools/simulation/make_previews.js
  */
 const fs = require('fs'), path = require('path'), vm = require('vm');
-const dir = path.join(__dirname, '..', '..', 'siumulation-plugins'), ROOT = path.dirname(dir);   // this script: tools/simulation
+const dir = path.join(__dirname, '..', '..', 'WBSps.ca', 'siumulation-plugins'), ROOT = path.dirname(dir);   // this script: tools/simulation; the site root is WBSps.ca/
 const args = process.argv.slice(2);
 if (args.includes('--help') || args.includes('-h')) {
   console.log(require('fs').readFileSync(__filename, 'utf8').match(/\/\*\*([\s\S]*?)\*\//)[1].replace(/^ \* ?/gm, ''));

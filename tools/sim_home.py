@@ -50,7 +50,7 @@ from wbs_home import HOME, repo_dir, nest, repos   # noqa: E402
 TOP = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PLUG = os.path.join(TOP, 'WBSps.ca', 'siumulation-plugins')
 MANIFEST = os.path.join(PLUG, '_manifest.json')
-SITE_HOME = os.path.relpath(HOME, TOP)   # WBSps.ca/Github.WardBeckSystems: the clones sit at their site paths
+SITE_HOME = os.path.relpath(HOME, os.path.join(TOP, 'WBSps.ca'))   # Github.WardBeckSystems: the clones' path on the site (its root is WBSps.ca/)
 OLD = 'siumulation-plugins/assets/'
 SITE = 'https://wardbecksystems.github.io/WBSps.ca/'
 BEGIN, END = '<!-- simulations: tools/sim_home.py -->', '<!-- /simulations -->'
@@ -82,8 +82,10 @@ def save(m):
 
 def dirs(m):
     names = sorted(set(repos()) | {e['repo'] for e in m})
-    for e in m:
-        e['dir'] = f'{SITE_HOME}/{nest(e["repo"], names)}/SIMULATION/'
+    for e in m:   # where the clone is (a project inside its index repo: Console/R2K (model)), else where it belongs
+        d = repos().get(e['repo'])
+        where = os.path.relpath(d, HOME).replace(os.sep, '/') if d else nest(e['repo'], names)
+        e['dir'] = f'{SITE_HOME}/{where}/SIMULATION/'
     return m
 
 

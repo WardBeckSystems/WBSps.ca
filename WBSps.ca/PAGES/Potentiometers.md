@@ -526,7 +526,7 @@ Low-impedance (300 ohm) log pot, quad gang, used as a console-level attenuator i
 
 Clarostat · [folder](https://github.com/WardBeckSystems/Potentiometers/tree/main/10-065)
 
-**Used in:** [M8205](M8205.md) R14, [M8205B](M8205B.md) R14,  M8204A (M8205W board), [M921](M921.md) R100
+**Used in:** [M8205](M8205.md) R14, [M8205B](../Github.WardBeckSystems/PRODUCTS/PRODUCTS.MF8200/M8205B/README.md) R14,  M8204A (M8205W board), [M921](M921.md) R100
 
 Taper never stated in any source (null). Gain/level pot on the 8200-series DA (trimmers on the same board are Bourns 3006P).
 

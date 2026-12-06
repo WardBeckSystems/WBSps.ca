@@ -25,7 +25,7 @@ Ward-Beck's factory test procedures, set-up and adjustment sheets and calibratio
 
 ## Calibration
 
-- [A 12011 · Volume indicator pad board calibration](../PHOTOS/Drawings/1976%20-%20A%2012011%20-%20VOLUME%20INDICATOR%20PAD%20BOARD%20CALIBRATION%20-%20DRN%20A.%20Schubert%20-%20ISS%203%20(2).jpg) (Dec. 6, 1976|9, drawn by A. Schubert, issue 3): the resistor values R2-R4 that set the VU meter's 0 VU from +4 to +20 dBm, on pad board [2-107](Register-Sub-assemblies-n-nnn.md#2-107) at the meter studs (the PPM/VU meter board, used on [MP1](MP1.md)).
+- [A 12011 · Volume indicator pad board calibration](../PHOTOS/Drawings/1976%20-%20A%2012011%20-%20VOLUME%20INDICATOR%20PAD%20BOARD%20CALIBRATION%20-%20DRN%20A.%20Schubert%20-%20ISS%203%20(2).jpg) (Dec. 6, 1976|9, drawn by A. Schubert, issue 3): the resistor values R2-R4 that set the VU meter's 0 VU from +4 to +20 dBm, on pad board [2-107](Register-Sub-assemblies-n-nnn.md#2-107) at the meter studs (the PPM/VU meter board, used on [MP1](../Github.WardBeckSystems/PRODUCTS/PRODUCTS.MP-8100/MP1/README.md)).
 
 ## Product test reports (2009-2016)
 

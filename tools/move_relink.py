@@ -189,7 +189,9 @@ def main():
             for s in SITES:
                 if url.startswith(s):
                     path = unquote(url[len(s):])
-                    new = url_path(remap(path, pairs, exact))
+                    full = path if under(path, SITE_ROOT) else SITE_ROOT + '/' + path   # its repo path (pairs are)
+                    moved = remap(full, pairs, exact)
+                    new = url_path(moved) if moved != full else url_path(remap(path, pairs, exact))
                     if new != path:
                         links += 1
                         return pre + s + quote(new, safe=SAFE)

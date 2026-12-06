@@ -363,11 +363,12 @@ function activate(id){
   openTab(want);
   refreshPicker(); syncTransport();
   const wl = ((window.SIM_WIKI||{})[p.id]||[]);   // the wiki's device page(s) for this product (timelines/sim_links.py)
-  $('#wikiLink').innerHTML = wl.map(c=>'<a href="PAGES/'+encodeURIComponent(c)+'.html">'+c+' wiki page</a>').join(' · ');
+  const hp = (window.SIM_HERE||{}).pages||{};   // a repo's own simulator: its device pages are in the repo
+  $('#wikiLink').innerHTML = wl.map(c=>'<a href="'+(hp[c]||'PAGES/'+encodeURIComponent(c)+'.html')+'">'+c+(hp[c]?'':' wiki')+' page</a>').join(' · ');
 }
 function openTab(id){
   const tb = active.tabs.find(t=>t.id===id); if(!tb) return;
-  activeTab = id; history.replaceState(null,'','?plugin='+active.id+'#'+id);
+  activeTab = id; history.replaceState(null,'',location.pathname+'?plugin='+active.id+'#'+id);
   document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on', b.dataset.id===id));
   for (const k in listeners) listeners[k] = [];
   const m=$('#main'); m.innerHTML='';
@@ -408,6 +409,10 @@ window.addEventListener('resize', ()=>SIM.refresh());
 function plugFile(e){ return (e.dir || 'siumulation-plugins/') + e.file; }
 function loadScript(src){ return new Promise((res)=>{ const s=document.createElement('script'); s.src=src; s.onload=res; s.onerror=()=>{ console.warn('Plugin failed to load: '+src); res(); }; document.body.appendChild(s); }); }
 loadScript('siumulation-plugins/wiki_links.js').then(()=>loadScript('siumulation-plugins/plugins.js')).then(async ()=>{
+  /* A repo's own simulator page (<repo>/SIMULATION/index.html, tools/device_pages_home.py) runs this core with
+     SIM_HERE = {repo, dir, pages}: only that repo's plugins, loaded from the repo's own SIMULATION/ folder. */
+  const here = window.SIM_HERE;
+  if (here && window.SIM_CATALOG){ window.SIM_CATALOG = window.SIM_CATALOG.filter(e=>e.repo===here.repo); window.SIM_CATALOG.forEach(e=>{ e.dir = here.dir; }); }
   const qs = new URLSearchParams(location.search), only = qs.get('load'), want = qs.get('plugin');   // ?load=xyz.js tests one plugin on its own
   if (only){ pendingWant = want; const e=(window.SIM_CATALOG||[]).find(x=>x.file===only); await loadScript(e ? plugFile(e) : only); }
   else if (window.SIM_CATALOG){

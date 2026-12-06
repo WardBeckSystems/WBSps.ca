@@ -405,7 +405,7 @@ Used in: 880134 CFTO ST console (1988), ST Series stereo console (1985)
 
 Clarostat
 
-Used in:  M8204A (M8205W board), [M8205B](M8205B.md), [M8205](M8205.md), [M921](M921.md)
+Used in:  M8204A (M8205W board), [M8205B](../Github.WardBeckSystems/PRODUCTS/PRODUCTS.MF8200/M8205B/README.md), [M8205](M8205.md), [M921](M921.md)
 
 <a id="10-066"></a>
 
