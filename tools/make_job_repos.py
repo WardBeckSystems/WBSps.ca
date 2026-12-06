@@ -13,8 +13,7 @@ number go under Console/_other/. The helpers (collect, kind_of, files_of, page, 
 are what tools/make_project_repos.py builds on: since 2026-11-26 every project is its own repo (CONSOLE.*,
 INTERCOM.*) and Console / Intercom are submodule indexes, so this script's own run is history.
 
-Reads:   2026/Consoles/<decade>/<job folders>; 2026/timelines/data/jobs.csv (years); PUBLISHED (Products/Consoles,
-         the site's old copy: gone now, see Status)
+Reads:   2026/Consoles/<decade>/<job folders>; 2026/timelines/data/jobs.csv (years)
 Writes:  (old layout) Console/ and Intercom/ at the WBSps.ca root: every job folder, README.md, jobs.csv, .gitignore,
          after emptying them (only .git, .gitignore, .gitmodules are kept)
 Status:  library (imported by tools/make_project_repos.py); its own run is one-off (done 2026-11-26: the job-number
@@ -50,7 +49,9 @@ from urllib.parse import quote
 
 TOP = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(TOP, '2026', 'Consoles')
-PUBLISHED = os.path.join(TOP, 'Products', 'Consoles')   # the site's copy: what may be public (Products/ is gone)
+# What may be public is decided by tools/pipeline/make_site.py's ban list + scrub() (make_project_repos.site_gate);
+# the site's old scrubbed copy, Products/Consoles, was removed 2026-12-04. Only this script's retired main() named it.
+PUBLISHED = None
 JOBS_CSV = os.path.join(TOP, '2026', 'timelines', 'data', 'jobs.csv')
 SITE = 'https://wardbecksystems.github.io/WBSps.ca/2026/Consoles/'
 GITIGNORE = os.path.join(TOP, 'tools', 'module.gitignore')

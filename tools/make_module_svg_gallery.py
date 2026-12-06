@@ -12,20 +12,18 @@ panel / no panel / drawings not traced) work in the page. Every link is relative
 Reads:   the module folders (2026/Modules/<CAT>/<M> links to the clones, tools/modules_home.py) and their kind
          folders; siumulation-plugins/_manifest.json and each SIMULATION/assets/; the PRODUCTS.PODS and
          CONSOLE.MODEL.R2K clones (tools/wbs_home.py)
-Writes:  the page, by default Products/Modules/svg.html (or --out PATH)
-Status:  broken (its home Products/Modules/ was removed 2026-12-04 with the rest of Products/ and the page with it; it
-         refuses the default until the user chooses a new home: pass --out). Fixed 2026-12-06: the POD and R2K
-         sections crashed on the many simulator asset folders and read the gone 2026/Products/PODS and Consoles/.
+Writes:  the page, by default PAGES/Module-SVGs.html (or --out PATH)
+Status:  active (home PAGES/Module-SVGs.html since 2026-12-06; Products/Modules/svg.html went with Products/)
 Rerun:   safe: the page is written whole each time
 Needs:   standard library
 
 Usage:
     python3 tools/make_module_svg_gallery.py --help
     python3 tools/make_module_svg_gallery.py --dry-run                    # the counts the page would show; nothing written
-    python3 tools/make_module_svg_gallery.py --out PAGES/Module-SVGs.html # write the page there (links made relative to it)
+    python3 tools/make_module_svg_gallery.py                              # write PAGES/Module-SVGs.html
 
 Tutorial:
-    1. Decide where the page lives on the site (Products/ is gone); pass that path with --out every time.
+    1. The page lives at PAGES/Module-SVGs.html (linked from the wiki); --out only to try it elsewhere.
     2. Run after new panels or traces (tools/make_panels.py, tools/module_extras.py), then the site skin
        (tools/pipeline/page_chrome.py) if the page should wear it.
     3. Open the page: modules with no front panel show "no front panel yet"; use the filter to list them.
@@ -46,8 +44,8 @@ import modules_home  # noqa: E402  the module folders (2026/Modules/<CAT>/<M> ->
 import wbs_home  # noqa: E402  where each repo's clone is
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-MODS = os.path.join(ROOT, 'Products', 'Modules')   # the page's old home (removed 2026-12-04): main() sets both from --out
-OUT = os.path.join(MODS, 'svg.html')
+MODS = os.path.join(ROOT, 'PAGES')   # the page's home since 2026-12-06 (was Products/Modules/svg.html); --out moves it
+OUT = os.path.join(MODS, 'Module-SVGs.html')
 SCAN = re.compile(r'\.(jpe?g|png|tiff?|pdf)$', re.I)
 DRAWING_KINDS = ('MECHANICAL', 'SCHEMATICS', 'PINOUTS')
 e = html.escape
@@ -217,7 +215,7 @@ def products():
 def main():
     global OUT, MODS
     ap = argparse.ArgumentParser(description='svg.html: every module and its SVGs on one page.')
-    ap.add_argument('--out', help='where to write the page (default Products/Modules/svg.html, whose folder is gone)')
+    ap.add_argument('--out', help='where to write the page (default PAGES/Module-SVGs.html)')
     ap.add_argument('--dry-run', action='store_true', help='print the counts, write nothing')
     a = ap.parse_args()
     if a.out:

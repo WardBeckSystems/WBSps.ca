@@ -18,14 +18,20 @@ description: Work safely in a workspace of many git repos and submodules shared 
 6. **Leave uncommitted work you don't understand alone;** ask its owner or the user.
 7. **Bulk tools write into submodules too.** Snapshot `git diff --name-only` (and in submodules) before running
    one; afterwards revert only what it changed outside your target.
-8. **Push as the right account** (`gh auth status`); for one command use that account's token, don't switch for
+8. **One checkout per repository, where git says it is.** An index repo (a repo of submodules) is the home of its
+   projects: clone them inside it at its paths, and have the parent reference the index, not each project again. A repo
+   that several repos build on is a submodule of each (a reference). Before retiring a stray clone, prove it holds
+   nothing unique: no commits off any remote, no changed or untracked file that is not identical in the kept copy.
+9. **Push as the right account** (`gh auth status`); for one command use that account's token, don't switch for
    everyone.
 
 ## WBSps.ca (`T=/home/anthony/Documents/GitProjects/WBSps.ca/tools`)
 
-- Every clone lives under `WBSps.ca/Github.WardBeckSystems/`, nested by family (`MODULES/<CAT>/…`, `CONSOLE/…`,
-  `CONSOLE/MODEL/…`, `SUBASSEMBLY/…`, `INTERCOM/…`, `PRODUCTS/…`). In Python:
+- Every clone lives under `WBSps.ca/Github.WardBeckSystems/`, nested by family (`MODULES/<CAT>/…`, `SUBASSEMBLY/…`,
+  `PRODUCTS/…`); console and intercom projects inside their index repos (`CONSOLE/Console/<job folder>`,
+  `INTERCOM/Intercom/<job folder>`). Audit: `$T/one_copy.py` (duplicates, not home, double references). In Python:
   `sys.path.insert(0, T); from wbs_home import repo_dir, nest, repos, HOME`.
+- New console / intercom project: `$T/make_project_repos.py` (cloned inside its index; `--index` registers it).
 - Move a folder's files into its repo, commit, push: `$T/distribute_to_repo.py`. Create queued repos:
   `$T/create_repos.py`. Re-file clones when a family reaches ten: `$T/nest_home.py`. Everything pushed?
   `$T/verify_repos.py`.

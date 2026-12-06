@@ -12,6 +12,8 @@ for every git checkout (a `.git` folder or file), groups them by GitHub URL and 
               somewhere other than inside that index at the path the index gives;
   EMPTY       a submodule folder of an index that holds no checkout (only the gitlink);
   DOUBLE REF  a repository registered both by WBSps.ca and by an index repo (the index should be the only one).
+  shared      (not a fault) one repository that several repos register as their own submodule (Generators in the XTM
+              and the Tap): each checkout is a reference its parent needs to build.
 
 Reads:   every .git under the WBSps.ca root (node_modules, site/ and symlinks skipped); each .gitmodules
 Writes:  nothing (a report on stdout; --json for machines)
@@ -91,6 +93,19 @@ def gitmodules(repo):
     return [(v['path'], v['url']) for v in by.values() if 'path' in v and 'url' in v]
 
 
+def registered(path, top):
+    """True when path is a submodule its parent checkout registers (a gitlink), i.e. a reference, not a stray copy."""
+    d = os.path.dirname(path)
+    while d.startswith(top) and len(d) >= len(top):
+        if os.path.exists(os.path.join(d, '.git')):
+            rel = os.path.relpath(path, d)
+            return bool(git(d, 'ls-files', '-s', '--', rel).startswith('160000'))
+        if d == top:
+            break
+        d = os.path.dirname(d)
+    return False
+
+
 def state(path, fetch=False):
     if fetch:
         git(path, 'fetch', '-q')
@@ -111,6 +126,7 @@ def audit(top, fetch=False):
             found.setdefault(u, []).append(p)
     root_mods = {norm(u): os.path.join(top, p) for p, u in gitmodules(top)}
     report = {'duplicate': [], 'not_home': [], 'empty': [], 'double_ref': []}
+    shared = []
     # index repos: any checkout whose .gitmodules lists other repos of the archive
     index_home = {}
     top_url = norm(git(top, 'remote', 'get-url', 'origin'))
@@ -123,7 +139,10 @@ def audit(top, fetch=False):
             for sp, su in gitmodules(p):
                 index_home.setdefault(norm(su), (p, os.path.join(p, sp)))
     for u, paths in sorted(found.items()):
-        if len(paths) > 1:
+        if len(paths) > 1 and all(registered(p, top) for p in paths) and \
+                len({os.path.dirname(p) for p in paths}) == len(paths):
+            shared.append({'url': u, 'copies': [os.path.relpath(p, top) for p in sorted(paths)]})
+        elif len(paths) > 1:
             report['duplicate'].append({'url': u, 'copies': [dict(path=os.path.relpath(p, top), **state(p, fetch))
                                                              for p in sorted(paths)]})
     for u, (idx, want) in sorted(index_home.items()):
@@ -138,7 +157,7 @@ def audit(top, fetch=False):
         if u in root_mods:
             report['double_ref'].append({'url': u, 'index': os.path.relpath(idx, top),
                                          'root_path': os.path.relpath(root_mods[u], top)})
-    return report
+    return report, shared
 
 
 def main():
@@ -148,11 +167,13 @@ def main():
     ap.add_argument('--fetch', action='store_true', help='git fetch each duplicate first (network)')
     ap.add_argument('--json', action='store_true', help='print the report as JSON')
     a = ap.parse_args()
-    rep = audit(os.path.abspath(a.root), a.fetch)
+    rep, shared = audit(os.path.abspath(a.root), a.fetch)
     if a.json:
-        json.dump(rep, sys.stdout, indent=1)
+        json.dump(dict(rep, shared=shared), sys.stdout, indent=1)
         print()
     else:
+        for d in shared:
+            print(f"shared      {d['url']}  (a submodule of {len(d['copies'])} repos: {', '.join(d['copies'])})")
         for d in rep['duplicate']:
             print(f"DUPLICATE   {d['url']}")
             for c in d['copies']:

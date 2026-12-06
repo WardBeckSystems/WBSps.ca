@@ -16,7 +16,7 @@ A tool nobody can rerun safely is lost. Each script documents itself; the catalo
 
 Reads:   <inputs>
 Writes:  <the result: files / pages / repos it makes or changes>
-Status:  active | library (imported by …) | runtime (served on the site) | one-off (done YYYY-MM-DD: what) | broken (why)
+Status:  active | library (imported by …) | runtime (served on the site) | one-off (done YYYY-MM-DD: what) | broken (why)   — retired tools leave the folder
 Rerun:   <safe? idempotent? what it overwrites>
 Needs:   <programs, packages, credentials — or "standard library only">
 
@@ -39,7 +39,9 @@ Related: tools/y.py
 - Keep public names when others import it (`grep -rn "import x\|from x" tools`). Keep old positional arguments.
 - Paths from the project's helper, never hand-built (WBSps.ca: `tools/wbs_home.py` `repo_dir(name)`).
 - Commits name their paths (`git commit -- <paths>`) — other sessions share the index.
-- Finished migrations are kept, marked `one-off`, not deleted: they are the record of what was done.
+- A one-off still worth rerunning stays, marked `one-off (done DATE: what)`. One whose work is done and whose inputs are
+  gone is retired: removed, and listed (path, last commit, purpose, what it did) so `git show <commit>:<path>` restores it
+  (WBSps.ca: `tools/RETIRED.tsv`, shown in the catalogue).
 - Read the code and `git log -- <file>` for the facts; never invent behaviour in the docstring.
 
 ## The catalogue

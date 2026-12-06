@@ -7,20 +7,27 @@ disagree, the rule wins; when a rule is wrong, change it here.
 ## 1. One home for everything
 
 1. **Every repository lives in `WBSps.ca/Github.WardBeckSystems/`**, the official local copy, never under `Products/`,
-   `2026/` or `Console/`. Names repeated ten or more times are kept in a folder: `MODULES/<CAT>/`, `CONSOLE/` (and
-   `CONSOLE/MODEL/`), `INTERCOM/`, `SUBASSEMBLY/`, `PRODUCTS/`. Each repo's own folder keeps its full GitHub name, and a
-   family's index repo sits in its family's folder (`CONSOLE/Console`).
-2. **Code never builds a clone path by hand.** Use `tools/wbs_home.py`: `repo_dir(name)` finds a repo, `nest(name)`
-   says where a new one goes, `path_re()` reads one out of a path. `tools/nest_home.py` re-files the clones when a
+   `2026/` or `Console/`. Names repeated ten or more times are kept in a folder: `MODULES/<CAT>/`, `SUBASSEMBLY/`,
+   `PRODUCTS/`. Each repo's own folder keeps its full GitHub name. The repos under the WBSps.ca root itself (the XTM,
+   the Tap, Plugin-Core, YOU_TUBE) are the registered working copies; never a second clone of them in the home.
+2. **The disk represents git: one checkout per repository, where git says it is** (user, 2026-12-06: "folders are git
+   repos", "don't duplicate anything, reference one another"). A family's **index repo is the one home of its
+   projects**: every CONSOLE.\* / CONSOLE.MODEL.\* clone is checked out inside `CONSOLE/Console/<job folder>` and every
+   INTERCOM.\* inside `INTERCOM/Intercom/<job folder>`, at the path the index's `.gitmodules` gives. WBSps.ca registers
+   the index, never its projects again. A repo several repos build on (Generators in the XTM and the Tap) is a
+   submodule of each: that is a reference, not a copy. Check with `tools/one_copy.py` (exit 0: "one copy of
+   everything"); retire a stray clone only when its line says "clean, nothing unpushed" (`gio trash`).
+3. **Code never builds a clone path by hand.** Use `tools/wbs_home.py`: `repo_dir(name)` finds a repo (inside its index
+   too), `nest(name)` says where a new one goes, `path_re()` reads one out of a path. `tools/nest_home.py` re-files the clones when a
    family reaches ten.
-3. **`Products/` is being phased out.** Anything in it belongs in its repo.
-4. **`2026/` is the pipeline's working tree, not the site.** It is untracked. Code that matters (the tracer,
+4. **`Products/` is gone** (2026-12-04). Anything in it belongs in its repo.
+5. **`2026/` is the pipeline's working tree, not the site.** It is untracked. Code that matters (the tracer,
    `2026/extractors/`) must get a repo of its own before it is lost.
-5. **Public repos only as submodules.** A private one (Microcom, PRODUCTS.\*, ENGINEERING.\*, RECOVERY.\*) breaks the Pages
+6. **Public repos only as submodules.** A private one (Microcom, PRODUCTS.\*, ENGINEERING.\*, RECOVERY.\*) breaks the Pages
    build. Check visibility with `gh` before registering.
-6. **`.gitignore` ignores the home folder and lets each registered family through with a `!` line.** Add the line when
+7. **`.gitignore` ignores the home folder and lets each registered family through with a `!` line.** Add the line when
    you register a new family.
-7. **One fact, one place.** A module's data lives in its own repo. Copies are allowed only where the user asked for them:
+8. **One fact, one place.** A module's data lives in its own repo. Copies are allowed only where the user asked for them:
    sub-assembly drawings in two places, the drawings beside the KiCad symbol.
 
 ## 2. Data first; everything else is synthesized
@@ -107,6 +114,11 @@ disagree, the rule wins; when a rule is wrong, change it here.
    published is read from its repo.
 5. **Audit links politely** (Pages answers too fast with 429s).
 6. **Never publish claude.ai artifacts:** make local HTML or PDF files.
+7. **An index repo's projects are published through it:** `pages_build.py` reads Console's and Intercom's gitlinks, and
+   `404.html` sends a big file to its project's own repo (`_catalog/index_homes.js`, written by
+   `tools/make_project_repos.py --index`).
+8. **Check links before pushing:** `python3 tools/qc_links.py --changed` (files in registered submodules count as
+   published); after a move, `tools/move_relink.py OLD NEW ...` rewrites every link to it.
 
 ## 8. The video series (YOU_TUBE)
 
@@ -128,6 +140,11 @@ disagree, the rule wins; when a rule is wrong, change it here.
    - A JavaScript bundle like KiCanvas is loaded as a module (`type="module"`), so its names don't clash with the page's.
 7. **Ask only for what is the user's to decide;** otherwise pick the sensible default, do it, and say so.
 8. **Report faithfully:** what was done, what was checked, what was not, and what is waiting on whom.
+9. **Tools live in `tools/`** (mirrored to the private WBSps.ca-Site-building-tools: `tools/tools_repo.sh push`). Each
+   carries the tutorial docstring (purpose, function, Reads / Writes / Status / Rerun / Needs, Usage, Tutorial,
+   Related), `--help` and an honest `--dry-run`; `tools/make_tools_readme.py` builds the catalogue from them. A tool whose
+   work is done and whose inputs are gone is **retired**: removed from `tools/` and listed in `tools/RETIRED.tsv` with
+   the commit that still holds it (user, 2026-12-06: "retire what is retireable").
 
 ## 10. The XTM console
 

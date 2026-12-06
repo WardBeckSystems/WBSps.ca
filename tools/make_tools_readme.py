@@ -48,8 +48,6 @@ GROUPS = [
      'the search catalogue, the RTO-144 sheets, Tango-PCB to KiCad conversion, KiCad libraries.'),
     ('simulation', 'tools/simulation/', 'Device simulator tools (was siumulation-plugins/tools/): the plugin catalogue, '
      'the previews, panel art extraction.'),
-    ('shuffler_sidecars', 'tools/shuffler_sidecars/', 'The Data Shuffler collation: a `.md` sidecar beside every file '
-     'of WBS - DATA SHUFFLER (hash pass, then write pass); its logs are what it did.'),
     ('stl', 'tools/stl/', '3D models: STL files made from the archive\'s drawings (Node, its own package.json).'),
 ]
 OLD = {'pipeline': [(ROOT, '2026/timelines/')], 'engineering': [(ENG, '_tools/'), (ROOT, '2026/Engineering/_tools/')],
@@ -264,7 +262,8 @@ def main():
     args = ap.parse_args()
     md = [INTRO, '## Contents', '']
     md += [f'- [{title}](#{re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")})' for _, title, _ in GROUPS]
-    md += ['- [Tutorials](#tutorials): every tool, how to use it', '']
+    md += ['- [Retired](#retired): tools whose work is done, and how to restore one',
+           '- [Tutorials](#tutorials): every tool, how to use it', '']
     total, counts, tutorials = 0, {}, []
     for group, title, blurb in GROUPS:
         d = os.path.normpath(os.path.join(HERE, group))
@@ -306,6 +305,19 @@ def main():
             md += ['Notes here: ' + ', '.join(f'[{n}]({(group + "/") if group else ""}{n})' for n in notes) + '.', '']
     summary = ' · '.join(f'{v} {k}' for k, v in sorted(counts.items(), key=lambda kv: -kv[1]))
     md.insert(1, f'{total} tools: {summary}.\n')
+    retired = []
+    rpath = os.path.join(HERE, 'RETIRED.tsv')
+    if os.path.isfile(rpath):
+        rows = [l.rstrip('\n').split('\t') for l in open(rpath, encoding='utf-8') if l.strip() and not l.startswith('#')]
+        retired = [r for r in rows[1:] if len(r) >= 4]
+    if retired:
+        md += ['## Retired', '', f'{len(retired)} tools whose work is done and whose inputs are gone, removed 2026-12-06 '
+               '(user: "retire what is retireable"). Each is still in git: restore one with '
+               '`git show <commit>:<path> > <path>` (also in the private tools repo). Listed in [RETIRED.tsv](RETIRED.tsv).',
+               '', '| Tool | Commit | Purpose | What it did |', '|---|---|---|---|']
+        md += [f'| `{r[0].removeprefix("tools/")}` | {r[1]} | {r[2]} | {r[3].removeprefix("one-off ").strip("()")} |'
+               for r in retired]
+        md.append('')
     md += ['## Tutorials', '', 'Click a tool for its function, inputs, result, whether it is safe to rerun, how to use '
            'it and what it did.', ''] + tutorials
     md += ['---', '', '© Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca)', '']
