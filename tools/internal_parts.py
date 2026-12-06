@@ -101,6 +101,10 @@ def build(data):
     # markdown
     md = [START, '## Internal parts', '', intro, '']
     for title, blurb, head, rows in sec:
+        if title.startswith('Potentiometers'):   # the table is on its own sheet (never the same thing twice)
+            md += [f'### {title}', '', blurb + ' Value, taper, build, maker and the modules each is in: '
+                   '[WBS 10 Series Potentiometers](PAGES/Potentiometers.md).', '']
+            continue
         md += [f'### {title}', '', blurb, '', '| ' + ' | '.join(head) + ' |', '|' + '---|' * len(head)]
         for row in rows:
             cells = []
@@ -112,9 +116,7 @@ def build(data):
                 cells.append(str(c).replace('|', '/').replace('\n', ' '))
             md.append('| ' + ' | '.join(cells) + ' |')
         md.append('')
-    md += ['Numbers in the 10-0XX block that no source names: ' + ', '.join(data['pot_numbers_unused']) + '. '
-           + ' '.join(f"{m['pn']} is an OCR misreading of {m['is']}." for m in data['pot_misreads']), '',
-           '_Synthesized by `tools/internal_parts.py` from `_catalog/internal_parts.json`._', END]
+    md += ['_Synthesized by `tools/internal_parts.py` from `_catalog/internal_parts.json`._', END]
 
     # html
     h = [START, '<h2 id="internal-parts">Internal parts</h2>', f'<p>{html.escape(intro)}</p>']
@@ -123,8 +125,9 @@ def build(data):
         if title.startswith('Potentiometers'):
             blurb = html.escape(blurb).replace('WBS-10SeriesPotentiometers.htm',
                                                '<a href="WBS-10SeriesPotentiometers.htm">WBS 10 Series Potentiometers</a>')
-            h += [f'<h3 id="potentiometers-wbs-10-0xx">{html.escape(title)}</h3>', f'<p>{blurb}</p>',
-                  '<table>', '<thead>', '<tr>' + ''.join(f'<th>{html.escape(x)}</th>' for x in head) + '</tr>', '</thead>', '<tbody>']
+            h += [f'<h3 id="potentiometers-wbs-10-0xx">{html.escape(title)}</h3>',
+                  f'<p>{blurb.replace(" On their own sheet: ", " Value, taper, build, maker and the modules each is in, on their own sheet: ")}</p>']
+            continue
         else:
             h += [f'<h3 id="{re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")}">{html.escape(title)}</h3>', f'<p>{html.escape(blurb)}</p>',
               '<table>', '<thead>', '<tr>' + ''.join(f'<th>{html.escape(x)}</th>' for x in head) + '</tr>', '</thead>', '<tbody>']
@@ -141,9 +144,7 @@ def build(data):
                 tds.append(f'<td>{v}</td>')
             h.append('<tr>' + ''.join(tds) + '</tr>')
         h += ['</tbody>', '</table>']
-    h += [f'<p>Numbers in the 10-0XX block that no source names: {html.escape(", ".join(data["pot_numbers_unused"]))}. '
-          + html.escape(' '.join(f"{m['pn']} is an OCR misreading of {m['is']}." for m in data['pot_misreads'])) + '</p>',
-          '<p><small>Synthesized by <code>tools/internal_parts.py</code> from <code>_catalog/internal_parts.json</code>.</small></p>', END]
+    h += ['<p><small>Synthesized by <code>tools/internal_parts.py</code> from <code>_catalog/internal_parts.json</code>.</small></p>', END]
     return '\n'.join(md), '\n'.join(h)
 
 

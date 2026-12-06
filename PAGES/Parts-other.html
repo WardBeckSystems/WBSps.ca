@@ -1,0 +1,1455 @@
+<!doctype html><html data-skin="wiki" lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Parts: other categories</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&display=swap"><script src="../_catalog/drive_lookup.js"></script><style>
+:root { --desk:#2b2a27; --paper:#fbfaf4; --ink:#1f1e1c; --faint:#6d6a63; --rule:#cfcabc; --link:#1f3f6b; --hl:#efe9d2; }
+* { box-sizing:border-box }
+html { background:var(--desk) }
+body { margin:0; padding:28px 16px 60px; color:var(--ink); font:15px/1.55 "Courier Prime","Courier New",Courier,monospace }
+.sheet { position:relative; max-width:8.5in; margin:0 auto; background:var(--paper);
+  padding:clamp(24px,6vw,64px) clamp(18px,7vw,72px) 56px clamp(30px,9vw,92px);
+  box-shadow:0 1px 0 #d8d4c6, 0 18px 40px rgba(0,0,0,.5) }
+.sheet { min-height:11in }
+/* letter 3-hole punch: holes 4.25in apart (1.25, 5.5, 9.75in down), again on every 11in page of a long sheet */
+.sheet::before { content:""; position:absolute; left:clamp(10px,2.6vw,28px); top:0; bottom:0; width:16px;
+  background:radial-gradient(circle at 8px 1.25in, var(--desk) 7px, rgba(0,0,0,.18) 8px, transparent 9px), radial-gradient(circle at 8px 5.5in, var(--desk) 7px, rgba(0,0,0,.18) 8px, transparent 9px), radial-gradient(circle at 8px 9.75in, var(--desk) 7px, rgba(0,0,0,.18) 8px, transparent 9px);
+  background-size:16px 11in; background-repeat:repeat-y }
+.top { display:flex; flex-wrap:wrap; gap:4px 16px; margin-bottom:18px; color:var(--faint) }
+a { color:var(--link); text-underline-offset:3px; text-decoration-thickness:1px } a:hover { background:var(--hl) }
+h1 { font-size:20px; margin:0 0 14px; text-transform:uppercase; letter-spacing:.04em; text-decoration:underline; text-underline-offset:5px }
+h2 { font-size:16px; margin:26px 0 8px; text-transform:uppercase; text-decoration:underline; text-underline-offset:4px }
+h3 { font-size:15px; margin:18px 0 6px }
+table { border-collapse:collapse; width:100%; margin:6px 0 12px; font-size:14px }
+th, td { text-align:left; vertical-align:top; padding:3px 10px 3px 0; border-bottom:1px dotted var(--rule) }
+th { color:var(--faint); font-weight:400; text-decoration:underline }
+code { font:inherit; background:#f1ede0; padding:0 3px }
+blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule); color:var(--faint) }
+.thumbs { display:grid; grid-template-columns:repeat(auto-fill,minmax(130px,1fr)); gap:12px; margin:10px 0 18px }
+.thumbs a { display:block; text-decoration:none; color:var(--ink); font-size:11px; line-height:1.3; word-break:break-word }
+.sheet .offline { display:inline-block; border:1px dashed var(--rule); color:var(--faint); font-size:12px; padding:30px 18px; margin:4px 8px 4px 0 }
+.thumbs .offline { display:grid; place-items:center; height:110px; border:1px dashed var(--rule); color:var(--faint); font-size:12px; text-align:center; padding:6px }
+.thumbs canvas { max-width:100%; max-height:110px; width:auto; height:auto; margin:0 auto; background:#fff; border:1px solid var(--rule); display:block }
+.sheet p canvas { max-width:100%; max-height:320px; border:1px solid var(--rule); background:#fff; margin:4px 8px 4px 0 }
+.thumbs img { width:100%; height:110px; object-fit:contain; background:#fff; border:1px solid var(--rule); display:block; margin-bottom:4px }
+.sheet details.json pre { max-height:420px; overflow:auto; font-size:12px; background:#f1ede0; padding:8px; white-space:pre }
+.sheet details.json pre { max-height:420px; overflow:auto; font-size:12px; background:#f1ede0; padding:8px; white-space:pre }
+.wbs-conn { display:flex; gap:16px; align-items:flex-start } .wbs-conn .wbs-panel { flex:none; width:96px; height:auto; margin-top:6px }
+.wbs-face { flex:none; display:flex; flex-direction:column; gap:8px; align-items:center } .wbs-face .wbs-live:not(:empty) + svg.wbs-panel { display:none }
+.wbs-face .flip { font-size:12px; cursor:pointer; color:var(--link); text-decoration:underline; background:none; border:0; font-family:inherit }
+.wbs-conn .wbs-main { flex:1; min-width:0 } .wbs-panel.solo { width:110px; height:auto; display:block; margin:6px 0 12px }
+img.wbs-panel { background:#fff; border:1px solid var(--rule) } .wbs-panel-a:hover { background:none }
+@media (max-width:600px) { .wbs-conn .wbs-panel { width:58px } .wbs-conn { gap:8px } }
+.foot { margin-top:36px; text-align:center; color:var(--faint) }
+.sheet details { border-left:3px solid var(--rule); padding:2px 0 2px 12px; margin:8px 0 2px } .sheet details summary { cursor:pointer; font-weight:700 }
+.sheet details p { white-space:normal; font-size:13.5px; max-width:80ch } .sheet details .bp { color:var(--faint); font-size:12.5px }
+.sheet p img { max-width:100%; height:auto; max-height:320px; border:1px solid var(--rule); background:#fff; margin:4px 8px 4px 0;
+  vertical-align:top; box-shadow:0 2px 6px rgba(0,0,0,.12) }
+@media (max-width:600px) { .sheet::before { display:none } table { font-size:12.5px } }
+</style><link rel="stylesheet" href="../_catalog/wbs_skin.css?v=a167fc3f" data-wbs-skin></head><body><article class="sheet"><div class="top"><a href="../index.html">Index</a><a href="../Home.html">Wiki home</a><a href="../PAGES/Timeline.html">Timeline</a><a href="../search.html">Search</a><a href="../status.html">Status</a></div><h1>Parts: other categories</h1>
+<p><a href="../PARTS.html">← Parts</a></p>
+<p>1907 parts from <code>Fixing ERP Parts - V3 - 20150828.xlsx</code> (the August 2015 ERP clean-up). "Old description" is the name before the clean-up.</p>
+<p>174 parts (Amplifier, Audio Products, Development, Finished Goods, Labour, Power, TH, Ward-Beck Metal Shop, Wire, Wiring, power).</p>
+<table>
+<thead>
+<tr>
+<th>Part number</th>
+<th>Description</th>
+<th>Category</th>
+<th>RoHS</th>
+<th>Old description</th>
+<th>ERP id</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>320-329</td>
+<td>2X8W at 4Ohm TPA3110 Class-D Audio Amplifier Board</td>
+<td>Amplifier</td>
+<td></td>
+<td>2X8W at 4 Ohm TPA3110 Class-D Audio Amplifier Board</td>
+<td>44033</td>
+</tr>
+<tr>
+<td>DTA-120</td>
+<td>Dayton Audio DTA-120 Class T Digital Mini Amplifier 60 WPC</td>
+<td>Amplifier</td>
+<td></td>
+<td></td>
+<td>216824</td>
+</tr>
+<tr>
+<td>LP-2020A+</td>
+<td>Tripath Class-T Hi-Fi Audio Mini Amplifier with Power Supply</td>
+<td>Amplifier</td>
+<td></td>
+<td></td>
+<td>44711</td>
+</tr>
+<tr>
+<td>B1S</td>
+<td>Speaker Swan 1"</td>
+<td>Audio Products / Speaker</td>
+<td>yes</td>
+<td>RoHS 1" SWAN SPEAKER</td>
+<td>37497</td>
+</tr>
+<tr>
+<td>CE140-30S-8</td>
+<td>Speaker 1" x 5" Extended Range Driver 8 Ohm</td>
+<td>Audio Products / Speaker</td>
+<td></td>
+<td>1" x 5" Extended Range Driver 8 Ohm</td>
+<td>44001</td>
+</tr>
+<tr>
+<td>CE32A-8</td>
+<td>Speaker Mini 1-1/4" 8 Ohm</td>
+<td>Audio Products / Speaker</td>
+<td></td>
+<td>1-1/4" Mini Speaker 8 Ohm</td>
+<td>44002</td>
+</tr>
+<tr>
+<td>CEP-2250</td>
+<td>Buzzer CUI</td>
+<td>Audio Products / Speaker</td>
+<td>yes</td>
+<td>RoHS CUI BUZZER</td>
+<td>37817</td>
+</tr>
+<tr>
+<td>DC3S</td>
+<td>Speaker 3.0"  Square Misco</td>
+<td>Audio Products / Speaker</td>
+<td></td>
+<td>3.0" SQUARE MISCO SPEAKER</td>
+<td>37872</td>
+</tr>
+<tr>
+<td>EN5F</td>
+<td>Speaker 5" PC with Neodymium Magnet</td>
+<td>Audio Products / Speaker</td>
+<td>yes</td>
+<td>RoHS 5" PC W/NEO MAGNET</td>
+<td>41887</td>
+</tr>
+<tr>
+<td>RS100T-8</td>
+<td>Speaker - 4" Reference Woofer Truncated Frame</td>
+<td>Audio Products / Speaker</td>
+<td></td>
+<td>4" Reference Woofer Truncated Frame</td>
+<td>217329</td>
+</tr>
+<tr>
+<td>TC2X4FB00-08</td>
+<td>Speaker Driver 1.75" x 4" Rectangle 8 Ohm</td>
+<td>Audio Products / Speaker</td>
+<td></td>
+<td>1.75" x 4" Rectangle 8 Ohm Driver</td>
+<td>216971</td>
+</tr>
+<tr>
+<td>TC5FB00-08</td>
+<td>Speaker Full Range Driver 1.5" 8 Ohm</td>
+<td>Audio Products / Speaker</td>
+<td></td>
+<td>1.5" 8 Ohm Full Range Driver</td>
+<td>216972</td>
+</tr>
+<tr>
+<td>SDT083A3B</td>
+<td>Transducer Magnetic Surface Mount</td>
+<td>Audio Products / Transformer / SM</td>
+<td>yes</td>
+<td>RoHS MAGNETIC TRANSDUCER SMT <em>NOTES</em></td>
+<td>40588</td>
+</tr>
+<tr>
+<td>PE-65812</td>
+<td>Transformer 6Mb Pulse Surface Mount</td>
+<td>Audio Products / Transformer / SM / pulse</td>
+<td></td>
+<td>TRANSFORMER 6Mb PULSE SM</td>
+<td>41478</td>
+</tr>
+<tr>
+<td>61454</td>
+<td>Transformer Digital/Audio pulse Surface Mount</td>
+<td>Audio Products / Transformer / SM / pulse / Audio</td>
+<td>yes</td>
+<td>RoHS SMT TRANSFORMER DIGITAL/AUDIO</td>
+<td>35733</td>
+</tr>
+<tr>
+<td>229B24</td>
+<td>Transformer Hammond</td>
+<td>Audio Products / Transformer / TH</td>
+<td>yes</td>
+<td>RoHS HAMMOND TRANSFORMER</td>
+<td>44023</td>
+</tr>
+<tr>
+<td>108H</td>
+<td>Transformer Audio</td>
+<td>Audio Products / Transformer / TH / Audio</td>
+<td>yes</td>
+<td>RoHS AUDIO TRANSFORMER</td>
+<td>34535</td>
+</tr>
+<tr>
+<td>67137640</td>
+<td>Transformer Digital/Audio Pulse Interface</td>
+<td>Audio Products / Transformer / TH / pulse / Audio</td>
+<td>yes</td>
+<td>RoHS TRANSFORMER DIG/AUD INTRFCE</td>
+<td>35753</td>
+</tr>
+<tr>
+<td>PE-65612</td>
+<td>Transformer Digital Audio 6Mb Pulse</td>
+<td>Audio Products / Transformer / TH / pulse / Audio</td>
+<td>yes</td>
+<td>RoHS TRANSFORMER 6Mb PULSE</td>
+<td>42929</td>
+</tr>
+<tr>
+<td>Arduino</td>
+<td>Arduino Uno Kit Base</td>
+<td>Development / Development Board</td>
+<td></td>
+<td>Arduino Kit Base</td>
+<td>216830</td>
+</tr>
+<tr>
+<td>Arduino-Micro</td>
+<td>Arduino Micro</td>
+<td>Development / Development Board</td>
+<td></td>
+<td></td>
+<td>217489</td>
+</tr>
+<tr>
+<td>CY8CKIT-042</td>
+<td>PSoC Application Processor and SOC Kit</td>
+<td>Development / Development Board</td>
+<td></td>
+<td></td>
+<td>216855</td>
+</tr>
+<tr>
+<td>SOCKIT</td>
+<td>Arrow SoCKIT evaluation kit</td>
+<td>Development / Development Board</td>
+<td></td>
+<td></td>
+<td>216829</td>
+</tr>
+<tr>
+<td>TPA3124D2EVM</td>
+<td>Audio Power Amplifier Evaluation Module</td>
+<td>Development / Development Board</td>
+<td></td>
+<td>TPA3124D2EVM</td>
+<td>216819</td>
+</tr>
+<tr>
+<td>VM800C35A-D</td>
+<td>Credit Card Size VM800C Module with 3.5 inch TFT LCD display Panel installed.</td>
+<td>Development / Development Board</td>
+<td></td>
+<td>Credit Card Size VM800C module with 3.5 inch TFT LCD display panel installed.</td>
+<td>216818</td>
+</tr>
+<tr>
+<td>VM800C50A-D</td>
+<td>Credit Card Size VM800C Module with 5.0 inch TFT LCD display Panel installed.</td>
+<td>Development / Development Board</td>
+<td></td>
+<td>Credit Card Size VM800C module with 5.0 inch TFT LCD display panel installed.</td>
+<td>216817</td>
+</tr>
+<tr>
+<td>uREC2500-Eval</td>
+<td>uREC2500 Evaluation Kit</td>
+<td>Development / Development Board</td>
+<td></td>
+<td></td>
+<td>216946</td>
+</tr>
+<tr>
+<td>BVU-BLM</td>
+<td>BVU-BLM   - Big Loudness Meter</td>
+<td>Finished Goods</td>
+<td></td>
+<td></td>
+<td>217460</td>
+</tr>
+<tr>
+<td>LTP-DB25-3</td>
+<td>Little Tiny Panel - DB25 X 3</td>
+<td>Finished Goods / Hardware</td>
+<td></td>
+<td></td>
+<td>217398</td>
+</tr>
+<tr>
+<td>00PM3</td>
+<td>Labour/Production - Module</td>
+<td>Labour / TH / -</td>
+<td></td>
+<td>LABOUR/PRODUCTION-MODULE</td>
+<td>42581</td>
+</tr>
+<tr>
+<td>00PNP</td>
+<td>Labour-Production/PNP</td>
+<td>Labour / TH / -</td>
+<td></td>
+<td>LABOUR-PRODUCTION/PNP</td>
+<td>42612</td>
+</tr>
+<tr>
+<td>00PT5</td>
+<td>Labour/Production-Test</td>
+<td>Labour / TH / -</td>
+<td></td>
+<td>LABOUR/PRODUCTION-TEST</td>
+<td>42613</td>
+</tr>
+<tr>
+<td>00PW4</td>
+<td>Labour/Production - Wiring</td>
+<td>Labour / TH / -</td>
+<td></td>
+<td>LABOUR/PRODUCTION-WIRING</td>
+<td>42614</td>
+</tr>
+<tr>
+<td>RXE-050/SM</td>
+<td>Fuse Surface Mount Polyswitch Raychem</td>
+<td>Power / Fuse / SM</td>
+<td>yes</td>
+<td>RoHS FUSE RAYCHEM POLYSWITCH SMT RXE</td>
+<td>40868</td>
+</tr>
+<tr>
+<td>RXE-100/SM</td>
+<td>Fuse Surface Mount Polyswitch Raychem</td>
+<td>Power / Fuse / SM</td>
+<td>yes</td>
+<td>RoHS FUSE RAYCHEM POLYSWITCH SMT</td>
+<td>40869</td>
+</tr>
+<tr>
+<td>102068</td>
+<td>Fuseholder Clip Type PCB Mounting</td>
+<td>Power / Fuse / TH</td>
+<td>yes</td>
+<td>RoHS FUSEHOLDER CLIP TYPE PCB MTG</td>
+<td>34533</td>
+</tr>
+<tr>
+<td>218.500</td>
+<td>Fuse Slow Blow 0.500 Amp (5X20mm)</td>
+<td>Power / Fuse / TH</td>
+<td></td>
+<td>FUSE SB 0.500 AMP (5X20MM)</td>
+<td>35146</td>
+</tr>
+<tr>
+<td>218001</td>
+<td>Fuse Slow Blow 1.000 Amp (5X20mm)</td>
+<td>Power / Fuse / TH</td>
+<td>yes</td>
+<td>RoHS FUSE SB 1.000 AMP (5X20MM)</td>
+<td>35148</td>
+</tr>
+<tr>
+<td>218002</td>
+<td>Fuse Slow Blow 2.000 Amp (5X20mm)</td>
+<td>Power / Fuse / TH</td>
+<td></td>
+<td>FUSE SB 2.000 AMP (5X20MM)</td>
+<td>43542</td>
+</tr>
+<tr>
+<td>218005</td>
+<td>Fuse Slow Blow 5.000 Amp (5X20mm)</td>
+<td>Power / Fuse / TH</td>
+<td></td>
+<td>FUSE SB 5.000 AMP (5X20MM)</td>
+<td>35150</td>
+</tr>
+<tr>
+<td>HTB-441</td>
+<td>Fuseholder Cap Rubber Nut</td>
+<td>Power / Fuse / TH</td>
+<td>yes</td>
+<td>RoHS FUSEHOLDER CAP RUBBER NUT</td>
+<td>41963</td>
+</tr>
+<tr>
+<td>MDL-1.5</td>
+<td>Fuse Slow Blow 1.5 Amp</td>
+<td>Power / Fuse / TH</td>
+<td>yes</td>
+<td>RoHS FUSE SB 1.5 AMP</td>
+<td>41386</td>
+</tr>
+<tr>
+<td>MDL.500</td>
+<td>Fuse Slow Blow 0.500 Amp</td>
+<td>Power / Fuse / TH</td>
+<td>yes</td>
+<td>RoHS FUSE SB 0.500 AMP</td>
+<td>41387</td>
+</tr>
+<tr>
+<td>RXE-050</td>
+<td>Fuse Polyswitch Raychem</td>
+<td>Power / Fuse / TH</td>
+<td>yes</td>
+<td>RoHS FUSE RAYCHEM POLYSWITCH</td>
+<td>40867</td>
+</tr>
+<tr>
+<td>EPSA240100U-P5RP-SZ</td>
+<td>Power Supply 24V 1A AC Adapter</td>
+<td>Power / Power Supply</td>
+<td>yes</td>
+<td>RoHS CUI 24V 1A AC ADAPTER</td>
+<td>41899</td>
+</tr>
+<tr>
+<td>HBC265-Q7061</td>
+<td>Power Supply 21VDC 7.0 Amp</td>
+<td>Power / Power Supply</td>
+<td></td>
+<td>ABSOPULSE 21VDC 7.0 AMP SUPPLY</td>
+<td>41956</td>
+</tr>
+<tr>
+<td>IRM-15-15</td>
+<td>Power Supply 15 Volt DC Compact Size On Board Encapsulated</td>
+<td>Power / Power Supply</td>
+<td></td>
+<td>15 Volt DC Power Supply Compact Size On Board Encapsulated</td>
+<td>217477</td>
+</tr>
+<tr>
+<td>KLT15F-0522</td>
+<td>Power Supply 15 Watt Triple Output</td>
+<td>Power / Power Supply</td>
+<td>yes</td>
+<td>RoHS POWER SUPPLY TRIPLE OUTPUT 15W Note</td>
+<td>43726</td>
+</tr>
+<tr>
+<td>MIW100-5PT-P4845</td>
+<td>Power Supply 15 Amp</td>
+<td>Power / Power Supply</td>
+<td></td>
+<td>15 AMP POWER SUPPLY</td>
+<td>41413</td>
+</tr>
+<tr>
+<td>NFM-10-5</td>
+<td>Power Supply 5VDC</td>
+<td>Power / Power Supply</td>
+<td></td>
+<td>5VDC POWER SUPPLY</td>
+<td>41463</td>
+</tr>
+<tr>
+<td>R-78E3.3-0.5</td>
+<td>Power Supply DC-DC Converter 3.3V 500mA</td>
+<td>Power / Power Supply</td>
+<td>yes</td>
+<td>RoHS DC/DC Conv 3.3V 500mA</td>
+<td>216884</td>
+</tr>
+<tr>
+<td>SRP-40A-2004</td>
+<td>Power Supply 40 Watt +/-12 V</td>
+<td>Power / Power Supply</td>
+<td></td>
+<td>40 WATT POWER SUPPLY +/-12 VOLT</td>
+<td>43756</td>
+</tr>
+<tr>
+<td>SRP-40A-2005</td>
+<td>Power Supply 40 Watt +/-15V</td>
+<td>Power / Power Supply</td>
+<td></td>
+<td>40 Watt Powr Supply +-15 Volts</td>
+<td>40642</td>
+</tr>
+<tr>
+<td>EPS-15-48</td>
+<td>Power Supply 48V AC/DC</td>
+<td>Power / Power Supply / AC / DC</td>
+<td></td>
+<td>EPS-15-48  (48V) PSU</td>
+<td>217406</td>
+</tr>
+<tr>
+<td>EPS-25-24</td>
+<td>Power Supply 24V AC/DC</td>
+<td>Power / Power Supply / AC / DC</td>
+<td></td>
+<td>EPS-25-24 - 24V PSU</td>
+<td>217405</td>
+</tr>
+<tr>
+<td>EPS-65-24</td>
+<td>Power Supply AC/DC 2.7A 2" x 4"</td>
+<td>Power / Power Supply / AC / DC</td>
+<td></td>
+<td>AC/DC Power Supply 24V 2.7A 2" x 4"</td>
+<td>216888</td>
+</tr>
+<tr>
+<td>GB60S24K</td>
+<td>Power Supply AC/DC 24V 2.5A 2" x 3"</td>
+<td>Power / Power Supply / AC / DC</td>
+<td></td>
+<td>AC/DC Power Supply 24V 2.5A 2" x 3"</td>
+<td>216889</td>
+</tr>
+<tr>
+<td>GRN-80-2003</td>
+<td>Power Supply 80 Watt +/-12V Bi-Polar AC/DC</td>
+<td>Power / Power Supply / AC / DC</td>
+<td></td>
+<td>12V Bi-Polar PSU - GRN-80-2003 (-12V)(GND)(+12V)</td>
+<td>217407</td>
+</tr>
+<tr>
+<td>PTH05000WAS</td>
+<td>DC-to-DC Converter Surface Mount</td>
+<td>Power / Power Supply / DC-to-DC</td>
+<td></td>
+<td>DC TO DC CONVERTER SM</td>
+<td>41018</td>
+</tr>
+<tr>
+<td>PTH12050WAH</td>
+<td>DC-to-DC Converter</td>
+<td>Power / Power Supply / DC-to-DC</td>
+<td>yes</td>
+<td>RoHS DC TO DC CONVERTER</td>
+<td>41020</td>
+</tr>
+<tr>
+<td>SUS1R5-0505</td>
+<td>DC-to-DC Converter Single Output Surface Mount</td>
+<td>Power / Power Supply / DC-to-DC</td>
+<td></td>
+<td>DC TO DC CONVERTER SINGLE OUTPUT SM - Cosel</td>
+<td>40661</td>
+</tr>
+<tr>
+<td>SUW1R5-1212</td>
+<td>DC-to-DC Converter Dual Out 12V In Surface Mount</td>
+<td>Power / Power Supply / DC-to-DC</td>
+<td></td>
+<td>DC TO DC CONVERTER DUAL OUT 12V IN SM cosel</td>
+<td>40662</td>
+</tr>
+<tr>
+<td>SUW1R5-2412</td>
+<td>DC-to-DC Converter Dual Out 24V In Surface Mount</td>
+<td>Power / Power Supply / DC-to-DC</td>
+<td></td>
+<td>DC TO DC CONVERTER DUAL OUT 24V IN SM</td>
+<td>216993</td>
+</tr>
+<tr>
+<td>PTH08080WAH</td>
+<td>DC-to-DC Converter Adjustable Switching Regulator</td>
+<td>Power / Power Supply / DC-to-DC / switching</td>
+<td>yes</td>
+<td>RoHS ADJUSTABLE SWITCHING REGULATOR</td>
+<td>41019</td>
+</tr>
+<tr>
+<td>DPS060200UPS-P5-SZ</td>
+<td>Power Supply External Wall 6V 4A</td>
+<td>Power / Power Supply / External</td>
+<td></td>
+<td>PWR SUPPLY WALL 6V 4A</td>
+<td>37882</td>
+</tr>
+<tr>
+<td>GS60A24-P1J</td>
+<td>Power Supply Desktop Mount 24Vdc External</td>
+<td>Power / Power Supply / External</td>
+<td></td>
+<td>24vdc Desk Top Power Supply</td>
+<td>217323</td>
+</tr>
+<tr>
+<td>34017</td>
+<td>Power Supply 5V 10A Switching</td>
+<td>Power / Power Supply / switching</td>
+<td></td>
+<td>5V 10A Switching Power Supply</td>
+<td>217314</td>
+</tr>
+<tr>
+<td>LAM SCD601515</td>
+<td>Power Supply Switching 60W</td>
+<td>Power / Power Supply / switching</td>
+<td>yes</td>
+<td>RoHS SWITCHING POWER SUPPLY 60W</td>
+<td>42948</td>
+</tr>
+<tr>
+<td>TE62053-ND</td>
+<td>Transformer Power Toroidal 15V 1A</td>
+<td>Power / Transformer / TH / Power</td>
+<td>yes</td>
+<td>RoHS TOROIDAL TRANSFORMER 15V 1A</td>
+<td>42940</td>
+</tr>
+<tr>
+<td>TE62063-ND</td>
+<td>Transformer Power Toroidal 15V 1.7A</td>
+<td>Power / Transformer / TH / Power</td>
+<td>yes</td>
+<td>RoHS TOROIDAL TRANSFORMER 15V 1.7A</td>
+<td>216802</td>
+</tr>
+<tr>
+<td>TE70040-ND</td>
+<td>Transformer Power Toroidal 7V 1.43A</td>
+<td>Power / Transformer / TH / Power</td>
+<td>yes</td>
+<td>RoHS TOROIDAL TRANSFORMER 7V 1.43A</td>
+<td>40413</td>
+</tr>
+<tr>
+<td>TE70042-ND</td>
+<td>Transformer Power Toroidal 12V .834A</td>
+<td>Power / Transformer / TH / Power</td>
+<td>yes</td>
+<td>RoHS TOROIDAL TRANSFORMER 12V .834A</td>
+<td>40414</td>
+</tr>
+<tr>
+<td>TE70043-ND</td>
+<td>Transformer Power Toroidal 15V .666A</td>
+<td>Power / Transformer / TH / Power</td>
+<td>yes</td>
+<td>RoHS TOROIDAL TRANSFORMER 15V .666A*NOTE</td>
+<td>40415</td>
+</tr>
+<tr>
+<td>TE70052-ND</td>
+<td>Transformer Power Toroidal 12V 1.25A</td>
+<td>Power / Transformer / TH / Power</td>
+<td>yes</td>
+<td>RoHS TOROIDAL TRANSFORMER 12V 1.25A</td>
+<td>42941</td>
+</tr>
+<tr>
+<td>TE70061-ND</td>
+<td>Transformer Power Toroidal 9V 2.75A</td>
+<td>Power / Transformer / TH / Power</td>
+<td>yes</td>
+<td>RoHS TOROIDAL TRANSFORMER 9V 2.75A</td>
+<td>40416</td>
+</tr>
+<tr>
+<td>TE70062-ND</td>
+<td>Transformer Power Toroidal 12V 2.08A</td>
+<td>Power / Transformer / TH / Power</td>
+<td>yes</td>
+<td>RoHS TOROIDAL TRANSFORMER 12V 2.08A</td>
+<td>40417</td>
+</tr>
+<tr>
+<td>TE70063-ND</td>
+<td>Transformer Power Toroidal 15V 1.7A</td>
+<td>Power / Transformer / TH / Power</td>
+<td>yes</td>
+<td>RoHS TOROIDAL TRANSFORMER 15V 1.7A</td>
+<td>42942</td>
+</tr>
+<tr>
+<td>+DownMix</td>
+<td>DaySequerra DTS DownMix Option</td>
+<td>TH / -</td>
+<td></td>
+<td></td>
+<td>43533</td>
+</tr>
+<tr>
+<td>+MultiMerge</td>
+<td>DaySequerra DTS MultiMerge Option</td>
+<td>TH / -</td>
+<td></td>
+<td></td>
+<td>43534</td>
+</tr>
+<tr>
+<td>+NLC4+ST</td>
+<td>Dolby Multichannel Decoder Module</td>
+<td>TH / -</td>
+<td></td>
+<td>DOLBY MULTICHANNEL DECODER MODULE</td>
+<td>43535</td>
+</tr>
+<tr>
+<td>+NLC5.1+ST</td>
+<td>DaySequerra DTS Neural Loudness Control Option 5.1 plus Stereo</td>
+<td>TH / -</td>
+<td></td>
+<td></td>
+<td>43536</td>
+</tr>
+<tr>
+<td>+UpMix</td>
+<td>DaySequerra DTS UpMix Option</td>
+<td>TH / -</td>
+<td></td>
+<td></td>
+<td>43537</td>
+</tr>
+<tr>
+<td>1CON-Patch Normal</td>
+<td>1CON - Patchbay Normal</td>
+<td>TH / -</td>
+<td></td>
+<td></td>
+<td>217553</td>
+</tr>
+<tr>
+<td>AMS8-2A DEMUX 3</td>
+<td>HD/SD-SDI Option/AMS8-2A</td>
+<td>TH / -</td>
+<td></td>
+<td>HD/SD-SDI OPTION/AMS8-2A</td>
+<td>43264</td>
+</tr>
+<tr>
+<td>AMS8-2A DOLBY</td>
+<td>Dolby Option/AMS8-2A</td>
+<td>TH / -</td>
+<td></td>
+<td>DOLBY OPTION/AMS8-2A</td>
+<td>43265</td>
+</tr>
+<tr>
+<td>BVU-Driver Shield</td>
+<td>BVU-Driver Shield</td>
+<td>TH / -</td>
+<td></td>
+<td></td>
+<td>217462</td>
+</tr>
+<tr>
+<td>BVU-NKD</td>
+<td>Big VU Meter - Naked - smart pixel VU Meter whip</td>
+<td>TH / -</td>
+<td></td>
+<td>Big VU Meter - Naked - smart pixel VU meter whip</td>
+<td>217457</td>
+</tr>
+<tr>
+<td>BVU-microDriver</td>
+<td>BVU-microDriver</td>
+<td>TH / -</td>
+<td></td>
+<td></td>
+<td>217461</td>
+</tr>
+<tr>
+<td>CAT552</td>
+<td>Multichannel Decoder Module Dolby</td>
+<td>TH / -</td>
+<td></td>
+<td>DOLBY MULTICHANNEL DECODER MODULE</td>
+<td>43259</td>
+</tr>
+<tr>
+<td>CONVMASA4K</td>
+<td>Blackmagic Design Mini Converter - SDI to Analog 4K</td>
+<td>TH / -</td>
+<td></td>
+<td></td>
+<td>216982</td>
+</tr>
+<tr>
+<td>CPU-DSP17-WBS</td>
+<td>Clock Display Torpey</td>
+<td>TH / -</td>
+<td></td>
+<td>TORPEY CLOCK DISPLAY</td>
+<td>37838</td>
+</tr>
+<tr>
+<td>D30552</td>
+<td>Mono Fader Assembly PGF-4250</td>
+<td>TH / -</td>
+<td></td>
+<td>MONO FADER ASSY PGF-4250</td>
+<td>37860</td>
+</tr>
+<tr>
+<td>HD10CEA</td>
+<td>AJA Mini Converter - SD/HD-SDI to Analog Audio/Video</td>
+<td>TH / -</td>
+<td></td>
+<td></td>
+<td>216983</td>
+</tr>
+<tr>
+<td>I64</td>
+<td>MADI Card - MultiMode Fiber</td>
+<td>TH / -</td>
+<td></td>
+<td>MADI CARD - MultiMode Fiber</td>
+<td>42949</td>
+</tr>
+<tr>
+<td>I64-SM</td>
+<td>MADI Card - Single Mode Fiber</td>
+<td>TH / -</td>
+<td></td>
+<td>MADI CARD - Single Mode Fiber</td>
+<td>216859</td>
+</tr>
+<tr>
+<td>MSD600M++</td>
+<td>Master Stereo and Surround Meter</td>
+<td>TH / -</td>
+<td></td>
+<td>MASTER STEREO AND SURROUND METER</td>
+<td>41447</td>
+</tr>
+<tr>
+<td>MSD600M-CABLE/O</td>
+<td>Cable for MSD600M-INPUT/1 - DSUB to XLR</td>
+<td>TH / -</td>
+<td></td>
+<td>CABLE FOR MSD600M-INPUT/1 - DSUB to XLR</td>
+<td>41448</td>
+</tr>
+<tr>
+<td>MSD600M-INPUT/1</td>
+<td>2 x Analog Input</td>
+<td>TH / -</td>
+<td></td>
+<td>2XANALOG</td>
+<td>41449</td>
+</tr>
+<tr>
+<td>PGF3210</td>
+<td>Fader VCA Type</td>
+<td>TH / -</td>
+<td></td>
+<td>FADER VCA TYPE           SEE NOTES</td>
+<td>41479</td>
+</tr>
+<tr>
+<td>SNMP</td>
+<td>Optional SNMP Control for openGear</td>
+<td>TH / -</td>
+<td></td>
+<td>optional SNMP control for openGear</td>
+<td>40639</td>
+</tr>
+<tr>
+<td>ZFL-LED-R</td>
+<td>ZFL Indicator Assembly</td>
+<td>TH / -</td>
+<td></td>
+<td>ZFL INDICATOR ASSY</td>
+<td>40475</td>
+</tr>
+<tr>
+<td>IMP12013-M1</td>
+<td>IMP Male/Female Tube</td>
+<td>Ward-Beck Metal Shop / TH / -</td>
+<td></td>
+<td>IMP MALE/FEMALE TUBE</td>
+<td>43359</td>
+</tr>
+<tr>
+<td>1.00MM-30-10-B</td>
+<td>Wire Flat Flex Cable 30-POS 1mm 10" Long</td>
+<td>Wire / Flat</td>
+<td>yes</td>
+<td>RoHS 30-POS 1mm FLAT FLEX CABLE x 10"</td>
+<td>34513</td>
+</tr>
+<tr>
+<td>1.00MM-30-2-B</td>
+<td>Wire Flat Flex Cable 30-POS 1mm 2" Long</td>
+<td>Wire / Flat</td>
+<td>yes</td>
+<td>RoHS 30-POS 1mm FLAT FLEX CABLE x 2"</td>
+<td>43757</td>
+</tr>
+<tr>
+<td>1.00MM-30-8-B</td>
+<td>Wire Flat Flex Cable 30-POS 1mm 8" Long</td>
+<td>Wire / Flat</td>
+<td>yes</td>
+<td>RoHS 30-POS 1mm FLAT FLEX CABLE x 8"</td>
+<td>34514</td>
+</tr>
+<tr>
+<td>16/19IP-BLK</td>
+<td>Wire Irradiated PVC 16GA 19-Strand Black (Supply on 6-1/2" x 6-3/4" metal spool.)</td>
+<td>Wire / Hookup / 16GA</td>
+<td>yes</td>
+<td>RoHS WIRE IRR.PVC 16GA 19STR BLACK (Supply on 6-1/2" x 6-3/4" metal spool.)</td>
+<td>34589</td>
+</tr>
+<tr>
+<td>16/19IP-ORG</td>
+<td>Wire Irradiated PVC 16GA 19-Strand Orange (Supply on 6-1/2" x 6-3/4" metal spool.)</td>
+<td>Wire / Hookup / 16GA</td>
+<td>yes</td>
+<td>RoHS WIRE IRR.PVC 16GA 19STR ORANGE (Supply on 6-1/2" x 6-3/4" metal spool.)</td>
+<td>34590</td>
+</tr>
+<tr>
+<td>16/19IP-RED</td>
+<td>Wire Irradiated PVC 16GA 19-Strand Red (Supply on 6-1/2" x 6-3/4" metal spool.)</td>
+<td>Wire / Hookup / 16GA</td>
+<td>yes</td>
+<td>RoHS WIRE IRR.PVC 16GA 19STR RED (Supply on 6-1/2" x 6-3/4" metal spool.)</td>
+<td>34591</td>
+</tr>
+<tr>
+<td>16/19IP-WH</td>
+<td>Wire Irradiated PVC 16GA 19-Strand White (Supply on 6-1/2" x 6-3/4" metal spool.)</td>
+<td>Wire / Hookup / 16GA</td>
+<td>yes</td>
+<td>RoHS WIRE IRR.PVC 16GA 19STR WHITE (Supply on 6-1/2" x 6-3/4" metal spool.)</td>
+<td>35001</td>
+</tr>
+<tr>
+<td>18/16TR64 -GRN/YEL</td>
+<td>Wire TR64 18GA 16-Strand Green/Yellow (Supply on 6-1/2" x 6-3/4" metal spool.)</td>
+<td>Wire / Hookup / 18GA</td>
+<td>yes</td>
+<td>RoHS WIRE TR64 18GA 16STR GREEN/YELLOW (Supply on 6-1/2" x 6-3/4" metal spool.)</td>
+<td>35016</td>
+</tr>
+<tr>
+<td>18/16TR64-BLK</td>
+<td>Wire TR64 18GA 16-Strand Black (Supply on 6-1/2" x 6-3/4" metal spool.)</td>
+<td>Wire / Hookup / 18GA</td>
+<td>yes</td>
+<td>RoHS WIRE TR64 18GA 16STR BLACK (Supply on 6-1/2" x 6-3/4" metal spool.)</td>
+<td>35014</td>
+</tr>
+<tr>
+<td>18/16TR64-RED</td>
+<td>Wire TR64 18GA 16-Strand Red (Supply on 6-1/2" x 6-3/4" metal spool.)</td>
+<td>Wire / Hookup / 18GA</td>
+<td>yes</td>
+<td>RoHS WIRE TR64 18GA 16STR RED (Supply on 6-1/2" x 6-3/4" metal spool.)</td>
+<td>35018</td>
+</tr>
+<tr>
+<td>18/16TR64-VIO</td>
+<td>Wire TR64 18GA 16-Strand Violet (Supply on 6-1/2" x 6-3/4" metal spool.)</td>
+<td>Wire / Hookup / 18GA</td>
+<td>yes</td>
+<td>RoHS WIRE TR64 18GA 16STR VIOLET (Supply on 6-1/2" x 6-3/4" metal spool.)</td>
+<td>35020</td>
+</tr>
+<tr>
+<td>18/16TR64-WHT</td>
+<td>Wire TR64 18GA 16-Strand White (Supply on 6-1/2" x 6-3/4" metal spool.)</td>
+<td>Wire / Hookup / 18GA</td>
+<td>yes</td>
+<td>RoHS WIRE TR64 18GA 16STR WHITE (Supply on 6-1/2" x 6-3/4" metal spool.)</td>
+<td>35022</td>
+</tr>
+<tr>
+<td>22/7IP-BLK</td>
+<td>Wire Irradiated PVC 22GA 7-Strand Black (Supply on 6-1/2" x 2-1/2" plastic spool.)</td>
+<td>Wire / Hookup / 22GA</td>
+<td>yes</td>
+<td>RoHS WIRE IRR.PVC 22GA 7STR BLACK (Supply on 6-1/2" x 2-1/2" plastic spool.)</td>
+<td>35161</td>
+</tr>
+<tr>
+<td>22/7IP-BLU</td>
+<td>Wire Irradiated PVC 22GA 7-Strand Blue (Supply on 6-1/2" x 2-1/2" plastic spool.)</td>
+<td>Wire / Hookup / 22GA</td>
+<td>yes</td>
+<td>RoHS WIRE IRR.PVC 22GA 7STR BLUE (Supply on 6-1/2" x 2-1/2" plastic spool.)</td>
+<td>35163</td>
+</tr>
+<tr>
+<td>22/7IP-BRN</td>
+<td>Wire Irradiated PVC 22GA 7-Strand Brown (Supply on 6-1/2" x 2-1/2" plastic spool.)</td>
+<td>Wire / Hookup / 22GA</td>
+<td>yes</td>
+<td>RoHS WIRE IRR.PVC 22GA 7STR BROWN (Supply on 6-1/2" x 2-1/2" plastic spool.)</td>
+<td>35165</td>
+</tr>
+<tr>
+<td>22/7IP-GR</td>
+<td>Wire Irradiated PVC 22GA 7-Strand Green (Supply on 6-1/2" x 2-1/2" plastic spool.)</td>
+<td>Wire / Hookup / 22GA</td>
+<td>yes</td>
+<td>RoHS WIRE IRR.PVC 22GA 7STR GREEN (Supply on 6-1/2" x 2-1/2" plastic spool.)</td>
+<td>35167</td>
+</tr>
+<tr>
+<td>22/7IP-GRY</td>
+<td>Wire Irradiated PVC 22GA 7-Strand Grey (Supply on 6-1/2" x 2-1/2" plastic spool.)</td>
+<td>Wire / Hookup / 22GA</td>
+<td>yes</td>
+<td>RoHS WIRE IRR.PVC 22STR 7GA GREY (Supply on 6-1/2" x 2-1/2" plastic spool.)</td>
+<td>35170</td>
+</tr>
+<tr>
+<td>22/7IP-ORG</td>
+<td>Wire Irradiated PVC 22GA 7-Strand Orange (Supply on 6-1/2" x 2-1/2" plastic spool.)</td>
+<td>Wire / Hookup / 22GA</td>
+<td>yes</td>
+<td>RoHS WIRE IRR.PVC 22GA 7STR ORANGE (Supply on 6-1/2" x 2-1/2" plastic spool.)</td>
+<td>35172</td>
+</tr>
+<tr>
+<td>22/7IP-RED</td>
+<td>Wire Irradiated PVC 22GA 7-Strand Red (Supply on 6-1/2" x 2-1/2" plastic spool.)</td>
+<td>Wire / Hookup / 22GA</td>
+<td>yes</td>
+<td>RoHS WIRE IRR.PVC 22GA 7STR RED (Supply on 6-1/2" x 2-1/2" plastic spool.)</td>
+<td>35174</td>
+</tr>
+<tr>
+<td>22/7IP-VIO</td>
+<td>Wire Irradiated PVC 22GA 7-Strand Violet (Supply on 6-1/2" x 2-1/2" plastic spool.)</td>
+<td>Wire / Hookup / 22GA</td>
+<td>yes</td>
+<td>RoHS WIRE IRR.PVC 22GA 7STR VIOLET (Supply on 6-1/2" x 2-1/2" plastic spool.)</td>
+<td>35176</td>
+</tr>
+<tr>
+<td>22/7IP-WH</td>
+<td>Wire Irradiated PVC 22GA 7-Strand White (Supply on 6-1/2" x 2-1/2" plastic spool.)</td>
+<td>Wire / Hookup / 22GA</td>
+<td>yes</td>
+<td>RoHS WIRE IRR.PVC 22GA 7STR WHITE (Supply on 6-1/2" x 2-1/2" plastic spool.)</td>
+<td>35178</td>
+</tr>
+<tr>
+<td>22/7IP-YEL</td>
+<td>Wire Irradiated PVC 22GA 7-Strand Yellow (Supply on 6-1/2" x 2-1/2" plastic spool.)</td>
+<td>Wire / Hookup / 22GA</td>
+<td>yes</td>
+<td>RoHS WIRE IRR.PVC 22GA 7STR YELLOW (Supply on 6-1/2" x 2-1/2" plastic spool.)</td>
+<td>35180</td>
+</tr>
+<tr>
+<td>26/7IP-BLK</td>
+<td>Wire Irradiated PVC  26GA 7-Strand Black (Supply on 6-1/2" x 2-1/2" plastic spool.)</td>
+<td>Wire / Hookup / 26GA</td>
+<td>yes</td>
+<td>RoHS WIRE IRR.PVC 26GA 7STR BLACK (Supply on 6-1/2" x 2-1/2" plastic spool.)</td>
+<td>35015</td>
+</tr>
+<tr>
+<td>26/7IP-BLU</td>
+<td>Wire Irradiated PVC  26GA 7-Strand Blue (Supply on 6-1/2" x 2-1/2" plastic spool.)</td>
+<td>Wire / Hookup / 26GA</td>
+<td>yes</td>
+<td>RoHS WIRE IRR.PVC 26GA 7STR BLUE (Supply on 6-1/2" x 2-1/2" plastic spool.)</td>
+<td>35017</td>
+</tr>
+<tr>
+<td>26/7IP-BRN</td>
+<td>Wire Irradiated PVC  26GA 7-Strand Brown (Supply on 6-1/2" x 2-1/2" plastic spool.)</td>
+<td>Wire / Hookup / 26GA</td>
+<td>yes</td>
+<td>RoHS WIRE IRR.PVC 26GA 7STR BROWN (Supply on 6-1/2" x 2-1/2" plastic spool.)</td>
+<td>35019</td>
+</tr>
+<tr>
+<td>26/7IP-GR</td>
+<td>Wire Irradiated PVC  26GA 7-Strand Green (Supply on 6-1/2" x 2-1/2" plastic spool.)</td>
+<td>Wire / Hookup / 26GA</td>
+<td>yes</td>
+<td>RoHS WIRE IRR.PVC 26GA 7STR GREEN (Supply on 6-1/2" x 2-1/2" plastic spool.)</td>
+<td>35021</td>
+</tr>
+<tr>
+<td>26/7IP-GRY</td>
+<td>Wire Irradiated PVC  26GA 7-Strand Grey (Supply on 6-1/2" x 2-1/2" plastic spool.)</td>
+<td>Wire / Hookup / 26GA</td>
+<td>yes</td>
+<td>RoHS WIRE IRR.PVC 26GA 7STR GREY (Supply on 6-1/2" x 2-1/2" plastic spool.)</td>
+<td>43751</td>
+</tr>
+<tr>
+<td>26/7IP-ORG</td>
+<td>Wire Irradiated PVC  26GA 7-Strand Orange (Supply on 6-1/2" x 2-1/2" plastic spool.)</td>
+<td>Wire / Hookup / 26GA</td>
+<td>yes</td>
+<td>RoHS WIRE IRR.PVC 26GA 7STR ORANGE (Supply on 6-1/2" x 2-1/2" plastic spool.)</td>
+<td>35023</td>
+</tr>
+<tr>
+<td>26/7IP-RED</td>
+<td>Wire Irradiated PVC  26GA 7-Strand Red (Supply on 6-1/2" x 2-1/2" plastic spool.)</td>
+<td>Wire / Hookup / 26GA</td>
+<td>yes</td>
+<td>RoHS WIRE IRR.PVC 26GA 7STR RED (Supply on 6-1/2" x 2-1/2" plastic spool.)</td>
+<td>35025</td>
+</tr>
+<tr>
+<td>26/7IP-VIO</td>
+<td>Wire Irradiated PVC  26GA 7-Strand Violet (Supply on 6-1/2" x 2-1/2" plastic spool.)</td>
+<td>Wire / Hookup / 26GA</td>
+<td>yes</td>
+<td>RoHS WIRE IRR.PVC 26GA 7STR VIOLET (Supply on 6-1/2" x 2-1/2" plastic spool.)</td>
+<td>43752</td>
+</tr>
+<tr>
+<td>26/7IP-WHT</td>
+<td>Wire Irradiated PVC  26GA 7-Strand White (Supply on 6-1/2" x 2-1/2" plastic spool.)</td>
+<td>Wire / Hookup / 26GA</td>
+<td>yes</td>
+<td>RoHS WIRE IRR.PVC 26GA 7STR WHITE (Supply on 6-1/2" x 2-1/2" plastic spool.)</td>
+<td>35027</td>
+</tr>
+<tr>
+<td>26/7IP-YEL</td>
+<td>Wire Irradiated PVC  26GA 7-Strand Yellow (Supply on 6-1/2" x 2-1/2" plastic spool.)</td>
+<td>Wire / Hookup / 26GA</td>
+<td>yes</td>
+<td>RoHS WIRE IRR.PVC 26GA 7STR YELLOW (Supply on 6-1/2" x 2-1/2" plastic spool.)</td>
+<td>35029</td>
+</tr>
+<tr>
+<td>240-051</td>
+<td>Wire 3.5mm Male-to-Male Slim-Plug Shielded Audio Cable 1 ft.</td>
+<td>Wire / Pre-Made / Audio</td>
+<td></td>
+<td>3.5mm Male to Male Slim-Plug Shielded Audio Cable 1 ft.</td>
+<td>44712</td>
+</tr>
+<tr>
+<td>CAT6-10-GREEN</td>
+<td>Wire - CAT6 - 10 foot - Green</td>
+<td>Wire / Pre-Made / CAT</td>
+<td></td>
+<td>CAT6 - 10 foot - Green</td>
+<td>217358</td>
+</tr>
+<tr>
+<td>CAT6-30-GREEN</td>
+<td>Wire - CAT6 - 30 Foot - Green</td>
+<td>Wire / Pre-Made / CAT</td>
+<td></td>
+<td>CAT6 - 30 Foot - Green</td>
+<td>217455</td>
+</tr>
+<tr>
+<td>CAT6-5-GREEN</td>
+<td>Wire - CAT6 - 5 Foot - Green</td>
+<td>Wire / Pre-Made / CAT</td>
+<td></td>
+<td>CAT6 - 5 Foot - Green</td>
+<td>217363</td>
+</tr>
+<tr>
+<td>17002A</td>
+<td>Wire AC Cord Detachable 3C Black</td>
+<td>Wire / Pre-Made / cord</td>
+<td>yes</td>
+<td>RoHS AC CORD-DETACHABLE 3C BLK</td>
+<td>217295</td>
+</tr>
+<tr>
+<td>17237</td>
+<td>Wire AC Cord 6-Feet Black with Male Leads</td>
+<td>Wire / Pre-Made / cord</td>
+<td>yes</td>
+<td>RoHS AC CORD 6FT BLK-MALE LEADS (NOTE)</td>
+<td>43740</td>
+</tr>
+<tr>
+<td>17251</td>
+<td>Wire AC Cord Detachable 3C Black</td>
+<td>Wire / Pre-Made / cord</td>
+<td>yes</td>
+<td>RoHS AC CORD-DETACHABLE 3C BLK</td>
+<td>42946</td>
+</tr>
+<tr>
+<td>8640-WHITE</td>
+<td>Wire Audio 1 Pair Shielded 30GA</td>
+<td>Wire / RAW / Audio</td>
+<td>yes</td>
+<td>RoHS AUDIO WIRE 1PR SHIELDED 30GA</td>
+<td>37149</td>
+</tr>
+<tr>
+<td>W2534-Black</td>
+<td>Wire Standard Audio Quad Mic Cable - Black (price per foot) Mogami</td>
+<td>Wire / RAW / Audio</td>
+<td></td>
+<td>Mogami Standard Quad Mic Cable - Black (price per foot)</td>
+<td>217318</td>
+</tr>
+<tr>
+<td>W2534-Green</td>
+<td>Wire Standard Audio Quad Mic Cable - Green (price per foot) Mogami</td>
+<td>Wire / RAW / Audio</td>
+<td></td>
+<td>Mogami Standard Quad Mic Cable - Green (price per foot)</td>
+<td>217322</td>
+</tr>
+<tr>
+<td>W2944-Black</td>
+<td>Wire Internal/External Standard Audio Console Wiring Cable - Black  (price per foot) Mogami</td>
+<td>Wire / RAW / Audio</td>
+<td></td>
+<td>Mogami Internal/External Standard Console Wiring Cable - Black  (price per foot)</td>
+<td>217319</td>
+</tr>
+<tr>
+<td>W2944-Green</td>
+<td>Wire Internal/External Standard Audio Console Wiring Cable - Green (price per foot) Mogami</td>
+<td>Wire / RAW / Audio</td>
+<td></td>
+<td>Mogami Internal/External Standard Console Wiring Cable - Green (price per foot)</td>
+<td>217317</td>
+</tr>
+<tr>
+<td>W3162-Black</td>
+<td>Wire 8 Channel Audio AES/EBU Snake Cable (price per foot) Mogami</td>
+<td>Wire / RAW / Audio</td>
+<td></td>
+<td>Mogami 8 Channel AES/EBU Snake Cable (price per foot)</td>
+<td>217321</td>
+</tr>
+<tr>
+<td>3365-14</td>
+<td>Wire Ribbon Cable 14-Conductor</td>
+<td>Wire / Ribbon</td>
+<td>yes</td>
+<td>RoHS RIBBON CABLE 14 CONDUCTOR</td>
+<td>36400</td>
+</tr>
+<tr>
+<td>3365-16</td>
+<td>Wire Ribbon Cable 16-Conductor</td>
+<td>Wire / Ribbon</td>
+<td>yes</td>
+<td>RoHS RIBBON CABLE 16 CONDUCTOR</td>
+<td>36401</td>
+</tr>
+<tr>
+<td>3365-20</td>
+<td>Wire Ribbon Cable 20-Conductor</td>
+<td>Wire / Ribbon</td>
+<td>yes</td>
+<td>RoHS RIBBON CABLE 20 CONDUCTOR</td>
+<td>36402</td>
+</tr>
+<tr>
+<td>3365-34</td>
+<td>Wire Ribbon Cable 34-Conductor</td>
+<td>Wire / Ribbon</td>
+<td>yes</td>
+<td>RoHS RIBBON CABLE 34 CONDUCTOR</td>
+<td>36403</td>
+</tr>
+<tr>
+<td>33509</td>
+<td>Wire - Power Cable Cord 14/19TC 9-Conductor</td>
+<td>Wire / cord</td>
+<td>yes</td>
+<td>RoHS POWER CABLE 14/19TC 9 COND</td>
+<td>36399</td>
+</tr>
+<tr>
+<td>PLCM-54-M</td>
+<td>Wiring - Ty-Rap Small with Mounting Hole 4-3/8"</td>
+<td>Wiring / Consumable</td>
+<td></td>
+<td>TY-RAP SMALL W/MTG HOLE 4-3/8"</td>
+<td>41189</td>
+</tr>
+<tr>
+<td>PLT1M-MP</td>
+<td>Wiring - Ty-Rap Small 4"</td>
+<td>Wiring / Consumable</td>
+<td></td>
+<td>TY-RAP SMALL 4"</td>
+<td>41193</td>
+</tr>
+<tr>
+<td>1/8" Heatshrink - Blue</td>
+<td>Wiring - Heatshrink Blue 2:1 Shrink Ratio 1/8"</td>
+<td>Wiring / Consumable / Heatshrink</td>
+<td></td>
+<td>Blue - 2:1 Heatshrink - 1/8"</td>
+<td>217382</td>
+</tr>
+<tr>
+<td>1/8" Heatshrink - Brown</td>
+<td>Wiring - Heatshrink Brown 2:1 Shrink Ratio 1/8"</td>
+<td>Wiring / Consumable / Heatshrink</td>
+<td></td>
+<td>Brown - 2:1 Heatshrink - 1/8"</td>
+<td>217383</td>
+</tr>
+<tr>
+<td>1/8" Heatshrink - Green</td>
+<td>Wiring - Heatshrink Green 2:1 Shrink Ratio 1/8"</td>
+<td>Wiring / Consumable / Heatshrink</td>
+<td></td>
+<td>Green - 2:1 Heatshrink - 1/8"</td>
+<td>217381</td>
+</tr>
+<tr>
+<td>1/8" Heatshrink - Orange</td>
+<td>Wiring - Heatshrink Orange 2:1 Shrink Ratio 1/8"</td>
+<td>Wiring / Consumable / Heatshrink</td>
+<td></td>
+<td>Orange - 2:1 Heatshrink - 1/8"</td>
+<td>217380</td>
+</tr>
+<tr>
+<td>FIT221-1/2</td>
+<td>Wiring  - Heatshrink Tubing Black .500"</td>
+<td>Wiring / Consumable / Heatshrink</td>
+<td></td>
+<td>HEATSHRINK TUBING BLACK .500"</td>
+<td>41910</td>
+</tr>
+<tr>
+<td>FIT221-3/16</td>
+<td>Wiring  - Heatshrink Tubing Black .187"</td>
+<td>Wiring / Consumable / Heatshrink</td>
+<td></td>
+<td>HEATSHRINK TUBING BLACK .187"</td>
+<td>41911</td>
+</tr>
+<tr>
+<td>PT2NG25-C</td>
+<td>Wiring - Techflex 1/4" Expandable Sleeving Neon Green</td>
+<td>Wiring / Consumable / Heatshrink</td>
+<td></td>
+<td>Techflex 1/4" Expandable Sleeving Neon Green</td>
+<td>217325</td>
+</tr>
+<tr>
+<td>FIT221-3/32</td>
+<td>Wiring  - Heatshrink Tubing Black .093"</td>
+<td>Wiring / Consumable / Hellerman</td>
+<td></td>
+<td>HEATSHRINK TUBING BLACK .093"</td>
+<td>41912</td>
+</tr>
+<tr>
+<td>H15X1/4</td>
+<td>Wiring - Hellerman Sleeve</td>
+<td>Wiring / Consumable / Hellerman</td>
+<td></td>
+<td>HELLERMAN SLEEVE</td>
+<td>41952</td>
+</tr>
+<tr>
+<td>H30X3/4</td>
+<td>Wiring - Hellerman Sleeve</td>
+<td>Wiring / Consumable / Hellerman</td>
+<td></td>
+<td>HELLERMAN SLEEVE</td>
+<td>41954</td>
+</tr>
+<tr>
+<td>FIT221-3/64</td>
+<td>Wiring  - Heatshrink Tubing Black .046"</td>
+<td>Wiring / Consumable / Ty-rap</td>
+<td></td>
+<td>HEATSHRINK TUBING BLACK .046"</td>
+<td>41913</td>
+</tr>
+<tr>
+<td>H20X3/4</td>
+<td>Wiring - Hellerman Sleeve</td>
+<td>Wiring / Consumable / Ty-rap</td>
+<td></td>
+<td>HELLERMAN SLEEVE</td>
+<td>41953</td>
+</tr>
+<tr>
+<td>PLT1.5-MP</td>
+<td>Wiring - Ty-Rap Large 8"</td>
+<td>Wiring / Consumable / Ty-rap</td>
+<td></td>
+<td>TY-RAP  LARGE 8"</td>
+<td>41192</td>
+</tr>
+<tr>
+<td>PLT25-MP</td>
+<td>Wiring - Ty-Rap Large 7.9"</td>
+<td>Wiring / Consumable / Ty-rap</td>
+<td></td>
+<td>TY-RAP LARGE 7.9"</td>
+<td>41194</td>
+</tr>
+<tr>
+<td>5P4</td>
+<td>Wiring - AC Clamp Strain Relief Black</td>
+<td>Wiring / Hardware</td>
+<td>yes</td>
+<td>RoHS AC CLAMP STRAIN RELIEF BLK</td>
+<td>35731</td>
+</tr>
+<tr>
+<td>501-1416-ND</td>
+<td>Wiring - Cord Minigrabber Patch 8" Black</td>
+<td>Wiring / Wiring</td>
+<td></td>
+<td>CORD MINIGRABBER PATCH 8" BLACK</td>
+<td>217338</td>
+</tr>
+<tr>
+<td>501-1417-ND</td>
+<td>Wiring - Cord Minigrabber Patch 8" Red</td>
+<td>Wiring / Wiring</td>
+<td></td>
+<td>CORD MINIGRABBER PATCH 8" RED</td>
+<td>217337</td>
+</tr>
+<tr>
+<td>232</td>
+<td>Battery Strap 9V Keystone</td>
+<td>power / Battery &amp; Accessories</td>
+<td></td>
+<td>RoHS KEYSTONE 9 VOLT BATTERY STRAP</td>
+<td>34996</td>
+</tr>
+<tr>
+<td>57-342-0</td>
+<td>Battery Holder 4XAA Mode</td>
+<td>power / Battery &amp; Accessories</td>
+<td></td>
+<td>RoHS MODE BATTERY HOLDER 4XAA</td>
+<td>35719</td>
+</tr>
+<tr>
+<td>P-60AAE</td>
+<td>Battery AA Rechargeable 1000 mA comes with Button</td>
+<td>power / Battery &amp; Accessories</td>
+<td></td>
+<td>BATTERY AA RECHARGEABLE 1000 mA c/w Button</td>
+<td>41469</td>
+</tr>
+</tbody>
+</table>
+<p><em>Split from PARTS.md by <code>tools/split_parts.py</code>.</em></p><div class="foot">An archive by Anthony Peter Kuzub · <a href="https://wbsps.ca">WBSps.ca</a><br><small>generated from Parts-other.md</small></div></article><script src="../_catalog/wbs_scan.js"></script></body></html>

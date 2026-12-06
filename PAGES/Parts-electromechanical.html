@@ -1,0 +1,2175 @@
+<!doctype html><html data-skin="wiki" lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Parts: Electromechanical</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&display=swap"><script src="../_catalog/drive_lookup.js"></script><style>
+:root { --desk:#2b2a27; --paper:#fbfaf4; --ink:#1f1e1c; --faint:#6d6a63; --rule:#cfcabc; --link:#1f3f6b; --hl:#efe9d2; }
+* { box-sizing:border-box }
+html { background:var(--desk) }
+body { margin:0; padding:28px 16px 60px; color:var(--ink); font:15px/1.55 "Courier Prime","Courier New",Courier,monospace }
+.sheet { position:relative; max-width:8.5in; margin:0 auto; background:var(--paper);
+  padding:clamp(24px,6vw,64px) clamp(18px,7vw,72px) 56px clamp(30px,9vw,92px);
+  box-shadow:0 1px 0 #d8d4c6, 0 18px 40px rgba(0,0,0,.5) }
+.sheet { min-height:11in }
+/* letter 3-hole punch: holes 4.25in apart (1.25, 5.5, 9.75in down), again on every 11in page of a long sheet */
+.sheet::before { content:""; position:absolute; left:clamp(10px,2.6vw,28px); top:0; bottom:0; width:16px;
+  background:radial-gradient(circle at 8px 1.25in, var(--desk) 7px, rgba(0,0,0,.18) 8px, transparent 9px), radial-gradient(circle at 8px 5.5in, var(--desk) 7px, rgba(0,0,0,.18) 8px, transparent 9px), radial-gradient(circle at 8px 9.75in, var(--desk) 7px, rgba(0,0,0,.18) 8px, transparent 9px);
+  background-size:16px 11in; background-repeat:repeat-y }
+.top { display:flex; flex-wrap:wrap; gap:4px 16px; margin-bottom:18px; color:var(--faint) }
+a { color:var(--link); text-underline-offset:3px; text-decoration-thickness:1px } a:hover { background:var(--hl) }
+h1 { font-size:20px; margin:0 0 14px; text-transform:uppercase; letter-spacing:.04em; text-decoration:underline; text-underline-offset:5px }
+h2 { font-size:16px; margin:26px 0 8px; text-transform:uppercase; text-decoration:underline; text-underline-offset:4px }
+h3 { font-size:15px; margin:18px 0 6px }
+table { border-collapse:collapse; width:100%; margin:6px 0 12px; font-size:14px }
+th, td { text-align:left; vertical-align:top; padding:3px 10px 3px 0; border-bottom:1px dotted var(--rule) }
+th { color:var(--faint); font-weight:400; text-decoration:underline }
+code { font:inherit; background:#f1ede0; padding:0 3px }
+blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule); color:var(--faint) }
+.thumbs { display:grid; grid-template-columns:repeat(auto-fill,minmax(130px,1fr)); gap:12px; margin:10px 0 18px }
+.thumbs a { display:block; text-decoration:none; color:var(--ink); font-size:11px; line-height:1.3; word-break:break-word }
+.sheet .offline { display:inline-block; border:1px dashed var(--rule); color:var(--faint); font-size:12px; padding:30px 18px; margin:4px 8px 4px 0 }
+.thumbs .offline { display:grid; place-items:center; height:110px; border:1px dashed var(--rule); color:var(--faint); font-size:12px; text-align:center; padding:6px }
+.thumbs canvas { max-width:100%; max-height:110px; width:auto; height:auto; margin:0 auto; background:#fff; border:1px solid var(--rule); display:block }
+.sheet p canvas { max-width:100%; max-height:320px; border:1px solid var(--rule); background:#fff; margin:4px 8px 4px 0 }
+.thumbs img { width:100%; height:110px; object-fit:contain; background:#fff; border:1px solid var(--rule); display:block; margin-bottom:4px }
+.sheet details.json pre { max-height:420px; overflow:auto; font-size:12px; background:#f1ede0; padding:8px; white-space:pre }
+.sheet details.json pre { max-height:420px; overflow:auto; font-size:12px; background:#f1ede0; padding:8px; white-space:pre }
+.wbs-conn { display:flex; gap:16px; align-items:flex-start } .wbs-conn .wbs-panel { flex:none; width:96px; height:auto; margin-top:6px }
+.wbs-face { flex:none; display:flex; flex-direction:column; gap:8px; align-items:center } .wbs-face .wbs-live:not(:empty) + svg.wbs-panel { display:none }
+.wbs-face .flip { font-size:12px; cursor:pointer; color:var(--link); text-decoration:underline; background:none; border:0; font-family:inherit }
+.wbs-conn .wbs-main { flex:1; min-width:0 } .wbs-panel.solo { width:110px; height:auto; display:block; margin:6px 0 12px }
+img.wbs-panel { background:#fff; border:1px solid var(--rule) } .wbs-panel-a:hover { background:none }
+@media (max-width:600px) { .wbs-conn .wbs-panel { width:58px } .wbs-conn { gap:8px } }
+.foot { margin-top:36px; text-align:center; color:var(--faint) }
+.sheet details { border-left:3px solid var(--rule); padding:2px 0 2px 12px; margin:8px 0 2px } .sheet details summary { cursor:pointer; font-weight:700 }
+.sheet details p { white-space:normal; font-size:13.5px; max-width:80ch } .sheet details .bp { color:var(--faint); font-size:12.5px }
+.sheet p img { max-width:100%; height:auto; max-height:320px; border:1px solid var(--rule); background:#fff; margin:4px 8px 4px 0;
+  vertical-align:top; box-shadow:0 2px 6px rgba(0,0,0,.12) }
+@media (max-width:600px) { .sheet::before { display:none } table { font-size:12.5px } }
+</style><link rel="stylesheet" href="../_catalog/wbs_skin.css?v=a167fc3f" data-wbs-skin></head><body><article class="sheet"><div class="top"><a href="../index.html">Index</a><a href="../Home.html">Wiki home</a><a href="../PAGES/Timeline.html">Timeline</a><a href="../search.html">Search</a><a href="../status.html">Status</a></div><h1>Parts: Electromechanical</h1>
+<p><a href="../PARTS.html">← Parts</a></p>
+<p>1907 parts from <code>Fixing ERP Parts - V3 - 20150828.xlsx</code> (the August 2015 ERP clean-up). "Old description" is the name before the clean-up.</p>
+<p>264 parts.</p>
+<table>
+<thead>
+<tr>
+<th>Part number</th>
+<th>Description</th>
+<th>Category</th>
+<th>RoHS</th>
+<th>Old description</th>
+<th>ERP id</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>14P</td>
+<td>Socket for I/C 14-Pin</td>
+<td>Electromechanical / Chip Socket</td>
+<td>yes</td>
+<td>RoHS I/C SOCKET 14 PIN</td>
+<td>34564</td>
+</tr>
+<tr>
+<td>14P.ELV</td>
+<td>Socket for I/C 14-Pin Elevated</td>
+<td>Electromechanical / Chip Socket</td>
+<td>yes</td>
+<td>RoHS I/C SOCKET 14 PIN ELEVATED</td>
+<td>42621</td>
+</tr>
+<tr>
+<td>16P</td>
+<td>Socket for I/C 16-Pin</td>
+<td>Electromechanical / Chip Socket</td>
+<td>yes</td>
+<td>RoHS I/C SOCKET 16 PIN</td>
+<td>35008</td>
+</tr>
+<tr>
+<td>18P</td>
+<td>Socket for I/C 18-Pin</td>
+<td>Electromechanical / Chip Socket</td>
+<td>yes</td>
+<td>RoHS I/C SOCKET 18 PIN</td>
+<td>35032</td>
+</tr>
+<tr>
+<td>20P</td>
+<td>Socket for I/C 20-Pin</td>
+<td>Electromechanical / Chip Socket</td>
+<td>yes</td>
+<td>RoHS I/C SOCKET 20 PIN</td>
+<td>35144</td>
+</tr>
+<tr>
+<td>24P.3</td>
+<td>Socket for I/C 24-Pin .3 Wide</td>
+<td>Electromechanical / Chip Socket</td>
+<td></td>
+<td>I/C SOCKET 24 PIN .3 WIDE</td>
+<td>35004</td>
+</tr>
+<tr>
+<td>28P</td>
+<td>Socket for I/C 28-Pin .6" Wide</td>
+<td>Electromechanical / Chip Socket</td>
+<td>yes</td>
+<td>RoHS I/C SOCKET 28 PIN .6" WIDE</td>
+<td>35047</td>
+</tr>
+<tr>
+<td>28P.3</td>
+<td>Socket for I/C 28-Pin .3" Wide</td>
+<td>Electromechanical / Chip Socket</td>
+<td>yes</td>
+<td>RoHS I/C SOCKET 28 PIN .3" WIDE</td>
+<td>35049</td>
+</tr>
+<tr>
+<td>32P</td>
+<td>Socket for I/C 32-Pin Surface Mount</td>
+<td>Electromechanical / Chip Socket</td>
+<td>yes</td>
+<td>RoHS SMT SOCKET 32 PIN</td>
+<td>35175</td>
+</tr>
+<tr>
+<td>40P</td>
+<td>Socket for I/C 40-Pin</td>
+<td>Electromechanical / Chip Socket</td>
+<td>yes</td>
+<td>RoHS I/C SOCKET 40 PIN</td>
+<td>36446</td>
+</tr>
+<tr>
+<td>44P</td>
+<td>Socket for I/C 44-Pin Square PLC</td>
+<td>Electromechanical / Chip Socket</td>
+<td>yes</td>
+<td>RoHS I/C SOCKET 44 PIN SQUARE PLC</td>
+<td>36451</td>
+</tr>
+<tr>
+<td>84P</td>
+<td>Socket for I/C 84-Pin</td>
+<td>Electromechanical / Chip Socket</td>
+<td>yes</td>
+<td>RoHS I/C SOCKET 84 PIN</td>
+<td>37147</td>
+</tr>
+<tr>
+<td>8P</td>
+<td>Socket for I/C 8-Pin</td>
+<td>Electromechanical / Chip Socket</td>
+<td>yes</td>
+<td>RoHS I/C SOCKET 8 PIN</td>
+<td>37156</td>
+</tr>
+<tr>
+<td>A725-ND</td>
+<td>Connector Socket Adapter</td>
+<td>Electromechanical / Connector / Adapter / Socket</td>
+<td></td>
+<td>SOCKET ADAPTER</td>
+<td>42704</td>
+</tr>
+<tr>
+<td>A726-ND</td>
+<td>Connector Socket Adapter</td>
+<td>Electromechanical / Connector / Adapter / Socket</td>
+<td></td>
+<td>SOCKET ADAPTER</td>
+<td>37185</td>
+</tr>
+<tr>
+<td>A733-ND</td>
+<td>Connector Socket Adapter</td>
+<td>Electromechanical / Connector / Adapter / Socket</td>
+<td></td>
+<td>SOCKET ADAPTER</td>
+<td>42705</td>
+</tr>
+<tr>
+<td>1075T</td>
+<td>Connector BNC 75 Ohm Terminator Plug +/- 1.0%</td>
+<td>Electromechanical / Connector / BNC</td>
+<td></td>
+<td>BNC 75 OHM +/- 1.0% TERMINATOR PLUG</td>
+<td>34534</td>
+</tr>
+<tr>
+<td>1094</td>
+<td>Connector BNC Receptacle Chassis Mount</td>
+<td>Electromechanical / Connector / BNC</td>
+<td>yes</td>
+<td>RoHS CHASSIS MOUNT BNC RECEPTACLE</td>
+<td>34536</td>
+</tr>
+<tr>
+<td>227726-3</td>
+<td>Connector BNC Chassis Mount Insulated</td>
+<td>Electromechanical / Connector / BNC</td>
+<td>yes</td>
+<td>RoHS CONN BNC CHASSIS MT INSULATED</td>
+<td>35191</td>
+</tr>
+<tr>
+<td>31-5329-72RFX</td>
+<td>Connector BNC 75 Ohm PCB Mount</td>
+<td>Electromechanical / Connector / BNC</td>
+<td>yes</td>
+<td>RoHS 75 OHM BNC PC MOUNT</td>
+<td>35152</td>
+</tr>
+<tr>
+<td>BCJ-FPC02</td>
+<td>Connector BNC 75 Ohm PC Mount Front</td>
+<td>Electromechanical / Connector / BNC</td>
+<td>yes</td>
+<td>RoHS 75 OHM BNC PC MOUNT FRONT</td>
+<td>37502</td>
+</tr>
+<tr>
+<td>BNC-OG</td>
+<td>Connector BNC 75 Ohm PCB Mount</td>
+<td>Electromechanical / Connector / BNC</td>
+<td>yes</td>
+<td>RoHS 75 OHM BNC STRAIGHT PCB  MOUNT</td>
+<td>37508</td>
+</tr>
+<tr>
+<td>BNC-CE1G-CTP</td>
+<td>Connector BNC Edge Mount Up to 1GHz</td>
+<td>Electromechanical / Connector / BNC / Edge</td>
+<td></td>
+<td>BNC EDGE MOUNT UP TO 1GHZ (NOTES)</td>
+<td>37507</td>
+</tr>
+<tr>
+<td>BNC-CE3G</td>
+<td>Connector BNC 75 Ohm PCB Edge Mount</td>
+<td>Electromechanical / Connector / BNC / Edge</td>
+<td>yes</td>
+<td>RoHS 75 OHM BNC PCB EDGE MOUNT</td>
+<td>42757</td>
+</tr>
+<tr>
+<td>BCJ-FPLV01-P</td>
+<td>Connector BNC 75 Ohm Right Angle PC</td>
+<td>Electromechanical / Connector / BNC / Right Angle</td>
+<td>yes</td>
+<td>RoHS 75 OHM BNC RIGHT ANGLE PC</td>
+<td>37503</td>
+</tr>
+<tr>
+<td>65846-010</td>
+<td>Connector 10-Position Cable Mini Polar crimp</td>
+<td>Electromechanical / Connector / Crimp</td>
+<td>yes</td>
+<td>RoHS CONN 10P CABLE MINI POLAR</td>
+<td>35748</td>
+</tr>
+<tr>
+<td>XS09723S</td>
+<td>Connector Terminal .250 Quick Disconnect crimp</td>
+<td>Electromechanical / Connector / Crimp</td>
+<td>yes</td>
+<td>RoHS TERMINAL .250 QUICK DISCONNECT</td>
+<td>40456</td>
+</tr>
+<tr>
+<td>302A11249X</td>
+<td>Connector D-Sub 9 Position Female Right Angle PCB Mount</td>
+<td>Electromechanical / Connector / D-sub / Right Angle / Female / Male</td>
+<td>yes</td>
+<td>RoHS MountCONN R/A PCB DE9S</td>
+<td>35131</td>
+</tr>
+<tr>
+<td>302A11269X</td>
+<td>Connector D-Sub 25 Position Female Right Angle PCB Mount</td>
+<td>Electromechanical / Connector / D-sub / Right Angle / Female / Male</td>
+<td>yes</td>
+<td>RoHS MountCONN R/A PCB DB25S</td>
+<td>35133</td>
+</tr>
+<tr>
+<td>301A10939X</td>
+<td>Connector D-Sub 9 Position Male Right Angle PCB Mount</td>
+<td>Electromechanical / Connector / D-sub / Right Angle / Male</td>
+<td>yes</td>
+<td>RoHS MountCONN R/A PCB DE9P</td>
+<td>44022</td>
+</tr>
+<tr>
+<td>301A10959X</td>
+<td>Connector D-Sub 25 Position Male Right Angle PCB Mount</td>
+<td>Electromechanical / Connector / D-sub / Right Angle / Male</td>
+<td>yes</td>
+<td>RoHS MountCONN R/A PCB DB25P</td>
+<td>35129</td>
+</tr>
+<tr>
+<td>DSUB-37-FEMALE</td>
+<td>Connector D-Sub 37-Position Female Chassis Mount Solder Cup</td>
+<td>Electromechanical / Connector / D-sub / Solder cup / Female / Male</td>
+<td>yes</td>
+<td>RoHS CONN D-SUB RCPT 37POS GOLD FLASH</td>
+<td>217241</td>
+</tr>
+<tr>
+<td>FDB25S</td>
+<td>Connector D-Sub 25-Position Female Chassis Mount Solder Cup</td>
+<td>Electromechanical / Connector / D-sub / Solder cup / Female / Male</td>
+<td>yes</td>
+<td>RoHS CONN 25S D SUB CHASSIS</td>
+<td>41906</td>
+</tr>
+<tr>
+<td>FDE9S</td>
+<td>Connector D-Sub 9-Position Female Chassis Mount Solder Cup</td>
+<td>Electromechanical / Connector / D-sub / Solder cup / Female / Male</td>
+<td>yes</td>
+<td>RoHS CONN 9S D SUB CHASSIS</td>
+<td>41909</td>
+</tr>
+<tr>
+<td>DSUB-37-MALE</td>
+<td>Connector D-Sub 37-Position Male Chassis Mount Solder Cup</td>
+<td>Electromechanical / Connector / D-sub / Solder cup / Male</td>
+<td>yes</td>
+<td>RoHS CONN D-SUB PLUG 37POS GOLD FLASH</td>
+<td>217247</td>
+</tr>
+<tr>
+<td>FDE9P</td>
+<td>Connector D-Sub 9-Position Male Chassis Mount Solder Cup</td>
+<td>Electromechanical / Connector / D-sub / Solder cup / Male</td>
+<td>yes</td>
+<td>RoHS CONN 9P D SUB CHASSIS</td>
+<td>41908</td>
+</tr>
+<tr>
+<td>AE10980-ND</td>
+<td>Connector D-Sub 25-Position Male Right Angle Solder Cup</td>
+<td>Electromechanical / Connector / D-sub / Solder cup / Right Angle / Male</td>
+<td></td>
+<td>CONN D-SUB PLUG 25POS R/A SOLDER</td>
+<td>217336</td>
+</tr>
+<tr>
+<td>307-30-20-01</td>
+<td>Connector 30-Position PCB Tabs No Lugs Edac</td>
+<td>Electromechanical / Connector / EDAC</td>
+<td>yes</td>
+<td>RoHS CONN 30P PCB TABS NO LUGS</td>
+<td>35137</td>
+</tr>
+<tr>
+<td>307-24-20-01</td>
+<td>Connector 24-Position Card Edge PCB Tabs No Lugs edac</td>
+<td>Electromechanical / Connector / Edge / EDAC</td>
+<td>yes</td>
+<td>RoHS CONN 24S PCB TABS NO LUGS</td>
+<td>35135</td>
+</tr>
+<tr>
+<td>345-020-520-201</td>
+<td>Connector 20-Position Edge Connector Edac</td>
+<td>Electromechanical / Connector / Edge / EDAC</td>
+<td>yes</td>
+<td>RoHS CONN 20P  EDAC</td>
+<td>36410</td>
+</tr>
+<tr>
+<td>346-056-520-808</td>
+<td>Connector 56-position  Edge Connector Edac</td>
+<td>Electromechanical / Connector / Edge / EDAC</td>
+<td></td>
+<td>Edac Connector 56 Pin</td>
+<td>44017</td>
+</tr>
+<tr>
+<td>HSEC8-110-01-S-DV-A</td>
+<td>Connector 2X10-Pin Surface Mount High Speed Card Edge openGear Backplane</td>
+<td>Electromechanical / Connector / Edge / Pin / Surface</td>
+<td>yes</td>
+<td>RoHS CONN 2X10 PIN SMT</td>
+<td>41962</td>
+</tr>
+<tr>
+<td>MEC1-150-02-L-D-A</td>
+<td>Connector 100-Pin Surface Mount Card Edge openGear Rear Module</td>
+<td>Electromechanical / Connector / Edge / Pin / Surface</td>
+<td>yes</td>
+<td>RoHS CONN 100 PIN SMT</td>
+<td>41388</td>
+</tr>
+<tr>
+<td>3385-6600</td>
+<td>Connector 14-Position 7X2 Female Polarized Flat Cable wire Socket</td>
+<td>Electromechanical / Connector / Flat Cable / Socket / Female / Male</td>
+<td>yes</td>
+<td>RoHS CONN 7X2 14S Polarized Flat Cable Header 3M SOCKET</td>
+<td>36404</td>
+</tr>
+<tr>
+<td>3414-6600</td>
+<td>Connector 34-Position 17X2 Female Polarized Flat Cable wire Socket</td>
+<td>Electromechanical / Connector / Flat Cable / Socket / Female / Male</td>
+<td>yes</td>
+<td>RoHS CONN 17X2 34S POLARIZED SOCKET</td>
+<td>36408</td>
+</tr>
+<tr>
+<td>3421-6600</td>
+<td>Connector 20-Position 10X2 Female Polarized Flat Cable wire Socket</td>
+<td>Electromechanical / Connector / Flat Cable / Socket / Female / Male</td>
+<td>yes</td>
+<td>RoHS CONN 10X2 20S POLARIZED SOCKET</td>
+<td>36409</td>
+</tr>
+<tr>
+<td>3452-6600</td>
+<td>Connector 16-Position 8X2 Female Polarized Flat Cable wire Socket</td>
+<td>Electromechanical / Connector / Flat Cable / Socket / Female / Male</td>
+<td>yes</td>
+<td>RoHS CONN 8X2 16S POLARIZED 3M SOCKET</td>
+<td>36411</td>
+</tr>
+<tr>
+<td>3473-6600</td>
+<td>Connector 10-Position 5X2 Female Polarized Flat Cable wire Socket</td>
+<td>Electromechanical / Connector / Flat Cable / Socket / Female / Male</td>
+<td>yes</td>
+<td>RoHS CONN 5X2 10S POLARIZED 3M SOCKET</td>
+<td>36412</td>
+</tr>
+<tr>
+<td>609-3142-ND</td>
+<td>Connector 12-Position 6X2 Female Polarized Flat Cable wire Socket</td>
+<td>Electromechanical / Connector / Flat Cable / Socket / Female / Male</td>
+<td>yes</td>
+<td>RoHS CONN IDC SOCKET 12POS 2MM GOLD</td>
+<td>44008</td>
+</tr>
+<tr>
+<td>PE0506SA100</td>
+<td>Connector 6-Position 3X2 Female Polarized Flat Cable wire Socket</td>
+<td>Electromechanical / Connector / Flat Cable / Socket / Female / Male</td>
+<td>yes</td>
+<td>RoHS CONN 3X2 6S POLARIZED SOCKET</td>
+<td>217485</td>
+</tr>
+<tr>
+<td>7-382483-2</td>
+<td>Connector 72-Pin Right Angle SIMM II Memory Connectors - Inline Module Sockets- crimp</td>
+<td>Electromechanical / Connector / Inline / Socket / Pin / Right Angle / Crimp</td>
+<td>yes</td>
+<td>RoHS CONNECTOR 72 PIN RA SIMM II</td>
+<td>35774</td>
+</tr>
+<tr>
+<td>MLAS-100-2</td>
+<td>Connector 2-Position Male  Mas-Con  Right Angle Locking   0.1" Spacing</td>
+<td>Electromechanical / Connector / Mas-con / Right Angle / locking / Male</td>
+<td>yes</td>
+<td>RoHS CONN 2 POS HEADER R/A POST</td>
+<td>217289</td>
+</tr>
+<tr>
+<td>MLAS-100-3</td>
+<td>Connector 3-Position Male  Mas-Con  Right Angle Locking   0.1" Spacing</td>
+<td>Electromechanical / Connector / Mas-con / Right Angle / locking / Male</td>
+<td>yes</td>
+<td>RoHS CONN 3 POS HEADER R/A POST</td>
+<td>41414</td>
+</tr>
+<tr>
+<td>MLAS-100-5</td>
+<td>Connector 5-Position Male  Mas-Con  Right Angle Locking   0.1" Spacing</td>
+<td>Electromechanical / Connector / Mas-con / Right Angle / locking / Male</td>
+<td>yes</td>
+<td>RoHS CONN 5 POS HEADER R/A POST</td>
+<td>41415</td>
+</tr>
+<tr>
+<td>MLAS-100-6</td>
+<td>Connector 6-Position Male  Mas-Con  Right Angle Locking   0.1" Spacing</td>
+<td>Electromechanical / Connector / Mas-con / Right Angle / locking / Male</td>
+<td></td>
+<td>CONN 6 POS HEADER R/A POST</td>
+<td>41416</td>
+</tr>
+<tr>
+<td>MLAS-100-9</td>
+<td>Connector 9-Position Male  Mas-Con  Right Angle Locking    0.1" Spacing</td>
+<td>Electromechanical / Connector / Mas-con / Right Angle / locking / Male</td>
+<td>yes</td>
+<td>RoHS CONN 9 POS HEADER R/A POST</td>
+<td>42923</td>
+</tr>
+<tr>
+<td>CE100F22-2</td>
+<td>Connector End 2-Position 0.1" 2.54mm 22GA Female Socket - Mas-Con CONNECTOR - crimp</td>
+<td>Electromechanical / Connector / Mas-con / Socket / Crimp / Female / Male</td>
+<td>yes</td>
+<td>RoHS CONN 2 POS END PANCON 22GA</td>
+<td>216987</td>
+</tr>
+<tr>
+<td>CE100F22-3</td>
+<td>Connector End 3-Position 0.1" 2.54mm  22GA Female Socket - Mas-Con CONNECTOR- crimp</td>
+<td>Electromechanical / Connector / Mas-con / Socket / Crimp / Female / Male</td>
+<td>yes</td>
+<td>RoHS CONN 3 POS END PANCON 22GA</td>
+<td>37804</td>
+</tr>
+<tr>
+<td>CE100F22-4</td>
+<td>Connector End 4-Position 0.1" 2.54mm 22GA Female Socket  - Mas-Con CONNECTOR- crimp</td>
+<td>Electromechanical / Connector / Mas-con / Socket / Crimp / Female / Male</td>
+<td>yes</td>
+<td>RoHS CONN 4 POS END PANCON 22GA</td>
+<td>216988</td>
+</tr>
+<tr>
+<td>CE100F22-5</td>
+<td>Connector End 5-Position 0.1" 2.54mm 22GA Female Socket   - Mas-Con CONNECTOR- crimp</td>
+<td>Electromechanical / Connector / Mas-con / Socket / Crimp / Female / Male</td>
+<td>yes</td>
+<td>RoHS CONN 5 POS END PANCON 22GA</td>
+<td>37805</td>
+</tr>
+<tr>
+<td>CE100F22-9</td>
+<td>Connector End 9-Position 0.1" 2.54mm 22GA Female Socket   - Mas-Con CONNECTOR- crimp</td>
+<td>Electromechanical / Connector / Mas-con / Socket / Crimp / Female / Male</td>
+<td>yes</td>
+<td>RoHS CONN 9 POS END PANCON 22GA</td>
+<td>37806</td>
+</tr>
+<tr>
+<td>CE100F26-10</td>
+<td>Connector End 10-Position  0.1" 2.54mm  26GA Female Socket   - Mas-Con CONNECTOR- crimp</td>
+<td>Electromechanical / Connector / Mas-con / Socket / Crimp / Female / Male</td>
+<td>yes</td>
+<td>RoHS CONN 10 POS END PANCON 26GA</td>
+<td>37807</td>
+</tr>
+<tr>
+<td>CE100F26-3</td>
+<td>Connector End 3-Position 0.1" 2.54mm  26GA Female Socket   - Mas-Con CONNECTOR- crimp</td>
+<td>Electromechanical / Connector / Mas-con / Socket / Crimp / Female / Male</td>
+<td>yes</td>
+<td>RoHS CONN 3 POS END PANCON 26GA</td>
+<td>37808</td>
+</tr>
+<tr>
+<td>CE100F26-4</td>
+<td>Connector End 4-Position  0.1" 2.54mm 26GA Female Socket    - Mas-Con CONNECTOR- crimp</td>
+<td>Electromechanical / Connector / Mas-con / Socket / Crimp / Female / Male</td>
+<td>yes</td>
+<td>RoHS CONN 4 POS END PANCON 26GA</td>
+<td>216991</td>
+</tr>
+<tr>
+<td>CE100F26-5</td>
+<td>Connector End 5-Position  0.1" 2.54mm 26GA Female Socket   - Mas-Con CONNECTOR- crimp</td>
+<td>Electromechanical / Connector / Mas-con / Socket / Crimp / Female / Male</td>
+<td>yes</td>
+<td>RoHS CONN 5 POS END PANCON 26GA</td>
+<td>37809</td>
+</tr>
+<tr>
+<td>CE100F26-6</td>
+<td>Connector End 6-Position  0.1" 2.54mm 26GA Female Socket   - Mas-Con CONNECTOR- crimp</td>
+<td>Electromechanical / Connector / Mas-con / Socket / Crimp / Female / Male</td>
+<td>yes</td>
+<td>RoHS CONN 6 POS END PANCON 26GA</td>
+<td>37810</td>
+</tr>
+<tr>
+<td>CE100F26-9</td>
+<td>Connector End 9-Position 0.1" 2.54mm  26GA Female Socket   - Mas-Con CONNECTOR- crimp</td>
+<td>Electromechanical / Connector / Mas-con / Socket / Crimp / Female / Male</td>
+<td>yes</td>
+<td>RoHS CONN 9 POS END PANCON 26GA</td>
+<td>37811</td>
+</tr>
+<tr>
+<td>CE156F22-2</td>
+<td>Connector End 2-Position 0.156" 3.96mm 22GA Female Socket   - Mas-Con CONNECTOR- crimp</td>
+<td>Electromechanical / Connector / Mas-con / Socket / Crimp / Female / Male</td>
+<td>yes</td>
+<td>RoHS CONN 2 POS END PANCON</td>
+<td>37812</td>
+</tr>
+<tr>
+<td>CE156F22-3</td>
+<td>Connector End 3-Position 0.156" 3.96mm  22GA Female Socket   - Mas-Con CONNECTOR- crimp</td>
+<td>Electromechanical / Connector / Mas-con / Socket / Crimp / Female / Male</td>
+<td>yes</td>
+<td>RoHS CONN 3 POS END PANCON</td>
+<td>37813</td>
+</tr>
+<tr>
+<td>CE156F22-4</td>
+<td>Connector End 4-Position 0.156" 3.96mm  22GA Female Socket   - Mas-Con CONNECTOR- crimp</td>
+<td>Electromechanical / Connector / Mas-con / Socket / Crimp / Female / Male</td>
+<td>yes</td>
+<td>RoHS CONN 4 POS END PANCON</td>
+<td>37814</td>
+</tr>
+<tr>
+<td>CE156F22-5</td>
+<td>Connector End 5-Position 0.156" 3.96mm  22GA Female Socket   - Mas-Con CONNECTOR- crimp</td>
+<td>Electromechanical / Connector / Mas-con / Socket / Crimp / Female / Male</td>
+<td>yes</td>
+<td>RoHS CONN 5 POS END PANCON</td>
+<td>37815</td>
+</tr>
+<tr>
+<td>CE156F22-6</td>
+<td>Connector End 6-Position 0.156" 3.96mm  22GA Female Socket   - Mas-Con CONNECTOR- crimp</td>
+<td>Electromechanical / Connector / Mas-con / Socket / Crimp / Female / Male</td>
+<td>yes</td>
+<td>RoHS CONN 6 POS END PANCON</td>
+<td>37816</td>
+</tr>
+<tr>
+<td>MLSS-100-10</td>
+<td>Connector 10-Position Male Mas-Con Straight Locking  0.1" Spacing</td>
+<td>Electromechanical / Connector / Mas-con / Straight / locking / Male</td>
+<td>yes</td>
+<td>RoHS CONN 10 POS PANCON STR. POST</td>
+<td>42927</td>
+</tr>
+<tr>
+<td>MLSS-100-2</td>
+<td>Connector 2-Position Male  Mas-Con  Straight Locking   0.1" Spacing</td>
+<td>Electromechanical / Connector / Mas-con / Straight / locking / Male</td>
+<td>yes</td>
+<td>RoHS CONN 2 POS PANCON STR. POST</td>
+<td>41433</td>
+</tr>
+<tr>
+<td>MLSS-100-3</td>
+<td>Connector 3-Position Male  Mas-Con  Straight Locking   0.1" Spacing</td>
+<td>Electromechanical / Connector / Mas-con / Straight / locking / Male</td>
+<td>yes</td>
+<td>RoHS CONN 3 POS PANCON STR. POST</td>
+<td>41434</td>
+</tr>
+<tr>
+<td>MLSS-100-4</td>
+<td>Connector 4-Position Male  Mas-Con  Straight Locking    0.1" Spacing</td>
+<td>Electromechanical / Connector / Mas-con / Straight / locking / Male</td>
+<td>yes</td>
+<td>RoHS CONN 4 POS PANCON STR. POST</td>
+<td>41435</td>
+</tr>
+<tr>
+<td>MLSS-100-5</td>
+<td>Connector 5-Position Male  Mas-Con  Straight Locking    0.1" Spacing</td>
+<td>Electromechanical / Connector / Mas-con / Straight / locking / Male</td>
+<td>yes</td>
+<td>RoHS CONN 5 POS PANCON STR. POST</td>
+<td>41436</td>
+</tr>
+<tr>
+<td>MLSS-100-6</td>
+<td>Connector 6-Position Male  Mas-Con  Straight Locking   0.1" Spacing</td>
+<td>Electromechanical / Connector / Mas-con / Straight / locking / Male</td>
+<td>yes</td>
+<td>RoHS CONN 6 POS PANCON STR. POST</td>
+<td>41437</td>
+</tr>
+<tr>
+<td>MLSS-100-9</td>
+<td>Connector 9-Position Male  Mas-Con  Straight Locking   0.1" Spacing</td>
+<td>Electromechanical / Connector / Mas-con / Straight / locking / Male</td>
+<td>yes</td>
+<td>RoHS CONN 9 POS PANCON STR. POST</td>
+<td>41438</td>
+</tr>
+<tr>
+<td>MLSS-156-2</td>
+<td>Connector 2-Position Male  Mas-Con  Straight Locking    0.156" Spacing</td>
+<td>Electromechanical / Connector / Mas-con / Straight / locking / Male</td>
+<td>yes</td>
+<td>RoHS CONN 2 POS PANCON STR. POST</td>
+<td>41439</td>
+</tr>
+<tr>
+<td>MLSS-156-3</td>
+<td>Connector 3-Position Male  Mas-Con  Straight Locking   0.156" Spacing</td>
+<td>Electromechanical / Connector / Mas-con / Straight / locking / Male</td>
+<td>yes</td>
+<td>RoHS CONN 3 POS PANCON STR. POST</td>
+<td>41440</td>
+</tr>
+<tr>
+<td>MLSS-156-4</td>
+<td>Connector 4-Position Male  Mas-Con  Straight Locking  0.156" Spacing</td>
+<td>Electromechanical / Connector / Mas-con / Straight / locking / Male</td>
+<td>yes</td>
+<td>RoHS CONN 4 POS PANCON STR. POST</td>
+<td>41441</td>
+</tr>
+<tr>
+<td>MLSS-156-5</td>
+<td>Connector 5-Position Male  Mas-Con  Straight Locking  0.156" Spacing</td>
+<td>Electromechanical / Connector / Mas-con / Straight / locking / Male</td>
+<td>yes</td>
+<td>RoHS CONN 5 POS PANCON STR. POST</td>
+<td>41442</td>
+</tr>
+<tr>
+<td>MLSS-156-6</td>
+<td>Connector 6-Position Male  Mas-Con  Straight Locking  0.156" Spacing</td>
+<td>Electromechanical / Connector / Mas-con / Straight / locking / Male</td>
+<td>yes</td>
+<td>RoHS CONN 6 POS PANCON STR. POST</td>
+<td>41443</td>
+</tr>
+<tr>
+<td>090-317</td>
+<td>Jack 3.5mm TRS Threaded phone</td>
+<td>Electromechanical / Connector / Phone</td>
+<td>yes</td>
+<td>RoHS JACK 3.5MM TRS THREADED</td>
+<td>34512</td>
+</tr>
+<tr>
+<td>N114B</td>
+<td>Jack Audio 1/4" phone plastic threared with nut</td>
+<td>Electromechanical / Connector / Phone</td>
+<td>yes</td>
+<td>RoHS AUDIO JACK</td>
+<td>41452</td>
+</tr>
+<tr>
+<td>NP2X</td>
+<td>Connector 2-pole 1/4" professional phone plug nickel contacts nickel shell Neutrik Make</td>
+<td>Electromechanical / Connector / Phone</td>
+<td></td>
+<td>Neutrik Connector 1/4" professional phone plug 2 pole nickel contacts nickel shell</td>
+<td>217271</td>
+</tr>
+<tr>
+<td>NRJ6HH</td>
+<td>Connector 1/4" stereo phone jack Switched, half threaded nose Neutrik</td>
+<td>Electromechanical / Connector / Phone</td>
+<td></td>
+<td>Neutrik Connector 1/4" stereo jack switched, half threaded nose</td>
+<td>217330</td>
+</tr>
+<tr>
+<td>PJ339</td>
+<td>Jack Phone Long frame Solder Eyes</td>
+<td>Electromechanical / Connector / Phone</td>
+<td></td>
+<td>ADC Phone Jack</td>
+<td>41188</td>
+</tr>
+<tr>
+<td>PJ839</td>
+<td>Jack Bantam Phone panel mounted</td>
+<td>Electromechanical / Connector / Phone</td>
+<td></td>
+<td>ADC Bantam Jack</td>
+<td>216805</td>
+</tr>
+<tr>
+<td>RA49B14B</td>
+<td>Jack 1/4" TRS/TN/RN Threaded phone</td>
+<td>Electromechanical / Connector / Phone</td>
+<td>yes</td>
+<td>RoHS JACK 1/4" TRS/TN/RN THREADED</td>
+<td>40853</td>
+</tr>
+<tr>
+<td>NP3X</td>
+<td>Connector 3-pole 1/4" professional phone plug nickel contacts nickel shell Neutrik Male</td>
+<td>Electromechanical / Connector / Phone / Male</td>
+<td></td>
+<td>Neutrik Connector 3 pole 1/4" professional phone plug nickel contacts nickel shell</td>
+<td>217272</td>
+</tr>
+<tr>
+<td>TM2REA-0606</td>
+<td>Jack Telephone 6-Position Right Angle phone</td>
+<td>Electromechanical / Connector / Phone / Right Angle</td>
+<td></td>
+<td>RA TELEPHONE JACK 6 POSITION</td>
+<td>40423</td>
+</tr>
+<tr>
+<td>CTP-35009-SMT</td>
+<td>Jack Stereo 3.5mm phone with Tip and Ring Switches Surface Mount</td>
+<td>Electromechanical / Connector / Phone / Surface</td>
+<td></td>
+<td>3.5MM STEREO JACK WITH TIP AND RING SWITCHES SMT TYPE</td>
+<td>217312</td>
+</tr>
+<tr>
+<td>723W-X2/02</td>
+<td>Connector Power Inlet with Fuseholder AC - IEC connector</td>
+<td>Electromechanical / Connector / Power</td>
+<td>yes</td>
+<td>RoHS POWER INLET/FUSEHOLDER AC</td>
+<td>35780</td>
+</tr>
+<tr>
+<td>PJ-005A</td>
+<td>Connector Power Jack 2.1 x 5.5mm Panel Mounting - Solder eyelet - nut</td>
+<td>Electromechanical / Connector / Power</td>
+<td>yes</td>
+<td>RoHS CONN PWR JACK 2.1X5.5MM PNL MTG</td>
+<td>41186</td>
+</tr>
+<tr>
+<td>PJ-006A</td>
+<td>Connector Power Jack 2.1 x 5.5mm PCB Right Angle -</td>
+<td>Electromechanical / Connector / Power / Right Angle</td>
+<td></td>
+<td>CONN PWR JACK 2.1X5.5MM VERT</td>
+<td>41187</td>
+</tr>
+<tr>
+<td>RCJ-031</td>
+<td>Connector RCA Black Audio Jack</td>
+<td>Electromechanical / Connector / RCA</td>
+<td>yes</td>
+<td>RoHS RCA BLACK AUDIO JACK</td>
+<td>216956</td>
+</tr>
+<tr>
+<td>RCJ-032</td>
+<td>Connector RCA Red Audio Jack</td>
+<td>Electromechanical / Connector / RCA</td>
+<td>yes</td>
+<td>RoHS RCA RED AUDIO JACK</td>
+<td>216969</td>
+</tr>
+<tr>
+<td>RCJ-033</td>
+<td>Connector RCA White Audio Jack</td>
+<td>Electromechanical / Connector / RCA</td>
+<td>yes</td>
+<td>RoHS RCA WHITE AUDIO JACK</td>
+<td>216970</td>
+</tr>
+<tr>
+<td>04P0605</td>
+<td>Quad RCA Silver-Plated PCB mount Right Angle</td>
+<td>Electromechanical / Connector / RCA / Right Angle</td>
+<td></td>
+<td>SOCKET QUAD RCA SILVER PLATED</td>
+<td>34511</td>
+</tr>
+<tr>
+<td>RJ45</td>
+<td>Connector Modular RJ45 PCB Mount</td>
+<td>Electromechanical / Connector / RJ45</td>
+<td></td>
+<td>RJ45 Modular Connector PCB Mount</td>
+<td>217545</td>
+</tr>
+<tr>
+<td>950432891</td>
+<td>Connector RJ45 Plug 8-Position 1.02mm Pitch Crimp Termination inline Cable Mount 8 Terminal + 1 Port Cat 5</td>
+<td>Electromechanical / Connector / RJ45 / Inline / Crimp</td>
+<td>yes</td>
+<td>RoHS Conn RJ-45 PL 8 POS 1.02mm Crimp ST Cable Mount 8 Terminal 1 Port Bag Cat 5</td>
+<td>217251</td>
+</tr>
+<tr>
+<td>RJ45 R/A</td>
+<td>Connector Modular RJ45 Right Angle PCB Mount</td>
+<td>Electromechanical / Connector / RJ45 / Right Angle</td>
+<td></td>
+<td>RJ45 Modular Connector R/A PCB Mount</td>
+<td>217346</td>
+</tr>
+<tr>
+<td>10118194</td>
+<td>Connector USB MICRO B Receptacle Surface Mount Right Angle</td>
+<td>Electromechanical / Connector / Right Angle / Surface</td>
+<td></td>
+<td>CONN USB MICRO B RECPT SMT R/A</td>
+<td>217311</td>
+</tr>
+<tr>
+<td>ZF1-30-01-T-WT</td>
+<td>Connector 30-Position Horizontal Surface Mount Flexible Ribbon socket</td>
+<td>Electromechanical / Connector / Socket / Surface</td>
+<td>yes</td>
+<td>RoHS CONN 30P HORIZONTAL SMT</td>
+<td>40473</td>
+</tr>
+<tr>
+<td>ZF1-30-03-T-WT</td>
+<td>Connector 30-Position Vertical Surface Mount  Flexible Ribbon socket</td>
+<td>Electromechanical / Connector / Socket / Surface</td>
+<td>yes</td>
+<td>RoHS CONN 30P VERTICAL SMT</td>
+<td>40474</td>
+</tr>
+<tr>
+<td>DFK-MSTB2.5/3-ST-5.08</td>
+<td>Terminal Block Vertical 3-Position 5.08mm - panel mount</td>
+<td>Electromechanical / Connector / Terminal Block</td>
+<td>yes</td>
+<td>RoHS VERT HEADER 3 PIN</td>
+<td>37876</td>
+</tr>
+<tr>
+<td>MSTB2.5/3-ST-5.08</td>
+<td>Terminal Block 3-Position - 5.08mm</td>
+<td>Electromechanical / Connector / Terminal Block</td>
+<td></td>
+<td>PHOENIX TERM BLOCK 3 PIN</td>
+<td>41450</td>
+</tr>
+<tr>
+<td>SMKDS1/3-3.5</td>
+<td>Terminal Block 3-way  - 3.5mm - PCB mounted screw terminal</td>
+<td>Electromechanical / Connector / Terminal Block</td>
+<td>yes</td>
+<td>RoHS TERM BLOCK 3 WAY PHOENIX</td>
+<td>40633</td>
+</tr>
+<tr>
+<td>SMKDS1/9-3.5</td>
+<td>Terminal Block 9-way  - 3.5mm - Through Hole screw termination</td>
+<td>Electromechanical / Connector / Terminal Block</td>
+<td>yes</td>
+<td>RoHS TERM BLOCK 9 WAY PHOENIX</td>
+<td>40634</td>
+</tr>
+<tr>
+<td>1829358</td>
+<td>Terminal Block DFK-MC 1,5/ 3-GF-3.81 - Chassis mounted Solder eyelet</td>
+<td>Electromechanical / Connector / Terminal Block / 3.81</td>
+<td></td>
+<td>DFK-MC 1,5/ 3-GF-3,81</td>
+<td>217306</td>
+</tr>
+<tr>
+<td>277-1418-ND</td>
+<td>Terminal Block 3.81MM - Spring Lock 3 position -</td>
+<td>Electromechanical / Connector / Terminal Block / 3.81</td>
+<td>yes</td>
+<td>RoHSTERM BLOCK 3.81MM</td>
+<td>44009</td>
+</tr>
+<tr>
+<td>277-8666-ND</td>
+<td>Terminal Block 3.81MM PCB - SPRING LOADED 45 degrees</td>
+<td>Electromechanical / Connector / Terminal Block / 3.81</td>
+<td>yes</td>
+<td>RoHS TERM BLOCK 3.81MM</td>
+<td>44010</td>
+</tr>
+<tr>
+<td>MCV1.5/3-G-3.81</td>
+<td>Terminal Block Vertical 3-Position - 3.81mm male PCB Vertical</td>
+<td>Electromechanical / Connector / Terminal Block / 3.81 / Male</td>
+<td>yes</td>
+<td>RoHS VERT HEADER 3 PIN</td>
+<td>41384</td>
+</tr>
+<tr>
+<td>MCV1.5/9-G-3.81</td>
+<td>Terminal Block Vertical 9-Position  - 3.81mm Male PCB Through Hole</td>
+<td>Electromechanical / Connector / Terminal Block / 3.81 / Male</td>
+<td>yes</td>
+<td>RoHS VERT HEADER 9 PIN</td>
+<td>41385</td>
+</tr>
+<tr>
+<td>MCV1.5/9-G-3.5</td>
+<td>Terminal Block Vertical 9-Position  - 3.81mm Right Angle</td>
+<td>Electromechanical / Connector / Terminal Block / 3.81 / Right Angle</td>
+<td>yes</td>
+<td>RoHS VERT HEADER 9 PIN</td>
+<td>43730</td>
+</tr>
+<tr>
+<td>MC1.5/3-G-3.81</td>
+<td>Terminal Block  Right Angle PCB Through hole 3-Position 3.81mm Male</td>
+<td>Electromechanical / Connector / Terminal Block / 3.81 / Right Angle / Male</td>
+<td>yes</td>
+<td>RoHS RIGHT ANGLE HEADER 3 PIN</td>
+<td>42922</td>
+</tr>
+<tr>
+<td>MC1.5/3-ST-3.81</td>
+<td>Terminal Block 3-Position 3.81mm - inline female</td>
+<td>Electromechanical / Connector / Terminal Block / Inline / 3.81 / Female / Male</td>
+<td>yes</td>
+<td>RoHS TERM BLOCK 3 PIN</td>
+<td>41674</td>
+</tr>
+<tr>
+<td>MC1.5/9-ST-3.81</td>
+<td>Terminal Block 9-Position 3.81mm - Inline  female</td>
+<td>Electromechanical / Connector / Terminal Block / Inline / 3.81 / Female / Male</td>
+<td>yes</td>
+<td>RoHS TERMINAL BLOCK 9 PIN</td>
+<td>41675</td>
+</tr>
+<tr>
+<td>MC1.5/9-ST-3.5</td>
+<td>Terminal Block 9-Position 3.5 inline female</td>
+<td>Electromechanical / Connector / Terminal Block / Inline / Female / Male</td>
+<td>yes</td>
+<td>RoHS TERMINAL BLOCK 9 PIN</td>
+<td>43729</td>
+</tr>
+<tr>
+<td>395300016</td>
+<td>Connector Screw Right Angle Cable Mount Terminal Block F 16 POS 5.08mm  inline</td>
+<td>Electromechanical / Connector / Terminal Block / Inline / Right Angle</td>
+<td>yes</td>
+<td>RoHS Conn Eurostyle Block F 16 POS 5.08mm Screw RA Cable Mount</td>
+<td>217250</td>
+</tr>
+<tr>
+<td>395300008</td>
+<td>OBSOLETE - Connector Screw Right Angle Cable Mount Terminal Block F 8 POS 5.08mm</td>
+<td>Electromechanical / Connector / Terminal Block / Right Angle</td>
+<td>yes</td>
+<td>RoHS Conn Eurostyle Block F 8 POS 5.08mm Screw RA Cable Mount</td>
+<td>217249</td>
+</tr>
+<tr>
+<td>20020006-H081B01LF</td>
+<td>Terminal Block Female Sockets 8POS 5.08mm Screw Right Angle Cable Mount 12A/Contact Box</td>
+<td>Electromechanical / Connector / Terminal Block / Socket / Right Angle / Female / Male</td>
+<td>yes</td>
+<td>RoHS Conn Terminal Block F 8 POS 5.08mm Screw RA Cable Mount 12A/Contact Box</td>
+<td>217248</td>
+</tr>
+<tr>
+<td>NC3FAH1</td>
+<td>Connector NC3FAH1 3-Pole Female XLR Panel THT Neutrik - Plastic</td>
+<td>Electromechanical / Connector / XLR / Female / Male</td>
+<td></td>
+<td>NEUTRIK  NC3FAH1  Connector XLR PANEL THT 3WAY</td>
+<td>217368</td>
+</tr>
+<tr>
+<td>NC3FD-H</td>
+<td>Connector 3 pole Female receptacle XLR Horizontal PCB Mount Nickel housing silver contacts Neutrik</td>
+<td>Electromechanical / Connector / XLR / Female / Male</td>
+<td></td>
+<td>Neutrik XLR Connector 3 pole female receptacle horizontal PCB mount Nickel housing silver contacts</td>
+<td>41453</td>
+</tr>
+<tr>
+<td>NCJ6FI-S</td>
+<td>Connector XLR/TRS Combo 3S Chassis Mounting Female</td>
+<td>Electromechanical / Connector / XLR / Female / Male</td>
+<td></td>
+<td>CONN 3S CHASSIS MTG FEMALE</td>
+<td>43737</td>
+</tr>
+<tr>
+<td>QG3F</td>
+<td>Connector XLR Insert Female Switchcraft - no shell</td>
+<td>Electromechanical / Connector / XLR / Female / Male</td>
+<td>yes</td>
+<td>RoHS SWITCHCRAFT XLR INS FEMALE</td>
+<td>41030</td>
+</tr>
+<tr>
+<td>NC3FXX</td>
+<td>Connector 3-pole Female for cable XLR with Nickel housing and silver contacts Neutrik inline</td>
+<td>Electromechanical / Connector / XLR / Inline / Female / Male</td>
+<td></td>
+<td>Neutrik XLR Connector 3 pole female cable connector with Nickel housing and silver contacts</td>
+<td>217274</td>
+</tr>
+<tr>
+<td>NC5FXX</td>
+<td>Connector NC5FXX 5-Pole Female XLR Inline Neutrik</td>
+<td>Electromechanical / Connector / XLR / Inline / Female / Male</td>
+<td></td>
+<td>NC5FXX - Neutrik 5 pin inline connector</td>
+<td>217447</td>
+</tr>
+<tr>
+<td>NC3MXX</td>
+<td>Connector 3-pole Male for cable XLR with Nickel housing and silver contacts Neutrik inline</td>
+<td>Electromechanical / Connector / XLR / Inline / Male</td>
+<td></td>
+<td>Neutrik XLR Connector 3 pole male cable connector with Nickel housing and silver contacts</td>
+<td>217273</td>
+</tr>
+<tr>
+<td>NC5MXX</td>
+<td>Connector 5-pole XLR Male for cable with Nickel housing and silver contacts Neutrik inline</td>
+<td>Electromechanical / Connector / XLR / Inline / Male</td>
+<td></td>
+<td>5 pole male cable connector with Nickel housing and silver contacts.</td>
+<td>216804</td>
+</tr>
+<tr>
+<td>NC3MAH</td>
+<td>Connector 3-pole Male XLR receptacle Plug THT Neutrik</td>
+<td>Electromechanical / Connector / XLR / Male</td>
+<td></td>
+<td>NEUTRIK  NC3MAH  Connector XLR PLUG THT 3WAY</td>
+<td>217369</td>
+</tr>
+<tr>
+<td>NC3MD-H</td>
+<td>Connector 3-pole Male receptacle XLR Horizontal PCB Mount Nickel housing silver contacts Neutrik</td>
+<td>Electromechanical / Connector / XLR / Male</td>
+<td></td>
+<td>Neutrik XLR Connector 3 pole male receptacle horizontal PCB mount Nickel housing silver contacts</td>
+<td>41455</td>
+</tr>
+<tr>
+<td>QG3M</td>
+<td>Connector XLR Insert Male Switchcraft - no shell</td>
+<td>Electromechanical / Connector / XLR / Male</td>
+<td>yes</td>
+<td>RoHS SWITCHCRAFT XLR INSERT MALE</td>
+<td>41031</td>
+</tr>
+<tr>
+<td>XLR7-32</td>
+<td>Connector 7-Position XLR Chassis Mount Male</td>
+<td>Electromechanical / Connector / XLR / Male</td>
+<td></td>
+<td>CONN 7P CHASSIS MOUNT MALE</td>
+<td>43965</td>
+</tr>
+<tr>
+<td>NC3FD-L-1</td>
+<td>Connector 3-pole Female receptacle XLR solder cups Nickel housing silver contacts Neutrik</td>
+<td>Electromechanical / Connector / XLR / Solder cup / Female / Male</td>
+<td></td>
+<td>Neutrik XLR Connector 3 pole female receptacle solder cups Nickel housing silver contacts</td>
+<td>41454</td>
+</tr>
+<tr>
+<td>NC5FD-L-1</td>
+<td>Connector 5-pole Female receptacle XLR solder cups Nickel housing silver contacts Universal D-size metal body Neutrik</td>
+<td>Electromechanical / Connector / XLR / Solder cup / Female / Male</td>
+<td></td>
+<td>5 pole female receptacle solder cups Nickel housing silver contacts Universal D-size metal body XLR panel mount series.</td>
+<td>216803</td>
+</tr>
+<tr>
+<td>XLR7-31</td>
+<td>Connector 7-Position Chassis Mount xlr Female solder cup</td>
+<td>Electromechanical / Connector / XLR / Solder cup / Female / Male</td>
+<td></td>
+<td>CONN 7S CHASSIS MOUNT FEMALE</td>
+<td>43964</td>
+</tr>
+<tr>
+<td>NC3MD-L-1</td>
+<td>Connector 3-pole Male XLR Panel Mounting 3 pole male receptacle, solder cup, Nickel housing, silver contacts</td>
+<td>Electromechanical / Connector / XLR / Solder cup / Male</td>
+<td>yes</td>
+<td>RoHS CONN 3P XLR3-M PANEL MTG</td>
+<td>41456</td>
+</tr>
+<tr>
+<td>091-1160</td>
+<td>Jack Banana Gold-Plated Set of Two post</td>
+<td>Electromechanical / Connector / banana / post</td>
+<td></td>
+<td>Gold Plated Banana Jack Pair</td>
+<td>217303</td>
+</tr>
+<tr>
+<td>2514-6002UB</td>
+<td>Connector 14-Position 7X2 Male Polarized Flat Cable Header Shrouded</td>
+<td>Electromechanical / Connector / header / Flat Cable / Male</td>
+<td>yes</td>
+<td>RoHS CONN 14P 7X2 MALE Polarized Flat Cable Header</td>
+<td>35005</td>
+</tr>
+<tr>
+<td>2516-6002UB</td>
+<td>Connector 16-Position 8X2 Male Polarized Flat Cable Header Shrouded</td>
+<td>Electromechanical / Connector / header / Flat Cable / Male</td>
+<td>yes</td>
+<td>RoHS CONN 16P 8X2 MALE Polarized Flat Cable Header</td>
+<td>35007</td>
+</tr>
+<tr>
+<td>2520-6002UB</td>
+<td>Connector 20-Position 10X2 Male Polarized Flat Cable Header Shrouded</td>
+<td>Electromechanical / Connector / header / Flat Cable / Male</td>
+<td>yes</td>
+<td>RoHS CONN 20P 10X2 MALE Polarized Flat Cable Header</td>
+<td>35009</td>
+</tr>
+<tr>
+<td>2534-6002UB</td>
+<td>Connector 34-Position 17X2 Male Polarized Flat Cable Header Shrouded</td>
+<td>Electromechanical / Connector / header / Flat Cable / Male</td>
+<td>yes</td>
+<td>RoHS CONN 34P 17X2 MALE Polarized Flat Cable Header</td>
+<td>35011</td>
+</tr>
+<tr>
+<td>PG21062V100</td>
+<td>Connector 6P 3X2 Male Polarized Flat Cable Header</td>
+<td>Electromechanical / Connector / header / Flat Cable / Male</td>
+<td>yes</td>
+<td>RoHS CONN 6P 3X2 MALE Polarized Flat Cable Header</td>
+<td>217478</td>
+</tr>
+<tr>
+<td>65645-104</td>
+<td>Connector 4-Position 1X4 Male Header</td>
+<td>Electromechanical / Connector / header / Male</td>
+<td>yes</td>
+<td>RoHS CONN 4P Male Header</td>
+<td>35742</td>
+</tr>
+<tr>
+<td>65645-106</td>
+<td>Connector 6-Position 1X6 Male Header</td>
+<td>Electromechanical / Connector / header / Male</td>
+<td>yes</td>
+<td>RoHS CONN 6P Male Header</td>
+<td>44757</td>
+</tr>
+<tr>
+<td>65645-120</td>
+<td>Connector 20-Position 1X20 Male Header</td>
+<td>Electromechanical / Connector / header / Male</td>
+<td>yes</td>
+<td>RoHS CONN 20P BERGSTICK</td>
+<td>35743</td>
+</tr>
+<tr>
+<td>65645-202</td>
+<td>Connector 2-Position 1X2 Male Header</td>
+<td>Electromechanical / Connector / header / Male</td>
+<td>yes</td>
+<td>RoHS CONN 2P PCB MTG BERG</td>
+<td>35744</td>
+</tr>
+<tr>
+<td>929665-01-07</td>
+<td>Connector 14-Position 7X2 Male Header</td>
+<td>Electromechanical / Connector / header / Male</td>
+<td>yes</td>
+<td>RoHS CONN 14P 7X2 Male Header</td>
+<td>37163</td>
+</tr>
+<tr>
+<td>929665-01-10</td>
+<td>Connector 20-Position 2X10 Male Header</td>
+<td>Electromechanical / Connector / header / Male</td>
+<td>yes</td>
+<td>RoHS CONN 20P 2X10 Male Header</td>
+<td>43544</td>
+</tr>
+<tr>
+<td>929665-01-5</td>
+<td>Connector 10-Position 5X2 Male Header</td>
+<td>Electromechanical / Connector / header / Male</td>
+<td>yes</td>
+<td>RoHS CONN 10P 5X2 Male Header</td>
+<td>37164</td>
+</tr>
+<tr>
+<td>929705-01-03</td>
+<td>Connector 3-Position PCB Mount Male Header</td>
+<td>Electromechanical / Connector / header / Male</td>
+<td>yes</td>
+<td>RoHS CONN 3P PCB MT MALE HEADER</td>
+<td>37167</td>
+</tr>
+<tr>
+<td>929955-06</td>
+<td>Connector 2-Position Header male Jumper</td>
+<td>Electromechanical / Connector / header / Male</td>
+<td>yes</td>
+<td>RoHS CONN 2P APTRONICS JUMPER</td>
+<td>37171</td>
+</tr>
+<tr>
+<td>ESQ-106-33-L-S</td>
+<td>Connector 6-Position male 1X6 header raised - Double Spacer -</td>
+<td>Electromechanical / Connector / header / Male</td>
+<td>yes</td>
+<td>RoHS CONNECTOR 6P FEMALE 1X6</td>
+<td>44735</td>
+</tr>
+<tr>
+<td>ZW0310GD470100</td>
+<td>Connector 6-Position 2X3 Gold Header Male - Double Spacer - Long</td>
+<td>Electromechanical / Connector / header / Male</td>
+<td>yes</td>
+<td>RoHS CONNECTOR 3P GOLD DOUBLE ROW</td>
+<td>40477</td>
+</tr>
+<tr>
+<td>TSM-103-01-SDV</td>
+<td>Connector 6-Position 3X2 Male Surface Mount Header- Length 0.230"</td>
+<td>Electromechanical / Connector / header / Male / Surface</td>
+<td>yes</td>
+<td>RoHS CONN 3X2 PIN MALE SMT</td>
+<td>40433</td>
+</tr>
+<tr>
+<td>TSM-104-01-SDV</td>
+<td>Connector 8-Position 4X2 Male Surface Mount Header- Length 0.230"</td>
+<td>Electromechanical / Connector / header / Male / Surface</td>
+<td>yes</td>
+<td>RoHS CONN 4X2 PIN MALE SMT</td>
+<td>40434</td>
+</tr>
+<tr>
+<td>TSM-105-01-SDV</td>
+<td>Connector 10-Position 5X2 Male Surface Mount Header- Length 0.230"</td>
+<td>Electromechanical / Connector / header / Male / Surface</td>
+<td>yes</td>
+<td>RoHS CONN 5X2 PIN MALE SMT</td>
+<td>40435</td>
+</tr>
+<tr>
+<td>TSM-107-01-SDV</td>
+<td>Connector 14-Position 7X2 Male Surface Mount Header- Length 0.230"</td>
+<td>Electromechanical / Connector / header / Male / Surface</td>
+<td>yes</td>
+<td>RoHS CONN 7X2 PIN MALE SMT</td>
+<td>40436</td>
+</tr>
+<tr>
+<td>TSM-110-01-SDV</td>
+<td>Connector 20-Position 10X2 Male Surface Mount Header - Length 0.230"</td>
+<td>Electromechanical / Connector / header / Male / Surface</td>
+<td>yes</td>
+<td>RoHS CONN 10X2 PIN MALE SMT</td>
+<td>40437</td>
+</tr>
+<tr>
+<td>TSM-110-03-SDV</td>
+<td>Connector 20-Position 10X2 Male Surface Mount Header - Length 0.420"</td>
+<td>Electromechanical / Connector / header / Male / Surface</td>
+<td>yes</td>
+<td>RoHS CONN 10X2 PIN MALE SMT</td>
+<td>40438</td>
+</tr>
+<tr>
+<td>PV-47712</td>
+<td>Connector Pin - Mini PV Receptacle Header pin crimp</td>
+<td>Electromechanical / Connector / header / Pin / Crimp</td>
+<td>yes</td>
+<td>RoHS CONN PIN MINI PV BERG</td>
+<td>41027</td>
+</tr>
+<tr>
+<td>65624-110</td>
+<td>Connector 10-Position Male Header Right Angle PCB Mounting</td>
+<td>Electromechanical / Connector / header / Right Angle / Male</td>
+<td>yes</td>
+<td>RoHS CONN 10P PCB MTG R/A Male Header</td>
+<td>35741</td>
+</tr>
+<tr>
+<td>929667-01-03</td>
+<td>Connector 6-Position 3X2 Right Angle Male Header</td>
+<td>Electromechanical / Connector / header / Right Angle / Male</td>
+<td>yes</td>
+<td>RoHS CONN 6P 3X2 RT ANGLE MALE</td>
+<td>37165</td>
+</tr>
+<tr>
+<td>929667-04-08</td>
+<td>Connector 16-Position 2X8 Right Angle Male Header</td>
+<td>Electromechanical / Connector / header / Right Angle / Male</td>
+<td>yes</td>
+<td>RoHS CONN 16P 2X8 RA MALE</td>
+<td>37166</td>
+</tr>
+<tr>
+<td>929745-04-07</td>
+<td>Connector 14-Position 2X7 Right Angle Male Header</td>
+<td>Electromechanical / Connector / header / Right Angle / Male</td>
+<td>yes</td>
+<td>RoHS CONN 14P 2X7 RA MALE</td>
+<td>37168</td>
+</tr>
+<tr>
+<td>65780-006</td>
+<td>Connector 6-Position 1X6 Female Header Socket</td>
+<td>Electromechanical / Connector / header / Socket / Female / Male</td>
+<td>yes</td>
+<td>RoHS CONN 6S SINGLE Female Header Socket</td>
+<td>35745</td>
+</tr>
+<tr>
+<td>65780-012</td>
+<td>Connector 12-Position 1X12 Female Header Socket</td>
+<td>Electromechanical / Connector / header / Socket / Female / Male</td>
+<td>yes</td>
+<td>RoHS CONN 12S SINGLE Female Header Socket</td>
+<td>35746</td>
+</tr>
+<tr>
+<td>65780-020</td>
+<td>Connector 20-Position 1X20 Female Header Socket</td>
+<td>Electromechanical / Connector / header / Socket / Female / Male</td>
+<td>yes</td>
+<td>RoHS CONN 20S SINGLE Female Header Socket</td>
+<td>35747</td>
+</tr>
+<tr>
+<td>929852-01-05</td>
+<td>Connector 10-Position 2X5 Female Header Socket</td>
+<td>Electromechanical / Connector / header / Socket / Female / Male</td>
+<td>yes</td>
+<td>RoHS CONN 10S 2X5 FEMALE</td>
+<td>37169</td>
+</tr>
+<tr>
+<td>929852-01-07</td>
+<td>Connector 14-Position 2X7 Female Header Socket</td>
+<td>Electromechanical / Connector / header / Socket / Female / Male</td>
+<td>yes</td>
+<td>RoHS CONN 14S 2X7 FEMALE APTRON</td>
+<td>37170</td>
+</tr>
+<tr>
+<td>SSA-106-S-G</td>
+<td>Connector 6-Position 1X6 Female Header Socket</td>
+<td>Electromechanical / Connector / header / Socket / Female / Male</td>
+<td>yes</td>
+<td>RoHS 6S SOCKET STRIP</td>
+<td>40643</td>
+</tr>
+<tr>
+<td>SSW-102-06-GS</td>
+<td>Connector 2-Position 1X2 Female Header Socket</td>
+<td>Electromechanical / Connector / header / Socket / Female / Male</td>
+<td>yes</td>
+<td>RoHS CONN 2S SINGLE Female Header Socket</td>
+<td>40648</td>
+</tr>
+<tr>
+<td>SSW-103-06-G-D</td>
+<td>Connector 3-Position 2X3 Female Header Socket</td>
+<td>Electromechanical / Connector / header / Socket / Female / Male</td>
+<td>yes</td>
+<td>RoHS CONN 3S DOUBLE ROW SOCKET</td>
+<td>40649</td>
+</tr>
+<tr>
+<td>SSW-103-06-G-S</td>
+<td>Connector 3-Position 1X3 Female Header Socket</td>
+<td>Electromechanical / Connector / header / Socket / Female / Male</td>
+<td>yes</td>
+<td>RoHS CONN 3S SINGLE ROW SOCKET</td>
+<td>40650</td>
+</tr>
+<tr>
+<td>SSW-105-02-G-D</td>
+<td>Connector 5-Position Gold 2X5 Female Header Socket</td>
+<td>Electromechanical / Connector / header / Socket / Female / Male</td>
+<td>yes</td>
+<td>RoHS CONN 5S GOLD DBL ROW SOCKET</td>
+<td>40651</td>
+</tr>
+<tr>
+<td>SSW-110-02-G-D</td>
+<td>Connector 10-Position Gold 2X10 Female Header Socket</td>
+<td>Electromechanical / Connector / header / Socket / Female / Male</td>
+<td>yes</td>
+<td>RoHS CONN 10S GOLD DBL ROW SOCKET</td>
+<td>40652</td>
+</tr>
+<tr>
+<td>SSW-110-03-G-D</td>
+<td>Connector 10-Position Gold 2X10 Female Header Socket</td>
+<td>Electromechanical / Connector / header / Socket / Female / Male</td>
+<td>yes</td>
+<td>RoHS CONN 10S GOLD DBL ROW SOCKET</td>
+<td>40653</td>
+</tr>
+<tr>
+<td>SSW-122-06-G-S</td>
+<td>Connector 22-Position 1X22 Female Header Socket</td>
+<td>Electromechanical / Connector / header / Socket / Female / Male</td>
+<td>yes</td>
+<td>RoHS CONN 22S SINGLE ROW SOCKET</td>
+<td>40654</td>
+</tr>
+<tr>
+<td>HLE-105-02-SM-DV-P</td>
+<td>Connector 10-Position 2X5 Female Surface Mount Header Socket</td>
+<td>Electromechanical / Connector / header / Socket / Female / Male / Surface</td>
+<td>yes</td>
+<td>RoHS CONN 2X5 PIN SMT <em>note</em></td>
+<td>41957</td>
+</tr>
+<tr>
+<td>HLE-107-02-SM-DV-P</td>
+<td>Connector 14-Position 2X7 Female Surface Mount Header Socket</td>
+<td>Electromechanical / Connector / header / Socket / Female / Male / Surface</td>
+<td>yes</td>
+<td>RoHS CONN 2X7 PIN SMT</td>
+<td>41958</td>
+</tr>
+<tr>
+<td>TSW-102-07-G-S</td>
+<td>Post Head Connector 2-Position Male 1X2 Header - Length: 0.230"</td>
+<td>Electromechanical / Connector / header / post / Male</td>
+<td>yes</td>
+<td>RoHS CONNECTOR 2P MALE 1X2</td>
+<td>216885</td>
+</tr>
+<tr>
+<td>TSW-102-07-L-D</td>
+<td>Post Head Connector 4-Position 2X2 Male Header - Length: 0.230"</td>
+<td>Electromechanical / Connector / header / post / Male</td>
+<td>yes</td>
+<td>RoHS CONNECTOR 4P MALE 2X2</td>
+<td>40439</td>
+</tr>
+<tr>
+<td>TSW-102-15-G-S</td>
+<td>Post Head Connector 2-Position 1X2 Male Header - Length: 0.520"</td>
+<td>Electromechanical / Connector / header / post / Male</td>
+<td>yes</td>
+<td>RoHS CONNECTOR 2P MALE 1X2</td>
+<td>40440</td>
+</tr>
+<tr>
+<td>TSW-103-14-L-D</td>
+<td>Post Head Connector 6-Position 2X3 Male Header - Length: 0.320"</td>
+<td>Electromechanical / Connector / header / post / Male</td>
+<td>yes</td>
+<td>RoHS CONNECTOR 6P MALE 2X3</td>
+<td>40441</td>
+</tr>
+<tr>
+<td>TSW-103-15-G-S</td>
+<td>Post Head Connector 3-Position 1X3 Male Header - Length: 0.520"</td>
+<td>Electromechanical / Connector / header / post / Male</td>
+<td>yes</td>
+<td>RoHS CONNECTOR 3P BERGSTICK</td>
+<td>40442</td>
+</tr>
+<tr>
+<td>TSW-104-07-L-D</td>
+<td>Post Head Connector 8-Position 2X4 Male Header - Length: 0.230"</td>
+<td>Electromechanical / Connector / header / post / Male</td>
+<td>yes</td>
+<td>RoHS CONNECTOR 8P MALE 2X4</td>
+<td>40444</td>
+</tr>
+<tr>
+<td>TSW-104-15-G-D</td>
+<td>Post Head Connector 8-Position 2X4 Male Header - Length: 0.520"</td>
+<td>Electromechanical / Connector / header / post / Male</td>
+<td>yes</td>
+<td>RoHS CONNECTOR 8P MALE 2X4</td>
+<td>44732</td>
+</tr>
+<tr>
+<td>TSW-106-17-G-S</td>
+<td>Post Head Connector 6-Position 1X6 Male Header - Length: 0.620"</td>
+<td>Electromechanical / Connector / header / post / Male</td>
+<td>yes</td>
+<td>RoHS CONNECTOR 6P MALE</td>
+<td>40445</td>
+</tr>
+<tr>
+<td>TSW-107-15-G-D</td>
+<td>Post Head Connector 14-Position 2X7 Male Header - Length: 0.520"</td>
+<td>Electromechanical / Connector / header / post / Male</td>
+<td>yes</td>
+<td>RoHS CONNECTOR 14P MALE 2X7</td>
+<td>40446</td>
+</tr>
+<tr>
+<td>TSW-107-17-G-D</td>
+<td>Post Head Connector 14-Position 2X7 Male Header - Length: 0.620"</td>
+<td>Electromechanical / Connector / header / post / Male</td>
+<td>yes</td>
+<td>RoHS CONNECTOR 14P MALE 2X7</td>
+<td>40447</td>
+</tr>
+<tr>
+<td>TSW-107-18-G-D</td>
+<td>Post Head Connector 14-Position 2X7 Male Header - Length: 0.720"</td>
+<td>Electromechanical / Connector / header / post / Male</td>
+<td>yes</td>
+<td>RoHS CONNECTOR 14P MALE 2X7</td>
+<td>40448</td>
+</tr>
+<tr>
+<td>TSW-112-14-G-S</td>
+<td>Post Head Connector 12-Position 1X12 Male Header - Length: 0.320"</td>
+<td>Electromechanical / Connector / header / post / Male</td>
+<td>yes</td>
+<td>RoHS CONNECTOR 12P BERGSTICK</td>
+<td>43989</td>
+</tr>
+<tr>
+<td>TSW-114-06-G-S</td>
+<td>Post Head Connector 14-Position 1X14 Male Header - Length: 0.105"</td>
+<td>Electromechanical / Connector / header / post / Male</td>
+<td>yes</td>
+<td>RoHS CONNECTOR 14P BERGSTICK</td>
+<td>40451</td>
+</tr>
+<tr>
+<td>TSW-120-15-G-S</td>
+<td>Post Head Connector 20-Position 1X20 Male Header - Length: 0.520"</td>
+<td>Electromechanical / Connector / header / post / Male</td>
+<td>yes</td>
+<td>RoHS CONNECTOR 20P BERGSTICK</td>
+<td>40452</td>
+</tr>
+<tr>
+<td>TSW-122-15-G-S</td>
+<td>Post Head Connector 22-Position 1X22 Male Header - Length: 0.520"</td>
+<td>Electromechanical / Connector / header / post / Male</td>
+<td>yes</td>
+<td>RoHS CONNECTOR 22P BERGSTICK</td>
+<td>40453</td>
+</tr>
+<tr>
+<td>TSW-112-08-G-SRA</td>
+<td>Post Head Connector 12-Position Single Right Angle Header - Length: 0.230"</td>
+<td>Electromechanical / Connector / header / post / Right Angle</td>
+<td>yes</td>
+<td>RoHS CONNECTOR 12P SINGLE RA</td>
+<td>40449</td>
+</tr>
+<tr>
+<td>TSW-112-25-G-SRA</td>
+<td>Post Head Connector 12-Position Single Right Angle Header Half plated - Length: 0.320"</td>
+<td>Electromechanical / Connector / header / post / Right Angle</td>
+<td>yes</td>
+<td>RoHS CONNECTOR 12P SINGLE RA</td>
+<td>40450</td>
+</tr>
+<tr>
+<td>TSW-103-15-G-D</td>
+<td>Post Head Connector 6-Position 2X3 Male Header Right Angle - Length: 0.520"</td>
+<td>Electromechanical / Connector / header / post / Right Angle / Male</td>
+<td>yes</td>
+<td>RoHS CONNECTOR 6P MALE 2X3</td>
+<td>44024</td>
+</tr>
+<tr>
+<td>TSW-103-22-G-SRA</td>
+<td>Post Head Connector 1X3 3-Position Male Right Angle Header - Length: 0.230"</td>
+<td>Electromechanical / Connector / header / post / Right Angle / Male</td>
+<td>yes</td>
+<td>RoHS CONNECTOR 3P MALE RA</td>
+<td>40443</td>
+</tr>
+<tr>
+<td>TSW-103-25-G-DRA</td>
+<td>Post Head Connector 6-Position 3X2 Right Angle Male Header - Length: 0.320"</td>
+<td>Electromechanical / Connector / header / post / Right Angle / Male</td>
+<td>yes</td>
+<td>RoHS CONN 6P 3X2 RT ANGLE MALE</td>
+<td>42943</td>
+</tr>
+<tr>
+<td>11-0102-001</td>
+<td>Connector Binding Post Red Johnson</td>
+<td>Electromechanical / Connector / post</td>
+<td>yes</td>
+<td>RoHS BINDING POST JOHNSON RED</td>
+<td>216973</td>
+</tr>
+<tr>
+<td>11-0103-001</td>
+<td>Connector Binding Post Black Johnson</td>
+<td>Electromechanical / Connector / post</td>
+<td>yes</td>
+<td>RoHS BINDING POST JOHNSON BLACK</td>
+<td>34546</td>
+</tr>
+<tr>
+<td>11-0104-001</td>
+<td>Connector Binding Post Green Johnson</td>
+<td>Electromechanical / Connector / post</td>
+<td>yes</td>
+<td>RoHS BINDING POST JOHNSON GREEN</td>
+<td>34547</td>
+</tr>
+<tr>
+<td>320-3375</td>
+<td>Connector Binding Post Mini 5-Way Gold Plated Set of 2 Red &amp; 2 Black Parts Express</td>
+<td>Electromechanical / Connector / post</td>
+<td></td>
+<td>Parts Express Mini Gold Plated Insulated 5-Way Binding Post Set 2 Red 2 Black</td>
+<td>217304</td>
+</tr>
+<tr>
+<td>58-094-0</td>
+<td>4-Button Speaker Term Mode post spring losded</td>
+<td>Electromechanical / Connector / post</td>
+<td>yes</td>
+<td>RoHS MODE 4 BUTTON SPEAKER TERMINAL</td>
+<td>35721</td>
+</tr>
+<tr>
+<td>SIFAMPPM</td>
+<td>Meter PPM 32APPM Scale 5 Sifam</td>
+<td>Electromechanical / Meter</td>
+<td>yes</td>
+<td>RoHS SIFAM PPM METER 32APPM SCALE 5</td>
+<td>40593</td>
+</tr>
+<tr>
+<td>G5V-1-DC5</td>
+<td>Relay Switching SPDT 1A</td>
+<td>Electromechanical / Relay</td>
+<td>yes</td>
+<td>RoHS OMRON SPDT 1A SWITCHING RELAY</td>
+<td>41917</td>
+</tr>
+<tr>
+<td>G6AK234PSTUSDC5</td>
+<td>Relay DPDT 5V</td>
+<td>Electromechanical / Relay</td>
+<td>yes</td>
+<td>RoHS OMRON DPDT 5V RELAY</td>
+<td>41918</td>
+</tr>
+<tr>
+<td>RZ-12W-C</td>
+<td>Relay DPDT 12V Bifurcated</td>
+<td>Electromechanical / Relay</td>
+<td>yes</td>
+<td>RoHS RELAY DPDT 12V BIFURCATED ITT</td>
+<td>40870</td>
+</tr>
+<tr>
+<td>EVQ-PJU05K/SM</td>
+<td>Switch Tactile Surface Mount</td>
+<td>Electromechanical / Switch / SM</td>
+<td>yes</td>
+<td>RoHS SWITCH LT TOUCH</td>
+<td>41900</td>
+</tr>
+<tr>
+<td>219-4MS</td>
+<td>Switch DIP Raised Actuator 4 Sections Surface Mount</td>
+<td>Electromechanical / Switch / SM / actuator</td>
+<td>yes</td>
+<td>RoHS SWITCH RAISED ACTUATOR 4 SEC SMT</td>
+<td>35151</td>
+</tr>
+<tr>
+<td>219-8MS</td>
+<td>Switch DIP Raised Actuator 8 Sections Surface Mount</td>
+<td>Electromechanical / Switch / SM / actuator</td>
+<td></td>
+<td>SWITCH RAISED ACTUATOR 8 SEC SMT</td>
+<td>35154</td>
+</tr>
+<tr>
+<td>206-4RAST</td>
+<td>Switch DIP Right Angle Sealed 4 Sections</td>
+<td>Electromechanical / Switch / TH</td>
+<td>yes</td>
+<td>RoHS SWITCH RIGHT ANGLE SEALED 4 SEC</td>
+<td>35130</td>
+</tr>
+<tr>
+<td>206-8RAST</td>
+<td>Switch DIP Right Angle Sealed 8 Sections</td>
+<td>Electromechanical / Switch / TH</td>
+<td></td>
+<td>SWITCH RIGHT ANGLE SEALED 8 SECTIONS</td>
+<td>42623</td>
+</tr>
+<tr>
+<td>320-22E1-1BLK</td>
+<td>Switch SPST Black</td>
+<td>Electromechanical / Switch / TH</td>
+<td>yes</td>
+<td>RoHS-Compliant Black SPST Switch</td>
+<td>35155</td>
+</tr>
+<tr>
+<td>6211691909-V</td>
+<td>Switch Rocker Black I/O</td>
+<td>Electromechanical / Switch / TH</td>
+<td>yes</td>
+<td>RoHS SWITCH ROCKER BLACK I/O</td>
+<td>35739</td>
+</tr>
+<tr>
+<td>KSD1R4</td>
+<td>Switch Red LED</td>
+<td>Electromechanical / Switch / TH</td>
+<td>yes</td>
+<td>RoHS-compliant Red LED Switch ITT</td>
+<td>41612</td>
+</tr>
+<tr>
+<td>TL1105</td>
+<td>Switch Tactile TL Series</td>
+<td>Electromechanical / Switch / TH</td>
+<td>yes</td>
+<td>RoHS TACT SWITCH TL SERIES</td>
+<td>40422</td>
+</tr>
+<tr>
+<td>7099</td>
+<td>Switch Dress Nut C&amp;K</td>
+<td>Electromechanical / Switch / TH / C&amp;K</td>
+<td></td>
+<td>C&amp;K SWITCH DRESS NUT</td>
+<td>35776</td>
+</tr>
+<tr>
+<td>7101MD9ABE</td>
+<td>Switch 2-Position C&amp;K</td>
+<td>Electromechanical / Switch / TH / C&amp;K</td>
+<td>yes</td>
+<td>RoHS C&amp;K SWITCH 2 POSITION</td>
+<td>35777</td>
+</tr>
+<tr>
+<td>7101SYZQE</td>
+<td>Switch 2-Position C&amp;K</td>
+<td>Electromechanical / Switch / TH / C&amp;K</td>
+<td>yes</td>
+<td>RoHS C&amp;K SWITCH 2 POSITION</td>
+<td>35778</td>
+</tr>
+<tr>
+<td>7201MYZQE</td>
+<td>Switch Toggle C&amp;K On-None-On DPDT</td>
+<td>Electromechanical / Switch / TH / C&amp;K</td>
+<td></td>
+<td>Switch Toggle ON None ON DPDT</td>
+<td>217307</td>
+</tr>
+<tr>
+<td>7203SYZQE</td>
+<td>Switch 3-Position C&amp;K</td>
+<td>Electromechanical / Switch / TH / C&amp;K</td>
+<td>yes</td>
+<td>RoHS C&amp;K SWITCH 3 POSITION</td>
+<td>35779</td>
+</tr>
+<tr>
+<td>565-0701</td>
+<td>Switch End Barrier Dialight</td>
+<td>Electromechanical / Switch / TH / Dialight</td>
+<td></td>
+<td>DIALIGHT SWITCH END BARRIER</td>
+<td>216984</td>
+</tr>
+<tr>
+<td>5650-111</td>
+<td>Switch Bezel - 1/2" Square Dialight</td>
+<td>Electromechanical / Switch / TH / Dialight</td>
+<td></td>
+<td>Dialight Switch Bezel - 1/2" Square</td>
+<td>35715</td>
+</tr>
+<tr>
+<td>5650-211</td>
+<td>Switch Bezel - 5/8" Square Dialight</td>
+<td>Electromechanical / Switch / TH / Dialight</td>
+<td></td>
+<td>Dialight Switch Bezel - 5/8" Square</td>
+<td>35716</td>
+</tr>
+<tr>
+<td>5650-311</td>
+<td>Switch Bezel - 5/8" x 3/4" Rectangular Dialight</td>
+<td>Electromechanical / Switch / TH / Dialight</td>
+<td></td>
+<td>Dialight Switch Bezel - 5/8" x 3/4" Rectangular</td>
+<td>35717</td>
+</tr>
+<tr>
+<td>LED-T1 3/4-R</td>
+<td>Switch Red LED - T1 3/4 12 Volt for Dialight</td>
+<td>Electromechanical / Switch / TH / Dialight</td>
+<td>yes</td>
+<td>RoHS-Compliant Red LED Switch - T1 3/4 12 Volt</td>
+<td>41625</td>
+</tr>
+<tr>
+<td>LED-T1 3/4-Y</td>
+<td>Switch Yellow LED - T1 3/4 12 Volt for Dialight</td>
+<td>Electromechanical / Switch / TH / Dialight</td>
+<td>yes</td>
+<td>RoHS-Compliant Yellow LED Switch - T1 3/4 12 Volt</td>
+<td>216948</td>
+</tr>
+<tr>
+<td>B3J-1100</td>
+<td>Switch Key Momentary Omron</td>
+<td>Electromechanical / Switch / TH / Momentary</td>
+<td>yes</td>
+<td>RoHS OMRON MOMENTARY KEY SWITCH</td>
+<td>37498</td>
+</tr>
+<tr>
+<td>B3J-2100</td>
+<td>Switch Key Momentary Omron</td>
+<td>Electromechanical / Switch / TH / Momentary</td>
+<td>yes</td>
+<td>RoHS-Compliant OMRON Momentary Key Switch</td>
+<td>37499</td>
+</tr>
+<tr>
+<td>JB15LPF-JB</td>
+<td>Switch Momentary CLEAR w/Green LED</td>
+<td>Electromechanical / Switch / TH / Momentary</td>
+<td>yes</td>
+<td>RoHS SWITCH MOMENTARY CLEAR w/GREEN LED</td>
+<td>217240</td>
+</tr>
+<tr>
+<td>500SSP1S1M7QEA</td>
+<td>Switch Slide SPDT E-Switch</td>
+<td>Electromechanical / Switch / TH / Slide</td>
+<td>yes</td>
+<td>RoHS E-SWITCH Slide Switch SPDT</td>
+<td>43956</td>
+</tr>
+<tr>
+<td>C62206L</td>
+<td>Switch Slide PCB Mounting</td>
+<td>Electromechanical / Switch / TH / Slide</td>
+<td>yes</td>
+<td>RoHS SLIDE SWITCH PCB MTG</td>
+<td>37797</td>
+</tr>
+<tr>
+<td>SWDP3TRA</td>
+<td>Switch Slide DP3T 200MA 30V</td>
+<td>Electromechanical / Switch / TH / Slide</td>
+<td>yes</td>
+<td>RoHS SWITCH SLIDE DP3T 200MA 30V</td>
+<td>217476</td>
+</tr>
+<tr>
+<td>1101M1S3ZQE2</td>
+<td>Switch Miniature Slide C&amp;K</td>
+<td>Electromechanical / Switch / TH / Slide / C&amp;K</td>
+<td>yes</td>
+<td>RoHS C&amp;K MINIATURE SLIDE SWITCH</td>
+<td>34551</td>
+</tr>
+<tr>
+<td>1101M2S3ABE2</td>
+<td>Switch Miniature Slide C&amp;K</td>
+<td>Electromechanical / Switch / TH / Slide / C&amp;K</td>
+<td>yes</td>
+<td>RoHS C&amp;K MINIATURE SLIDE SWITCH</td>
+<td>34552</td>
+</tr>
+<tr>
+<td>209-4MS</td>
+<td>Switch DIP Raised Actuator 4 Sections</td>
+<td>Electromechanical / Switch / TH / actuator</td>
+<td></td>
+<td>SWITCH RAISED ACTUATOR 4 SEC</td>
+<td>35132</td>
+</tr>
+<tr>
+<td>209-8MS</td>
+<td>Switch DIP Raised Actuator 8 Sections</td>
+<td>Electromechanical / Switch / TH / actuator</td>
+<td>yes</td>
+<td>RoHS SWITCH RAISED ACTUATOR 8 SEC</td>
+<td>35134</td>
+</tr>
+<tr>
+<td>325-0071</td>
+<td>Switch Cap Red</td>
+<td>Electromechanical / Switch / TH / cap</td>
+<td></td>
+<td>325-0071</td>
+<td>43943</td>
+</tr>
+<tr>
+<td>325-0073</td>
+<td>Switch Cap Yellow</td>
+<td>Electromechanical / Switch / TH / cap</td>
+<td></td>
+<td>325-0073</td>
+<td>44755</td>
+</tr>
+<tr>
+<td>G003A</td>
+<td>Switch Cap Black</td>
+<td>Electromechanical / Switch / TH / cap</td>
+<td>yes</td>
+<td>RoHS BLACK CAP</td>
+<td>41916</td>
+</tr>
+<tr>
+<td>KD0101</td>
+<td>Switch Cap Black</td>
+<td>Electromechanical / Switch / TH / cap</td>
+<td>yes</td>
+<td>RoHS SWITCH CAP ITT BLACK</td>
+<td>41606</td>
+</tr>
+<tr>
+<td>KD0102</td>
+<td>Switch Cap White</td>
+<td>Electromechanical / Switch / TH / cap</td>
+<td>yes</td>
+<td>RoHS SWITCH CAP ITT WHITE</td>
+<td>41607</td>
+</tr>
+<tr>
+<td>KD0103</td>
+<td>Switch Cap Red</td>
+<td>Electromechanical / Switch / TH / cap</td>
+<td>yes</td>
+<td>RoHS SWITCH CAP ITT RED</td>
+<td>41608</td>
+</tr>
+<tr>
+<td>KD0104</td>
+<td>Switch Cap Grey</td>
+<td>Electromechanical / Switch / TH / cap</td>
+<td>yes</td>
+<td>RoHS SWITCH CAP ITT GREY</td>
+<td>41609</td>
+</tr>
+<tr>
+<td>KD0106</td>
+<td>Switch Cap Yellow</td>
+<td>Electromechanical / Switch / TH / cap</td>
+<td>yes</td>
+<td>RoHS SWITCH CAP ITT YELLOW</td>
+<td>41610</td>
+</tr>
+<tr>
+<td>KD0108</td>
+<td>Switch Cap Green</td>
+<td>Electromechanical / Switch / TH / cap</td>
+<td>yes</td>
+<td>RoHS SWITCH CAP ITT GREEN</td>
+<td>41611</td>
+</tr>
+<tr>
+<td>TS-1-B6D1</td>
+<td>Switch Tactile Circle Red Cap with Red LED</td>
+<td>Electromechanical / Switch / TH / cap</td>
+<td></td>
+<td>CIRCLE TACTILE SWITCH RED CAP/RED LED</td>
+<td>40430</td>
+</tr>
+<tr>
+<td>TS-1-B6D5</td>
+<td>Switch Tactile Circle Grey Cap with Red LED</td>
+<td>Electromechanical / Switch / TH / cap</td>
+<td></td>
+<td>CIRCLE TACTILE SWITCH GRY CAP/RED LED</td>
+<td>40431</td>
+</tr>
+<tr>
+<td>TS-1-B6D6</td>
+<td>Switch Tactile Circle Black Cap with Red LED</td>
+<td>Electromechanical / Switch / TH / cap</td>
+<td></td>
+<td>CIRCLE TACTILE SWITCH BLK CAP/RED LED</td>
+<td>40432</td>
+</tr>
+<tr>
+<td>JB15LP-3CC</td>
+<td>Switch Momentary LED Illuminated Switch (Red)</td>
+<td>Electromechanical / Switch / TH / illuminated / Momentary</td>
+<td>yes</td>
+<td>RoHS-Compliant Momentary LED Illuminated Switch (Red)</td>
+<td>41601</td>
+</tr>
+<tr>
+<td>JB15LP-3EE</td>
+<td>Switch Momentary LED Illuminated Switch (Yellow)</td>
+<td>Electromechanical / Switch / TH / illuminated / Momentary</td>
+<td>yes</td>
+<td>RoHS-Compliant Momentary LED Illuminated Switch (Yellow)</td>
+<td>41602</td>
+</tr>
+<tr>
+<td>JB15LP-3FF</td>
+<td>Switch Momentary LED Illuminated Switch (Green)</td>
+<td>Electromechanical / Switch / TH / illuminated / Momentary</td>
+<td>yes</td>
+<td>RoHS-Compliant Momentary LED Illuminated Switch (Green)</td>
+<td>41603</td>
+</tr>
+<tr>
+<td>6CF-GHT-AA</td>
+<td>Switch Pushbutton</td>
+<td>Electromechanical / Switch / TH / push</td>
+<td></td>
+<td>SWITCH MODULE SPEC 11-151</td>
+<td>35764</td>
+</tr>
+<tr>
+<td>8CF-GHT-AA</td>
+<td>Switch Pushbutton</td>
+<td>Electromechanical / Switch / TH / push</td>
+<td></td>
+<td>SWITCH MODULE WBS SPEC 11-151</td>
+<td>37151</td>
+</tr>
+<tr>
+<td>PHA-2UEE</td>
+<td>Switch Pushbutton</td>
+<td>Electromechanical / Switch / TH / push</td>
+<td>yes</td>
+<td>RoHS-Compliant Pushbutton Switch</td>
+<td>41180</td>
+</tr>
+<tr>
+<td>554-3221-100</td>
+<td>Switch Base for Pushbutton Switch Dialight</td>
+<td>Electromechanical / Switch / TH / push / Dialight</td>
+<td></td>
+<td>Dialight Pushbutton Switch Base</td>
+<td>35699</td>
+</tr>
+<tr>
+<td>554-3221-111</td>
+<td>Switch Pushbutton DPDT 50mA Dialight</td>
+<td>Electromechanical / Switch / TH / push / Dialight</td>
+<td></td>
+<td>Dialight Pushbutton Switch DPDT 50mA</td>
+<td>217379</td>
+</tr>
+<tr>
+<td>554-3221-211</td>
+<td>Switch Pushbutton DPDT 50mA Dialight</td>
+<td>Electromechanical / Switch / TH / push / Dialight</td>
+<td></td>
+<td>Dialight Pushbutton Switch DPDT 50mA</td>
+<td>217378</td>
+</tr>
+<tr>
+<td>554-3221-311</td>
+<td>Switch Pushbutton On/Off  DPDT 50mA Dialight</td>
+<td>Electromechanical / Switch / TH / push / Dialight</td>
+<td></td>
+<td>Dialight Pushbutton On/Off R2K Switch DPDT 50mA</td>
+<td>43936</td>
+</tr>
+</tbody>
+</table>
+<p><em>Split from PARTS.md by <code>tools/split_parts.py</code>.</em></p><div class="foot">An archive by Anthony Peter Kuzub · <a href="https://wbsps.ca">WBSps.ca</a><br><small>generated from Parts-electromechanical.md</small></div></article><script src="../_catalog/wbs_scan.js"></script></body></html>
