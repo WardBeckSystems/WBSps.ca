@@ -1,18 +1,18 @@
 {
- "_about": "Overrides for tools/make_panels.py, by module code. src: the 2026 path of the picture/drawing to use; box: [x0, y0, x1, y1] fractions of the upright sheet; rot: turn the picture (degrees, PIL counter-clockwise) instead of the archive's turn; quad: a photo's panel corners [TL, TR, BR, BL] as [x, y] fractions; cad + from: panel art already converted to SVG and the archive file it came from; none: the reason no panel can be drawn; skip: sources never to use. long: draw a whole-console sheet at this long side (px) so one module strip keeps its detail; note: kept as data-note (a strip of a console layout, a variant sharing another's panel).",
+ "_about": "Overrides for tools/make_panels.py, by module code. src: the picture/drawing to use, as '<repo>/<path in the repo>' (tools/wbs_home.py finds the clone; a picture since replaced by its tracing still names the tracing's picture); box: [x0, y0, x1, y1] fractions of the upright sheet; rot: turn the picture (degrees, PIL counter-clockwise) instead of the archive's turn; quad: a photo's panel corners [TL, TR, BR, BL] as [x, y] fractions; cad + from: panel art already converted to SVG ('<repo>/<path>') and the archive file it came from; none: the reason no panel can be drawn; skip: sources never to use ('<repo>/<path>'). long: draw a whole-console sheet at this long side (px) so one module strip keeps its detail; note: kept as data-note (a strip of a console layout, a variant sharing another's panel).",
  "M445": {
-  "cad": "../WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.M400/SIMULATION/assets/m445-front-silk.svg",
+  "cad": "MODULES.METER.M445-Extended-Range-Meter/SIMULATION/assets/m445-front-silk.svg",
   "from": "#M400 #SERIES - Meter Panels/XXX - M445 - #OBSOLETE #Archive/MECHANIC/445SILK.DWG",
   "colours": [
    "#f2f2ee"
   ]
  },
  "M405M": {
-  "cad": "../WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.M400/SIMULATION/assets/m405m-front.svg",
+  "cad": "MODULES.METER.M405M-Extended-Range-VU-Monitoring-System/SIMULATION/assets/m405m-front.svg",
   "from": "#M400 #SERIES - Meter Panels/XXX - M405M - #OBSOLETE #Archive/M405M.DWG"
  },
  "M402": {
-  "src": "Modules/FILTERS/M402/MECHANICAL/1968 - M402 - 402-04-005 - QIN BEND RAD UNLESS.jpg",
+  "src": "MODULES.FILTERS.M402-Equalizer/MECHANICAL/1968 - M402 - 402-04-005 - QIN BEND RAD UNLESS.jpg",
   "box": [
    0.722,
    0.0714,
@@ -21,7 +21,7 @@
   ]
  },
  "M402B": {
-  "src": "Modules/FILTERS/M402B/MECHANICAL/1970 - M402B - B 402-04-005 - M402B - EQUALIZER MODULE - LAYOUT.gif",
+  "src": "MODULES.FILTERS.M402B-Effects-Equalizer/MECHANICAL/1970 - M402B - B 402-04-005 - M402B - EQUALIZER MODULE - LAYOUT.gif",
   "box": [
    0.6903,
    0.0755,
@@ -30,7 +30,7 @@
   ]
  },
  "M404": {
-  "src": "Modules/FILTERS/M404/MECHANICAL/1970 - 404-04-010 - M404A EQUALIZER OUTLINE DRAWING.jpg",
+  "src": "MODULES.FILTERS.M404-Equalizer/MECHANICAL/1970 - 404-04-010 - M404A EQUALIZER OUTLINE DRAWING.jpg",
   "box": [
    0.2648,
    0.2103,
@@ -39,7 +39,7 @@
   ]
  },
  "M405": {
-  "src": "Modules/METER/M405/MECHANICAL/1975 - M405 - 405-04-013 - PORTABLE EXTENDED RANGE.jpg",
+  "src": "MODULES.METER.M405-Extended-Range-VU-Meter/MECHANICAL/1975 - M405 - 405-04-013 - PORTABLE EXTENDED RANGE.jpg",
   "box": [
    0.165,
    0.09,
@@ -48,7 +48,7 @@
   ]
  },
  "M405C": {
-  "src": "Modules/METER/M405C/MECHANICAL/1975 - M405C - 405-04-006 - CCAIP MENT LAYOUT.jpg",
+  "src": "MODULES.METER.M405C-Rack-Mounted-Extended-Range-VU-Meter/MECHANICAL/1975 - M405C - 405-04-006 - CCAIP MENT LAYOUT.jpg",
   "box": [
    0.6237,
    0.3528,
@@ -57,7 +57,7 @@
   ]
  },
  "M406": {
-  "src": "Modules/DYNAMICS/M406/MECHANICAL/1972 - 406-04-010 - M406B(C) COMPRESSOR MODULE LAYOUT - DRN MRW - ISS 2.jpg",
+  "src": "MODULES.DYNAMICS.M406-Compressor-Limiter/MECHANICAL/1972 - 406-04-010 - M406B(C) COMPRESSOR MODULE LAYOUT - DRN MRW - ISS 2.jpg",
   "box": [
    0.712,
    0.0875,
@@ -66,7 +66,7 @@
   ]
  },
  "M411": {
-  "src": "Modules/AMPLIFIERS/M411/MECHANICAL/1970 - 411-03-001 - ESCUTCHEON (M411) - ISS 3.jpg",
+  "src": "MODULES.AMPLIFIERS.M411-Transcription-Preamplifier/MECHANICAL/1970 - 411-03-001 - ESCUTCHEON (M411) - ISS 3.jpg",
   "box": [
    0.0667,
    0.3169,
@@ -75,7 +75,7 @@
   ]
  },
  "M412": {
-  "src": "Modules/MONITORING/M412/MECHANICAL/1972 - 412-03-003 - ESCUTCHEON (M412 A) - DRN DPS - ISS 3.jpg",
+  "src": "MODULES.MONITORING.M412-Selectable-Frequency-Oscillator/MECHANICAL/1972 - 412-03-003 - ESCUTCHEON (M412 A) - DRN DPS - ISS 3.jpg",
   "box": [
    0.0303,
    0.3871,
@@ -84,7 +84,7 @@
   ]
  },
  "M413": {
-  "src": "Modules/MONITORING/M413/MECHANICAL/1969 - 413-03-001 - ESCUTCHEON - ISS 5.jpg",
+  "src": "MODULES.MONITORING.M413-Talkback-Amplifier/MECHANICAL/1969 - 413-03-001 - ESCUTCHEON - ISS 5.jpg",
   "box": [
    0.1863,
    0.3833,
@@ -93,7 +93,7 @@
   ]
  },
  "M416": {
-  "src": "Modules/UNSORTED/M416/MECHANICAL/1973 - 416-03-002 - ESCUTCHEON - DRN DPS - ISS 1 (2).jpg",
+  "src": "MODULES.AMPLIFIERS.M416-Cue-Amplifier/MECHANICAL/1973 - 416-03-002 - ESCUTCHEON - DRN DPS - ISS 1 (2).jpg",
   "box": [
    0.0222,
    0.4016,
@@ -102,7 +102,7 @@
   ]
  },
  "M420": {
-  "src": "Modules/UNSORTED/M420/MECHANICAL/19xx - 420-03-004 - ESCUTCHEON M420 - ISS 2.jpg",
+  "src": "MODULES.INPUT-PRE-AMPS.M420-Reverb-Return/MECHANICAL/19xx - 420-03-004 - ESCUTCHEON M420 - ISS 2.jpg",
   "box": [
    0.0493,
    0.2635,
@@ -111,7 +111,7 @@
   ]
  },
  "M421": {
-  "src": "Modules/UNSORTED/M421/MECHANICAL/1969 - M421-03-001 - ESCUTCHEON M421 - ISS 3.png",
+  "src": "MODULES.UNSORTED.M421/MECHANICAL/1969 - M421-03-001 - ESCUTCHEON M421 - ISS 3.png",
   "box": [
    0.11,
    0.34,
@@ -120,7 +120,7 @@
   ]
  },
  "M424": {
-  "src": "Modules/UNSORTED/M424/MECHANICAL/1971 - 424-03-001 - ESCUTCHEON DRILLING DETAIL - DRN WWH - ISS 7.png",
+  "src": "MODULES.UNSORTED.M424-Jackfield/MECHANICAL/1971 - 424-03-001 - ESCUTCHEON DRILLING DETAIL - DRN WWH - ISS 7.png",
   "box": [
    0.1415,
    0.3588,
@@ -129,7 +129,7 @@
   ]
  },
  "M441": {
-  "src": "Modules/INPUT-PRE-AMPS/M441/MECHANICAL/1971 - 441-03-006 - ESCUTCHEON DRILLING DETAIL - DRN WWH - ISS 3.jpg",
+  "src": "MODULES.INPUT-PRE-AMPS.M441-Input-Module/MECHANICAL/1971 - 441-03-006 - ESCUTCHEON DRILLING DETAIL - DRN WWH - ISS 3.jpg",
   "box": [
    0.1395,
    0.3291,
@@ -138,7 +138,7 @@
   ]
  },
  "M441F": {
-  "src": "Modules/INPUT-PRE-AMPS/M441F/MECHANICAL/1972 - M441F - 441-04-007.jpg",
+  "src": "MODULES.INPUT-PRE-AMPS.M441F-Input-Module/MECHANICAL/1972 - M441F - 441-04-007.jpg",
   "box": [
    0.2254,
    0.6993,
@@ -147,7 +147,7 @@
   ]
  },
  "M441M": {
-  "src": "Modules/INPUT-PRE-AMPS/M441M/MECHANICAL/1973 - M441M - 441-04-013 - WAAD-BECK BYSTEMS (2).jpg",
+  "src": "MODULES.INPUT-PRE-AMPS.M441M-Channel-Amplifier/MECHANICAL/1973 - M441M - 441-04-013 - WAAD-BECK BYSTEMS (2).jpg",
   "box": [
    0.725,
    0.1821,
@@ -156,7 +156,7 @@
   ]
  },
  "M451": {
-  "src": "Modules/MONITORING/M451/MECHANICAL/1977 - M451 - P13 - Front Panel.jpg",
+  "src": "MODULES.MONITORING.M451-Talkback-Module/MECHANICAL/1977 - M451 - P13 - Front Panel.jpg",
   "box": [
    0.3989,
    0.2516,
@@ -165,7 +165,7 @@
   ]
  },
  "M452": {
-  "src": "Modules/MONITORING/M452/MECHANICAL/1971 - M452 - 452-04-003 - JABLE FOR EXERNA CANTROL CURDOSES.jpg",
+  "src": "MODULES.MONITORING.M452-Oscillator-Module/MECHANICAL/1971 - M452 - 452-04-003 - JABLE FOR EXERNA CANTROL CURDOSES.jpg",
   "box": [
    0.4049,
    0.2599,
@@ -174,7 +174,7 @@
   ]
  },
  "M453": {
-  "src": "Modules/AMPLIFIERS/M453/MECHANICAL/1976 - M453 - 453-04-001.jpg",
+  "src": "MODULES.AMPLIFIERS.M453-Cue-Amplifier/MECHANICAL/1976 - M453 - 453-04-001.jpg",
   "box": [
    0.07,
    0.26,
@@ -183,7 +183,7 @@
   ]
  },
  "M453A": {
-  "src": "Modules/AMPLIFIERS/M453A/MECHANICAL/1978 - M453A - 453-04-006 - MUTING SMITCH SWI NHEN DEPRESSED MUEES THE EAKER.jpg",
+  "src": "MODULES.AMPLIFIERS.M453A-Cue-Amplifier/MECHANICAL/1978 - M453A - 453-04-006 - MUTING SMITCH SWI NHEN DEPRESSED MUEES THE EAKER.jpg",
   "box": [
    0.3988,
    0.2497,
@@ -192,7 +192,7 @@
   ]
  },
  "M454": {
-  "src": "Modules/ROUTING/M454/MECHANICAL/1974 - M454 - 454-04-001 - PSSMOO CKO USD.jpg",
+  "src": "MODULES.ROUTING.M454-Slate-Assign-Module/MECHANICAL/1974 - M454 - 454-04-001 - PSSMOO CKO USD.jpg",
   "box": [
    0.0313,
    0.0063,
@@ -201,7 +201,7 @@
   ]
  },
  "M455": {
-  "src": "Modules/ROUTING/M455/MECHANICAL/1974 - 455-04-001 - AUXILIARY MODULE ASSEMBLY - DRN DM - ISS 3.jpg",
+  "src": "MODULES.ROUTING.M455-Auxiliary-Module/MECHANICAL/1974 - 455-04-001 - AUXILIARY MODULE ASSEMBLY - DRN DM - ISS 3.jpg",
   "box": [
    0.2458,
    0.0469,
@@ -210,7 +210,7 @@
   ]
  },
  "M456B": {
-  "src": "Modules/ROUTING/M456B/MECHANICAL/1975 - M456B - 456-04-009 - SWITCH SWI WHEN DEPRESSED ACTIVATES CHANNE OUTPUT CIRCUITS.jpg",
+  "src": "MODULES.ROUTING.M456B-Dual-Mixdown-Module/MECHANICAL/1975 - M456B - 456-04-009 - SWITCH SWI WHEN DEPRESSED ACTIVATES CHANNE OUTPUT CIRCUITS.jpg",
   "box": [
    0.4821,
    0.0051,
@@ -219,7 +219,7 @@
   ]
  },
  "M457": {
-  "src": "Modules/ROUTING/M457/MECHANICAL/1977 - 457-04-005 - 4X2 PREMIXER MODULE FRONT PANEL - DRN P. Mahoney - ISS 2.jpg",
+  "src": "MODULES.ROUTING.M457-Pre-Mixer-Module/MECHANICAL/1977 - 457-04-005 - 4X2 PREMIXER MODULE FRONT PANEL - DRN P. Mahoney - ISS 2.jpg",
   "box": [
    0.3592,
    0.1403,
@@ -228,7 +228,7 @@
   ]
  },
  "M457A": {
-  "src": "Modules/ROUTING/M457A/MECHANICAL/1975 - M457A - 457-04-006 - ENG KUVBET PRE-MIXER MASTER MODULE.jpg",
+  "src": "MODULES.ROUTING.M457A-Pre-Mixer-Master-Module/MECHANICAL/1975 - M457A - 457-04-006 - ENG KUVBET PRE-MIXER MASTER MODULE.jpg",
   "box": [
    0.4182,
    0.2636,
@@ -237,7 +237,7 @@
   ]
  },
  "M459": {
-  "src": "Modules/ROUTING/M459/MECHANICAL/1975 - 459-04-001 - ASSEMBLY - DRN DM (2).jpg",
+  "src": "MODULES.ROUTING.M459-Effects-Switcher-Module/MECHANICAL/1975 - 459-04-001 - ASSEMBLY - DRN DM (2).jpg",
   "box": [
    0.7271,
    0.1211,
@@ -246,7 +246,7 @@
   ]
  },
  "M460A": {
-  "src": "Modules/INPUT-PRE-AMPS/M460A/MECHANICAL/1976 - M460A - 460-04-008 - XTERNA CONTROI FUNCTIONS NOTE THAT THE.jpg",
+  "src": "MODULES.INPUT-PRE-AMPS.M460A-Input-Module/MECHANICAL/1976 - M460A - 460-04-008 - XTERNA CONTROI FUNCTIONS NOTE THAT THE.jpg",
   "box": [
    0.3643,
    0.0003,
@@ -255,7 +255,7 @@
   ]
  },
  "M460B": {
-  "src": "Modules/INPUT-PRE-AMPS/M460B/MECHANICAL/1976 - M460B - 460-04-013 - IXI CONTROL FUNCT IONS- NOTE THAT THE.jpg",
+  "src": "MODULES.INPUT-PRE-AMPS.M460B-Input-Module/MECHANICAL/1976 - M460B - 460-04-013 - IXI CONTROL FUNCT IONS- NOTE THAT THE.jpg",
   "box": [
    0.3581,
    0.0,
@@ -264,7 +264,7 @@
   ]
  },
  "M460L": {
-  "src": "Modules/INPUT-PRE-AMPS/M460L/MECHANICAL/1974 - M460L - 460-04-023 - INPUT MODULE FRONT PANEL.jpg",
+  "src": "MODULES.INPUT-PRE-AMPS.M460L-Input-Module/MECHANICAL/1974 - M460L - 460-04-023 - INPUT MODULE FRONT PANEL.jpg",
   "box": [
    0.2786,
    0.0,
@@ -273,7 +273,7 @@
   ]
  },
  "M460M": {
-  "src": "Modules/INPUT-PRE-AMPS/M460M/MECHANICAL/1974 - M460M - 460-04-028 - INPUT MODULE FRONT PANEL (2).jpg",
+  "src": "MODULES.INPUT-PRE-AMPS.M460M-Input-Module/MECHANICAL/1974 - M460M - 460-04-028 - INPUT MODULE FRONT PANEL (2).jpg",
   "box": [
    0.2817,
    0.0,
@@ -282,7 +282,7 @@
   ]
  },
  "M461": {
-  "src": "Modules/INPUT-PRE-AMPS/M461/MECHANICAL/1975 - M461 - 461-04-008 - CONTROL FUNCTIONS NOTE THAT THE.jpg",
+  "src": "MODULES.INPUT-PRE-AMPS.M461-Input-Module/MECHANICAL/1975 - M461 - 461-04-008 - CONTROL FUNCTIONS NOTE THAT THE.jpg",
   "box": [
    0.4503,
    0.1138,
@@ -291,7 +291,7 @@
   ]
  },
  "M461M": {
-  "src": "Modules/INPUT-PRE-AMPS/M461M/MECHANICAL/1975 - M461M - 461-04-008 - INPUT MODULE ASSEMBLY.jpg",
+  "src": "MODULES.INPUT-PRE-AMPS.M461M-Input-Module/MECHANICAL/1975 - M461M - 461-04-008 - INPUT MODULE ASSEMBLY.jpg",
   "box": [
    0.4224,
    0.0705,
@@ -300,7 +300,7 @@
   ]
  },
  "M462": {
-  "src": "Modules/FILTERS/M462/MECHANICAL/1974 - M462 - P6 - Front Panel.jpg",
+  "src": "MODULES.FILTERS.M462-Equalizer-Module/MECHANICAL/1974 - M462 - P6 - Front Panel.jpg",
   "box": [
    0.4317,
    0.2728,
@@ -309,7 +309,7 @@
   ]
  },
  "M462A": {
-  "src": "Modules/FILTERS/M462A/MECHANICAL/19xx - M462A - DOC - 462-04-006 - EQUALIZER MODULE FRONT PANEL ISSU.jpg",
+  "src": "MODULES.FILTERS.M462A-Equalizer-Module/MECHANICAL/19xx - M462A - DOC - 462-04-006 - EQUALIZER MODULE FRONT PANEL ISSU.jpg",
   "box": [
    0.4444,
    0.2622,
@@ -318,7 +318,7 @@
   ]
  },
  "M462C": {
-  "src": "Modules/FILTERS/M462C/MECHANICAL/1985 - M462C - 462-04-008 - STEREO EQUALIZER MODULE MODULE LAYOUT.jpg",
+  "src": "MODULES.FILTERS.M462C-Stereo-Equalizer-Module/MECHANICAL/1985 - M462C - 462-04-008 - STEREO EQUALIZER MODULE MODULE LAYOUT.jpg",
   "box": [
    0.4045,
    0.2526,
@@ -327,7 +327,7 @@
   ]
  },
  "M463": {
-  "src": "Modules/SUMMING/M463/MECHANICAL/1972 - M463 - 463-04-020 - WHEN DEPRESSED THIS SWITCH INSERTS THE EQUALIZER SECTION.jpg",
+  "src": "MODULES.SUMMING.M463-Submaster-Module/MECHANICAL/1972 - M463 - 463-04-020 - WHEN DEPRESSED THIS SWITCH INSERTS THE EQUALIZER SECTION.jpg",
   "box": [
    0.6277,
    0.0155,
@@ -336,7 +336,7 @@
   ]
  },
  "M463AB": {
-  "src": "Modules/SUMMING/M463AB/MECHANICAL/1986 - M463AB - 463-04-102 - PAN SOLO SWICN.jpg",
+  "src": "MODULES.SUMMING.M463AB-Submaster-Module/MECHANICAL/1986 - M463AB - 463-04-102 - PAN SOLO SWICN.jpg",
   "box": [
    0.4184,
    0.2462,
@@ -345,7 +345,7 @@
   ]
  },
  "M463AC": {
-  "src": "Modules/SUMMING/M463AC/MECHANICAL/1986 - M463AC - 463-04-104 - HNEN AEPRESSCO CNE POSTFADE.jpg",
+  "src": "MODULES.SUMMING.M463AC-Master-Module/MECHANICAL/1986 - M463AC - 463-04-104 - HNEN AEPRESSCO CNE POSTFADE.jpg",
   "box": [
    0.4084,
    0.2507,
@@ -354,7 +354,7 @@
   ]
  },
  "M463B": {
-  "src": "Modules/SUMMING/M463B/MECHANICAL/1972 - M463B - 463-04-022.jpg",
+  "src": "MODULES.SUMMING.M463B-Submaster-Module/MECHANICAL/1972 - M463B - 463-04-022.jpg",
   "box": [
    0.0075,
    0.467,
@@ -363,7 +363,7 @@
   ]
  },
  "M463J": {
-  "src": "Modules/SUMMING/M463J/MECHANICAL/1972 - M463J - 463-04-010 - WHEN DEPRESSED THE POSTFADE SIGNA.jpg",
+  "src": "MODULES.SUMMING.M463J-Submaster-Module/MECHANICAL/1972 - M463J - 463-04-010 - WHEN DEPRESSED THE POSTFADE SIGNA.jpg",
   "box": [
    0.4191,
    0.2567,
@@ -372,7 +372,7 @@
   ]
  },
  "M463K": {
-  "src": "Modules/SUMMING/M463K/MECHANICAL/1974 - M463K - 463-04-015 - ENG SUBMA STER MODULE.jpg",
+  "src": "MODULES.SUMMING.M463K-Submaster-Module/MECHANICAL/1974 - M463K - 463-04-015 - ENG SUBMA STER MODULE.jpg",
   "box": [
    0.4276,
    0.0227,
@@ -381,7 +381,7 @@
   ]
  },
  "M463L": {
-  "src": "Modules/SUMMING/M463L/MECHANICAL/1974 - M463L - 463-04-023 - ENG SUBMA STER MODULE.jpg",
+  "src": "MODULES.SUMMING.M463L-Submaster-Module/MECHANICAL/1974 - M463L - 463-04-023 - ENG SUBMA STER MODULE.jpg",
   "box": [
    0.4072,
    0.0206,
@@ -390,7 +390,7 @@
   ]
  },
  "M463LA": {
-  "src": "Modules/SUMMING/M463LA/MECHANICAL/1974 - M463LA - 463-04-030 - ENG MEW SUBMASTER MODULE.jpg",
+  "src": "MODULES.SUMMING.M463LA-Submaster-Module/MECHANICAL/1974 - M463LA - 463-04-030 - ENG MEW SUBMASTER MODULE.jpg",
   "box": [
    0.4036,
    0.0186,
@@ -399,7 +399,7 @@
   ]
  },
  "M464": {
-  "src": "Modules/FILTERS/M464/MECHANICAL/1976 - M464 - 464-04-003 - PASS-LO PASS FILTER.jpg",
+  "src": "MODULES.FILTERS.M464-High-Pass-Low-Pass-Filter/MECHANICAL/1976 - M464 - 464-04-003 - PASS-LO PASS FILTER.jpg",
   "box": [
    0.438,
    0.2693,
@@ -408,7 +408,7 @@
   ]
  },
  "M465": {
-  "src": "Modules/DYNAMICS/M465/MECHANICAL/1974 - M465 - 465-04-004 - REVERB MODULE FRONT PANEL.jpg",
+  "src": "MODULES.DYNAMICS.M465-Reverb-Module/MECHANICAL/1974 - M465 - 465-04-004 - REVERB MODULE FRONT PANEL.jpg",
   "box": [
    0.4231,
    0.2489,
@@ -417,7 +417,7 @@
   ]
  },
  "M465A": {
-  "src": "Modules/DYNAMICS/M465A/MECHANICAL/1977 - M465A - 465-04-005 - RETPRETURAS CHE OUTPUT NOTE THAT THE SOLO OUTPUT.jpg",
+  "src": "MODULES.DYNAMICS.M465A-Reverb-Module/MECHANICAL/1977 - M465A - 465-04-005 - RETPRETURAS CHE OUTPUT NOTE THAT THE SOLO OUTPUT.jpg",
   "box": [
    0.4146,
    0.2517,
@@ -426,7 +426,7 @@
   ]
  },
  "M465B": {
-  "src": "Modules/DYNAMICS/M465B/MECHANICAL/1982 - M465B - 465-04-007 - FRONT PANEL LAYOUT.jpg",
+  "src": "MODULES.DYNAMICS.M465B-Reverb-Module/MECHANICAL/1982 - M465B - 465-04-007 - FRONT PANEL LAYOUT.jpg",
   "box": [
    0.715,
    0.2,
@@ -435,7 +435,7 @@
   ]
  },
  "M466": {
-  "src": "Modules/DYNAMICS/M466/MECHANICAL/1976 - M466 - P45 - Front Panel.jpg",
+  "src": "MODULES.DYNAMICS.M466-Limiter-Compressor-Module/MECHANICAL/1976 - M466 - P45 - Front Panel.jpg",
   "box": [
    0.3955,
    0.2479,
@@ -444,7 +444,7 @@
   ]
  },
  "M467": {
-  "src": "Modules/DYNAMICS/M467/MECHANICAL/1976 - M467 - 467-04-002 - COMP TIE COHPRESSOR STEREO TIE SWITCH.jpg",
+  "src": "MODULES.DYNAMICS.M467-Noise-Gate-and-Meter-Module/MECHANICAL/1976 - M467 - 467-04-002 - COMP TIE COHPRESSOR STEREO TIE SWITCH.jpg",
   "box": [
    0.4121,
    0.2586,
@@ -453,7 +453,7 @@
   ]
  },
  "M468": {
-  "src": "Modules/ROUTING/M468/MECHANICAL/1973 - 468-03-003 - ESCUTCHEON. (SCHADOW SWITCH) - DRN ALF - ISS 3.jpg",
+  "src": "MODULES.ROUTING.M468/MECHANICAL/1973 - 468-03-003 - ESCUTCHEON. (SCHADOW SWITCH) - DRN ALF - ISS 3.jpg",
   "box": [
    0.1948,
    0.2394,
@@ -462,7 +462,7 @@
   ]
  },
  "M469": {
-  "src": "Modules/UNSORTED/M469/MECHANICAL/1985 - 469-03-007 - M469G ESCUTCHEON - DRN DRG - ENG PA - ISS 1.png",
+  "src": "MODULES.ROUTING.M469-Assignment-Module/MECHANICAL/1985 - 469-03-007 - M469G ESCUTCHEON - DRN DRG - ENG PA - ISS 1.png",
   "box": [
    0.2048,
    0.1267,
@@ -471,7 +471,7 @@
   ]
  },
  "M470": {
-  "src": "Modules/INPUT-PRE-AMPS/M470/MECHANICAL/1977 - M470 - 470-04-003 - TNE FADER AND CHANNEL.jpg",
+  "src": "MODULES.INPUT-PRE-AMPS.M470-Input-Module/MECHANICAL/1977 - M470 - 470-04-003 - TNE FADER AND CHANNEL.jpg",
   "box": [
    0.4276,
    0.0071,
@@ -480,7 +480,7 @@
   ]
  },
  "M470A": {
-  "src": "Modules/INPUT-PRE-AMPS/M470A/MECHANICAL/1977 - M470A - 470-04-006 - IGNA FOL OWING CHE FADER AND CRA SWITCH.jpg",
+  "src": "MODULES.INPUT-PRE-AMPS.M470A-Input-Module/MECHANICAL/1977 - M470A - 470-04-006 - IGNA FOL OWING CHE FADER AND CRA SWITCH.jpg",
   "box": [
    0.3765,
    0.0,
@@ -489,7 +489,7 @@
   ]
  },
  "M470C": {
-  "src": "Modules/INPUT-PRE-AMPS/M470C/MECHANICAL/1977 - M470C - 470-04-010 - ADDI ONA EQUIPPED WITH CONTACTS.jpg",
+  "src": "MODULES.INPUT-PRE-AMPS.M470C-Input-Module/MECHANICAL/1977 - M470C - 470-04-010 - ADDI ONA EQUIPPED WITH CONTACTS.jpg",
   "box": [
    0.3719,
    0.0,
@@ -498,7 +498,7 @@
   ]
  },
  "M470E": {
-  "src": "Modules/INPUT-PRE-AMPS/M470E/MECHANICAL/1984 - M470E - 470-04-014 - WHEN DEPRESSED ENABLES PAN CONTROL AUX PRE.jpg",
+  "src": "MODULES.INPUT-PRE-AMPS.M470E-Input-Module/MECHANICAL/1984 - M470E - 470-04-014 - WHEN DEPRESSED ENABLES PAN CONTROL AUX PRE.jpg",
   "box": [
    0.6436,
    0.0139,
@@ -507,7 +507,7 @@
   ]
  },
  "M471": {
-  "src": "Modules/INPUT-PRE-AMPS/M471/MECHANICAL/19xx - 471-04-004 - STEREO INPUT MODULE MODULE LAYOUT - ISS 1.jpg",
+  "src": "MODULES.INPUT-PRE-AMPS.M471-Stereo-Input-Module/MECHANICAL/19xx - 471-04-004 - STEREO INPUT MODULE MODULE LAYOUT - ISS 1.jpg",
   "box": [
    0.5834,
    0.0047,
@@ -516,7 +516,7 @@
   ]
  },
  "M471A": {
-  "src": "Modules/INPUT-PRE-AMPS/M471A/MECHANICAL/1985 - M471A - 471-04-006 - STEREO INPUT MODULE.jpg",
+  "src": "MODULES.INPUT-PRE-AMPS.M471A-Stereo-Input-Module/MECHANICAL/1985 - M471A - 471-04-006 - STEREO INPUT MODULE.jpg",
   "box": [
    0.22,
    0.04,
@@ -525,7 +525,7 @@
   ]
  },
  "M471C": {
-  "src": "Modules/INPUT-PRE-AMPS/M471C/MECHANICAL/19xx - M471C - DOC - STEREO L SERIES - P015 - B471-04-004 R.jpg",
+  "src": "MODULES.INPUT-PRE-AMPS.M471C-Stereo-Input-Module/MECHANICAL/19xx - M471C - DOC - STEREO L SERIES - P015 - B471-04-004 R.jpg",
   "box": [
    0.28,
    0.03,
@@ -534,7 +534,7 @@
   ]
  },
  "M472": {
-  "src": "Modules/FILTERS/M472/MECHANICAL/1977 - M472 - 472-04-003 - THE OUTPUT IOLZZ REDRAWN.jpg",
+  "src": "MODULES.FILTERS.M472-Equalizer-Module/MECHANICAL/1977 - M472 - 472-04-003 - THE OUTPUT IOLZZ REDRAWN.jpg",
   "box": [
    0.4037,
    0.2525,
@@ -543,7 +543,7 @@
   ]
  },
  "M473": {
-  "src": "Modules/SUMMING/M473/MECHANICAL/1984 - M473 - 473-04-004 - HEN DEPRESSED FEEDS GNA.jpg",
+  "src": "MODULES.SUMMING.M473-Submaster-Module/MECHANICAL/1984 - M473 - 473-04-004 - HEN DEPRESSED FEEDS GNA.jpg",
   "box": [
    0.4193,
    0.2634,
@@ -552,7 +552,7 @@
   ]
  },
  "M473A": {
-  "src": "Modules/SUMMING/M473A/MECHANICAL/1977 - M473A - 473-04-006 - WHEN DEPRESSED FEEDS SUBHA STER.jpg",
+  "src": "MODULES.SUMMING.M473A-Submaster-Module/MECHANICAL/1977 - M473A - 473-04-006 - WHEN DEPRESSED FEEDS SUBHA STER.jpg",
   "box": [
    0.4116,
    0.2598,
@@ -561,7 +561,7 @@
   ]
  },
  "M473B": {
-  "src": "Modules/SUMMING/M473B/MECHANICAL/1984 - M473B - 473-04-007 - DEPRESSED FEEDS SUBMASTER OUPUT PUIPULS SUB.jpg",
+  "src": "MODULES.SUMMING.M473B-Stereo-Submaster-Module/MECHANICAL/1984 - M473B - 473-04-007 - DEPRESSED FEEDS SUBMASTER OUPUT PUIPULS SUB.jpg",
   "box": [
    0.46,
    0.15,
@@ -570,7 +570,7 @@
   ]
  },
  "M475": {
-  "src": "Modules/MONITORING/M475/MECHANICAL/1977 - M475 - P13 - Front Panel.jpg",
+  "src": "MODULES.MONITORING.M475-Stereo-Monitor-Module/MECHANICAL/1977 - M475 - P13 - Front Panel.jpg",
   "box": [
    0.3992,
    0.2566,
@@ -579,7 +579,7 @@
   ]
  },
  "M475A": {
-  "src": "Modules/MONITORING/M475A/MECHANICAL/1986 - M475A - 475-04-004 - STEREO MONITOR MODULE MODULE LAYOUT.jpg",
+  "src": "MODULES.MONITORING.M475A-Stereo-Monitor-Module/MECHANICAL/1986 - M475A - 475-04-004 - STEREO MONITOR MODULE MODULE LAYOUT.jpg",
   "box": [
    0.2824,
    0.2607,
@@ -588,7 +588,7 @@
   ]
  },
  "M477": {
-  "src": "Modules/SUMMING/M477/MECHANICAL/1979 - M477 - P18 - Front Panel.jpg",
+  "src": "MODULES.SUMMING.M477-Master-Module/MECHANICAL/1979 - M477 - P18 - Front Panel.jpg",
   "box": [
    0.4228,
    0.2552,
@@ -597,7 +597,7 @@
   ]
  },
  "M479": {
-  "src": "Modules/SUMMING/M479/MECHANICAL/1978 - M479 - 479-04-003 - DUAL AUXILIARY MODULE FRONT PANEL.jpg",
+  "src": "MODULES.SUMMING.M479-Dual-Auxiliary-Module/MECHANICAL/1978 - M479 - 479-04-003 - DUAL AUXILIARY MODULE FRONT PANEL.jpg",
   "box": [
    0.4017,
    0.2599,
@@ -606,7 +606,7 @@
   ]
  },
  "M480": {
-  "src": "Modules/INPUT-PRE-AMPS/M480/MECHANICAL/1975 - M480 - 480-04-002 - INPUT MODULE.jpg",
+  "src": "MODULES.INPUT-PRE-AMPS.M480-Input-Module/MECHANICAL/1975 - M480 - 480-04-002 - INPUT MODULE.jpg",
   "box": [
    0.7043,
    0.1444,
@@ -615,7 +615,7 @@
   ]
  },
  "M480B": {
-  "src": "Modules/INPUT-PRE-AMPS/M480B/MECHANICAL/1980 - M480B - 480-04-002 - INPUT MODULE FRONT PANEL SCELE.jpg",
+  "src": "MODULES.INPUT-PRE-AMPS.M480B-Input-Module/MECHANICAL/1980 - M480B - 480-04-002 - INPUT MODULE FRONT PANEL SCELE.jpg",
   "box": [
    0.7114,
    0.1591,
@@ -624,7 +624,7 @@
   ]
  },
  "M480C": {
-  "src": "Modules/INPUT-PRE-AMPS/M480C/MECHANICAL/1982 - M480C - 480-04-006 - MABOC INPUT MODULE FRONT PANEL ISSE.jpg",
+  "src": "MODULES.INPUT-PRE-AMPS.M480C-Input-Module/MECHANICAL/1982 - M480C - 480-04-006 - MABOC INPUT MODULE FRONT PANEL ISSE.jpg",
   "box": [
    0.3563,
    0.0936,
@@ -633,7 +633,7 @@
   ]
  },
  "M481B": {
-  "src": "Modules/AMPLIFIERS/M481B/MECHANICAL/1982 - M481B - 481-04-002 - AUX MASTER REF OSC.jpg",
+  "src": "MODULES.AMPLIFIERS.M481B-Cue-Oscillator-Re-entry-Module/MECHANICAL/1982 - M481B - 481-04-002 - AUX MASTER REF OSC.jpg",
   "box": [
    0.33,
    0.02,
@@ -642,7 +642,7 @@
   ]
  },
  "M482B": {
-  "src": "Modules/MONITORING/M482B/MECHANICAL/1982 - M482B - 482-04-001 - MONITOR MODULE FRONT PANEL.jpg",
+  "src": "MODULES.MONITORING.M482B-Monitor-Module/MECHANICAL/1982 - M482B - 482-04-001 - MONITOR MODULE FRONT PANEL.jpg",
   "box": [
    0.438,
    0.1454,
@@ -651,7 +651,7 @@
   ]
  },
  "M490": {
-  "src": "Modules/INPUT-PRE-AMPS/M490/MECHANICAL/1978 - 490-04-011 - M490C LINE INPUT MODULE FRONT PANEL - DRN GEB - ENG GEB.jpg",
+  "src": "MODULES.INPUT-PRE-AMPS.M490-Stereo-Input-Module/MECHANICAL/1978 - 490-04-011 - M490C LINE INPUT MODULE FRONT PANEL - DRN GEB - ENG GEB.jpg",
   "box": [
    0.0126,
    0.4706,
@@ -660,7 +660,7 @@
   ]
  },
  "M490A": {
-  "src": "Modules/INPUT-PRE-AMPS/M490A/MECHANICAL/1978 - M490A - 490-04-009 - IGNA PURPOSES FROM REMOTE EMFOCST ION' RELATED.jpg",
+  "src": "MODULES.INPUT-PRE-AMPS.M490A-Mic-Input-Module/MECHANICAL/1978 - M490A - 490-04-009 - IGNA PURPOSES FROM REMOTE EMFOCST ION' RELATED.jpg",
   "box": [
    0.4544,
    0.0,
@@ -669,7 +669,7 @@
   ]
  },
  "M490C": {
-  "src": "Modules/INPUT-PRE-AMPS/M490C/MECHANICAL/1978 - M490C - Front Panel.jpg",
+  "src": "MODULES.INPUT-PRE-AMPS.M490C-Line-Input-Module/MECHANICAL/1978 - M490C - Front Panel.jpg",
   "box": [
    0.4743,
    0.0954,
@@ -678,7 +678,7 @@
   ]
  },
  "M490D": {
-  "src": "Modules/INPUT-PRE-AMPS/M490D/MECHANICAL/1978 - M490D - 490-04-012 - LINE INPUT MODULE FRONT PANEL.jpg",
+  "src": "MODULES.INPUT-PRE-AMPS.M490D-Line-Input-Module/MECHANICAL/1978 - M490D - 490-04-012 - LINE INPUT MODULE FRONT PANEL.jpg",
   "box": [
    0.4765,
    0.0897,
@@ -687,7 +687,7 @@
   ]
  },
  "M490E": {
-  "src": "Modules/INPUT-PRE-AMPS/M490E/MECHANICAL/1978 - M490E - 90-04-013 - THE PROGRAM CHANNE TAICCBS THE BUILT-IN LAY.jpg",
+  "src": "MODULES.INPUT-PRE-AMPS.M490E-Stereo-Input-Module/MECHANICAL/1978 - M490E - 90-04-013 - THE PROGRAM CHANNE TAICCBS THE BUILT-IN LAY.jpg",
   "box": [
    0.4735,
    0.089,
@@ -696,7 +696,7 @@
   ]
  },
  "M490F": {
-  "src": "Modules/INPUT-PRE-AMPS/M490F/MECHANICAL/1978 - M490F - 90-04-014 - STEREO INPUT MODULE FRONT PANEL.jpg",
+  "src": "MODULES.INPUT-PRE-AMPS.M490F-Stereo-Input-Module/MECHANICAL/1978 - M490F - 90-04-014 - STEREO INPUT MODULE FRONT PANEL.jpg",
   "box": [
    0.3826,
    0.0,
@@ -705,7 +705,7 @@
   ]
  },
  "M490G": {
-  "src": "Modules/INPUT-PRE-AMPS/M490G/MECHANICAL/1978 - M490G - 490-04-016 - SWII WIL SWITCH CHE CUE CHANNE TERNATELY.jpg",
+  "src": "MODULES.INPUT-PRE-AMPS.M490G-Mic-Input-Module/MECHANICAL/1978 - M490G - 490-04-016 - SWII WIL SWITCH CHE CUE CHANNE TERNATELY.jpg",
   "box": [
    0.6182,
    0.0008,
@@ -714,7 +714,7 @@
   ]
  },
  "M490H": {
-  "src": "Modules/INPUT-PRE-AMPS/M490H/MECHANICAL/1978 - M490H - 490-04-018 - MOVING THE SLIDE JTTENUATOR BEYOND THE INFINITE POSITION.jpg",
+  "src": "MODULES.INPUT-PRE-AMPS.M490H-Line-Input-Module/MECHANICAL/1978 - M490H - 490-04-018 - MOVING THE SLIDE JTTENUATOR BEYOND THE INFINITE POSITION.jpg",
   "box": [
    0.64,
    0.03,
@@ -723,7 +723,7 @@
   ]
  },
  "M490J": {
-  "src": "Modules/INPUT-PRE-AMPS/M490J/MECHANICAL/19xx - M490J - DOC - 90-04-020 - JIANI INDLLCANE ANLUS NIS SWITCH AISO IURN CUE.jpg",
+  "src": "MODULES.INPUT-PRE-AMPS.M490J-Mic-Input-Module/MECHANICAL/19xx - M490J - DOC - 90-04-020 - JIANI INDLLCANE ANLUS NIS SWITCH AISO IURN CUE.jpg",
   "box": [
    0.4482,
    0.0183,
@@ -732,7 +732,7 @@
   ]
  },
  "M490K": {
-  "src": "Modules/INPUT-PRE-AMPS/M490K/MECHANICAL/1983 - M490K - 490-04-022 - WAIUR THLE LICH EII ALO IURN CUE OFP.jpg",
+  "src": "MODULES.INPUT-PRE-AMPS.M490K-Line-Input-Module/MECHANICAL/1983 - M490K - 490-04-022 - WAIUR THLE LICH EII ALO IURN CUE OFP.jpg",
   "box": [
    0.56,
    0.03,
@@ -741,7 +741,7 @@
   ]
  },
  "M490L": {
-  "src": "Modules/INPUT-PRE-AMPS/M490L/MECHANICAL/1983 - M490L - 490-04-024 - SMILCH SWI THIS SICH THE MOMENIARY JCION IDC.jpg",
+  "src": "MODULES.INPUT-PRE-AMPS.M490L-Stereo-Input-Module/MECHANICAL/1983 - M490L - 490-04-024 - SMILCH SWI THIS SICH THE MOMENIARY JCION IDC.jpg",
   "box": [
    0.61,
    0.03,
@@ -750,7 +750,7 @@
   ]
  },
  "M490M": {
-  "src": "Modules/INPUT-PRE-AMPS/M490M/MECHANICAL/1988 - M490M - 490-04-026 - STEREO INPUT MODULE MODULE LAYOUT (2).jpg",
+  "src": "MODULES.INPUT-PRE-AMPS.M490M-Stereo-Input-Module/MECHANICAL/1988 - M490M - 490-04-026 - STEREO INPUT MODULE MODULE LAYOUT (2).jpg",
   "box": [
    0.3556,
    0.006,
@@ -759,7 +759,7 @@
   ]
  },
  "M490N": {
-  "src": "Modules/INPUT-PRE-AMPS/M490N/MECHANICAL/1985 - M490N - 490-04-028 - STEREO INPUT MODULE MODULE LAYOUT.jpg",
+  "src": "MODULES.INPUT-PRE-AMPS.M490N-Stereo-Input-Module/MECHANICAL/1985 - M490N - 490-04-028 - STEREO INPUT MODULE MODULE LAYOUT.jpg",
   "box": [
    0.3578,
    0.0233,
@@ -768,7 +768,7 @@
   ]
  },
  "M490T": {
-  "src": "Modules/INPUT-PRE-AMPS/M490T/MECHANICAL/1978 - M490T - 490-04-026 - DSI MAY USED FOR IGNA PURPOSES FROM CMOTE.jpg",
+  "src": "MODULES.INPUT-PRE-AMPS.M490T-Input-Module/MECHANICAL/1978 - M490T - 490-04-026 - DSI MAY USED FOR IGNA PURPOSES FROM CMOTE.jpg",
   "box": [
    0.4289,
    0.0104,
@@ -777,7 +777,7 @@
   ]
  },
  "M494": {
-  "src": "Modules/COMMUNICATION/M494/MECHANICAL/19xx - M494 - 494-04-003 - CONNECTED ACROSS BRCHEEM REMOTE INE AND THE GREEN.jpg",
+  "src": "MODULES.COMMUNICATION.M494-Remote-Line-Talkback-Cue-Module/MECHANICAL/19xx - M494 - 494-04-003 - CONNECTED ACROSS BRCHEEM REMOTE INE AND THE GREEN.jpg",
   "box": [
    0.42,
    0.25,
@@ -786,7 +786,7 @@
   ]
  },
  "M495": {
-  "src": "Modules/MONITORING/M495/MECHANICAL/1975 - M495 - 495-04-003 - THE ASSOC IATED LED WILL INDI- IGNA LEVE.jpg",
+  "src": "MODULES.MONITORING.M495-Stereo-Monitor-Module/MECHANICAL/1975 - M495 - 495-04-003 - THE ASSOC IATED LED WILL INDI- IGNA LEVE.jpg",
   "box": [
    0.4098,
    0.2637,
@@ -795,7 +795,7 @@
   ]
  },
  "M497A": {
-  "src": "Modules/SUMMING/M497A/MECHANICAL/1978 - M497A - 497-04-004 - ENG DUAL MASTER MODULE.jpg",
+  "src": "MODULES.SUMMING.M497A-Dual-Master-Module/MECHANICAL/1978 - M497A - 497-04-004 - ENG DUAL MASTER MODULE.jpg",
   "box": [
    0.4222,
    0.2733,
@@ -804,7 +804,7 @@
   ]
  },
  "M497B": {
-  "src": "Modules/SUMMING/M497B/MECHANICAL/1983 - M497B - 497-04-005 - DUAL MASTER MODULE.jpg",
+  "src": "MODULES.SUMMING.M497B-Dual-Master-Module/MECHANICAL/1983 - M497B - 497-04-005 - DUAL MASTER MODULE.jpg",
   "box": [
    0.4115,
    0.2583,
@@ -813,7 +813,7 @@
   ]
  },
  "M497C": {
-  "src": "Modules/SUMMING/M497C/MECHANICAL/1978 - M497C - 497-04-006 - DUAL MASTER MODULE FRONT PANEL.jpg",
+  "src": "MODULES.SUMMING.M497C-Dual-Master-Module/MECHANICAL/1978 - M497C - 497-04-006 - DUAL MASTER MODULE FRONT PANEL.jpg",
   "box": [
    0.37,
    0.24,
@@ -822,7 +822,7 @@
   ]
  },
  "M497D": {
-  "src": "Modules/SUMMING/M497D/MECHANICAL/1978 - M497D - 497-04-007 - SPACE FOR CHANNEL IDENTIFICATION DESIGNATION.jpg",
+  "src": "MODULES.SUMMING.M497D-Dual-Master-Module/MECHANICAL/1978 - M497D - 497-04-007 - SPACE FOR CHANNEL IDENTIFICATION DESIGNATION.jpg",
   "box": [
    0.4,
    0.24,
@@ -831,7 +831,7 @@
   ]
  },
  "M498": {
-  "src": "Modules/ROUTING/M498/MECHANICAL/19xx - M498 - 498-04-003 - STEREO SWITCHER MODULE FRONT PANEL.jpg",
+  "src": "MODULES.ROUTING.M498-Stereo-Selector/MECHANICAL/19xx - M498 - 498-04-003 - STEREO SWITCHER MODULE FRONT PANEL.jpg",
   "box": [
    0.4131,
    0.2666,
@@ -840,7 +840,7 @@
   ]
  },
  "M520": {
-  "src": "Modules/INPUT-PRE-AMPS/M520/MECHANICAL/19xx - M520 - DOC - 520-04-001 - PGMI PEAK SENS.jpg",
+  "src": "MODULES.INPUT-PRE-AMPS.M520-Mono-Input-Module/MECHANICAL/19xx - M520 - DOC - 520-04-001 - PGMI PEAK SENS.jpg",
   "box": [
    0.0,
    0.0,
@@ -849,7 +849,7 @@
   ]
  },
  "M5200": {
-  "src": "Modules/COMPUTERS/M5200/MECHANICAL/1985 - M5200 - B 5200-04-001 - M5200 - CONTROLLER MODULE - MODULE LAYOUT.jpg",
+  "src": "MODULES.COMPUTERS.M5200-Controller-Module/MECHANICAL/1985 - M5200 - B 5200-04-001 - M5200 - CONTROLLER MODULE - MODULE LAYOUT.jpg",
   "box": [
    0.113,
    0.8015,
@@ -858,7 +858,7 @@
   ]
  },
  "M5200A": {
-  "src": "Modules/INPUT-PRE-AMPS/M5200A/MECHANICAL/1985 - M5200A - 5200-04-002 - CONTROLLER MODULE MODULE LAYOUT.jpg",
+  "src": "MODULES.INPUT-PRE-AMPS.M5200A-Controller-Module/MECHANICAL/1985 - M5200A - 5200-04-002 - CONTROLLER MODULE MODULE LAYOUT.jpg",
   "box": [
    0.1093,
    0.7421,
@@ -867,7 +867,7 @@
   ]
  },
  "M5201": {
-  "src": "Modules/COMPUTERS/M5201/MECHANICAL/1986 - M5201 - 5201-04-001 - MACHINE CONTROL MODULE MODULE LAYOUT.jpg",
+  "src": "MODULES.COMPUTERS.M5201-Machine-Control-Module/MECHANICAL/1986 - M5201 - 5201-04-001 - MACHINE CONTROL MODULE MODULE LAYOUT.jpg",
   "box": [
    0.1349,
    0.79,
@@ -876,7 +876,7 @@
   ]
  },
  "M521": {
-  "src": "Modules/INPUT-PRE-AMPS/M521/MECHANICAL/19xx - M521 - DOC - 521-04-001 - STEREO INPUT MODL.jpg",
+  "src": "MODULES.INPUT-PRE-AMPS.M521-Stereo-Input-Module/MECHANICAL/19xx - M521 - DOC - 521-04-001 - STEREO INPUT MODL.jpg",
   "box": [
    0.0,
    0.0,
@@ -885,7 +885,7 @@
   ]
  },
  "M521A": {
-  "src": "Modules/INPUT-PRE-AMPS/M521A/MECHANICAL/1982 - M521A - 521-04-002 - MODULE LAYOUT.jpg",
+  "src": "MODULES.INPUT-PRE-AMPS.M521A-Stereo-Input-Module/MECHANICAL/1982 - M521A - [DWG 14-075-06-001] - 521-04-002 - MODULE LAYOUT.jpg",
   "box": [
    0.6648,
    0.0,
@@ -894,7 +894,7 @@
   ]
  },
  "M522": {
-  "src": "Modules/FILTERS/M522/MECHANICAL/19xx - M522 - 522-04-001 - EQUALIZER MODULES MODULE LAYOUT.jpg",
+  "src": "MODULES.FILTERS.M522-Equalizer-Module/MECHANICAL/19xx - M522 - 522-04-001 - EQUALIZER MODULES MODULE LAYOUT.jpg",
   "box": [
    0.33,
    0.2572,
@@ -903,7 +903,7 @@
   ]
  },
  "M523": {
-  "src": "Modules/SUMMING/M523/MECHANICAL/19xx - M523 - DOC - 523-04-001 - STEREO SUB MODULE.jpg",
+  "src": "MODULES.SUMMING.M523-Stereo-Submaster-Module/MECHANICAL/19xx - M523 - DOC - 523-04-001 - STEREO SUB MODULE.jpg",
   "box": [
    0.0,
    0.0,
@@ -912,7 +912,7 @@
   ]
  },
  "M525": {
-  "src": "Modules/MONITORING/M525/MECHANICAL/19xx - M525 - DOC - 525-04-001 - EXT EXT EXT EXT AUX AUX AUX.jpg",
+  "src": "MODULES.MONITORING.M525-Stereo-Monitor-Module/MECHANICAL/19xx - M525 - DOC - 525-04-001 - EXT EXT EXT EXT AUX AUX AUX.jpg",
   "box": [
    0.018,
    0.0,
@@ -921,7 +921,7 @@
   ]
  },
  "M527": {
-  "src": "Modules/SUMMING/M527/MECHANICAL/19xx - M527 - DOC - 527-04-001 - FRONT PANEL LAYOUT.jpg",
+  "src": "MODULES.SUMMING.M527-Master-Module/MECHANICAL/19xx - M527 - DOC - 527-04-001 - FRONT PANEL LAYOUT.jpg",
   "box": [
    0.0,
    0.0,
@@ -930,7 +930,7 @@
   ]
  },
  "M528": {
-  "src": "Modules/SUMMING/M528/MECHANICAL/19xx - M528 - DOC - 528-04-001 - FRONT PANEL LAYOUT ARP.jpg",
+  "src": "MODULES.SUMMING.M528-Dual-Auxiliary-Module/MECHANICAL/19xx - M528 - DOC - 528-04-001 - FRONT PANEL LAYOUT ARP.jpg",
   "box": [
    0.32,
    0.04,
@@ -939,7 +939,7 @@
   ]
  },
  "M529": {
-  "src": "Modules/COMMUNICATION/M529/MECHANICAL/19xx - M529 - DOC - 529-04-001 - COMMUNICA TIONS MODULE.jpg",
+  "src": "MODULES.COMMUNICATION.M529-Communications-Module/MECHANICAL/19xx - M529 - DOC - 529-04-001 - COMMUNICA TIONS MODULE.jpg",
   "box": [
    0.05,
    0.005,
@@ -948,7 +948,7 @@
   ]
  },
  "M538": {
-  "src": "Modules/ROUTING/M538/MECHANICAL/19xx - M538 - DOC - 538-04-001 - STEREO SWITCHER MOC.jpg",
+  "src": "MODULES.ROUTING.M538/MECHANICAL/19xx - M538 - DOC - 538-04-001 - STEREO SWITCHER MOC.jpg",
   "box": [
    0.2369,
    0.0842,
@@ -957,7 +957,7 @@
   ]
  },
  "M562C": {
-  "src": "Modules/FILTERS/M562C/MECHANICAL/1985 - M562C - 462-04-008 - STEREO EQUALIZER MODULE MODULE LAYOUT.jpg",
+  "src": "MODULES.FILTERS.M562C-Stereo-Equalizer-Module/MECHANICAL/1985 - M562C - 462-04-008 - STEREO EQUALIZER MODULE MODULE LAYOUT.jpg",
   "box": [
    0.4045,
    0.2526,
@@ -966,7 +966,7 @@
   ]
  },
  "M568N": {
-  "src": "Modules/ROUTING/M568N/MECHANICAL/19xx - 568-04-013 - ASSIGNMENT MODULE LAYOUT.jpg",
+  "src": "MODULES.ROUTING.M568N-Assignment-Module/MECHANICAL/19xx - 568-04-013 - ASSIGNMENT MODULE LAYOUT.jpg",
   "box": [
    0.7785,
    0.1514,
@@ -975,7 +975,7 @@
   ]
  },
  "M568P": {
-  "src": "Modules/ROUTING/M568P/MECHANICAL/19xx - M568P - 568-04-014 - MONO ASSIGNMENT MODULE LAYOUT.jpg",
+  "src": "MODULES.ROUTING.M568P/MECHANICAL/19xx - M568P - 568-04-014 - MONO ASSIGNMENT MODULE LAYOUT.jpg",
   "box": [
    0.758,
    0.0215,
@@ -984,7 +984,7 @@
   ]
  },
  "M568Q": {
-  "src": "Modules/ROUTING/M568Q/MECHANICAL/19xx - M568Q - 568-04-015 - STEREO ASSIGNMENT MODULE LAYOUT.jpg",
+  "src": "MODULES.ROUTING.M568Q-Stereo-Assignment-Module/MECHANICAL/19xx - M568Q - 568-04-015 - STEREO ASSIGNMENT MODULE LAYOUT.jpg",
   "box": [
    0.7797,
    0.1607,
@@ -993,7 +993,7 @@
   ]
  },
  "M568W": {
-  "src": "Modules/ROUTING/M568W/MECHANICAL/19xx - M568W - 568-04-021 - MODULE FRONT PANEL SCNLE DISC.jpg",
+  "src": "MODULES.ROUTING.M568W/MECHANICAL/19xx - M568W - 568-04-021 - MODULE FRONT PANEL SCNLE DISC.jpg",
   "box": [
    0.4481,
    0.0635,
@@ -1002,7 +1002,7 @@
   ]
  },
  "M610": {
-  "src": "Modules/AMPLIFIERS/M610/MECHANICAL/19xx - M610 - 610-04-001 - MGIO FIINISH CRA.jpg",
+  "src": "MODULES.AMPLIFIERS.M610-10-Watt-Monitor-Amplifier/MECHANICAL/19xx - M610 - 610-04-001 - MGIO FIINISH CRA.jpg",
   "box": [
    0.06,
    0.43,
@@ -1011,7 +1011,7 @@
   ]
  },
  "M7800": {
-  "src": "Modules/COMMUNICATION/M7800/MECHANICAL/19xx - 7800-04-001 - M7800A COMMUNICATION TERMINAL FRONT & REAR LAYOUT - ISS 3.jpg",
+  "src": "MODULES.COMMUNICATION.M7800-Communication-Terminal/MECHANICAL/19xx - 7800-04-001 - M7800A COMMUNICATION TERMINAL FRONT & REAR LAYOUT - ISS 3.jpg",
   "box": [
    0.24,
    0.3,
@@ -1020,7 +1020,7 @@
   ]
  },
  "M7820": {
-  "src": "Modules/UNSORTED/M7820/MECHANICAL/19xx - 7820-04-001 - SECONDARY TERMINAL FRONT & REAR LAYOUT - ISS 1.jpg",
+  "src": "MODULES.COMMUNICATION.M7820-Secondary-Terminal/MECHANICAL/19xx - 7820-04-001 - SECONDARY TERMINAL FRONT & REAR LAYOUT - ISS 1.jpg",
   "box": [
    0.27,
    0.26,
@@ -1029,7 +1029,7 @@
   ]
  },
  "M900": {
-  "src": "Modules/UNSORTED/M900/MECHANICAL/19xx - 900-03-035 - FRONT PANEL - DRN DRG - ISS 1.jpg",
+  "src": "MODULES.RENAISSANCE.M900-MK-Series-Hardware/MECHANICAL/19xx - 900-03-035 - FRONT PANEL - DRN DRG - ISS 1.jpg",
   "box": [
    0.1794,
    0.069,
@@ -1038,7 +1038,7 @@
   ]
  },
  "M924": {
-  "src": "Modules/UNSORTED/M924/MECHANICAL/19xx - 924-03-001 - M924A M924D POWER SUPPLY FRONT PANEL - DRN DRG - ISS 1.jpg",
+  "src": "MODULES.RENAISSANCE.M924-Power-Supply/MECHANICAL/19xx - 924-03-001 - M924A M924D POWER SUPPLY FRONT PANEL - DRN DRG - ISS 1.jpg",
   "box": [
    0.255,
    0.355,
@@ -1048,44 +1048,44 @@
  },
  "M202": {
   "skip": [
-   "Modules/LOGIC/M202/MECHANICAL/1979 - M202 - 202-04-001 - LOGIC LATCH MODULE.jpg",
-   "Modules/LOGIC/M202/MECHANICAL/19xx - 202-04-001.jpg"
+   "MODULES.LOGIC.M202-Logic-Latch-Module/MECHANICAL/1979 - M202 - 202-04-001 - LOGIC LATCH MODULE.jpg",
+   "MODULES.LOGIC.M202-Logic-Latch-Module/MECHANICAL/19xx - 202-04-001.jpg"
   ]
  },
  "M207": {
   "skip": [
-   "Modules/POWER/M207/MECHANICAL/19xx - M207 - DOC - 1202-04-007 - OSCILLATOR CUE-SOLO RE-ENTRY AND AUX LEVEL SCHEMATIC.jpg"
+   "MODULES.POWER.M207-Phantom-Power-Card/MECHANICAL/19xx - M207 - DOC - 1202-04-007 - OSCILLATOR CUE-SOLO RE-ENTRY AND AUX LEVEL SCHEMATIC.jpg"
   ]
  },
  "M481": {
   "skip": [
-   "Modules/AMPLIFIERS/M481/MECHANICAL/1975 - M481 - 481-04-002 - EKD OSCILLATOR-CUE AMPLIFIER.jpg"
+   "MODULES.AMPLIFIERS.M481-Oscillator-Cue-Amplifier/MECHANICAL/1975 - M481 - 481-04-002 - EKD OSCILLATOR-CUE AMPLIFIER.jpg"
   ]
  },
  "M484": {
   "skip": [
-   "Modules/SUMMING/M484/MECHANICAL/1975 - M484 - 484-04-001 - DUAL SUMMING AMPLIFIER.jpg"
+   "MODULES.SUMMING.M484-Dual-Summing-Amplifier/MECHANICAL/1975 - M484 - 484-04-001 - DUAL SUMMING AMPLIFIER.jpg"
   ]
  },
  "M485B": {
   "skip": [
-   "Modules/POWER/M485B/MECHANICAL/19xx - M485B - DOC - 1202-04-007 - OSCILLATOR CUE-SOLO RE-ENTRY AND AUX LEVEL SCHEMATIC.jpg"
+   "MODULES.POWER.M485B-25V-Power-Supply/MECHANICAL/19xx - M485B - DOC - 1202-04-007 - OSCILLATOR CUE-SOLO RE-ENTRY AND AUX LEVEL SCHEMATIC.jpg"
   ]
  },
  "M487": {
   "skip": [
-   "Modules/SUMMING/M487/MECHANICAL/19xx - M487 - DOC - 1202-04-007 - OSCILLATOR CUE-SOLO RE-ENTRY AND AUX LEVEL SCHEMATIC.jpg"
+   "MODULES.SUMMING.M487-Dual-Master-Module/MECHANICAL/19xx - M487 - DOC - 1202-04-007 - OSCILLATOR CUE-SOLO RE-ENTRY AND AUX LEVEL SCHEMATIC.jpg"
   ]
  },
  "M524": {
   "skip": [
-   "Modules/COMPUTERS/M524/MECHANICAL/1986 - 524-03-103 - M524A Front Panel Display Screens - DRN MRW - ENG MRW - ISS 1.jpg",
-   "Modules/COMPUTERS/M524/MECHANICAL/19xx - M524 - DOC - 524-03-006 - RCMOVE' ALL BURRS AND SHARP EDGES SILKSCREEN MATTE.jpg",
-   "Modules/COMPUTERS/M524/MECHANICAL/19xx - M524 - DOC - 524-03-008 - REMOVE ALL BURRS AND SHARP EDGES SILKSCREEN MATTE.jpg"
+   "MODULES.COMPUTERS.M524-24V-Dual-Lamp-Relay-Power-Supply/MECHANICAL/1986 - 524-03-103 - M524A Front Panel Display Screens - DRN MRW - ENG MRW - ISS 1.jpg",
+   "MODULES.COMPUTERS.M524-24V-Dual-Lamp-Relay-Power-Supply/MECHANICAL/19xx - M524 - DOC - 524-03-006 - RCMOVE' ALL BURRS AND SHARP EDGES SILKSCREEN MATTE.jpg",
+   "MODULES.COMPUTERS.M524-24V-Dual-Lamp-Relay-Power-Supply/MECHANICAL/19xx - M524 - DOC - 524-03-008 - REMOVE ALL BURRS AND SHARP EDGES SILKSCREEN MATTE.jpg"
   ]
  },
  "M524A": {
-  "src": "Modules/COMPUTERS/M524A/PHOTOS/1986 - M524A - IMG_3138.jpg",
+  "src": "MODULES.COMPUTERS.M524A-24V-Dual-Lamp-Relay-Power-Supply/PHOTOS/1986 - M524A - IMG_3138.jpg",
   "quad": [
    [
     0.355,
@@ -1106,7 +1106,7 @@
   ]
  },
  "M526": {
-  "src": "Modules/COMPUTERS/M526/PHOTOS/19xx - M526 - 2013-02-20 16_44_55.jpg",
+  "src": "MODULES.COMPUTERS.M526/PHOTOS/19xx - M526 - 2013-02-20 16_44_55.jpg",
   "quad": [
    [
     0.263,
@@ -1128,30 +1128,30 @@
  },
  "M600": {
   "skip": [
-   "Modules/AMPLIFIERS/M600/MECHANICAL/1970 - M600 - 600-04-010 - AUDIO AMPLIFIER PERSPECTIVE LAYOUT.jpg",
-   "Modules/AMPLIFIERS/M600/MECHANICAL/1970 - M600 - 600-04-010.jpg"
+   "MODULES.AMPLIFIERS.M600-Universal-Amplifier/MECHANICAL/1970 - M600 - 600-04-010 - AUDIO AMPLIFIER PERSPECTIVE LAYOUT.jpg",
+   "MODULES.AMPLIFIERS.M600-Universal-Amplifier/MECHANICAL/1970 - M600 - 600-04-010.jpg"
   ]
  },
  "M608": {
   "skip": [
-   "Modules/AMPLIFIERS/M608/MECHANICAL/1975 - M608 - 608-04-001 - AUDIO DISTRIBUTION AMPLIFIER.jpg",
-   "Modules/AMPLIFIERS/M608/MECHANICAL/1975 - M608 - 608-04-001 - CONNECT OUTPUT CAELE SHIELDS CHASSIS MODULE.jpg",
-   "Modules/AMPLIFIERS/M608/MECHANICAL/19xx - 608-04-001 (2).jpg",
-   "Modules/AMPLIFIERS/M608/MECHANICAL/19xx - 608-04-001.jpg"
+   "MODULES.AMPLIFIERS.M608-Audio-Distribution-Amplifier/MECHANICAL/1975 - M608 - 608-04-001 - AUDIO DISTRIBUTION AMPLIFIER.jpg",
+   "MODULES.AMPLIFIERS.M608-Audio-Distribution-Amplifier/MECHANICAL/1975 - M608 - 608-04-001 - CONNECT OUTPUT CAELE SHIELDS CHASSIS MODULE.jpg",
+   "MODULES.AMPLIFIERS.M608-Audio-Distribution-Amplifier/MECHANICAL/19xx - 608-04-001 (2).jpg",
+   "MODULES.AMPLIFIERS.M608-Audio-Distribution-Amplifier/MECHANICAL/19xx - 608-04-001.jpg"
   ]
  },
  "M621": {
   "skip": [
-   "Modules/AMPLIFIERS/M621/SCHEMATICS/1973 - M621 - 621-06-002 - HEAT SINK AND FRONT PANEL SHOWN SEPARATE FOR.jpg"
+   "MODULES.AMPLIFIERS.M621-20-Watt-Monitor-Amplifier/SCHEMATICS/1973 - M621 - 621-06-002 - HEAT SINK AND FRONT PANEL SHOWN SEPARATE FOR.jpg"
   ]
  },
  "M703": {
   "skip": [
-   "Modules/COMMUNICATION/M703/MECHANICAL/1977 - M703 - B 701-04-001 - M701 - COMPRESSOR - CHARACTERISTICS.jpg"
+   "MODULES.COMMUNICATION.M703-Intercom-Input-Output-Amplifier/MECHANICAL/1977 - M703 - B 701-04-001 - M701 - COMPRESSOR - CHARACTERISTICS.jpg"
   ]
  },
  "M402A": {
-  "src": "Modules/FILTERS/M402A/PHOTOS/1968 - M402A - wbsps - module - m402a equalizer 001.jpg",
+  "src": "MODULES.FILTERS.M402A-Equalizer/PHOTOS/1968 - M402A - wbsps - module - m402a equalizer 001.jpg",
   "quad": [
    [
     0,
@@ -1172,7 +1172,7 @@
   ]
  },
  "M404A": {
-  "src": "Modules/FILTERS/M404A/PHOTOS/1968 - M404A - wbsps - module - m404a - HP LP filter.jpg",
+  "src": "MODULES.FILTERS.M404A-Hi-Lo-Pass-Filter/PHOTOS/1968 - M404A - wbsps - module - m404a - HP LP filter.jpg",
   "quad": [
    [
     0,
@@ -1193,7 +1193,7 @@
   ]
  },
  "M405D": {
-  "src": "Modules/METER/M405D/PHOTOS/1984 - M405D - 011 - Picture.jpg",
+  "src": "MODULES.METER.M405D-Extended-Range-VU-Meter/PHOTOS/1984 - M405D - 011 - Picture.jpg",
   "quad": [
    [
     0.06,
@@ -1214,7 +1214,7 @@
   ]
  },
  "M405F": {
-  "src": "Modules/METER/M405F/PHOTOS/1984 - M405F - 019.jpg",
+  "src": "MODULES.METER.M405F-Test-Meter/PHOTOS/1984 - M405F - 019.jpg",
   "quad": [
    [
     0.05,
@@ -1235,7 +1235,7 @@
   ]
  },
  "M406B": {
-  "src": "Modules/DYNAMICS/M406B/PHOTOS/1969 - M406B - wbsps - module - m406b compressors.jpg",
+  "src": "MODULES.DYNAMICS.M406B-Compressor-Limiter/PHOTOS/1969 - M406B - wbsps - module - m406b compressors.jpg",
   "quad": [
    [
     0,
@@ -1256,7 +1256,7 @@
   ]
  },
  "M406M": {
-  "src": "Modules/DYNAMICS/M406M/PHOTOS/1968 - M406M - Compressors.jpg",
+  "src": "MODULES.DYNAMICS.M406M-Compressor/PHOTOS/1968 - M406M - Compressors.jpg",
   "quad": [
    [
     0.03,
@@ -1277,7 +1277,7 @@
   ]
  },
  "M460E": {
-  "src": "Modules/INPUT-PRE-AMPS/M460E/PHOTOS/1974 - M460E - file.jpg",
+  "src": "MODULES.INPUT-PRE-AMPS.M460E-Input-Module/PHOTOS/1974 - M460E - file.jpg",
   "quad": [
    [
     0.18,
@@ -1298,7 +1298,7 @@
   ]
  },
  "M460LA": {
-  "src": "Modules/INPUT-PRE-AMPS/M460LA/PHOTOS/1974 - M460LA - wbsps - module - M460LA Preamp.jpg",
+  "src": "MODULES.INPUT-PRE-AMPS.M460LA-Input-Module/PHOTOS/1974 - M460LA - wbsps - module - M460LA Preamp.jpg",
   "quad": [
    [
     0.03,
@@ -1319,7 +1319,7 @@
   ]
  },
  "M462B": {
-  "src": "Modules/FILTERS/M462B/PHOTOS/1974 - M462B - file (2).jpg",
+  "src": "MODULES.FILTERS.M462B-Equalizer-Module/PHOTOS/1974 - M462B - file (2).jpg",
   "quad": [
    [
     0,
@@ -1340,7 +1340,7 @@
   ]
  },
  "M466M": {
-  "src": "Modules/DYNAMICS/M466M/PHOTOS/1976 - M466M - Compressor Meter.jpg",
+  "src": "MODULES.DYNAMICS.M466M-Compressor-Meter-Module/PHOTOS/1976 - M466M - Compressor Meter.jpg",
   "quad": [
    [
     0.15,
@@ -1361,7 +1361,7 @@
   ]
  },
  "M470D": {
-  "src": "Modules/INPUT-PRE-AMPS/M470D/PHOTOS/1977 - M470D - Input Module 2.jpg",
+  "src": "MODULES.INPUT-PRE-AMPS.M470D-Input-Module/PHOTOS/1977 - M470D - Input Module 2.jpg",
   "quad": [
    [
     0.01,
@@ -1382,7 +1382,7 @@
   ]
  },
  "M498A": {
-  "src": "Modules/ROUTING/M498A/PHOTOS/19xx - M498A - 10 X 1 - Switch module.jpg",
+  "src": "MODULES.ROUTING.M498A/PHOTOS/19xx - M498A - 10 X 1 - Switch module.jpg",
   "quad": [
    [
     0.075,
@@ -1403,7 +1403,7 @@
   ]
  },
  "M520A": {
-  "src": "Modules/INPUT-PRE-AMPS/M520A/PHOTOS/1988 - M520A - IMG_3421 (2).jpg",
+  "src": "MODULES.INPUT-PRE-AMPS.M520A-Mono-Input-Module/PHOTOS/1988 - M520A - IMG_3421.jpg",
   "quad": [
    [
     0.306,
@@ -1424,7 +1424,7 @@
   ]
  },
  "M520K": {
-  "src": "Modules/INPUT-PRE-AMPS/M520K/PHOTOS/1988 - M520K - 1 (2).jpg",
+  "src": "MODULES.INPUT-PRE-AMPS.M520K-Stereo-Input-Module/PHOTOS/1988 - M520K - 1 (2).jpg",
   "quad": [
    [
     0.05,
@@ -1445,7 +1445,7 @@
   ]
  },
  "M522B": {
-  "src": "Modules/FILTERS/M522B/PHOTOS/19xx - M522B - wbsps - module - m522b equlizer 006.jpg",
+  "src": "MODULES.FILTERS.M522B-Equalizer-Module/PHOTOS/19xx - M522B - wbsps - module - m522b equlizer 006.jpg",
   "quad": [
    [
     0.34,
@@ -1466,7 +1466,7 @@
   ]
  },
  "M522C": {
-  "src": "Modules/FILTERS/M522C/PHOTOS/19xx - M522C - IMG_3073.jpg",
+  "src": "MODULES.FILTERS.M522C-Equalizer-Module/PHOTOS/19xx - M522C - IMG_3073.jpg",
   "quad": [
    [
     0.34,
@@ -1487,7 +1487,7 @@
   ]
  },
  "M559A": {
-  "src": "Modules/ROUTING/M559A/PHOTOS/19xx - M559A - IMG_3057.jpg",
+  "src": "MODULES.ROUTING.M559A/PHOTOS/19xx - M559A - IMG_3057.jpg",
   "quad": [
    [
     0.364,
@@ -1508,7 +1508,7 @@
   ]
  },
  "M604": {
-  "src": "Modules/AMPLIFIERS/M604/PHOTOS/1967 - M604 - Power Supply.jpg",
+  "src": "MODULES.AMPLIFIERS.M604-25-Hz-Oscillator/PHOTOS/1967 - M604 - Power Supply.jpg",
   "quad": [
    [
     0.146,
@@ -1529,7 +1529,7 @@
   ]
  },
  "M612": {
-  "src": "Modules/AMPLIFIERS/M612/PHOTOS/1977 - M612 - IMG_3290.jpg",
+  "src": "MODULES.AMPLIFIERS.M612-Audio-Distribution-Amplifier/PHOTOS/1977 - M612 - IMG_3290.jpg",
   "quad": [
    [
     0.3,
@@ -1550,7 +1550,7 @@
   ]
  },
  "M625": {
-  "src": "Modules/POWER/M625/PHOTOS/1978 - M625 - Power supply.jpg",
+  "src": "MODULES.POWER.M625-Power-Supply/PHOTOS/1978 - M625 - Power supply.jpg",
   "quad": [
    [
     0.125,
@@ -1571,7 +1571,7 @@
   ]
  },
  "M625B": {
-  "src": "Modules/POWER/M625B/PHOTOS/1978 - M625B - Power Supply.jpg",
+  "src": "MODULES.POWER.M625B-Power-Supply/PHOTOS/1978 - M625B - Power Supply.jpg",
   "quad": [
    [
     0.147,
@@ -1592,7 +1592,7 @@
   ]
  },
  "M628": {
-  "src": "Modules/POWER/M628/PHOTOS/19xx - M628 - Lamp Power Supply.jpg",
+  "src": "MODULES.POWER.M628-Intercom-Power-Supply/PHOTOS/19xx - M628 - Lamp Power Supply.jpg",
   "quad": [
    [
     0.2,
@@ -1613,7 +1613,7 @@
   ]
  },
  "M666": {
-  "src": "Modules/AMPLIFIERS/M666/PHOTOS/19xx - M666 - file.jpg",
+  "src": "MODULES.AMPLIFIERS.M666-100-Watt-Monitor-Amplifier/PHOTOS/19xx - M666 - file.jpg",
   "quad": [
    [
     0.095,
@@ -1634,7 +1634,7 @@
   ]
  },
  "M7880": {
-  "src": "Modules/COMMUNICATION/M7880/PHOTOS/1994 - M7880 - Screen Shot 2013-03-10 at 10.52.45 PM.png",
+  "src": "MODULES.COMMUNICATION.M7880-Intercom-System/PHOTOS/1994 - M7880 - Screen Shot 2013-03-10 at 10.52.45 PM.png",
   "quad": [
    [
     0.024,
@@ -1655,7 +1655,7 @@
   ]
  },
  "M806A": {
-  "src": "Modules/AMPLIFIERS/M806A/PHOTOS/19xx - M806A - l12beckadcon-02.jpg",
+  "src": "MODULES.AMPLIFIERS.M806A/PHOTOS/19xx - M806A - l12beckadcon-02.jpg",
   "quad": [
    [
     0.036,
@@ -1676,7 +1676,7 @@
   ]
  },
  "RM405": {
-  "src": "Modules/METER/RM405/PHOTOS/19xx - RM405 - $_57-2.jpg",
+  "src": "MODULES.METER.RM405-Extended-Range-VU-Meter/PHOTOS/19xx - RM405 - $_57-2.jpg",
   "quad": [
    [
     0,
@@ -1697,7 +1697,7 @@
   ]
  },
  "RM424S": {
-  "src": "Modules/UNSORTED/RM424S/PHOTOS/19xx - RM424S - wbspatch0.jpg",
+  "src": "MODULES.UNSORTED.RM424S-Shielded-Prewired-Jackfield/PHOTOS/19xx - RM424S - wbspatch0.jpg",
   "quad": [
    [
     0.004,
@@ -1718,7 +1718,7 @@
   ]
  },
  "M424S": {
-  "src": "Modules/UNSORTED/M424S/PHOTOS/1969 - M424S - wbsps - module - m424s patch bay 001.jpg",
+  "src": "MODULES.UNSORTED.M424S-Patch-Bay/PHOTOS/1969 - M424S - wbsps - module - m424s patch bay 001.jpg",
   "quad": [
    [
     0.004,
@@ -1739,7 +1739,7 @@
   ]
  },
  "M463A": {
-  "src": "Modules/SUMMING/M463A/PHOTOS/1972 - M463A - 001.jpg",
+  "src": "MODULES.SUMMING.M463A-Submaster-Module/PHOTOS/1972 - M463A - 001.jpg",
   "quad": [
    [
     0.073,
@@ -1760,7 +1760,7 @@
   ]
  },
  "M7884": {
-  "src": "Modules/COMMUNICATION/M7884/PHOTOS/19xx - M7884 - 11589_wbs_m7884_01.jpg",
+  "src": "MODULES.COMMUNICATION.M7884-Intercom-Keypad/PHOTOS/19xx - M7884 - 11589_wbs_m7884_01.jpg",
   "quad": [
    [
     0.166,
@@ -1781,7 +1781,7 @@
   ]
  },
  "M901A": {
-  "src": "Modules/UNSORTED/M901A/MECHANICAL/19xx - 901-03-004 - UNIVERSAL INPUT MODULE - DRN DRG - ISS 3.jpg",
+  "src": "MODULES.RENAISSANCE.M901A-Universal-Input-Module/MECHANICAL/19xx - 901-03-004 - UNIVERSAL INPUT MODULE - DRN DRG - ISS 3.jpg",
   "box": [
    0.46,
    0.12,
@@ -1790,7 +1790,7 @@
   ]
  },
  "M901B": {
-  "src": "Modules/UNSORTED/M901B/MECHANICAL/19xx - 901-03-005 - M901E MIC INPUT MODULE - ISS 4 or 5 (handwritten, unclear).jpg",
+  "src": "MODULES.RENAISSANCE.M901B-Mic-Input-Module/MECHANICAL/19xx - 901-03-005 - M901E MIC INPUT MODULE - ISS 4 or 5 (handwritten, unclear).jpg",
   "box": [
    0.335,
    0.12,
@@ -1799,7 +1799,7 @@
   ]
  },
  "M901C": {
-  "src": "Modules/UNSORTED/M901C/MECHANICAL/19xx - 901-03-006 - LINE INPUT MODULE - DRN DRG - ISS 3.jpg",
+  "src": "MODULES.RENAISSANCE.M901C-Line-Input-Module/MECHANICAL/19xx - 901-03-006 - LINE INPUT MODULE - DRN DRG - ISS 3.jpg",
   "box": [
    0.44,
    0.1,
@@ -1808,7 +1808,7 @@
   ]
  },
  "M905A": {
-  "src": "Modules/UNSORTED/M905A/MECHANICAL/19xx - 905-03-001 - CONTROLLER MONITOR MODULE - DRN DRG - ISS 6.jpg",
+  "src": "MODULES.RENAISSANCE.M905A-Control-Room-Monitor-Module/MECHANICAL/19xx - 905-03-001 - CONTROLLER MONITOR MODULE - DRN DRG - ISS 6.jpg",
   "box": [
    0.445,
    0.09,
@@ -1817,7 +1817,7 @@
   ]
  },
  "M907": {
-  "src": "Modules/UNSORTED/M907/MECHANICAL/19xx - 907-03-001 - MASTER MODULE - DRN DRG - ISS 2.jpg",
+  "src": "MODULES.RENAISSANCE.M907-Master-Module/MECHANICAL/19xx - 907-03-001 - MASTER MODULE - DRN DRG - ISS 2.jpg",
   "box": [
    0.452,
    0.11,
@@ -1826,7 +1826,7 @@
   ]
  },
  "M922": {
-  "src": "Modules/FILTERS/M922/MECHANICAL/19xx - 922-03-001 - M922A STEREO EQUALIZER MODULE - DRN DRG - ISS 3.jpg",
+  "src": "MODULES.RENAISSANCE.M922-Equalizer-Module/MECHANICAL/19xx - 922-03-001 - M922A STEREO EQUALIZER MODULE - DRN DRG - ISS 3.jpg",
   "box": [
    0.34,
    0.26,
@@ -1835,7 +1835,7 @@
   ]
  },
  "M901": {
-  "src": "Consoles/1990-1999/940448/1994 - 940448 - DOC - 940448-04-002 - ODULES ARE WIRED BUT NOT SUPPLIIED INITIALLY FUTURE.jpg",
+  "src": "CONSOLE.940448/1994 - 940448 - DOC - 940448-04-002 - ODULES ARE WIRED BUT NOT SUPPLIIED INITIALLY FUTURE.jpg",
   "box": [
    0.3622,
    0.246,
@@ -1847,7 +1847,7 @@
   "note": "strip labelled M901 (FUTURE input) on the WBZ Tape Ops Renaissance MKII layout 940448-04-002"
  },
  "M901BY": {
-  "src": "Consoles/1990-1999/940444/1994 - 940444-03-006 - M901BY CY CUSTOM INPUT MODULES - DRN DRG - ISS 1.jpg",
+  "src": "CONSOLE.940444-WBZ-Boston/940444/1994 - 940444-03-006 - M901BY CY CUSTOM INPUT MODULES - DRN DRG - ISS 1.jpg",
   "box": [
    0.383,
    0.135,
@@ -1858,7 +1858,7 @@
   "note": "940444-03-006-1 (M901BY) panel elevation"
  },
  "M901CY": {
-  "src": "Consoles/1990-1999/940444/1994 - 940444-03-006 - M901BY CY CUSTOM INPUT MODULES - DRN DRG - ISS 1.jpg",
+  "src": "CONSOLE.940444-WBZ-Boston/940444/1994 - 940444-03-006 - M901BY CY CUSTOM INPUT MODULES - DRN DRG - ISS 1.jpg",
   "box": [
    0.536,
    0.135,
@@ -1869,7 +1869,7 @@
   "note": "940444-03-006-2 (M901CY) panel elevation"
  },
  "M901D": {
-  "src": "Consoles/1990-1999/950361/1995 - 950361 - DOC - 950361-04-001 - HEADPHONE HUTE STUDIO HUTE TKBUAKOQ HONTOR.jpg",
+  "src": "CONSOLE.950361/1995 - 950361 - DOC - 950361-04-001 - HEADPHONE HUTE STUDIO HUTE TKBUAKOQ HONTOR.jpg",
   "box": [
    0.3932,
    0.324,
@@ -1882,7 +1882,7 @@
   "note": "CH 1 strip of the Rogers Broadcasting Renaissance MKI layout 950361-04-001"
  },
  "M901NW": {
-  "src": "Consoles/1990-1999/Renaisance/1994 - Renaisance - 940238-04-003 - MIOINW STEREO LINE INPUT MODULE LAYOUT.jpg",
+  "src": "CONSOLE.MODEL.R-series-Renaissance/Renaisance/1994 - Renaisance - 940238-04-003 - MIOINW STEREO LINE INPUT MODULE LAYOUT.jpg",
   "box": [
    0.487,
    0.0,
@@ -1894,7 +1894,7 @@
   "note": "B 940238-04-003 M901NW STEREO LINE INPUT MODULE LAYOUT (CKNW)"
  },
  "M905B": {
-  "src": "Consoles/1990-1999/950190/1995 - 950190 - DOC - 950190-04-001 - NOIE FUTURE MODULES ARE WIRED BUT NOT SUPPLIED.jpg",
+  "src": "CONSOLE.950190/1995 - 950190 - DOC - 950190-04-001 - NOIE FUTURE MODULES ARE WIRED BUT NOT SUPPLIED.jpg",
   "box": [
    0.8618,
    0.225,
@@ -1906,7 +1906,7 @@
   "note": "STD MON strip of the CKRA-FM Renaissance MKII layout 950190-04-001"
  },
  "M908": {
-  "src": "Consoles/1990-1999/950190/1995 - 950190 - DOC - 950190-04-001 - NOIE FUTURE MODULES ARE WIRED BUT NOT SUPPLIED.jpg",
+  "src": "CONSOLE.950190/1995 - 950190 - DOC - 950190-04-001 - NOIE FUTURE MODULES ARE WIRED BUT NOT SUPPLIED.jpg",
   "box": [
    0.1402,
    0.225,
@@ -1918,7 +1918,7 @@
   "note": "M908 strip of the CKRA-FM Renaissance MKII layout 950190-04-001"
  },
  "M909": {
-  "src": "Consoles/1990-1999/950190/1995 - 950190 - DOC - 950190-04-001 - NOIE FUTURE MODULES ARE WIRED BUT NOT SUPPLIED.jpg",
+  "src": "CONSOLE.950190/1995 - 950190 - DOC - 950190-04-001 - NOIE FUTURE MODULES ARE WIRED BUT NOT SUPPLIED.jpg",
   "box": [
    0.1028,
    0.225,
@@ -1930,7 +1930,7 @@
   "note": "METER strip of the CKRA-FM Renaissance MKII layout 950190-04-001"
  },
  "M924A": {
-  "src": "Modules/UNSORTED/M924/MECHANICAL/19xx - 924-03-001 - M924A M924D POWER SUPPLY FRONT PANEL - DRN DRG - ISS 1.jpg",
+  "src": "MODULES.RENAISSANCE.M924-Power-Supply/MECHANICAL/19xx - 924-03-001 - M924A M924D POWER SUPPLY FRONT PANEL - DRN DRG - ISS 1.jpg",
   "box": [
    0.255,
    0.355,

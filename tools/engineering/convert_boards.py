@@ -10,25 +10,29 @@ skipped. Each board is named from its own documents (titles.py: the scan databas
 header). kicad-cli draws the renders. At the end it runs link_subassemblies.py to link each board to its
 SUBASSEMBLY.SA14-nnn repo.
 
-Reads:   <source folder> (*.PCB, *.BRD, *.NET; the H-drive engineering copy, read-only);
+Reads:   <source folder> (*.PCB, *.BRD, *.NET, read-only; default: the ENGINEERING.RD-H-Drive clone, the H-drive
+         engineering files, found with tools/wbs_home.py);
          the Engineering repo's Scans/*/scans.db (title blocks, from scan_ingest.py), via tools/wbs_home.py
 Writes:  <output>/<board>/ (<stem>.kicad_pcb, <stem>-top.svg, <stem>-bottom.svg, README.md, board.json,
          <stem>.convert.json), <output>/boards.json, <output>/index.html; then link_subassemblies.py's edits.
          Default output: Engineering/PCB at the site root.
-Status:  active (last full run made Engineering/PCB: 66 boards, from a source folder WBSps.env/WBSps Engineering from
-         H drive that is no longer on this machine; the H-drive files are now in the ENGINEERING.RD-H-Drive repo)
+Status:  active (last full run made Engineering/PCB: 66 boards, from WBSps.env/WBSps Engineering from H drive, now
+         gone; the H-drive files are in the private ENGINEERING.RD-H-Drive repo, the default source. Its board masters
+         (Wbsps - MASTERS, SA14-XXX) were since moved beside their conversions in the SUBASSEMBLY.SA14-nnn repos, so the
+         repo now holds 3 boards: a full rerun needs those repos as the source too, see Tutorial 1)
 Rerun:   rewrites every board folder it converts, boards.json and index.html. Engineering/PCB/index.html has later
          hand edits (wbs_scan.js version stamp, 2026-12-06): check `git diff Engineering/PCB` after a run.
 Needs:   KiCad 9 (kicad-cli, and its pcbnew Python module for Eagle boards); tools/engineering/tango2kicad.py, titles.py
 
 Usage:
     python3 tools/engineering/convert_boards.py --help
-    python3 tools/engineering/convert_boards.py SOURCE --dry-run          # list each board, its format, netlist and name
-    python3 tools/engineering/convert_boards.py SOURCE [OUTPUT]           # convert, render, index, link sub-assemblies
+    python3 tools/engineering/convert_boards.py --dry-run                 # ENGINEERING.RD-H-Drive: each board, format, netlist, name
+    python3 tools/engineering/convert_boards.py [SOURCE [OUTPUT]]         # convert, render, index, link sub-assemblies
 
 Tutorial:
-    1. Find the folder holding the original .PCB/.BRD files (a clone of ENGINEERING.RD-H-Drive, or a fresh copy of the
-       H drive). It is only read.
+    1. The source defaults to the ENGINEERING.RD-H-Drive clone (python3 -c "import sys; sys.path.insert(0, 'tools');
+       import wbs_home; print(wbs_home.repo_dir('ENGINEERING.RD-H-Drive'))"). To rebuild all 66 boards, pass a folder
+       that also holds copies of the SUBASSEMBLY.SA14-nnn repos' boards (os.walk does not follow links). It is only read.
     2. Run with --dry-run: check the board count (66 last time) and that the names look like drawing titles.
     3. Run it (several minutes: one KiCad process per board). Each line shows format, board name and a tick or why not.
     4. Check `git diff --stat Engineering/PCB`, open Engineering/PCB/index.html, and put back any hand edits lost.
@@ -216,7 +220,8 @@ def main():
     global SRC, OUT, SCAN_TITLES
     ap = argparse.ArgumentParser(description=__doc__.split('\n\n')[0],
                                  formatter_class=argparse.RawDescriptionHelpFormatter, epilog=__doc__)
-    ap.add_argument('source', help='folder holding the original .PCB/.BRD files (read-only)')
+    ap.add_argument('source', nargs='?', default=wbs_home.repo_dir('ENGINEERING.RD-H-Drive'),
+                    help='folder holding the original .PCB/.BRD files, read-only (default: the ENGINEERING.RD-H-Drive clone)')
     ap.add_argument('output', nargs='?', default=os.path.join(ROOT, 'Engineering', 'PCB'),
                     help='where the board folders go (default: Engineering/PCB at the site root)')
     ap.add_argument('--scans', default=os.path.join(wbs_home.repo_dir('Engineering'), 'Scans'),

@@ -19,7 +19,9 @@ Status:  one-off (done 2026-11-12: hashed 321,742 files and wrote 321,744 sideca
          "wbsPS-NOT UPLOADED/WBS - OFFICIAL data shuffler")
 Rerun:   safe: sidecars it wrote are rewritten, hand-written .md files are never touched. hash rewrites hashes.tsv.
 Needs:   python3; extractors use PyMuPDF (pdf), openpyxl / python-docx / olefile (office) when installed and fall back
-         to the generic reader without them
+         to the generic reader without them. The input, WBS - DATA SHUFFLER (321,742 files), is NOT IN ANY REPO
+         (checked 2026-12-06: RECOVERY.WBSPS-Not-Uploaded holds other "wbsPS-NOT UPLOADED" drawings, not it;
+         RECOVERY.APK-Archives holds only Drive shortcuts, WBS - DATA SHUFFLER.gsheet and WBS_DATA_SHUFFLER_2016/)
 
 Usage:
     python3 tools/shuffler_sidecars/run.py --help

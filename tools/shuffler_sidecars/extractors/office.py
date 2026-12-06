@@ -17,10 +17,10 @@ WordPerfect, .slk are Gerber silkscreen layers, .dot are Graphviz graphs and
 
 Reads:   the one file it is given, read-only and in memory (never executed, never extracted to disk)
 Writes:  nothing (run.py writes the sidecar from the dict extract() returns; see core.py for its keys)
-Status:  library (loaded by tools/shuffler_sidecars/run.py for the extensions in EXTS; used 2026-11-12 for the
-         WBS - DATA SHUFFLER sidecars)
+Status:  one-off (done 2026-11-12: loaded by tools/shuffler_sidecars/run.py for the extensions in EXTS, for the
+         WBS - DATA SHUFFLER sidecars; that folder is not in any repo)
 Rerun:   safe; no side effects
-Needs:   catdoc and catppt (old Word and PowerPoint), xlrd (.xls), openpyxl (.xlsx), olefile (.msg, OLE); each optional
+Needs:   catdoc and catppt (old Word and PowerPoint), xlrd (.xls), openpyxl (.xlsx), olefile (.msg, OLE); each optional; the input, WBS - DATA SHUFFLER, is not in any repo nor on this disk
 
 Usage:
     cd tools/shuffler_sidecars && python3 -m extractors.office --help

@@ -14,8 +14,10 @@ Reads:   <source folder>/<main .asm> and its includes; optionally an Intel HEX (
 Writes:  nothing (prints the word count, last address, RAM use, and the differences against the hex)
 Status:  one-off (done 2026-11-12: assembled DMS1V100-V102 for the DMS simulator, dms.js); kept to re-check them
 Rerun:   safe, read-only
-Needs:   standard library only. The sources (PIC VERSIONS/Dms1v100..Dms1v102 of the DMS archive folder) are not in
-         any clone under WBSps.ca/Github.WardBeckSystems; get them from the archive drive.
+Needs:   standard library only; the sources (PIC VERSIONS/Dms1v100..Dms1v102 of the archive folder "#DMS #SERIES/XXX -
+         DMS - #OBSOLETE #Archive") are NOT IN ANY REPO and nowhere on this disk (searched 2026-12-06: 2026/, every
+         clone under WBSps.ca/Github.WardBeckSystems incl. the stale WBSps.ca clone, git history). Get them from the
+         archive drive; their home is the DMS-1's repo, PRODUCTS.DMS (e.g. DMS1/PIC VERSIONS/).
 
 Usage:
     python3 tools/simulation/dms-mpasm.py --help

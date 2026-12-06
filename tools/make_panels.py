@@ -18,12 +18,13 @@ drawn parts (knobs, keys, meters, lettering) inside. tools/panels.json overrides
 whole-console sheet larger so the one strip cut out of it keeps its detail; "note" is kept as data-note. Console
 modules (the M900 series, built into Renaissance consoles) are drawn under the console job's number, so the console
 drawings in 2026/Consoles whose title names the module are searched too, with the "layouts" tools/m900_series.json
-lists. Every panel is portrait (a panel drawn sideways is stood up); <svg data-from="<2026 path>" data-kind="<kind>">
+lists. Every panel is portrait (a panel drawn sideways is stood up); <svg data-from="<repo>/<path>" data-kind="<kind>">
 records where it came from. It never draws a control or legend that is not in the source.
 
 Reads:   the module folders (2026/Modules/<CAT>/<M> links to the clones, tools/modules_home.py) and their kind
          folders; 2026/Consoles; 2026/timelines/wbs_timeline.db (scan rotations, read only); tools/panels.json;
-         tools/m900_series.json. Paths in panels.json and m900_series.json are relative to 2026/.
+         tools/m900_series.json. Paths in panels.json and m900_series.json are '<repo>/<path in the repo>', found
+         with tools/wbs_home.py (an entry still naming a 2026/ path is read from 2026/).
 Writes:  2026/_catalog/panels/<M>.svg (only when it changed); --report a TSV; --sheet contact-sheet PNGs;
          --propose numbered candidate PNGs and a JSON of boxes for tools/panels.json
 Status:  active (built 2026-11-25; M900 console drawings added 2026-11-25)
@@ -46,9 +47,9 @@ Tutorial:
     3. Run it for the modules you changed with --sheet to look at the result; then run tools/module_extras.py to link
        the panels into the module repos, and tools/module_models.py / tools/symbol_synth.py, which use them.
     4. A missing source in panels.json (moved by a recategorization) shows as an error line and a blank outline:
-       point the entry at the file's new 2026/Modules/<CAT>/<M>/... path.
+       point the entry at the file's new '<repo>/<path in the repo>' (ref() in this file prints that form).
 
-Related: tools/module_extras.py, tools/module_models.py, tools/symbol_synth.py, tools/panels.json,
+Related: tools/wbs_home.py, tools/module_extras.py, tools/module_models.py, tools/symbol_synth.py, tools/panels.json,
          tools/m900_series.json, tools/pipeline/trace_svg.cjs, tools/make_module_svg_gallery.py
 """
 import argparse
@@ -63,6 +64,7 @@ import tempfile
 from html import escape
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import modules_home  # noqa: E402  the module folders (2026/Modules/<CAT>/<M> -> clones)
+import wbs_home  # noqa: E402  the clones, by repo name (panels.json / m900_series.json paths)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 Y2026 = os.path.join(ROOT, '2026')
@@ -102,6 +104,30 @@ def module_dirs(refresh=True):
 
 def rel(p):
     return os.path.relpath(p, Y2026).replace(os.sep, '/')
+
+
+_dirs = None
+
+
+def ref(p):
+    """A file as '<repo>/<path in the repo>' (the form panels.json and m900_series.json use), else its 2026 path."""
+    global _dirs
+    if _dirs is None:
+        _dirs = sorted(((os.path.realpath(d), n) for n, d in wbs_home.repos().items()), key=lambda x: -len(x[0]))
+    rp = os.path.realpath(p)
+    for d, n in _dirs:
+        if rp.startswith(d + os.sep):
+            return n + '/' + os.path.relpath(rp, d).replace(os.sep, '/')
+    return rel(p)
+
+
+def resolve(s):
+    """A panels.json / m900_series.json path: '<repo>/<path in the repo>' through tools/wbs_home.py, else (an older
+    entry) a path under 2026/."""
+    name, _, rest = s.partition('/')
+    if name in wbs_home.repos():
+        return os.path.join(wbs_home.repo_dir(name), *rest.split('/'))
+    return os.path.join(Y2026, s)
 
 
 def extracted(p):
@@ -176,7 +202,7 @@ def console_drawings():
         series = {}
     for code, m in series.items():
         for s in m.get('drawings', {}).get('layouts', []):
-            p = os.path.join(Y2026, s)
+            p = resolve(s)
             if os.path.exists(p) and p not in _console.get(code, []):
                 _console.setdefault(code, []).append(p)
     return _console
@@ -192,18 +218,24 @@ def console_candidates(code):
 _rot = None
 
 
+_rot_name = None
+
+
 def rotation(p):
-    """The turn that stands a scan upright (the rotation audit, else the tracer's)."""
-    global _rot
+    """The turn that stands a scan upright (the rotation audit, else the tracer's). The database keys files by their
+    2026 path; a file read from its repo (a panels.json '<repo>/<path>') is matched by its name (unique in it)."""
+    global _rot, _rot_name
     if _rot is None:
-        _rot = {}
+        _rot, _rot_name = {}, {}
         try:
             con = sqlite3.connect(f'file:{DB}?mode=ro', uri=True)
             _rot.update(dict(con.execute('SELECT dest, rotate FROM traces')))
             _rot.update(dict(con.execute('SELECT dest, rotate FROM rotation')))
         except sqlite3.Error:
             pass
-    return _rot.get(rel(p)) or 0
+        _rot_name = {os.path.basename(k): v for k, v in _rot.items()}
+    r = _rot.get(rel(p))
+    return (r if r is not None else _rot_name.get(os.path.basename(p))) or 0
 
 
 def picture(p, deg=None, long=None):
@@ -504,10 +536,10 @@ def make(code, dirs, conf):
     if 'none' in c:
         return blank(code, c['none'] or 'no front-panel art in the archive'), 'none', c['none']
     if 'cad' in c:
-        body, w, h = from_cad(os.path.join(Y2026, c['cad']), c.get('colours'))
+        body, w, h = from_cad(resolve(c['cad']), c.get('colours'))
         return wrap(body, w, h, c['from'], 'cad'), 'cad', c['from']
     if 'src' in c:
-        p = os.path.join(Y2026, c['src'])
+        p = resolve(c['src'])
         if 'quad' in c:
             body, w, h = from_photo(p, c['quad'], c.get('rot'), c.get('invert'))
             kind = 'photo'
@@ -521,17 +553,17 @@ def make(code, dirs, conf):
             body, w, h, _ = r
             kind = c.get('kind', 'drawing')
         note = f' data-note="{escape(c["note"])}"' if c.get('note') else ''
-        return wrap(body, w, h, rel(p), kind, note), kind, rel(p)
+        return wrap(body, w, h, ref(p), kind, note), kind, ref(p)
     skip = set(c.get('skip', []))
     found = []
     for rank, p in sorted(candidates(dirs) + console_candidates(code)):
-        if rel(p) in skip:
+        if ref(p) in skip or rel(p) in skip:
             continue
         ex = extracted(p)
         try:
             r = from_trace(ex) if ex else from_picture(p)
         except Exception as e:   # a picture that will not open
-            print(f'  {code}: {rel(p)}: {e}', file=sys.stderr)
+            print(f'  {code}: {ref(p)}: {e}', file=sys.stderr)
             continue
         if r and r[3] >= (MIN_SCORE if rank % 2 == 0 else MIN_LAYOUT):
             # a drawing named for the front panel first, then the most controls found, a traced one before a scan
@@ -539,7 +571,7 @@ def make(code, dirs, conf):
     if found:
         _, rank, p, (body, w, h, _) = min(found, key=lambda f: f[0])
         kind = ('traced', 'layout', 'drawing', 'drawing')[rank]
-        return wrap(body, w, h, rel(p), kind), kind, rel(p)
+        return wrap(body, w, h, ref(p), kind), kind, ref(p)
     return blank(code), 'none', ''
 
 
@@ -595,7 +627,7 @@ def propose(codes, mods, out):
                     im = picture(p)
                     ink = ink_of(im)
             except Exception as e:
-                print(code, rel(p), e, file=sys.stderr)
+                print(code, ref(p), e, file=sys.stderr)
                 continue
             H, W = ink.shape
             boxes = find_panels(ink, 6)
@@ -610,7 +642,7 @@ def propose(codes, mods, out):
                 col = ['red', 'blue', 'green', 'magenta', 'orange', 'cyan'][n]
                 d.rectangle([x0 * s, y0 * s, x1 * s, y1 * s], outline=col, width=2)
                 d.text((x0 * s + 2, y0 * s + 2), str(n), fill=col)
-                table[f'{code} {letter}{n}'] = {'src': rel(p), 'box': [round(v, 4) for v in pad_box(x0, y0, x1, y1, W, H)
+                table[f'{code} {letter}{n}'] = {'src': ref(p), 'box': [round(v, 4) for v in pad_box(x0, y0, x1, y1, W, H)
                                                                          [:2] + pad_box(x0, y0, x1, y1, W, H)[2:]],
                                                  'score': round(sc, 1)}
                 bx = pad_box(x0, y0, x1, y1, W, H)
@@ -657,7 +689,7 @@ def main():
     if a.list:
         for code in codes or mods:
             for rank, p in sorted(candidates(mods[code]) + console_candidates(code)):
-                print(code, rank, rel(p))
+                print(code, rank, ref(p))
         return
     if not a.dry_run:
         os.makedirs(OUT, exist_ok=True)

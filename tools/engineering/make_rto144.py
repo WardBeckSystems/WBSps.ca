@@ -8,21 +8,21 @@ wrong with the pinouts read from the original drawings (rto144_verified.yaml). R
 44-contact P2 template are marked as placeholders. Each module gets a drawing sheet (rear connector, I/O diagram, pin
 tables), its data as JSON / YAML / Markdown and a KiCad symbol; an index lists them all.
 
-Reads:   the jumper calculator workbook (Database tab); tools/engineering/rto144_verified.yaml
+Reads:   the jumper calculator workbook (Database tab; default: the Engineering repo's RTO-144/"19xx - RTO-144 - Module
+         RTO-144 Jumper calculator.xlsx", found with tools/wbs_home.py); tools/engineering/rto144_verified.yaml
 Writes:  <output>/<CODE>/: "<CODE> - RTO-144 Connections.html" (and .pdf with --pdf), connector.svg, io.svg,
          <CODE>.rto144.json / .yaml / .md, <CODE>.kicad_sym; <output>/WBS_Modules.kicad_sym; <output>/index.html.
          Default output: Engineering/RTO-144 at the site root.
-Status:  active (Engineering/RTO-144 was last generated 2026-10-22; the workbook is no longer in the site: its one
-         copy found is WBSps.ca/Github.WardBeckSystems/WBSps.ca/2026/Products/RTO/RTO-144/
-         "19xx - RTO-144 - Module RTO-144 Jumper calculator.xlsx")
+Status:  active (Engineering/RTO-144 was last generated 2026-10-22; the workbook got its home in the Engineering repo,
+         RTO-144/, on 2026-12-06, from the untracked 2026/Products/RTO/RTO-144/)
 Rerun:   safe, rewrites every file above. index.html gets its skin and page script from tools/pipeline/page_chrome.py
          afterwards (the 2026-12-06 version stamp is that tool's).
 Needs:   openpyxl, PyYAML; google-chrome for --pdf
 
 Usage:
     python3 tools/engineering/make_rto144.py --help
-    python3 tools/engineering/make_rto144.py WORKBOOK.xlsx --dry-run      # read the workbook, count modules, write nothing
-    python3 tools/engineering/make_rto144.py WORKBOOK.xlsx [OUTPUT] [--pdf]   # write the sheets (PDFs with --pdf)
+    python3 tools/engineering/make_rto144.py --dry-run                    # read the workbook, count modules, write nothing
+    python3 tools/engineering/make_rto144.py [WORKBOOK.xlsx [OUTPUT]] [--pdf]   # write the sheets (PDFs with --pdf)
 
 Tutorial:
     1. When a pinout is checked against a drawing, add it to tools/engineering/rto144_verified.yaml (its source too).
@@ -31,7 +31,7 @@ Tutorial:
     4. Run tools/engineering/build_kicad_libraries.py (it reads these .rto144.json files), then page_chrome.py on
        Engineering/RTO-144, and open Engineering/RTO-144/index.html.
 
-Related: tools/engineering/rto144_verified.yaml, tools/engineering/build_kicad_libraries.py, tools/pipeline/page_chrome.py
+Related: tools/wbs_home.py, tools/engineering/rto144_verified.yaml, tools/engineering/build_kicad_libraries.py, tools/pipeline/page_chrome.py
 """
 import argparse, datetime, html, json, os, re, subprocess, sys
 
@@ -41,6 +41,9 @@ import openpyxl
 import yaml
 
 SITE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import wbs_home  # noqa: E402
+WORKBOOK = os.path.join(wbs_home.repo_dir('Engineering'), 'RTO-144', '19xx - RTO-144 - Module RTO-144 Jumper calculator.xlsx')
 XLSX, OUT, PDF = '', os.path.join(SITE, 'Engineering', 'RTO-144'), False   # set in main
 LETTERS = list('ABCDEFHJKLMNPRSTUVWXYZ')  # edge-connector letters: no G, I, O, Q
 e = html.escape
@@ -522,7 +525,8 @@ def main():
     global XLSX, OUT, PDF, BUS_NAMES
     ap = argparse.ArgumentParser(description=__doc__.split('\n\n')[0],
                                  formatter_class=argparse.RawDescriptionHelpFormatter, epilog=__doc__)
-    ap.add_argument('workbook', help='the RTO-144 jumper calculator .xlsx')
+    ap.add_argument('workbook', nargs='?', default=WORKBOOK,
+                    help="the RTO-144 jumper calculator .xlsx (default: the Engineering repo's RTO-144/ copy)")
     ap.add_argument('output', nargs='?', default=OUT, help='where the sheets go (default: Engineering/RTO-144 at the site root)')
     ap.add_argument('--pdf', action='store_true', help='also print each sheet to PDF (needs google-chrome)')
     ap.add_argument('--dry-run', action='store_true', help='read the workbook and count the modules, write nothing')

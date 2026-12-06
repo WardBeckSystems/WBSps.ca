@@ -9,7 +9,7 @@
  * clone named MODULES.*, wherever it is nested), never by a hand-built path.
  *
  * Reads:   every MODULES.* clone's MECHANICAL/*.model.json (clones from tools/wbs_home.py repos());
- *          the builder 2026/_lib/stl/module_model.js (its only copy is in the untracked 2026/ tree)
+ *          the builder tools/stl/module_model.js (beside this file; the STL viewer 2026/stl.html imports it too)
  * Writes:  <module repo>/MECHANICAL/<Mxxx>.stl
  * Status:  active (run after tools/module_models.py)
  * Rerun:   safe, overwrites the .stl files
@@ -26,7 +26,7 @@
  *     3. Run with --dry-run, then without; it prints the STL count and the triangles in all.
  *     4. Open an STL (or the site's STL viewer) to check it, then commit the .stl in each module repo.
  *
- * Related: tools/module_models.py, tools/wbs_home.py
+ * Related: tools/stl/module_model.js, tools/module_models.py, tools/wbs_home.py
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -35,7 +35,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, '..', '..');
-const BUILDER = path.join(root, '2026', '_lib', 'stl', 'module_model.js');
+const BUILDER = path.join(here, 'module_model.js');
 
 /** {repo name: absolute folder} of every clone, from tools/wbs_home.py. */
 function repos() {
