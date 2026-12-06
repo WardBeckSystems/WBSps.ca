@@ -1,0 +1,36 @@
+{
+  "_about": "Hand-written facts for the front page (tools/engineering/make_index.py) that no other data holds. Everything else on the page is read from the module and product repos, the pipeline database and the site. Edit here, then run make_index.py.",
+  "description": "This archive holds the manuals, drawings, photographs and parts records of Ward-Beck broadcast equipment, sorted by model and by year. Every file was copied from the WBSps.ca collection; the originals are kept unchanged.",
+  "contents": [
+    {"title": "Build status", "href": "status.html", "text": "live progress of the OCR and rebuild jobs, refreshed every minute"},
+    {"title": "Search", "href": "search.html", "text": "every file in the archive by name, model, year, note and OCR text, with thumbnails"},
+    {"title": "Timeline", "href": "timelines/timeline.html", "text": "every module, job and console placed by year, with the source of each date"},
+    {"title": "Wiki", "href": "Home.html", "text": "one page per device, job, year and category"},
+    {"title": "Parts", "href": "PARTS.html", "text": "part naming, shelf locations, parts by device and full inventory"},
+    {"title": "Transformers", "href": "PAGES/Transformers.html", "text": "Ward-Beck's own transformers: 60-n input, 70-n output, 80-n power types, their drawings and the modules built with them"},
+    {"title": "Potentiometers", "href": "PAGES/Potentiometers.html", "text": "Ward-Beck's own WBS 10-0XX potentiometers: value, taper, build (many stacked), maker and the modules each is in"},
+    {"title": "Registers", "href": "PAGES/Registers.html", "text": "transformers (60/70/80-n), circuit boards, sub-assemblies and mechanical parts, and where each is used"},
+    {"title": "Test Procedures", "href": "PAGES/Test-Procedures.html", "text": "the factory test procedures, set-up sheets and calibration tables, each in its own module's folder"},
+    {"title": "RTO-144 Connections", "href": "Engineering/RTO-144/index.html", "text": "rear connector, inputs and outputs, and pin tables for every module on the RTO-144 jumper board"},
+    {"title": "Device Simulations", "href": "siumulation-index.html", "mark": "▶", "text": "one second of each product in slow motion: front panel, operator tutorial, block diagram, schematics and how each button drives the firmware"},
+    {"title": "KiCad Symbol Generator", "href": "kicad.html", "mark": "⚡", "text": "interactive EDA symbol editor, batch library generator, and exporter for all 109 Ward-Beck modules"},
+    {"title": "Boards in KiCad", "href": "Engineering/PCB/index.html", "text": "the original Tango-PCB board files converted to KiCad, with top and bottom renders"},
+    {"title": "Symbols", "href": "PAGES/Symbols.html", "text": "every module's symbol synthesized from its data, with its front and back panels: KiCad, PowerPoint, Visio, DXF"},
+    {"title": "KiCad Checks", "href": "PAGES/KiCad-Checks.html", "text": "KiCad's own rule checks on every schematic (ERC) and board (DRC), each file drawn with its findings beside it"},
+    {"title": "Gerbers and Plots", "href": "Engineering/CAM/index.html", "text": "the photoplots, drill tapes and pen plots sent out to be made, drawn live from the original files"},
+    {"title": "OrCAD Schematics", "href": "Engineering/ORCAD/index.html", "text": "the OrCAD schematics, netlists and bills of materials, read live from the original files"},
+    {"title": "Engineering", "href": "Engineering/", "text": "schematics redrawn in KiCad, SPICE models and parts lists"},
+    {"title": "Products", "href": "https://github.com/WardBeckSystems?tab=repositories&q=PRODUCTS", "text": "each product series in its own repository"},
+    {"title": "Consoles", "href": "https://github.com/WardBeckSystems/Console", "text": "every console job in its own repository (CONSOLE.*), indexed here"},
+    {"title": "Advertisements", "href": "https://github.com/WardBeckSystems/ADVERTISEMENTS", "text": "the ads, brochures and press in their own repository"}
+  ],
+  "series_names": {"MICRO SERIES": "INTERCOM (MICRO SERIES)"},
+  "panels_checked": ["M405", "M445", "M460M", "M490", "M924"],
+  "consoles": [
+    {"code": "R2K", "name": "Renaissance R2K Audio Console", "year": 1998, "href": "PAGES/Series-R2K.html", "files": 87},
+    {"code": "R2K Cool Grey", "name": "Radio Audio Console", "year": 2003, "href": "PAGES/Series-R2K-Cool-Grey.html", "files": 21}
+  ],
+  "pdfs": {
+    "RTO-144": "Products/RTO/RTO-144/19xx - RTO-144 - REV 10.pdf"
+  }
+}
