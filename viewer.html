@@ -283,26 +283,57 @@ if (!rel) {
     <p><a href="${enc(rel)}">Download the original</a> · see <a href="FILE-TYPES.md">FILE-TYPES.md</a>.</p></div>`;
 }
 // online (GitHub Pages) the scans are not uploaded: say so, and show the file's note with its meta links instead
-if (rel && /^https?:/.test(location.protocol) && !KICAD.test(rel)) {   // (a KiCad file finds its own way: showKicad)
+if (rel && /^https?:/.test(location.protocol) && !KICAD.test(rel) && !P[rel]) {   // (a file with a preview made here shows that)   // (a KiCad file finds its own way: showKicad)
   fetch(enc(rel), { method: 'HEAD' }).then(r => {
     if (r.ok) return;
     // a module's clone path (WBSps.ca/Github.WardBeckSystems/MODULES.<CAT>.<M>-<Fn>/<file>) is on the Drive map as Modules/<CAT>/<M>/<file>
     const mm = rel.match(/Github\.WardBeckSystems\/(?:(?:MODULES|CONSOLE|SUBASSEMBLY|INTERCOM|PRODUCTS)\/(?:[A-Z][A-Z0-9-]*\/)?)?MODULES\.([A-Z0-9-]+)\.(R?[A-Z]*\d+[A-Z0-9]*?)(?:-[^\/]+)?\/(.+)$/);
     const look = k => window.driveLookup ? window.driveLookup(k) : Promise.resolve(null);
-    return look(rel).then(dv => dv || (mm ? look(`Modules/${mm[1]}/${mm[2]}/${mm[3]}`) : null)).then(dv => dv ? showOffline(dv) : showGitHub() || showOffline(null));
+    // moved into its repository (tools/relink_media.py → _catalog/moved/): drawn from GitHub, the old path kept as its key
+    return movedTo(rel).then(to => to ? showGitHub(to) : look(rel).then(dv => dv || (mm ? look(`Modules/${mm[1]}/${mm[2]}/${mm[3]}`) : null))
+      .then(dv => dv ? showOffline(dv) : showGitHub() || showOffline(null)));
   }).catch(() => {});
 }
-// a file too big for the website (tools/pages_build.py publishes up to 1 MB) is in its repository on GitHub
-function showGitHub() {
-  const g = rel.match(REPO_RE);
+// where a file the website no longer has lives now: _catalog/moved/<first hex of fnv(path)>.json, {old path: repo path}
+function movedTo(path) {
+  return fetch(`_catalog/moved/${fnv(path)[0]}.json`).then(r => r.ok ? r.json() : {}).then(m => m[path] || null).catch(() => null);
+}
+// the repository a top folder of the old site became (PHOTOS/… → WardBeckSystems/PHOTOS), for a path not in the map
+const TOP_REPO = /^(PHOTOS|DOCUMENTS|ADVERTISEMENTS|Engineering)\/(.+)$/;
+// a file in its repository on GitHub (moved there, or too big for the website: tools/pages_build.py publishes up to
+// 1 MB) — drawn here like any other: pictures, PDFs (pdf.js) and text; Git LFS files from media.githubusercontent.com
+function showGitHub(path = rel) {
+  const g = path.match(REPO_RE) || path.match(TOP_REPO);
   if (!g) return false;
-  const raw = `https://github.com/WardBeckSystems/${g[1]}/raw/main/${enc(g[2])}`;
-  view.innerHTML = /\.(jpe?g|png|gif|webp)$/i.test(rel)
-    ? `<div class="img"><div class="pg"><img src="${raw}" alt="">${spotsHtml(1)}</div></div>`
-    : `<div class="none"><p><b>This file is in its repository on GitHub.</b></p><p><a href="${raw}">Open or download it</a> · <a href="https://github.com/WardBeckSystems/${g[1]}/blob/main/${enc(g[2])}">see it on GitHub</a></p></div>`;
-  document.getElementById('orig').href = raw;
+  const repo = g[1], file = enc(g[2]);
+  const blob = `https://github.com/WardBeckSystems/${repo}/blob/main/${file}`;
+  const raw = `https://raw.githubusercontent.com/WardBeckSystems/${repo}/main/${file}`;
+  const media = `https://media.githubusercontent.com/media/WardBeckSystems/${repo}/main/${file}`;
+  const got = () => fetch(raw).then(r => r.ok ? r.blob() : Promise.reject(r)).then(b =>   // the file (an LFS pointer is a small text)
+    b.size < 400 ? b.text().then(t => t.startsWith('version https://git-lfs') ? fetch(media).then(r => r.ok ? r.blob() : Promise.reject(r)) : b) : b);
+  const card = msg => `<div class="none"><p><b>${msg}</b></p><p><a href="${raw}">Open or download it</a> · <a href="${blob}">see it on GitHub</a></p></div>`;
+  document.getElementById('orig').href = `https://github.com/WardBeckSystems/${repo}/raw/main/${file}`;
   document.getElementById('meta').textContent += ' · from its repository on GitHub';
-  if (/\.(jpe?g|png|gif|webp)$/i.test(rel)) { turnImages(); trace(); }
+  const e = (path.match(/\.[^./]+$/) || [''])[0].toLowerCase();
+  if (/^\.(jpe?g|png|gif|webp|svg)$/.test(e)) {
+    view.innerHTML = `<div class="img"><div class="pg"><img src="https://github.com/WardBeckSystems/${repo}/raw/main/${file}" alt="">${spotsHtml(1)}</div></div>`;
+    turnImages(); trace();
+  } else if (e === '.pdf' && window.tracePdfJs) {
+    view.innerHTML = '<div class="none"><p>Opening the PDF from its repository…</p></div>';
+    got().then(b => b.arrayBuffer()).then(data => window.tracePdfJs().then(lib => lib.getDocument({ data }).promise)).then(doc =>
+      (window.tracePages ? window.tracePages(rel) : Promise.resolve(null)).then(tp => pdfView(doc.numPages, rel, tp ? tp[1] : [], pdfPage(doc))))
+      .catch(() => { view.innerHTML = card('This PDF is in its repository on GitHub.'); });
+  } else if (/^\.(txt|md|csv|json|net|cmp|xml|sch|pcb)$/.test(e)) {
+    got().then(b => b.text()).then(t => {
+      view.innerHTML = '<div class="none"><pre id="note"></pre></div>';
+      document.getElementById('note').textContent = t;
+    }).catch(() => { view.innerHTML = card('This file is in its repository on GitHub.'); });
+  } else if (e === '.kicad_sch' || e === '.kicad_pcb') {
+    return showKicad(path);
+  } else {
+    const a = app ? `<p><b>Open with:</b> ${app.apps}</p>` : '';
+    view.innerHTML = card(`This ${e.slice(1).toUpperCase()} file is in its repository on GitHub.`).replace('</div>', a + '</div>');
+  }
   return true;
 }
 function showOffline(dv) {

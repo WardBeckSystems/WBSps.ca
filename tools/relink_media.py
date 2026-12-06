@@ -60,6 +60,9 @@ def lfs_patterns(clone):
     return [ln.split()[0] for ln in open(f, encoding='utf-8', errors='replace') if 'filter=lfs' in ln and ln.split()]
 
 
+CLONE_OF = {}   # repo -> its clone folder relative to the site (WBSps.ca/Github.WardBeckSystems/…)
+
+
 def index_repos(vis):
     """{basename: [(repo, path)]} of every file the public repos track (and the same, lower-cased)."""
     by_name, by_lower, lfs, private = defaultdict(list), defaultdict(list), {}, set()
@@ -71,6 +74,7 @@ def index_repos(vis):
         if not m or m.group(1) != OWNER:
             continue
         repo = m.group(2)
+        CLONE_OF.setdefault(repo, os.path.relpath(clone, ROOT).replace(os.sep, '/'))
         if repo.lower() in SELF:
             continue   # an old clone of the site itself: its files are the site's, not a home for media
         branch = git(clone, 'rev-parse', '--abbrev-ref', 'origin/HEAD').strip().split('/')[-1] or 'main'
@@ -99,7 +103,7 @@ def suffix_score(a, b):
 
 
 # a drawing number in a file name: 14-033-06-001 (SA14 assemblies, tools/apply_dwg_names.py) or 405-04-021 / 470-01-002
-DWG = re.compile(r'(?<![\d-])(\d{2}-\d{3}-\d{2}-\d{3}|\d{3}-\d{2}-\d{3})(?![\d-])')
+DWG = re.compile(r'(?<![\d-])(\d{2}-\d{3}-\d{2}-\d{3}|\d{3}-\d{2}-\d{3})(?!\d)(?!-\d{2}-)')   # a sheet suffix (-1) is fine
 PICTURE = {'.jpg', '.jpeg', '.png', '.gif', '.tif', '.tiff', '.bmp', '.psd', '.webp', '.svg'}
 
 
@@ -204,6 +208,63 @@ def rel_link(page, target, frag=''):
     return quote(r.replace(os.sep, '/')) + (('#' + frag) if frag else '')
 
 
+VIEWER = re.compile(r'(viewer\.html\?f=)((?:[^"\'&#<>\s]|&(?!\w+=))+)')   # a bare & inside a file name is part of it
+MOVED = os.path.join(ROOT, '_catalog', 'moved')
+
+
+def fnv(t):
+    """FNV-1a of the path, as viewer.html's fnv(): picks the shard of _catalog/moved/ a path is in."""
+    h = 0x811c9dc5
+    for b in t.encode('utf-8'):
+        h = ((h ^ b) * 0x01000193) & 0xffffffff
+    return f'{h:08x}'
+
+
+def viewer_links(files, by_name, by_lower, dry):
+    """viewer.html?f=<path> opens any archive file (user, 2026-12-06: "I want to see every every every file as
+    captured"). A path the site does not publish any more is the file in its repo now. The links keep the archive's
+    own path (rotations, hover links and traces are keyed by it); _catalog/moved/ maps it to the repo's clone path,
+    and the viewer draws the file from GitHub, so old addresses and bookmarks find it too."""
+    from urllib.parse import unquote
+    pages = sorted(f for f in files if f.lower().endswith(('.html', '.htm')))
+    moved, left = {}, Counter()
+    for page in pages:
+        try:
+            text = open(os.path.join(ROOT, page), encoding='utf-8').read()
+        except (OSError, UnicodeDecodeError):
+            continue
+        for m in VIEWER.finditer(text):
+            raw = m.group(2)
+            t = unquote(html.unescape(raw)).rstrip('\\')
+            if '${' in t or t in files or os.path.isdir(os.path.join(ROOT, t)):
+                continue
+            if t not in moved:
+                hit = None
+                if re.search(r'(^|/)Github\.WardBeckSystems/', t):
+                    continue   # already a repo path: the viewer reads it from GitHub
+                entry, reason = locate(t.lstrip('./'), by_name, by_lower)
+                if entry and entry[3] and entry[0] in CLONE_OF:
+                    hit = f'{CLONE_OF[entry[0]]}/{entry[2]}'
+                moved[t] = hit
+                if not hit:
+                    left['private repo' if entry else reason.split(':')[0].split(',')[0]] += 1
+    if not dry:   # old path -> repo path, in 16 shards (the viewer loads one)
+        os.makedirs(MOVED, exist_ok=True)
+        shards = defaultdict(dict)
+        for old_name in os.listdir(MOVED):
+            if old_name.endswith('.json'):
+                shards[old_name[:-5]] = json.load(open(os.path.join(MOVED, old_name), encoding='utf-8'))
+        for t, hit in moved.items():
+            if hit:
+                shards[fnv(t)[0]][t] = hit
+        for k, v in shards.items():
+            json.dump(dict(sorted(v.items())), open(os.path.join(MOVED, k + '.json'), 'w', encoding='utf-8'),
+                      ensure_ascii=False, separators=(',', ':'))
+    found = sum(1 for v in moved.values() if v)
+    print(f'viewer: {found} of {len(moved)} moved files found in their repos (_catalog/moved/); '
+          f'not found: {dict(left)}')
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--dry-run', action='store_true')
@@ -216,6 +277,7 @@ def main():
         site_name[os.path.basename(f).lower()].append(f)
     vis = visibility()
     by_name, by_lower, lfs, private = index_repos(vis)
+    viewer_links(files, by_name, by_lower, a.dry_run)
     plan = defaultdict(dict)   # page -> {old link: new link}
     left, why = [], Counter()
     for f in findings:
