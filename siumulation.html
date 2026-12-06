@@ -426,5 +426,5 @@ loadScript('siumulation-plugins/wiki_links.js').then(()=>loadScript('siumulation
 (()=>{const done=new WeakSet();const fix=()=>{if(!window.driveLookup)return;document.querySelectorAll('a.src[data-src]').forEach(a=>{if(done.has(a))return;done.add(a);
  driveLookup('SHUFFLER/'+a.dataset.src).then(d=>{if(d){a.href='https://drive.google.com/file/d/'+d[0]+'/view'+(d[1]?'?resourcekey='+encodeURIComponent(d[1]):'');a.target='_blank';a.rel='noopener';a.classList.add('drive');}});});};
  new MutationObserver(fix).observe(document.body,{childList:true,subtree:true});fix();})();</script>
-<script src="_catalog/wbs_scan.js?v=7792b3a7"></script></body>
+<script src="_catalog/wbs_scan.js?v=875e922b"></script></body>
 </html>
