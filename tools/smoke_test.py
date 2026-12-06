@@ -52,8 +52,8 @@ ENDPOINTS = [
     ("xtm.wbsps.ca /version.json", "https://xtm.wbsps.ca/version.json"),
     ("xtm.wbsps.ca Audio Tab",     "https://xtm.wbsps.ca/tools/ward-beck-audio-tab.py"),
     ("gh-pages Root",              "https://wardbecksystems.github.io/WBSps.ca/"),
-    ("gh-pages McCurdy Dual",      "https://wardbecksystems.github.io/WBSps.ca/mccurdy_ats_dual_meters.html"),
-    ("gh-pages McCurdy Style",     "https://wardbecksystems.github.io/WBSps.ca/styleguide-mccurdy-meter-logo.html"),
+    ("gh-pages McCurdy Dual",      "https://wardbecksystems.github.io/WBSps.ca/WBSps.ca/Github.WardBeckSystems/McCurdyRadio.com/mccurdy_ats_dual_meters.html"),
+    ("gh-pages McCurdy Style",     "https://wardbecksystems.github.io/WBSps.ca/WBSps.ca/Github.WardBeckSystems/McCurdyRadio.com/styleguide-mccurdy-meter-logo.html"),
     ("gh-pages Search",            "https://wardbecksystems.github.io/WBSps.ca/search.html"),
 ]
 
