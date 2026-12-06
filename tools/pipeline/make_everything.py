@@ -9,10 +9,16 @@ and years found in its name and text, the manual sections it holds (make_section
 (via viewer.html; or its home from archive_store.py) and to the original. The page itself is a fixed template that
 loads the data file.
 
+Root mode (2026-12-06): both files are written in place at the site root (the WBSps.ca repo) through the publishing
+gate (make_site.publish: the records of private and banned files left out, texts scrubbed), the page with the chrome
+page_chrome.py gives it. When the archive drop folder is missing or empty (between runs) the data file is left as it
+is: a finder with no records would drop every one.
+
 Reads:   every file under ARCHIVE (hashed); DB tables documents, pages, tb_ocr, converted, sections, files, originals,
-         file_mtimes (opened read-only); tools/pipeline/everything_template.html
-Writes:  ROOT/_catalog/everything.js (window.EVERYTHING = [...]) and ROOT/everything.html
-Status:  active (run_all.sh)
+         file_mtimes (opened read-only); tools/pipeline/everything_template.html; the gate's ban list
+Writes:  SITE/_catalog/everything.js (window.EVERYTHING = [...]) and SITE/everything.html, each only when it changed
+         (SITE: the WBSps.ca repo root); nothing with --dry-run or --check
+Status:  active (run_all.sh); root mode since 2026-12-06
 Rerun:   safe: both files are rewritten every run; the database is not changed
 Needs:   standard library only
 
@@ -23,15 +29,17 @@ the drop folder archive_store.py view lays out during run_all.sh: run between ru
 Usage:
     python3 tools/pipeline/make_everything.py --help
     python3 tools/pipeline/make_everything.py tools/pipeline/wbs_timeline.db 2026 --dry-run   # count, nothing written
-    python3 tools/pipeline/make_everything.py tools/pipeline/wbs_timeline.db 2026             # write the finder
+    python3 tools/pipeline/make_everything.py tools/pipeline/wbs_timeline.db 2026 --check     # exit 1 when a file would change
+    python3 tools/pipeline/make_everything.py tools/pipeline/wbs_timeline.db 2026             # write the finder at the root
 
 Tutorial:
     1. Run it inside a run_all.sh run, after the OCR and archive_store.py (WBSps.env laid out).
-    2. Read the counts: distinct files, how many with text, how many filed in 2026. 0 files means WBSps.env is empty.
-    3. Open 2026/everything.html and search for a model number.
+    2. Read the counts: distinct files, how many with text, how many filed in 2026, and the records published now
+       against before. 0 files means WBSps.env is empty: the data file is then left alone.
+    3. Open everything.html at the root and search for a model number; commit both files with explicit paths.
 
 Related: tools/pipeline/everything_template.html, tools/pipeline/archive_store.py, tools/pipeline/make_sections.py,
-         tools/pipeline/run_all.sh
+         tools/pipeline/make_site.py, tools/pipeline/page_chrome.py, tools/pipeline/run_all.sh
 """
 import argparse
 import hashlib
@@ -39,6 +47,7 @@ import json
 import os
 import re
 import sqlite3
+import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SIDE = ('.meta.json', '.exif.json', '.ocr.json')
@@ -50,7 +59,9 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('db', help='the timeline database (tools/pipeline/wbs_timeline.db)')
     ap.add_argument('root', help='the archive working tree (WBSps.ca/2026); the archive is WBSps.env beside it')
+    ap.add_argument('--site', default=os.path.dirname(os.path.dirname(HERE)), help='the site root written (default: the WBSps.ca repo)')
     ap.add_argument('--dry-run', action='store_true', help='count the distinct files, write nothing')
+    ap.add_argument('--check', action='store_true', help='write nothing; exit 1 when a file differs from what this would write')
     a = ap.parse_args()
     ROOT = os.path.abspath(a.root)
     ARCHIVE = os.path.join(os.path.dirname(ROOT), 'WBSps.env')
@@ -100,18 +111,36 @@ def main():
                          'd': mtime.get(h, ''), 'c': sorted(set(CODE.findall(blob)))[:12],
                          'y': sorted(set(YEAR.findall(blob)))[:8], 't': t[:360], 'k': copy.get(h, ''), 'o': rel, 'x': secs.get(h, [])})
     rows.sort(key=lambda r: (r['f'], r['n']))
-    if a.dry_run:
-        print(f'everything.html (dry run): {len(rows)} distinct files, {sum(1 for r in rows if r["t"])} with text')
-        return
-    os.makedirs(os.path.join(ROOT, '_catalog'), exist_ok=True)
-    with open(os.path.join(ROOT, '_catalog', 'everything.js'), 'w', encoding='utf-8') as f:
-        f.write('window.EVERYTHING = ' + json.dumps(rows, ensure_ascii=False, separators=(',', ':')) + ';\n')
+    sys.path.insert(0, HERE)
+    import make_site, page_chrome   # the publishing gate and the shared page chrome
+    make_site.configure(ROOT, a.site)
+    quiet = a.dry_run or a.check
     with open(os.path.join(HERE, 'everything_template.html'), encoding='utf-8') as f:
-        page = f.read()
-    with open(os.path.join(ROOT, 'everything.html'), 'w', encoding='utf-8') as f:
-        f.write(page)
+        states = {'everything.html': make_site.publish('everything.html', page_chrome.stamp(f.read(), 'everything.html'),
+                                                       dry_run=quiet)}
+    data = os.path.join(a.site, '_catalog', 'everything.js')
+    before = _count(data)
+    if rows:
+        states['_catalog/everything.js'] = make_site.publish(
+            '_catalog/everything.js', 'window.EVERYTHING = ' + json.dumps(rows, ensure_ascii=False, separators=(',', ':')) + ';\n',
+            dry_run=quiet)
     with_text = sum(1 for r in rows if r['t'])
-    print(f'everything.html: {len(rows)} distinct files, {with_text} with text, {sum(1 for r in rows if r["k"])} filed in 2026')
+    print(f'everything: {len(rows)} distinct files, {with_text} with text, {sum(1 for r in rows if r["k"])} filed in 2026; '
+          + ('; '.join(f'{k} {v}' for k, v in states.items()))
+          + (f'; records published {before} -> {_count(data)}' if rows and not quiet else '')
+          + ('' if rows else f'; {ARCHIVE} is empty or missing, so _catalog/everything.js ({before} records) is left as it is')
+          + ('; nothing written' if quiet else ''))
+    if a.check:
+        sys.exit(0 if all(v in ('same', None) for v in states.values()) else 1)
+
+
+def _count(path):
+    """How many records a published everything.js holds."""
+    try:
+        t = open(path, encoding='utf-8').read()
+        return len(json.loads(t[t.index('=') + 1:].strip().rstrip(';')))
+    except (OSError, ValueError):
+        return 0
 
 
 if __name__ == '__main__':

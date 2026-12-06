@@ -27,7 +27,7 @@ li .c span { display:inline-block; font-size:12px; border:1px solid var(--rule);
 button.more { font:inherit; margin:16px 0; padding:6px 14px; background:#ece6d2; border:1px solid var(--rule); cursor:pointer }
 .foot { margin-top:36px; text-align:center; color:var(--faint); font-size:13px }
 </style>
-<link rel="stylesheet" href="_catalog/wbs_skin.css?v=a167fc3f" data-wbs-skin></head>
+<link rel="stylesheet" href="_catalog/wbs_skin.css?v=09f4b891" data-wbs-skin></head>
 <body>
 <article class="sheet">
   <div class="top"><a href="index.html">Index</a><a href="Home.html">Wiki home</a><a href="search.html">Search (filed files)</a><a href="timelines/timeline.html">Timeline</a><a href="status.html">Status</a></div>
@@ -43,7 +43,7 @@ button.more { font:inherit; margin:16px 0; padding:6px 14px; background:#ece6d2;
   </div>
   <ol id="list"></ol>
   <button class="more" id="more" hidden>Show more</button>
-  <div class="foot">An archive by Anthony Peter Kuzub · <a href="https://wbsps.ca">WBSps.ca</a></div>
+  <div class="foot">An archive by Anthony Peter Kuzub · <a href="https://wbsps.kuzub.com">WBSps.Kuzub.com</a> · <a href="https://wbsps.ca">WBSps.ca</a></div>
 </article>
 <script src="_catalog/everything.js"></script>
 <script src="_catalog/drive_lookup.js"></script>
@@ -82,7 +82,7 @@ function more(terms) {
     const open = r.k ? `<a href="viewer.html?f=${encodeURIComponent(r.k)}">open (filed copy)</a>` : `<a href="../WBSps.env/${enc(r.o)}">open original</a>`;
     const drive = `<span class="drv" data-o="${esc(r.o)}"></span>`;   // filled in lazily: its copy on the archive's Google Drive
     return `<li><div class="n">${mark(r.n, terms)}</div>
-      <div class="m">${esc(r.e.toUpperCase() || 'file')} · ${size(r.s)}${r.d ? ' · saved ' + r.d : ''} · ${mark(r.f, terms)} · ${open}${r.k ? ` · <a href="../WBSps.env/${enc(r.o)}">original</a>` : ''}${drive}</div>
+      <div class="m">${esc(r.e.toUpperCase() || 'file')} · ${size(r.s)}${r.d ? ' · saved ' + r.d : ''} · ${mark(r.f, terms)} · ${open}${drive}</div>
       ${r.c.length || r.y.length || (r.x || []).length ? `<div class="c">${r.c.map(c => `<span>${esc(c)}</span>`).join('')}${r.y.map(y => `<span>${y}</span>`).join('')}${(r.x || []).map(x => `<span>§ ${esc(x)}</span>`).join('')}</div>` : ''}
       ${r.t ? `<div class="t">${mark(r.t, terms)}${r.t.length >= 360 ? '…' : ''}</div>` : ''}</li>`; }).join('');
   $('list').insertAdjacentHTML('beforeend', html); shown += 100;
