@@ -1,0 +1,3499 @@
+{
+ "about": "Ward-Beck internal parts: the custom WBS 10-0XX potentiometers, the Elma knobs and knob caps, and the switch caps, gathered from every parts list, schematic and drawing in the archive (dig of 2026-12-05).",
+ "potentiometers": [
+  {
+   "pn": "10-001",
+   "values": [
+    "50K",
+    "100K",
+    "7K5"
+   ],
+   "taper": null,
+   "build": "triple (stacked/ganged, 3 sections) with switch",
+   "switch": true,
+   "detent": false,
+   "maker": "Allen-Bradley",
+   "confidence": "high",
+   "notes": "Input-module SENSITIVITY + HP FILTER control assembly. Taper of individual sections not marked (on M470A the equivalent 7K5 sensitivity pot is 'B' taper = WBS 10-014). 10-042 is a stated alternative.",
+   "used_in": [
+    {
+     "module": "M461",
+     "refs": [
+      "R52",
+      "R53",
+      "R54",
+      "SW13"
+     ]
+    },
+    {
+     "module": "M460A",
+     "refs": [
+      "R10",
+      "R11",
+      "R12",
+      "SW17"
+     ]
+    },
+    {
+     "module": "M460B",
+     "refs": [
+      "R10",
+      "R11",
+      "R12",
+      "SW17"
+     ]
+    }
+   ],
+   "evidence": [
+    "M460B MANUALS/1976 - M460B - P012 - 4-2.jpg : 'R10) R11) R12) Potentiometer, triple w.switch SW17  A/B  WBS 10-001'",
+    "M460B SCHEMATICS/1976 - M460B - Input Module Schematic.jpg (460-02-003 iss 9) : R10 50K + R11 100K (HP-filter rheostats, SW17 A/B filter in/out) + R12 7K5 SENSITIVITY (0-30dB); Note 4: 'R10, R11, R12 and SW17 illustrated as the WBS 10-001 or 10-042 control assembly'",
+    "M461 MANUALS/1975 - M461 - P8.jpg : 'R52) R53) R54) Potentiometer, triple w. Switch SW13  A/B  WBS 10-001'"
+   ]
+  },
+  {
+   "pn": "10-002",
+   "values": [
+    "1K"
+   ],
+   "taper": null,
+   "build": "quad (4-gang)",
+   "switch": false,
+   "detent": false,
+   "maker": "Allen-Bradley",
+   "confidence": "high",
+   "notes": "Quad 1K PAN pot (ganged with pan-on switch on several modules). Taper not printed. The IKR-10 intercom key panel parts list uses \"WBS 10-002\" for a 10K SIP resistor network (Bourns) — the number was used twice.",
+   "used_in": [
+    {
+     "module": "M465",
+     "refs": [
+      "R5",
+      "R6",
+      "R7",
+      "R8"
+     ]
+    },
+    {
+     "module": "M471A",
+     "refs": [
+      "R5",
+      "R6",
+      "R7",
+      "R8"
+     ]
+    },
+    {
+     "module": "M461",
+     "refs": [
+      "R40",
+      "R41",
+      "R42",
+      "R43"
+     ]
+    },
+    {
+     "module": "M460A",
+     "refs": []
+    },
+    {
+     "module": "M460B",
+     "refs": [
+      "R24",
+      "R25",
+      "R26",
+      "R27"
+     ]
+    },
+    {
+     "module": "M460M",
+     "refs": [
+      "R79",
+      "R80",
+      "R81",
+      "R82"
+     ]
+    },
+    {
+     "module": "M456B",
+     "refs": [
+      "R84",
+      "R85",
+      "R86",
+      "R87",
+      "R189",
+      "R190",
+      "R191",
+      "R192"
+     ]
+    },
+    {
+     "module": "M463",
+     "refs": [
+      "R24",
+      "R25",
+      "R26",
+      "R27"
+     ]
+    },
+    {
+     "module": "M463LA",
+     "refs": [
+      "R24",
+      "R25",
+      "R26",
+      "R27"
+     ]
+    },
+    {
+     "module": "M473B",
+     "refs": []
+    },
+    {
+     "module": "M463K",
+     "refs": [
+      "R24",
+      "R25",
+      "R26",
+      "R27"
+     ]
+    },
+    {
+     "module": "M463L",
+     "refs": [
+      "R24",
+      "R25",
+      "R26",
+      "R27"
+     ]
+    }
+   ],
+   "evidence": [
+    "M465 MANUALS/1974 - M465 - P006 - 3-1.jpg : 'R5) R6) R7) R8) Potentiometer A/B WBS 10-002'",
+    "M465 SCHEMATICS/1974 - M465 - 465-02-001 - REVERB MODULE ISCALE SCHEMATIC.jpg : R5,R6,R7,R8 each 1k (return pan, ganged with SW3)",
+    "M460B MANUALS P013 4-3 : 'R24)-R27) Potentiometer, quad A/B WBS 10-002'; schematic: R24-R27 1k, SW14 PAN",
+    "M473B OCR P003 2-1 : 'Potentiometer 1K ... Allen-Bradley ... WBS 10-002'"
+   ]
+  },
+  {
+   "pn": "10-003",
+   "values": [
+    "2K5"
+   ],
+   "taper": null,
+   "build": "dual",
+   "switch": false,
+   "detent": false,
+   "maker": "Allen-Bradley",
+   "confidence": "medium",
+   "notes": "Dual 2K5 (stereo/2-section send level). M467 lists only one ref (R15) against it, probably only one section used. On M461 the same R45-R48 positions are 10-005 (dual 2x2.5K A taper), so 10-003 may be the earlier/other-taper equivalent; taper not printed.",
+   "used_in": [
+    {
+     "module": "M467",
+     "refs": [
+      "R15"
+     ]
+    },
+    {
+     "module": "M460A",
+     "refs": [
+      "R17",
+      "R18"
+     ]
+    },
+    {
+     "module": "M490H",
+     "refs": []
+    },
+    {
+     "module": "M461M",
+     "refs": [
+      "R45",
+      "R46",
+      "R47",
+      "R48"
+     ]
+    },
+    {
+     "module": "M463",
+     "refs": []
+    },
+    {
+     "module": "M463AB",
+     "refs": []
+    },
+    {
+     "module": "M463AC",
+     "refs": []
+    },
+    {
+     "module": "M463J",
+     "refs": [
+      "R37",
+      "R38"
+     ]
+    },
+    {
+     "module": "CONSOLE.880134-CFTO-ST",
+     "refs": []
+    }
+   ],
+   "evidence": [
+    "M467 MANUALS/1976 - M467 - 567 - P013 - 5-3.jpg : 'R15 Potentiometer 2K5 A/B WBS 10-003'",
+    "M461M MANUALS/1975 - M461M - P2.jpg : 'R45) R46) Potentiometer, dual A/B WBS 10-003' and 'R47) R48) ... WBS 10-003'",
+    "M460A OCR P013 4-2 : 'R17) R18) Potentiometer A/B WBS 10-003'; M460B schematic shows R17/R18 FB LEVEL 2k5 each",
+    "M463J MANUALS/1972 - M463J - P007 - 3-3.jpg : 'R37) R38) Potentiometer A/B WBS 10-003'"
+   ]
+  },
+  {
+   "pn": "10-004",
+   "values": [
+    "2K5"
+   ],
+   "taper": null,
+   "build": "dual",
+   "switch": false,
+   "detent": false,
+   "maker": "Allen-Bradley",
+   "confidence": "high",
+   "notes": "Only seen on M465 reverb module. Same value as 10-003/10-005; difference (taper/shaft) not documented.",
+   "used_in": [
+    {
+     "module": "M465",
+     "refs": [
+      "R3",
+      "R4"
+     ]
+    }
+   ],
+   "evidence": [
+    "M465 MANUALS/1974 - M465 - P006 - 3-1.jpg : 'R3) R4) Potentiometer A/B WBS 10-004'",
+    "M465 465-02-001 schematic : R3 2k5, R4 2k5 ganged (FOLD BACK level, after SW6 PRE/PST)"
+   ]
+  },
+  {
+   "pn": "10-005",
+   "values": [
+    "2K5",
+    "2K5"
+   ],
+   "taper": "log (A)",
+   "build": "dual",
+   "switch": false,
+   "detent": false,
+   "maker": "Allen-Bradley",
+   "confidence": "high",
+   "notes": "'1/2 D' in item master likely = 1/2-inch diameter body. Also listed for M490J, M490L, M480C in the index (not opened).",
+   "used_in": [
+    {
+     "module": "M490K",
+     "refs": [
+      "R150",
+      "R151",
+      "R152",
+      "R153"
+     ]
+    },
+    {
+     "module": "M471A",
+     "refs": [
+      "R1",
+      "R2",
+      "R3",
+      "R4"
+     ]
+    },
+    {
+     "module": "M461",
+     "refs": [
+      "R45",
+      "R46",
+      "R47",
+      "R48"
+     ]
+    },
+    {
+     "module": "M490J",
+     "refs": []
+    },
+    {
+     "module": "M490L",
+     "refs": []
+    },
+    {
+     "module": "M480C",
+     "refs": []
+    }
+   ],
+   "evidence": [
+    "M405P OCR/1995 - M405P - ITEMIMP.TXT.docx.md (1995 item master): '10-005 POTENTIOMETER POT,DUAL,A TAP,2X 2.5K,(1/2 D)'",
+    "M461 MANUALS/1975 - M461 - P8.jpg : 'R45) R46) Potentiometer, dual A/B WBS 10-005', 'R47) R48) ... WBS 10-005'",
+    "M471A MANUALS/1985 - M471A - P006 - 3-1.jpg : 'R1) R2) Potentiometer, dual A/B WBS 10-005', 'R3) R4) ...'",
+    "M490K MANUALS/1983 - M490K - P017 - 3-8.jpg : 'R150) R151) Potentiometer A/B WBS 10-005', 'R152) R153) ...'"
+   ]
+  },
+  {
+   "pn": "10-007",
+   "values": [
+    "100K",
+    "100K",
+    "7K5"
+   ],
+   "taper": null,
+   "build": "triple (3-gang stacked)",
+   "switch": false,
+   "detent": false,
+   "maker": "Allen-Bradley",
+   "confidence": "medium",
+   "notes": "Parametric EQ mid-band FREQUENCY (dual 100K) + Q (7K5) stacked control. M462B ref list partly from OCR.",
+   "used_in": [
+    {
+     "module": "M460A",
+     "refs": [
+      "R4",
+      "R5",
+      "R6"
+     ]
+    },
+    {
+     "module": "M460B",
+     "refs": [
+      "R4",
+      "R5",
+      "R6"
+     ]
+    },
+    {
+     "module": "M460",
+     "refs": []
+    },
+    {
+     "module": "M460M",
+     "refs": []
+    },
+    {
+     "module": "M463",
+     "refs": []
+    },
+    {
+     "module": "M463K",
+     "refs": []
+    },
+    {
+     "module": "M462B",
+     "refs": []
+    },
+    {
+     "module": "M462",
+     "refs": []
+    }
+   ],
+   "evidence": [
+    "M460B MANUALS P012 4-2 : 'R4) R5) R6) Potentiometer A/B WBS 10-007'",
+    "M460B schematic 460-02-003 : R4 100k + R5 100k (MF frequency 400Hz-6.4kHz, ganged) + R6 7k5 (Q)",
+    "M462B SCHEMATICS/2021 - M462B - Final (APK Eagle).sch : pairs of 100k frequency pots + 7k5 Q pots, consistent"
+   ]
+  },
+  {
+   "pn": "10-008",
+   "values": [
+    "5K"
+   ],
+   "taper": null,
+   "build": "single",
+   "switch": false,
+   "detent": false,
+   "maker": "Allen-Bradley (later Clarostat)",
+   "confidence": "high",
+   "notes": "EQ cut/boost pot (centre = flat; no detent stated). Taper not printed (presumably linear for cut/boost). Maker A/B in 1970s lists, Clarostat by 1980 (M480B).",
+   "used_in": [
+    {
+     "module": "M480B",
+     "refs": [
+      "R20",
+      "R25",
+      "R34"
+     ]
+    },
+    {
+     "module": "M460A",
+     "refs": []
+    },
+    {
+     "module": "M460B",
+     "refs": [
+      "R21",
+      "R22",
+      "R23"
+     ]
+    },
+    {
+     "module": "M460M",
+     "refs": []
+    },
+    {
+     "module": "M463",
+     "refs": []
+    },
+    {
+     "module": "M463LA",
+     "refs": []
+    },
+    {
+     "module": "M463K",
+     "refs": []
+    },
+    {
+     "module": "M463L",
+     "refs": []
+    },
+    {
+     "module": "M462B",
+     "refs": []
+    },
+    {
+     "module": "M462",
+     "refs": [
+      "R13",
+      "R16"
+     ]
+    },
+    {
+     "module": "M472",
+     "refs": [
+      "R5",
+      "R22",
+      "R25"
+     ]
+    },
+    {
+     "module": "M609",
+     "refs": []
+    },
+    {
+     "module": "CONSOLE.790236-Maryland-L3242A",
+     "refs": []
+    }
+   ],
+   "evidence": [
+    "M460B MANUALS P013 4-3 : 'R21 Potentiometer A/B WBS 10-008, R22, R23 \"'; schematic: R21/R22/R23 5k HF/MF/LF CUT/BOOST",
+    "M472 MANUALS P006/P007 : R5, R22, R25 'Potentiometer A/B WBS 10-008'; schematic 472-02-001: R5 5K MF, R22 5K HF, R25 5K LF CUT/BOOST",
+    "M462 Equalizer.pdf p12 (4-3) : 'R13 Potentiometer, 5K A/B WBS 10-008'",
+    "M480B OCR M480B_Page_15 (1980): 'Potentiometer 5K Clarostat WBS 10-008'"
+   ]
+  },
+  {
+   "pn": "10-009",
+   "values": [
+    "100K",
+    "100K"
+   ],
+   "taper": null,
+   "build": "dual",
+   "switch": false,
+   "detent": false,
+   "maker": "Allen-Bradley",
+   "confidence": "high",
+   "notes": "EQ frequency (state-variable tuning) dual 100K.",
+   "used_in": [
+    {
+     "module": "M480B",
+     "refs": [
+      "R45",
+      "R61"
+     ]
+    },
+    {
+     "module": "M460A",
+     "refs": [
+      "R1",
+      "R2",
+      "R7",
+      "R8"
+     ]
+    },
+    {
+     "module": "M460B",
+     "refs": [
+      "R1",
+      "R2",
+      "R7",
+      "R8"
+     ]
+    },
+    {
+     "module": "M463K",
+     "refs": []
+    },
+    {
+     "module": "M609",
+     "refs": []
+    }
+   ],
+   "evidence": [
+    "M460B MANUALS P012 4-2 : 'R1) R2) Potentiometer A/B WBS 10-009', 'R7) R8) ... WBS 10-009'",
+    "M460B schematic : R1/R2 100k HF frequency (1.6-25kHz), R7/R8 100k LF frequency (25-400Hz)",
+    "M480B OCR M480B_Page_15 : 'R45) R61) Dual Potentiometer 100k 100k A/B WBS 10-009'"
+   ]
+  },
+  {
+   "pn": "10-011",
+   "values": [
+    "2K5"
+   ],
+   "taper": null,
+   "build": "quad (4-gang)",
+   "switch": false,
+   "detent": false,
+   "maker": "Allen-Bradley",
+   "confidence": "high",
+   "notes": "Quad 2K5. On M460B the list puts R17/R18 also under 10-011 'quad' while M460A uses 10-003 (dual 2K5) there.",
+   "used_in": [
+    {
+     "module": "M460A",
+     "refs": [
+      "R13",
+      "R14",
+      "R15",
+      "R16"
+     ]
+    },
+    {
+     "module": "M460B",
+     "refs": [
+      "R13",
+      "R14",
+      "R15",
+      "R16",
+      "R17",
+      "R18"
+     ]
+    },
+    {
+     "module": "M460",
+     "refs": []
+    },
+    {
+     "module": "M460M",
+     "refs": []
+    },
+    {
+     "module": "M463",
+     "refs": []
+    },
+    {
+     "module": "M463AB",
+     "refs": []
+    },
+    {
+     "module": "M463AC",
+     "refs": []
+    },
+    {
+     "module": "M463J",
+     "refs": [
+      "R39",
+      "R40",
+      "R41",
+      "R42"
+     ]
+    },
+    {
+     "module": "M463K",
+     "refs": []
+    }
+   ],
+   "evidence": [
+    "M460B MANUALS P012 4-2 : 'R13) R14) R15) R16) Potentiometer, quad A/B WBS 10-011'; P013 4-3 'R17) R18) Potentiometer, quad A/B WBS 10-011'",
+    "M460B schematic (crop) : R13, R14, R15, R16 2k5 (PA LEVEL, RS LEVEL), R17/R18 2k5 FB LEVEL",
+    "M463J MANUALS P007 3-3 : 'R39)-R42) \" WBS 10-011'"
+   ]
+  },
+  {
+   "pn": "10-012",
+   "values": [
+    "300"
+   ],
+   "taper": null,
+   "build": "dual",
+   "switch": false,
+   "detent": false,
+   "maker": "Allen-Bradley",
+   "confidence": "high",
+   "notes": "Dual 300 ohm (low-impedance line-level attenuator).",
+   "used_in": [
+    {
+     "module": "CONSOLES.UNPUBLISHED",
+     "refs": []
+    },
+    {
+     "module": "M465",
+     "refs": [
+      "R1",
+      "R2"
+     ]
+    },
+    {
+     "module": "M455",
+     "refs": []
+    },
+    {
+     "module": "M481",
+     "refs": []
+    },
+    {
+     "module": "M481B",
+     "refs": [
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R6"
+     ]
+    },
+    {
+     "module": "CONSOLE.WBS-St-Series-Stereo-Console",
+     "refs": []
+    },
+    {
+     "module": "CONSOLE.880134-CFTO-ST",
+     "refs": []
+    }
+   ],
+   "evidence": [
+    "M481B MANUALS/1982 - M481B - P06 - 3-1.jpg : 'R1) R2) Potentiometer 300 A/B WBS 10-012', 'R3) R4) 300', 'R5) R6) 300'",
+    "M465 MANUALS P006 3-1 : 'R1) R2) Potentiometer A/B WBS 10-012'"
+   ]
+  },
+  {
+   "pn": "10-013",
+   "values": [
+    "5K",
+    "7K5"
+   ],
+   "taper": null,
+   "build": "dual (two different sections; likely concentric)",
+   "switch": false,
+   "detent": false,
+   "maker": "Bourns",
+   "confidence": "high",
+   "notes": "Combined MIX LEVEL (5K) + SENSITIVITY (7K5) per channel - a dual with unequal sections, presumably concentric.",
+   "used_in": [
+    {
+     "module": "M457",
+     "refs": [
+      "R1/R2",
+      "R3/R4",
+      "R5/R6",
+      "R7/R8"
+     ]
+    }
+   ],
+   "evidence": [
+    "M457 MANUALS/1975 - M457 - P9.jpg : 'R1/2 Potentiometer Bourns WBS 10-013', R3/4, R5/6, R7/8 same",
+    "M457 SCHEMATICS/1975 - 457-02-001 - 4X2 PRE-MIXER SCHEMATIC iss 5 : R1 5k MIX LEVEL (-10) + R2 7k5 SENSITIVITY (0-30), likewise R3/R4, R5/R6, R7/R8"
+   ]
+  },
+  {
+   "pn": "10-014",
+   "values": [
+    "7K5"
+   ],
+   "taper": "linear (B / RZ)",
+   "build": "single",
+   "switch": false,
+   "detent": false,
+   "maker": "Clarostat 388 series, conductive plastic (Allen-Bradley until Aug 1988)",
+   "confidence": "high",
+   "notes": "WBS STANDARD PARTS drawing, iss 4 (GEB, Aug 19 1988): 295° ±5% rotation, 1–6 oz-in torque, ½ W, 3/8-32 bushing, ¼ in shaft; used on the M470 series. Handwritten Bourns replacement 91A1A-B24-B15. A detented replacement, WBS-L-10-014-Detented, is in the 2015 ERP list.",
+   "used_in": [
+    {
+     "module": "PHOTOS",
+     "refs": []
+    },
+    {
+     "module": "M467",
+     "refs": [
+      "R32"
+     ]
+    },
+    {
+     "module": "M490K",
+     "refs": []
+    },
+    {
+     "module": "M490B",
+     "refs": []
+    },
+    {
+     "module": "M470E",
+     "refs": []
+    },
+    {
+     "module": "M470",
+     "refs": []
+    },
+    {
+     "module": "M470A",
+     "refs": [
+      "R26"
+     ]
+    },
+    {
+     "module": "M461M",
+     "refs": [
+      "R54"
+     ]
+    },
+    {
+     "module": "M470C",
+     "refs": []
+    }
+   ],
+   "evidence": [
+    "ground truth supplied: single 7K5 RZ(B) Clarostat 388 1/2W",
+    "M467 MANUALS P013 5-3 : 'R32 Potentiometer 7K5 A/B WBS 10-014'",
+    "M470A SCHEMATICS P19 : R26 7K5 'B' TAPER SENSITIVITY (0-30dB)",
+    "M461M MANUALS P2 : 'R54 Potentiometer, single A/B WBS 10-014'"
+   ],
+   "drawing": "PHOTOS/Drawings/1988 - WBS 10-014 - DRN GEB - ISS 4.jpg"
+  },
+  {
+   "pn": "10-015",
+   "values": [
+    "5K"
+   ],
+   "taper": "audio (A / Z)",
+   "build": "single",
+   "switch": false,
+   "detent": false,
+   "maker": "Clarostat 388 series, conductive plastic (Allen-Bradley until Aug 1988)",
+   "confidence": "high",
+   "notes": "WBS STANDARD PARTS drawing, iss 4 (GEB, Aug 19 1988): 295° ±5% rotation, 1–6 oz-in torque, ½ W, 3/8-32 bushing, ¼ in shaft; used on the M470 series. Handwritten Bourns replacement 91A1A-B24-D13.",
+   "used_in": [
+    {
+     "module": "PHOTOS",
+     "refs": []
+    },
+    {
+     "module": "M467",
+     "refs": []
+    },
+    {
+     "module": "M480B",
+     "refs": []
+    },
+    {
+     "module": "M470E",
+     "refs": []
+    },
+    {
+     "module": "M471C",
+     "refs": []
+    },
+    {
+     "module": "M470A",
+     "refs": [
+      "R100",
+      "R101",
+      "R102",
+      "R103"
+     ]
+    },
+    {
+     "module": "M470C",
+     "refs": []
+    },
+    {
+     "module": "M480C",
+     "refs": []
+    },
+    {
+     "module": "M457A",
+     "refs": []
+    },
+    {
+     "module": "M475",
+     "refs": []
+    },
+    {
+     "module": "M451",
+     "refs": []
+    },
+    {
+     "module": "M482B",
+     "refs": []
+    },
+    {
+     "module": "M479",
+     "refs": []
+    },
+    {
+     "module": "M497D",
+     "refs": []
+    },
+    {
+     "module": "M497A",
+     "refs": []
+    },
+    {
+     "module": "M463LA",
+     "refs": []
+    },
+    {
+     "module": "M473A",
+     "refs": []
+    },
+    {
+     "module": "M453",
+     "refs": []
+    },
+    {
+     "module": "M481",
+     "refs": []
+    },
+    {
+     "module": "M453A",
+     "refs": []
+    },
+    {
+     "module": "M481B",
+     "refs": []
+    }
+   ],
+   "evidence": [
+    "ground truth supplied: single 5K Z(A) Clarostat 388",
+    "M470A MANUALS P14 4-5 : 'R100 Potentiometer Bourns WBS 10-015', R101-R103 same; schematic: R100-R103 5K AUX sends"
+   ],
+   "drawing": "PHOTOS/Drawings/1988 - WBS 10-015 - DRN GEB - ISS 4.jpg"
+  },
+  {
+   "pn": "10-017",
+   "values": [
+    "5K"
+   ],
+   "taper": null,
+   "build": "quad (4-gang)",
+   "switch": false,
+   "detent": false,
+   "maker": "Bourns (M470A); A/B (M463J)",
+   "confidence": "high",
+   "notes": "Quad 5K PAN pot. Taper not printed.",
+   "used_in": [
+    {
+     "module": "M490F",
+     "refs": []
+    },
+    {
+     "module": "M490K",
+     "refs": []
+    },
+    {
+     "module": "M490J",
+     "refs": []
+    },
+    {
+     "module": "M490L",
+     "refs": []
+    },
+    {
+     "module": "M470E",
+     "refs": []
+    },
+    {
+     "module": "M471C",
+     "refs": []
+    },
+    {
+     "module": "M470A",
+     "refs": [
+      "R84",
+      "R85",
+      "R86",
+      "R87"
+     ]
+    },
+    {
+     "module": "M470C",
+     "refs": []
+    },
+    {
+     "module": "M463",
+     "refs": []
+    },
+    {
+     "module": "M463AB",
+     "refs": []
+    },
+    {
+     "module": "M463AC",
+     "refs": []
+    },
+    {
+     "module": "M463J",
+     "refs": [
+      "R29",
+      "R30",
+      "R31",
+      "R32"
+     ]
+    }
+   ],
+   "evidence": [
+    "M470A MANUALS/1977 - M470A - P14 - 4-5.jpg : 'R84) R85) R86) R87) Potentiometer Bourns WBS 10-017'",
+    "M470A SCHEMATICS/1977 - M470A - P19 - Schematic.jpg : R84, R85, R86, R87 each 5K with SW13 PAN (sub/master assign pan)",
+    "M463J MANUALS P007 3-3 : 'R29)-R32) Potentiometer A/B WBS 10-017'"
+   ]
+  },
+  {
+   "pn": "10-019",
+   "values": [
+    "7K5"
+   ],
+   "taper": null,
+   "build": "single",
+   "switch": false,
+   "detent": false,
+   "maker": "Allen-Bradley",
+   "confidence": "high",
+   "notes": "Release-time controls. Taper not printed.",
+   "used_in": [
+    {
+     "module": "M466",
+     "refs": [
+      "R45",
+      "R98"
+     ]
+    }
+   ],
+   "evidence": [
+    "M466 MANUALS/1976 - M466 - P27 - 6-4.jpg : 'R45 Potentiometer A/B WBS 10-019'; P28 6-5: 'R98 Potentiometer A/B WBS 10-019'",
+    "M466 SCHEMATICS/1976 - M466 - P46 - Schematic.jpg (466-02-001 iss 6): R45 7K5 COMP RELEASE, R98 7K5 LIMIT RELEASE (wired as rheostat, MAX/MIN marked)",
+    "M466 SCHEMATICS/2021 - M466 - Compressor-limiter (APK Eagle).sch : R45=7K5, R98=7K5"
+   ]
+  },
+  {
+   "pn": "10-020",
+   "values": [
+    "50K",
+    "2K5"
+   ],
+   "taper": "50K section 'B' (linear); 2K5 section not marked",
+   "build": "dual (unequal sections, likely concentric)",
+   "switch": false,
+   "detent": false,
+   "maker": "Allen-Bradley",
+   "confidence": "high",
+   "notes": "DE-ESS (50K B) + MAKE-UP GAIN (2K5) on one shaft pair. The '10-020' hits in DOCUMENTS / INTERCOM.940243-Centennial-College (texcote paint drawing 940243-03-001) are unrelated text, not this pot.",
+   "used_in": [
+    {
+     "module": "M466",
+     "refs": [
+      "R59",
+      "R72"
+     ]
+    }
+   ],
+   "evidence": [
+    "M466 MANUALS P27 6-4 : 'R59/72 Dual Potentiometer A/B WBS 10-020'; P28 6-5: 'R72 Potentiometer A/B (Part of R59)'",
+    "M466 schematic 466-02-001 : R59 '50K B' DE-ESS; R72 2K5 MG (make-up gain)",
+    "M466 APK Eagle .sch : R59=50K, R72=2K5"
+   ]
+  },
+  {
+   "pn": "10-022",
+   "values": [
+    "5K"
+   ],
+   "taper": null,
+   "build": "single",
+   "switch": false,
+   "detent": false,
+   "maker": "Allen-Bradley",
+   "confidence": "high",
+   "notes": "Taper not printed; distinct from 10-008/10-015 (both also 5K singles) by taper or shaft, undocumented.",
+   "used_in": [
+    {
+     "module": "M456B",
+     "refs": [
+      "R68",
+      "R69",
+      "R70",
+      "R71",
+      "R173",
+      "R174",
+      "R175",
+      "R176"
+     ]
+    }
+   ],
+   "evidence": [
+    "M456B MANUALS/1975 - M456B - P012 - 3-5.jpg : 'R68 Potentiometer A/B WBS 10-022', R69-R71 same",
+    "M456B MANUALS/1975 - M456B - P015 - 3-8.jpg : 'R173 Potentiometer A/B WBS 10-022', R174-R176 same",
+    "M456B SCHEMATICS 456-02-003 (crop) : R68, R69, R70, R71 each 5K between 2K4 pairs (RS1/RS2/FB1/FB2 send levels)"
+   ]
+  },
+  {
+   "pn": "10-023",
+   "values": [
+    "5K",
+    "5K"
+   ],
+   "taper": "log (A)",
+   "build": "dual",
+   "switch": false,
+   "detent": false,
+   "maker": "Allen-Bradley",
+   "confidence": "high",
+   "notes": "Stereo monitor level. Also on M490F, M490N and TVO 880651 monitor-mix schematic (not opened). Same page shows WBS 10-049 = single 5K 'A' Clarostat.",
+   "used_in": [
+    {
+     "module": "CONSOLES.UNPUBLISHED",
+     "refs": []
+    },
+    {
+     "module": "M490F",
+     "refs": []
+    },
+    {
+     "module": "M490N",
+     "refs": []
+    },
+    {
+     "module": "M495",
+     "refs": [
+      "R25",
+      "R26"
+     ]
+    },
+    {
+     "module": "M475A",
+     "refs": [
+      "R15",
+      "R16"
+     ]
+    },
+    {
+     "module": "CONSOLE.880651-TVO-M1204B",
+     "refs": []
+    }
+   ],
+   "evidence": [
+    "M475A MANUALS/1986 - M475A - P012 - 5-3.jpg : 'R15) R16) Potentiometer 5K 'A' A/B WBS 10-023'",
+    "M495 MANUALS/1975 - M495 - P006 - 3-2.jpg : 'R25) R26) Potentiometer A/B WBS 10-023'"
+   ]
+  },
+  {
+   "pn": "10-025",
+   "values": [
+    "50K"
+   ],
+   "taper": "linear (B)",
+   "build": "single",
+   "switch": false,
+   "detent": false,
+   "maker": "Allen-Bradley",
+   "confidence": "high",
+   "notes": "",
+   "used_in": [
+    {
+     "module": "M472",
+     "refs": [
+      "R28"
+     ]
+    }
+   ],
+   "evidence": [
+    "M472 MANUALS/1977 - M472 - P007 - 4-2.jpg : 'R28 Potentiometer A/B WBS 10-025'",
+    "M472 SCHEMATICS/1977 - 472-02-001 iss 6 : R28 '50K B' LF SHELF 50-200Hz",
+    "M472 Equalizer (2).pdf p11 (472-06-001 layout): 'R28 50K 10-025'"
+   ]
+  },
+  {
+   "pn": "10-026",
+   "values": [
+    "50K",
+    "50K"
+   ],
+   "taper": null,
+   "build": "dual",
+   "switch": false,
+   "detent": false,
+   "maker": "Allen-Bradley",
+   "confidence": "high",
+   "notes": "Also listed on M480C (R?), M490M/M490N and SA14-120 preamp drawing 14-120-02-001 (not opened).",
+   "used_in": [
+    {
+     "module": "SA14",
+     "refs": []
+    },
+    {
+     "module": "M490M",
+     "refs": []
+    },
+    {
+     "module": "M490N",
+     "refs": []
+    },
+    {
+     "module": "M480C",
+     "refs": []
+    },
+    {
+     "module": "M472",
+     "refs": [
+      "R7",
+      "R8"
+     ]
+    }
+   ],
+   "evidence": [
+    "M472 MANUALS/1977 - M472 - P006 - 4-1.jpg : 'R7) R8) Potentiometer A/B WBS 10-026'",
+    "M472 schematic 472-02-001 : R7 50K + R8 50K ganged (dashed) MF 400Hz-6.4kHz frequency",
+    "M472 layout 472-06-001 : 'R8 50K | R7 50K  10-026'"
+   ]
+  },
+  {
+   "pn": "10-027",
+   "values": [
+    "5K"
+   ],
+   "taper": null,
+   "build": "single",
+   "switch": false,
+   "detent": false,
+   "maker": "Clarostat",
+   "confidence": "high",
+   "notes": "Front-panel SENSITIVITY (preamp gain) control. Taper not stated in parts list or legible on schematic.",
+   "used_in": [
+    {
+     "module": "M480B",
+     "refs": [
+      "R54"
+     ]
+    }
+   ],
+   "evidence": [
+    "MODULES/INPUT-PRE-AMPS/MODULES.INPUT-PRE-AMPS.M480B-Input-Module/MANUALS/1980 - M480B - M480B_Page_16.jpg : parts list 5-4 'R54) Potentiometer 5K Clarostat WBS 10-027' (image read)",
+    "MODULES/INPUT-PRE-AMPS/MODULES.INPUT-PRE-AMPS.M480B-Input-Module/OCR/1980 - M480B - complete_Page_04.jpg.md : 'SENSITIVITY control R54 ... range of 30 dB'"
+   ]
+  },
+  {
+   "pn": "10-028",
+   "values": [],
+   "taper": null,
+   "build": null,
+   "switch": false,
+   "detent": false,
+   "maker": null,
+   "confidence": "low",
+   "notes": "In the 1995 item master (ITEMIMP) with no description; no parts list or drawing names it.",
+   "used_in": [],
+   "evidence": [
+    "MODULES/METER/MODULES.METER.M405P-Extended-Range-VU-Meter/OCR/1995 - M405P - ITEMIMP.TXT.docx.md : 'Item - 10-028 - Added' (no description)",
+    "MODULES/METER/MODULES.METER.M405-Extended-Range-VU-Meter/SCHEMATICS/1983 - 405-02-012 - M405E DUAL MONITOR UNIT - DRN VK - ENG VK - ISS 1.jpg : label reads WBS 10-023, not 10-028"
+   ]
+  },
+  {
+   "pn": "10-029",
+   "values": [],
+   "taper": null,
+   "build": null,
+   "switch": false,
+   "detent": false,
+   "maker": null,
+   "confidence": "low",
+   "notes": "In the 1995 item master (ITEMIMP) with no description; no parts list or drawing names it.",
+   "used_in": [],
+   "evidence": [
+    "MODULES/METER/MODULES.METER.M405P-Extended-Range-VU-Meter/OCR/1995 - M405P - ITEMIMP.TXT.docx.md : 'Item - 10-029 - Added' (no description)",
+    "MODULES/INPUT-PRE-AMPS/MODULES.INPUT-PRE-AMPS.M460B-Input-Module/MANUALS/1976 - M460B - Input Module.pdf p13-14 : no 10-029 row",
+    "MODULES/INPUT-PRE-AMPS/MODULES.INPUT-PRE-AMPS.M480C-Input-Module/SCHEMATICS/1982 - M480C - 480-06-004 - INPUT MODULE COMPONENT LAYOUT.jpg : stack R80/R81/R82/R83 5K labelled 10-039"
+   ]
+  },
+  {
+   "pn": "10-032",
+   "values": [],
+   "taper": null,
+   "build": null,
+   "switch": false,
+   "detent": false,
+   "maker": null,
+   "confidence": "low",
+   "notes": "In the 1995 item master (ITEMIMP) with no description; no parts list or drawing names it.",
+   "used_in": [],
+   "evidence": [
+    "MODULES/METER/MODULES.METER.M405P-Extended-Range-VU-Meter/OCR/1995 - M405P - ITEMIMP.TXT.docx.md : 'Item - 10-032 - Added' (no description)"
+   ]
+  },
+  {
+   "pn": "10-033",
+   "values": [
+    "100K",
+    "100K",
+    "7K5"
+   ],
+   "taper": null,
+   "build": "3-section (dual-gang 100K + 7K5, likely concentric)",
+   "switch": false,
+   "detent": false,
+   "maker": "Clarostat",
+   "confidence": "medium",
+   "notes": "EQ frequency (dual 100K) + Q (7K5) per band, one part per band (HF/MF/LF). Parts list gives no values; values from schematic. Taper not shown. Same circuit as 10-044 (M463LA); difference between 10-033 and 10-044 not documented.",
+   "used_in": [
+    {
+     "module": "M463L",
+     "refs": [
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R6",
+      "R7",
+      "R8",
+      "R9"
+     ]
+    }
+   ],
+   "evidence": [
+    "MODULES/SUMMING/MODULES.SUMMING.M463L-Submaster-Module/MANUALS/1974 - M463L - P012 - 4-2.jpg : 'R1)R2)R3) Potentiometer Clarostat WBS 10-033', same for R4-R6 and R7-R9 (image read)",
+    "MODULES/SUMMING/MODULES.SUMMING.M463L-Submaster-Module/MANUALS/1974 - M463L - P042 - LB463-02-011 002.jpg : HF 1.6-25kHz R1/R2 100k ganged (dashed link), R3 7k5 'Q'; MF 400Hz-6.4kHz R4/R5 100k + R6 7k5 Q (image read)",
+    "MODULES/SUMMING/MODULES.SUMMING.M463L-Submaster-Module/OCR/1974 - M463L - P042 - LB463-02-011 003.jpg.md : LF 25-400Hz R7 R8 100k, R9 7k5"
+   ]
+  },
+  {
+   "pn": "10-034",
+   "values": [],
+   "taper": null,
+   "build": null,
+   "switch": false,
+   "detent": false,
+   "maker": null,
+   "confidence": "low",
+   "notes": "In the 1995 item master (ITEMIMP) with no description; no parts list or drawing names it.",
+   "used_in": [],
+   "evidence": [
+    "MODULES/METER/MODULES.METER.M405P-Extended-Range-VU-Meter/OCR/1995 - M405P - ITEMIMP.TXT.docx.md : 'Item - 10-034 - Added' (no description)"
+   ]
+  },
+  {
+   "pn": "10-035",
+   "values": [
+    "2K5"
+   ],
+   "taper": null,
+   "build": "quad",
+   "switch": false,
+   "detent": false,
+   "maker": "Clarostat",
+   "confidence": "medium",
+   "notes": "Foldback / reverb-send level controls. 2K5 per section from schematic OCR (not parts list). Taper not shown.",
+   "used_in": [
+    {
+     "module": "M463L",
+     "refs": [
+      "R13",
+      "R14",
+      "R15",
+      "R16",
+      "R17",
+      "R18",
+      "R19",
+      "R20"
+     ]
+    },
+    {
+     "module": "M463LA",
+     "refs": [
+      "R13",
+      "R14",
+      "R15",
+      "R16",
+      "R17",
+      "R18",
+      "R19",
+      "R20"
+     ]
+    }
+   ],
+   "evidence": [
+    "MODULES/SUMMING/MODULES.SUMMING.M463L-Submaster-Module/MANUALS/1974 - M463L - P013 - 4-3.jpg : 'R13-R16 Potentiometer, quad Clarostat WBS 10-035' and R17-R20 same (image read)",
+    "MODULES/SUMMING/MODULES.SUMMING.M463LA-Submaster-Module/MANUALS/1974 - M463LA - P015 - 5-3.jpg : identical rows (image read)",
+    "MODULES/SUMMING/MODULES.SUMMING.M463L-Submaster-Module/OCR/1974 - M463L - P042 - LB463-02-011 004.jpg.md : R17-R20 '2k5' FB1/2 and FB3/4 LEVEL; R13-R16 2k5 RS1/RS2 LEVEL"
+   ]
+  },
+  {
+   "pn": "10-036",
+   "values": [
+    "5K"
+   ],
+   "taper": "B (linear)",
+   "build": "single, 1/2 in dia",
+   "switch": false,
+   "detent": false,
+   "maker": "Clarostat",
+   "confidence": "high",
+   "notes": "The M522 index hit is a misread: M522A parts list p19 reads 'R43)/R44) Potentiometer 5K 'B' Clarostat WBS 10-056' (image read).",
+   "used_in": [
+    {
+     "module": "M605A",
+     "refs": [
+      "R201"
+     ]
+    },
+    {
+     "module": "M7880 (SA14-271 audio assy, front-panel SENSITIVITY via 271P5)",
+     "refs": []
+    }
+   ],
+   "evidence": [
+    "MODULES/METER/MODULES.METER.M405P-Extended-Range-VU-Meter/OCR/1995 - M405P - ITEMIMP.TXT.docx.md : '10-036 POTENTIOMETER POT,SINGLE,B TAP,5K,1/2 DIA'",
+    "MODULES/AMPLIFIERS/MODULES.AMPLIFIERS.M605A-Audio-Distribution-Amplifier/OCR/1987 - M605A - 011.jpg.md : main frame 'R201 Potentiometer 5K Clarostat WBS 10-036' (3 OCR copies agree)",
+    "MODULES/COMMUNICATION/MODULES.COMMUNICATION.M7880-Intercom-System/MECHANICAL/1994 - M7880 - SA14-271.dwg : (converted to DXF) '10-036' beside 'SENSITIVITY' '5K (B)' at connector 271P5"
+   ]
+  },
+  {
+   "pn": "10-037",
+   "values": [
+    "5K"
+   ],
+   "taper": "linear",
+   "build": "single, 1/2 in dia",
+   "switch": false,
+   "detent": false,
+   "maker": "Clarostat",
+   "confidence": "high",
+   "notes": "Gain/trim and remote-sensitivity control.",
+   "used_in": [
+    {
+     "module": "M521A",
+     "refs": [
+      "R143"
+     ]
+    },
+    {
+     "module": "M612A",
+     "refs": [
+      "R201"
+     ]
+    },
+    {
+     "module": "M609",
+     "refs": [
+      "R201"
+     ]
+    },
+    {
+     "module": "M8200",
+     "refs": [
+      "remote input sensitivity pot (external)"
+     ]
+    }
+   ],
+   "evidence": [
+    "MODULES/METER/MODULES.METER.M405P-Extended-Range-VU-Meter/OCR/1995 - M405P - ITEMIMP.TXT.docx.md : '10-037 POTENTIOMETER POT,SINGLE,LIN,5K,1/2 DIA'",
+    "MODULES/AMPLIFIERS/MODULES.AMPLIFIERS.M612A-Audio-Distribution-Amplifier/MANUALS/1983 - M612A - P009 - 4-1.jpg : 'R201 Potentiometer 5K Clarostat WBS 10-037' (image read)",
+    "MODULES/AMPLIFIERS/MODULES.AMPLIFIERS.M609-Remote-Sensitivity-Distribution-Amplifier/OCR/1983 - M609 - P011 - 4-1.jpg.md : 'R201 Potentiometer 5K Linear Clarostat WBS 10-037'",
+    "MODULES/INPUT-PRE-AMPS/MODULES.INPUT-PRE-AMPS.M521A-Stereo-Input-Module/OCR/1982 - M521A - p23.jpg.md : 'R143 5K Linear Potentiometer Clarostat WBS 10-037' (mic sensitivity remote pot)",
+    "MODULES/AMPLIFIERS/MODULES.AMPLIFIERS.M8200-Microphone-Preamplifier/OCR/1993 - M8200 - P017 - 7-1.jpg.md : '5K (LIN) REMOTE INPUT SENSITIVITY (WBS 10-037)'"
+   ]
+  },
+  {
+   "pn": "10-038",
+   "values": [
+    "5K"
+   ],
+   "taper": null,
+   "build": "single",
+   "switch": false,
+   "detent": false,
+   "maker": "Clarostat",
+   "confidence": "high",
+   "notes": "EQ boost/cut controls. Taper and centre detent not stated.",
+   "used_in": [
+    {
+     "module": "M480C",
+     "refs": [
+      "R28",
+      "R29",
+      "R54"
+     ]
+    }
+   ],
+   "evidence": [
+    "MODULES/INPUT-PRE-AMPS/MODULES.INPUT-PRE-AMPS.M480C-Input-Module/MANUALS/1982 - M480C - P12 - 4-3.jpg : 'R28) Potentiometer 5K Clarostat WBS 10-038; R29) 5K \" \"' (image read)",
+    "MODULES/INPUT-PRE-AMPS/MODULES.INPUT-PRE-AMPS.M480C-Input-Module/MANUALS/1982 - M480C - P13 - 4-4.jpg : 'R54) Potentiometer 5K Clarostat WBS 10-038' (image read)",
+    "MODULES/INPUT-PRE-AMPS/MODULES.INPUT-PRE-AMPS.M480C-Input-Module/OCR/1982 - M480C - Input Module.pdf.md : R28 LF, R29 HF, R54 MF BOOST/CUT -15..+15 dB"
+   ]
+  },
+  {
+   "pn": "10-039",
+   "values": [
+    "5K"
+   ],
+   "taper": null,
+   "build": "quad (4-section ganged/stacked)",
+   "switch": false,
+   "detent": false,
+   "maker": "Clarostat",
+   "confidence": "high",
+   "notes": "PAN control. Taper not stated.",
+   "used_in": [
+    {
+     "module": "M480C",
+     "refs": [
+      "R80",
+      "R81",
+      "R82",
+      "R83"
+     ]
+    }
+   ],
+   "evidence": [
+    "MODULES/INPUT-PRE-AMPS/MODULES.INPUT-PRE-AMPS.M480C-Input-Module/MANUALS/1982 - M480C - P14 - 4-5.jpg : 'R80)-R83) Potentiometer 5K Clarostat WBS 10-039 GANGED' (image read)",
+    "MODULES/INPUT-PRE-AMPS/MODULES.INPUT-PRE-AMPS.M480C-Input-Module/SCHEMATICS/1982 - M480C - 480-06-004 - INPUT MODULE COMPONENT LAYOUT.jpg : 4-deck stack R80/R81/R82/R83 5K labelled 10-039 (crop read)",
+    "MODULES/INPUT-PRE-AMPS/MODULES.INPUT-PRE-AMPS.M480C-Input-Module/OCR/1982 - M480C - Input Module.pdf.md : 'The Pan Control R80/R81/R82/R83 allows cross-fade ... between the M1 and M2 outputs'"
+   ]
+  },
+  {
+   "pn": "10-040",
+   "values": [
+    "1K"
+   ],
+   "taper": null,
+   "build": "single",
+   "switch": false,
+   "detent": false,
+   "maker": "Clarostat",
+   "confidence": "high",
+   "notes": "SENSITIVITY control. Also asked for on the M480 forum ('Other WBS Pots needed (WBS 10-040)'). Taper not stated.",
+   "used_in": [
+    {
+     "module": "M480C",
+     "refs": [
+      "R25"
+     ]
+    }
+   ],
+   "evidence": [
+    "MODULES/INPUT-PRE-AMPS/MODULES.INPUT-PRE-AMPS.M480C-Input-Module/MANUALS/1982 - M480C - P12 - 4-3.jpg : 'R25) Potentiometer 1K Clarostat WBS 10-040' (image read)",
+    "MODULES/INPUT-PRE-AMPS/MODULES.INPUT-PRE-AMPS.M480C-Input-Module/OCR/1982 - M480C - Input Module.pdf.md : 'SENSITIVITY control R25 ... range of 30 dB'"
+   ]
+  },
+  {
+   "pn": "10-042",
+   "values": [
+    "50K",
+    "100K",
+    "5K"
+   ],
+   "taper": null,
+   "build": "3-section concentric/stacked (dual 50K+100K HPF + 5K sensitivity)",
+   "switch": true,
+   "detent": false,
+   "maker": "Allen-Bradley",
+   "confidence": "medium",
+   "notes": "R12/R13 = HIGH-PASS filter frequency, R14 = SENSITIVITY on one 3-section part. SW17 (filter in/out at CCW end) appears to be built into the HPF control: switch=true is inferred from OCR wording. Taper not stated.",
+   "used_in": [
+    {
+     "module": "M460M",
+     "refs": [
+      "R12",
+      "R13",
+      "R14"
+     ]
+    }
+   ],
+   "evidence": [
+    "MODULES/INPUT-PRE-AMPS/MODULES.INPUT-PRE-AMPS.M460M-Input-Module/MANUALS/1974 - M460M - P018 - 5-2.jpg : 'R12) R13) R14) Potentiometer 50K/100K/5K A-B WBS 10-042' (image read)",
+    "MODULES/INPUT-PRE-AMPS/MODULES.INPUT-PRE-AMPS.M460M-Input-Module/OCR/1974 - M460M - Input Module.pdf.md : 'Switch SW17 incorporated [in] the HIGH-PASS filter control R12/13 ... fully counterclockwise'; 'SENSITIVITY control R14'"
+   ]
+  },
+  {
+   "pn": "10-043",
+   "values": [],
+   "taper": null,
+   "build": null,
+   "switch": false,
+   "detent": false,
+   "maker": null,
+   "confidence": "low",
+   "notes": "In the 1995 item master (ITEMIMP) with no description; no parts list or drawing names it.",
+   "used_in": [],
+   "evidence": [
+    "MODULES/METER/MODULES.METER.M405P-Extended-Range-VU-Meter/OCR/1995 - M405P - ITEMIMP.TXT.docx.md : 'Item - 10-043 - Added' (no description)"
+   ]
+  },
+  {
+   "pn": "10-044",
+   "values": [
+    "100K",
+    "100K",
+    "7K5"
+   ],
+   "taper": null,
+   "build": "3-section (dual-gang 100K + 7K5, likely concentric)",
+   "switch": false,
+   "detent": false,
+   "maker": "Clarostat",
+   "confidence": "medium",
+   "notes": "M463LA version of the M463L EQ frequency+Q control (10-033); same values on schematic. Why the number changed is not documented.",
+   "used_in": [
+    {
+     "module": "M463LA",
+     "refs": [
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R6",
+      "R7",
+      "R8",
+      "R9"
+     ]
+    }
+   ],
+   "evidence": [
+    "MODULES/SUMMING/MODULES.SUMMING.M463LA-Submaster-Module/MANUALS/1974 - M463LA - P014 - 5-2.jpg : 'R1)R2)R3) Potentiometer Clarostat WBS 10-044', R4-R6 and R7-R9 same (image read)",
+    "MODULES/SUMMING/MODULES.SUMMING.M463LA-Submaster-Module/OCR/1974 - M463LA - P044 - LB463-02-016 002.jpg.md : 'HF 1.6kHz-25kHz R1 R2 100k 100k; 400Hz-6.4kHz R4 R5 100k; R3 7k5'"
+   ]
+  },
+  {
+   "pn": "10-045",
+   "values": [
+    "5K"
+   ],
+   "taper": null,
+   "build": "dual",
+   "switch": false,
+   "detent": false,
+   "maker": "Clarostat",
+   "confidence": "high",
+   "notes": "Dual gain control. Taper not stated.",
+   "used_in": [
+    {
+     "module": "M612A",
+     "refs": [
+      "R202",
+      "R203"
+     ]
+    }
+   ],
+   "evidence": [
+    "MODULES/AMPLIFIERS/MODULES.AMPLIFIERS.M612A-Audio-Distribution-Amplifier/MANUALS/1983 - M612A - P009 - 4-1.jpg : 'R202/R203 Potentiometer 5K Clarostat WBS 10-045' (image read)",
+    "MODULES/AMPLIFIERS/MODULES.AMPLIFIERS.M612A-Audio-Distribution-Amplifier/OCR/1983 - M612A - Audio DA (2).pdf.md : 'one half of the dual gain control (R202 and R203)'"
+   ]
+  },
+  {
+   "pn": "10-046",
+   "values": [
+    "5K"
+   ],
+   "taper": "B (linear)",
+   "build": "single",
+   "switch": false,
+   "detent": false,
+   "maker": "Clarostat",
+   "confidence": "high",
+   "notes": "Left/right SENSITIVITY controls.",
+   "used_in": [
+    {
+     "module": "SA14-120 (M490M, M490N)",
+     "refs": [
+      "R11",
+      "R49"
+     ]
+    },
+    {
+     "module": "M7880 (SA14-271)",
+     "refs": [
+      "R56"
+     ]
+    }
+   ],
+   "evidence": [
+    "MODULES/INPUT-PRE-AMPS/MODULES.INPUT-PRE-AMPS.M490M-Stereo-Input-Module/MANUALS/1988 - M490M - P034 - SA14-120 - 2-3.jpg : 'R11 Potentiometer 5K (B) Clarostat WBS 10-046' (image read)",
+    "MODULES/INPUT-PRE-AMPS/MODULES.INPUT-PRE-AMPS.M490M-Stereo-Input-Module/MANUALS/1988 - M490M - P035 - SA14-120 - 2-4.jpg : 'R49 Potentiometer 5K (B) Clarostat WBS 10-046' (crop read)",
+    "PHOTOS/Drawings/19xx - 14-120-06-001 - SA14-120 STEREO PREAMPLIFIER COMPONENT LAYOUT - ISS 2.jpg.md : 'SENSITIVITY RIGHT/LEFT WBS 10-046'",
+    "MODULES/COMMUNICATION/MODULES.COMMUNICATION.M7880-Intercom-System/MECHANICAL/1994 - M7880 - SA14-271.dwg : (DXF) 'R56 5K (B) EXTERNAL PRE SENSITIVITY 10-046'"
+   ]
+  },
+  {
+   "pn": "10-047",
+   "values": [
+    "5K"
+   ],
+   "taper": null,
+   "build": "quad (4-section ganged)",
+   "switch": false,
+   "detent": false,
+   "maker": "Clarostat",
+   "confidence": "high",
+   "notes": "PAN (M520A) / BALANCE (M521A, M523). Taper not stated.",
+   "used_in": [
+    {
+     "module": "M521A",
+     "refs": [
+      "R2",
+      "R3",
+      "R4",
+      "R5"
+     ]
+    },
+    {
+     "module": "M520A",
+     "refs": [
+      "R66",
+      "R67",
+      "R68",
+      "R69"
+     ]
+    },
+    {
+     "module": "M523",
+     "refs": [
+      "R1",
+      "R2",
+      "R3",
+      "R4"
+     ]
+    }
+   ],
+   "evidence": [
+    "MODULES/SUMMING/MODULES.SUMMING.M523-Stereo-Submaster-Module/MANUALS/1985 - M523 - ST Series - Stereo Submaster Module - 009.jpg : 'R1)R2)R3)R4) Potentiometer 5K Clarostat WBS 10-047' (crop read)",
+    "MODULES/INPUT-PRE-AMPS/MODULES.INPUT-PRE-AMPS.M520A-Mono-Input-Module/OCR/1988 - M520A - file.pdf.md : 'R66)R67)R68)R69) 5K Clarostat WBS 10-047'; pan control R66 to R69",
+    "MODULES/INPUT-PRE-AMPS/MODULES.INPUT-PRE-AMPS.M521A-Stereo-Input-Module/OCR/1982 - M521A - p19.jpg.md : 'R2) R3 R4) R5) Potentiometer 5K Clarostat WBS 10-047'; 'balance control (R2 to R5)'"
+   ]
+  },
+  {
+   "pn": "10-048",
+   "values": [
+    "1K"
+   ],
+   "taper": null,
+   "build": "single",
+   "switch": false,
+   "detent": false,
+   "maker": "Clarostat",
+   "confidence": "medium",
+   "notes": "Not image-checked. Likely a sensitivity control as on M480C R25 (10-040, also 1K), but that function is not confirmed for M520A.",
+   "used_in": [
+    {
+     "module": "M520A",
+     "refs": [
+      "R25"
+     ]
+    },
+    {
+     "module": "POD4 (14-306)",
+     "refs": []
+    }
+   ],
+   "evidence": [
+    "MODULES/INPUT-PRE-AMPS/MODULES.INPUT-PRE-AMPS.M520A-Mono-Input-Module/OCR/1988 - M520A - file.pdf.md : 'R25 Potentiometer 1K Clarostat WBS 10-048' (text layer)",
+    "PRODUCTS/PRODUCTS.PODS/POD4/1995 - POD4 - POD4 - 14-306 - PCB.pcb.md : two footprints valued '1K' with part '10-048' (refs not legible in the PCB dump)"
+   ]
+  },
+  {
+   "pn": "10-049",
+   "values": [
+    "5K"
+   ],
+   "taper": "A (audio/log)",
+   "build": "single",
+   "switch": false,
+   "detent": false,
+   "maker": "Clarostat",
+   "confidence": "high",
+   "notes": "Mono aux-send / level controls. M475A refs R39/R40 come from OCR column order only (medium).",
+   "used_in": [
+    {
+     "module": "M520A",
+     "refs": [
+      "R135",
+      "R136",
+      "R137",
+      "R138"
+     ]
+    },
+    {
+     "module": "M521A",
+     "refs": [
+      "R120",
+      "R121"
+     ]
+    },
+    {
+     "module": "M523",
+     "refs": [
+      "R102",
+      "R103"
+     ]
+    },
+    {
+     "module": "M475A",
+     "refs": [
+      "R39",
+      "R40"
+     ]
+    },
+    {
+     "module": "M7880H",
+     "refs": [
+      "R2"
+     ]
+    },
+    {
+     "module": "M7880 (SA14-271)",
+     "refs": [
+      "front-panel headset level",
+      "front-panel speaker level"
+     ]
+    }
+   ],
+   "evidence": [
+    "MODULES/COMMUNICATION/MODULES.COMMUNICATION.M7880H-Intercom-Module/OCR/1994 - M7880H - M7880H - 14-246-02-003 - COMPONENT LAYOUT.wp.md : 'R2 Potentiometer 5K 'A' Clarostat WBS 10-049'",
+    "MODULES/COMMUNICATION/MODULES.COMMUNICATION.M7880-Intercom-System/MECHANICAL/1994 - M7880 - SA14-271.dwg : (DXF) '10-049 5K (A)' at FRONT PANEL HEADSET and SPEAKER LEVEL CTL",
+    "MODULES/INPUT-PRE-AMPS/MODULES.INPUT-PRE-AMPS.M520A-Mono-Input-Module/MANUALS/1988 - M520A - M520A_Page_23.jpg : 'R135-R138 Potentiometer 5K Clarostat WBS 10-049' (image read); aux level controls",
+    "MODULES/INPUT-PRE-AMPS/MODULES.INPUT-PRE-AMPS.M521A-Stereo-Input-Module/MANUALS/1982 - M521A - p22.jpg : 'R120, R121 5K WBS 10-049' (crop read)",
+    "MODULES/SUMMING/MODULES.SUMMING.M523-Stereo-Submaster-Module/MANUALS/1985 - M523 - ST Series - Stereo Submaster Module - 010.jpg : 'R102, R103 5K Clarostat WBS 10-049' (crop read)",
+    "MODULES/MONITORING/MODULES.MONITORING.M475A-Stereo-Monitor-Module/OCR/1986 - M475A - P012 - 5-3.jpg.md : '...R39 R40 ... 5K 5K Potentiometer Clarostat WBS 10-049'"
+   ]
+  },
+  {
+   "pn": "10-050",
+   "values": [
+    "5K"
+   ],
+   "taper": null,
+   "build": "dual",
+   "switch": false,
+   "detent": false,
+   "maker": "Clarostat",
+   "confidence": "high",
+   "notes": "Stereo aux-send level (the dual version of 10-049). Taper not stated (10-049 is 'A', so this one probably is too, but that is not documented).",
+   "used_in": [
+    {
+     "module": "M521A",
+     "refs": [
+      "R116",
+      "R117",
+      "R118",
+      "R119"
+     ]
+    },
+    {
+     "module": "M523",
+     "refs": [
+      "R98",
+      "R99",
+      "R100",
+      "R101"
+     ]
+    }
+   ],
+   "evidence": [
+    "MODULES/INPUT-PRE-AMPS/MODULES.INPUT-PRE-AMPS.M521A-Stereo-Input-Module/MANUALS/1982 - M521A - p22.jpg : 'R116)/R117) Potentiometer 5K Clarostat WBS 10-050; R118)/R119) 5K WBS 10-050' (crop read)",
+    "MODULES/SUMMING/MODULES.SUMMING.M523-Stereo-Submaster-Module/MANUALS/1985 - M523 - ST Series - Stereo Submaster Module - 010.jpg : 'R98)/R99) and R100)/R101) Potentiometer 5K Clarostat WBS 10-050' (crop read)",
+    "MODULES/INPUT-PRE-AMPS/MODULES.INPUT-PRE-AMPS.M521A-Stereo-Input-Module/OCR : 'Auxiliary level controls R116/R117 and R118/R119 ... stereo auxiliary'"
+   ]
+  },
+  {
+   "pn": "10-052",
+   "values": [
+    "5K"
+   ],
+   "taper": "B (linear)",
+   "build": "single",
+   "switch": false,
+   "detent": false,
+   "maker": "Clarostat",
+   "confidence": "high",
+   "notes": "Mono M522 EQ control. The stereo M522A uses 10-056 (5K 'B', R43/R44) in this position.",
+   "used_in": [
+    {
+     "module": "M522",
+     "refs": [
+      "R43"
+     ]
+    }
+   ],
+   "evidence": [
+    "MODULES/FILTERS/MODULES.FILTERS.M522-Equalizer-Module/MANUALS/19xx - M522 - 522A - P014 - 6-3.jpg : 'R43 Potentiometer 5K 'B' Clarostat WBS 10-052' (image read)"
+   ]
+  },
+  {
+   "pn": "10-053",
+   "values": [
+    "50K"
+   ],
+   "taper": "B (linear)",
+   "build": "dual",
+   "switch": false,
+   "detent": false,
+   "maker": "Clarostat",
+   "confidence": "medium",
+   "notes": "EQ frequency control. 'Dual' comes from the M472A/M522A bracketed pair; the mono M522 lists R15 and R17 separately (with R16/R18 deleted), which fits two sections of one dual pot but does not prove it. The single 50K 'B' is 10-054.",
+   "used_in": [
+    {
+     "module": "M522",
+     "refs": [
+      "R15",
+      "R17"
+     ]
+    },
+    {
+     "module": "M522A",
+     "refs": [
+      "R27",
+      "R28"
+     ]
+    },
+    {
+     "module": "M472A",
+     "refs": [
+      "R27",
+      "R28"
+     ]
+    },
+    {
+     "module": "M522B",
+     "refs": []
+    },
+    {
+     "module": "M922 / M901 (14-152)",
+     "refs": [
+      "R4",
+      "R6"
+     ]
+    },
+    {
+     "module": "M920",
+     "refs": [
+      "FREQ-H",
+      "FREQ-L"
+     ]
+    }
+   ],
+   "evidence": [
+    "MODULES/FILTERS/MODULES.FILTERS.M472A-Stereo-Equalizer-Module/MANUALS/1986 - M472A - P013 - 6-3.jpg : 'R27)/R28) Potentiometer 50K 'B' Clarostat WBS 10-053' (image read)",
+    "MODULES/FILTERS/MODULES.FILTERS.M522-Equalizer-Module/MANUALS/19xx - M522 - 522A - P013 - 6-2.jpg : 'R15 Potentiometer 50K 'B' Clarostat WBS 10-053; R16 delete; R17 50K 'B' 10-053; R18 delete' (crop read)",
+    "MODULES/FILTERS/MODULES.FILTERS.M522-Equalizer-Module/OCR/19xx - M522 - 522A - P018 - 6-7.jpg.md : M522A 'R27 R28) Potentiometer 50K Clarostat WBS 10-053'",
+    "MODULES/RENAISSANCE/MODULES.RENAISSANCE.M922-Equalizer-Module/OCR/1995 - M922 - DOC - 14-152-02-003 - COMPONENT LAYOUT.wp.md : 'R4 Potentiometer 50K 10-053', 'R6 Potentiometer 50K 10-053'",
+    "MODULES/RENAISSANCE/MODULES.RENAISSANCE.M920/OCR/1997 - M920 - M920 - M920-2 - PCB.pcb.md : 'FREQ-H 10-053', 'FREQ-L 10-053'"
+   ]
+  },
+  {
+   "pn": "10-054",
+   "values": [
+    "50K"
+   ],
+   "taper": "B (linear)",
+   "build": "single",
+   "switch": false,
+   "detent": false,
+   "maker": "Clarostat",
+   "confidence": "high",
+   "notes": "Mono EQ frequency. The stereo version takes the dual 10-053 in the same position.",
+   "used_in": [
+    {
+     "module": "M522",
+     "refs": [
+      "R27"
+     ]
+    },
+    {
+     "module": "M522B",
+     "refs": []
+    }
+   ],
+   "evidence": [
+    "MODULES/FILTERS/MODULES.FILTERS.M522-Equalizer-Module/MANUALS/19xx - M522 - 522A - P014 - 6-3.jpg : 'R27 Potentiometer 50K 'B' Clarostat WBS 10-054; R28 delete' (image read)",
+    "MODULES/FILTERS/MODULES.FILTERS.M522B-Equalizer-Module/OCR/19xx - M522B - P11.jpg.md : 10-054 rows (OCR garbled, refs not legible)"
+   ]
+  },
+  {
+   "pn": "10-055",
+   "values": [
+    "5K"
+   ],
+   "taper": null,
+   "build": "dual",
+   "switch": false,
+   "detent": false,
+   "maker": "Clarostat",
+   "confidence": "medium",
+   "notes": "Stereo EQ boost/cut. Dual per the M472A/M522A bracketed pairs; M462C and M922 list single refs (both are stereo EQs, so the parts are probably still dual). The mono M522 uses 10-060 (single 5K) here. Taper not stated.",
+   "used_in": [
+    {
+     "module": "M472A",
+     "refs": [
+      "R4",
+      "R5",
+      "R23",
+      "R24",
+      "R34",
+      "R35"
+     ]
+    },
+    {
+     "module": "M522A",
+     "refs": [
+      "R4",
+      "R5",
+      "R23",
+      "R24",
+      "R34",
+      "R35"
+     ]
+    },
+    {
+     "module": "M462C / M562C",
+     "refs": [
+      "R1",
+      "R2",
+      "R3"
+     ]
+    },
+    {
+     "module": "M922 / M901 (14-152)",
+     "refs": [
+      "R1",
+      "R2",
+      "R3"
+     ]
+    },
+    {
+     "module": "M522B",
+     "refs": []
+    }
+   ],
+   "evidence": [
+    "MODULES/FILTERS/MODULES.FILTERS.M472A-Stereo-Equalizer-Module/MANUALS/1986 - M472A - P013 - 6-3.jpg : 'R4)/R5), R23)/R24), R34)/R35) Potentiometer 5K Clarostat WBS 10-055' (image read)",
+    "MODULES/FILTERS/MODULES.FILTERS.M462C-Stereo-Equalizer-Module/MANUALS/1985 - M462C - M462C562C - P017 - 6-4.jpg : 'R1, R2, R3 Potentiometer 5K Clarostat WBS 10-055' (crop read)",
+    "MODULES/RENAISSANCE/MODULES.RENAISSANCE.M922-Equalizer-Module/OCR/1995 - M922 - DOC - 14-152-02-003 - COMPONENT LAYOUT.wp.md : 'R1 Potentiometer 5K Clarostat 10-055; R2, R3 5K'"
+   ]
+  },
+  {
+   "pn": "10-056",
+   "values": [
+    "5K"
+   ],
+   "taper": "linear (B)",
+   "build": "dual (one pot covering R43/R44, stereo L/R pair)",
+   "switch": false,
+   "detent": false,
+   "maker": "Clarostat",
+   "confidence": "high",
+   "notes": "Stereo counterpart of the mono single 5K linear 10-060 (mono M522 lists R43 as 10-052 with R44 'delete').",
+   "used_in": [
+    {
+     "module": "M472A",
+     "refs": [
+      "R43",
+      "R44"
+     ]
+    },
+    {
+     "module": "M522A (stereo)",
+     "refs": [
+      "R43",
+      "R44"
+     ]
+    }
+   ],
+   "evidence": [
+    "MODULES/FILTERS/MODULES.FILTERS.M472A-Stereo-Equalizer-Module/MANUALS/1986 - M472A - P014 - 6-4.jpg : image read: 'R43) R44) Potentiometer 5K 'B' Clarostat WBS 10-056' (one bracketed entry for two refs)",
+    "MODULES/FILTERS/MODULES.FILTERS.M522-Equalizer-Module/OCR/19xx - M522 - 522A - P019 - 6-8.jpg.md : M522A STEREO EQUALIZER parts list 'R43 R4b(R44) Potentiometer 5k Clarostat WBS 10-056'",
+    "MODULES/FILTERS/MODULES.FILTERS.M522-Equalizer-Module/OCR/19xx - M522 - 522-06-002 - EQUALIZER MODULE COMPONENT LAYOUT.jpg.md : 'WBS 10-056' on 522-06-002 layout",
+    "MODULES/METER/MODULES.METER.M405P-Extended-Range-VU-Meter/OCR/1995 - M405P - ITEMIMP.TXT.docx.md : 'Item - 10-056 - Added' (no description)"
+   ]
+  },
+  {
+   "pn": "10-057",
+   "values": [
+    "50K"
+   ],
+   "taper": "linear (B)",
+   "build": "ganged multi-element (M472A brackets R15-R18 = 4 elements on one pot; likely quad / dual-concentric stereo)",
+   "switch": false,
+   "detent": false,
+   "maker": "Clarostat",
+   "confidence": "high",
+   "notes": "Value/taper/maker certain. Gang count inferred only from the M472A grouping of 4 refs; M462C lists one 10-057 per ref, so exact construction is not stated anywhere. Used as the mid-frequency control (FREQ-M) of WBS EQs.",
+   "used_in": [
+    {
+     "module": "M472A",
+     "refs": [
+      "R15",
+      "R16",
+      "R17",
+      "R18"
+     ]
+    },
+    {
+     "module": "M522A (stereo)",
+     "refs": [
+      "R15",
+      "R16",
+      "R17",
+      "R18"
+     ]
+    },
+    {
+     "module": "M462C",
+     "refs": [
+      "R4",
+      "R5",
+      "R6"
+     ]
+    },
+    {
+     "module": "M562C",
+     "refs": [
+      "R4",
+      "R5",
+      "R6"
+     ]
+    },
+    {
+     "module": "M922 / M901 (14-152 EQ board, 1995)",
+     "refs": [
+      "R5"
+     ]
+    },
+    {
+     "module": "M920",
+     "refs": [
+      "FREQ-M"
+     ]
+    }
+   ],
+   "evidence": [
+    "MODULES/FILTERS/MODULES.FILTERS.M472A-Stereo-Equalizer-Module/MANUALS/1986 - M472A - P013 - 6-3.jpg : image read: 'R15) R16) R17) R18) Potentiometer 50K 'B' Clarostat WBS 10-057'",
+    "MODULES/FILTERS/MODULES.FILTERS.M462C-Stereo-Equalizer-Module/MANUALS/1985 - M462C - M462C562C - P017 - 6-4.jpg : image read: R4, R5, R6 each 'Potentiometer 50K 'B' Clarostat WBS 10-057'",
+    "MODULES/FILTERS/MODULES.FILTERS.M522-Equalizer-Module/OCR/19xx - M522 - 522A - P018 - 6-7.jpg.md : M522A stereo 'R15) R16 R17) R18) Potentiometer 50k Clarostat WBS 10-057'",
+    "MODULES/RENAISSANCE/MODULES.RENAISSANCE.M922-Equalizer-Module/OCR/1995 - M922 - DOC - 14-152-02-003 - COMPONENT LAYOUT.wp.md : 'R5 \" 50K \" 10-057' (Clarostat; R4/R6 = 10-053)",
+    "MODULES/RENAISSANCE/MODULES.RENAISSANCE.M920/OCR/1997 - M920 - M920 - M920WORK - PCB.pcb.md : 'FREQ-M 10-057' (FREQ-L/FREQ-H = 10-053)",
+    "MODULES/METER/MODULES.METER.M405P-Extended-Range-VU-Meter/OCR/1995 - M405P - ITEMIMP.TXT.docx.md : 'Item - 10-057 - Added' (no description)"
+   ]
+  },
+  {
+   "pn": "10-059",
+   "values": [],
+   "taper": null,
+   "build": null,
+   "switch": false,
+   "detent": false,
+   "maker": null,
+   "confidence": "low",
+   "notes": "In the 1995 item master (ITEMIMP) with no description; no parts list or drawing names it.",
+   "used_in": [],
+   "evidence": [
+    "MODULES/METER/MODULES.METER.M405P-Extended-Range-VU-Meter/OCR/1995 - M405P - ITEMIMP.TXT.docx.md : 'Item - 10-059 - Added' only"
+   ]
+  },
+  {
+   "pn": "10-060",
+   "values": [
+    "5K"
+   ],
+   "taper": "linear (B / LIN)",
+   "build": "single",
+   "switch": false,
+   "detent": false,
+   "maker": "Clarostat",
+   "confidence": "high",
+   "notes": "Mono (single-gang) version of the stereo EQ level/boost-cut pots; the paired stereo refs are 'delete' in the mono lists.",
+   "used_in": [
+    {
+     "module": "M522 (mono)",
+     "refs": [
+      "R4",
+      "R23",
+      "R34"
+     ]
+    },
+    {
+     "module": "M522B (mono)",
+     "refs": [
+      "R1",
+      "R2",
+      "R3",
+      "R4"
+     ]
+    },
+    {
+     "module": "ST Series stereo console (1985, OB van parts list)",
+     "refs": []
+    }
+   ],
+   "evidence": [
+    "CONSOLE/CONSOLE.WBS-St-Series-Stereo-Console/1985 - ST - ward beck systems st console installation.pdf.md : 'Single 5K Linear Pot WBS 10-060'",
+    "MODULES/FILTERS/MODULES.FILTERS.M522B-Equalizer-Module/MANUALS/19xx - M522B - P11.jpg : image read: M522B MONO EQUALIZER R1-R4 'Potentiometer 5K Clarostat WBS 10-060'",
+    "MODULES/FILTERS/MODULES.FILTERS.M522-Equalizer-Module/OCR/19xx - M522 - 522A - P014 - 6-3.jpg.md : M522 MONO: R23 and R34 'Potentiometer 5k Clarostat WBS 10-060', R24/R35 'delete'",
+    "MODULES/FILTERS/MODULES.FILTERS.M522-Equalizer-Module/OCR/19xx - M522 - 522A - P013 - 6-2.jpg.md : R4 5k Clarostat WBS 10-060, R5 delete",
+    "MODULES/FILTERS/MODULES.FILTERS.M522-Equalizer-Module/OCR/19xx - M522 - 522-06-001 - EQUALIZER MODULE COMPONENT LAYOUT.jpg.md : 'R34 5k LIN WBS 10-060', 'R23 5k LIN'",
+    "MODULES/METER/MODULES.METER.M405P-Extended-Range-VU-Meter/OCR/1995 - M405P - ITEMIMP.TXT.docx.md : 'Item - 10-060 - Added'"
+   ]
+  },
+  {
+   "pn": "10-061",
+   "values": [
+    "300 ohm"
+   ],
+   "taper": "log",
+   "build": "quad",
+   "switch": false,
+   "detent": false,
+   "maker": null,
+   "confidence": "high",
+   "notes": "Low-impedance (300 ohm) log pot, quad gang, used as a console-level attenuator in ST-series consoles. No refs given (replaceable-parts list).",
+   "used_in": [
+    {
+     "module": "ST Series stereo console (1985)",
+     "refs": []
+    },
+    {
+     "module": "880134 CFTO ST console (1988)",
+     "refs": []
+    }
+   ],
+   "evidence": [
+    "CONSOLE/CONSOLE.WBS-St-Series-Stereo-Console/1985 - ST - ward beck systems st console installation.pdf.md : 'Quad 300 ohm Log Pot WBS 10-061' (beside 'Dual 300 ohm Log Pot WBS 10-012')",
+    "CONSOLE/CONSOLE.880134-CFTO-ST/880134 - CFTO ST/1988 - 880134 - CFTO TV Parts List 5.jpg.md : 'Quad 300 Ohm Log Pot WBS 10-061'",
+    "MODULES/METER/MODULES.METER.M405P-Extended-Range-VU-Meter/OCR/1995 - M405P - ITEMIMP.TXT.docx.md : 'Item - 10-061 - Added'"
+   ]
+  },
+  {
+   "pn": "10-065",
+   "values": [
+    "5K"
+   ],
+   "taper": null,
+   "build": "single (per channel; two per stereo M8204)",
+   "switch": false,
+   "detent": false,
+   "maker": "Clarostat",
+   "confidence": "medium",
+   "notes": "Taper never stated in any source (null). Gain/level pot on the 8200-series DA (trimmers on the same board are Bourns 3006P).",
+   "used_in": [
+    {
+     "module": "M8205",
+     "refs": [
+      "R14"
+     ]
+    },
+    {
+     "module": "M8205B",
+     "refs": [
+      "R14"
+     ]
+    },
+    {
+     "module": "M8204 / M8204A (M8205W board)",
+     "refs": []
+    },
+    {
+     "module": "M921",
+     "refs": [
+      "R100"
+     ]
+    }
+   ],
+   "evidence": [
+    "MODULES/AMPLIFIERS/MODULES.AMPLIFIERS.M8205-Audio-Distribution-Amplifier/OCR/1995 - M8205 - 8205-02-001 - COMPONENT LAYOUT.wp.md : 'R14 Potentiometer 5K Clarostat 10-065'",
+    "PRODUCTS/PRODUCTS.MF8200/M8205B/1995 - M8205B - 8205-02-003 - COMPONENT LAYOUT.wp.md : 'R14 Potentiometer 5K Clarostat 10-065'",
+    "MODULES/AMPLIFIERS/MODULES.AMPLIFIERS.M8204-Stereo-Audio-Distribution-Amplifier/OCR/1993 - M8204 - 14-265.pcb.md : '10-065 10-065' (two per board, refs not legible in OCR)",
+    "MODULES/RENAISSANCE/MODULES.RENAISSANCE.M921/OCR/1996 - M921 - 14-325.pcb.md : 'R100 10-065'",
+    "MODULES/METER/MODULES.METER.M405P-Extended-Range-VU-Meter/OCR/1995 - M405P - ITEMIMP.TXT.docx.md : 'Item - 10-065 - Added'"
+   ]
+  },
+  {
+   "pn": "10-066",
+   "values": [
+    "5K"
+   ],
+   "taper": "log (A)",
+   "build": "single",
+   "switch": false,
+   "detent": false,
+   "maker": null,
+   "confidence": "high",
+   "notes": "Same drawing: 10-046 and 10-036 are 5K (B) SENSITIVITY pots; 10-049 also present. Maker not named on the drawing. X14-271.dwg is the same schematic.",
+   "used_in": [
+    {
+     "module": "M7880 (SA14-271 audio assembly, M7882/M7883)",
+     "refs": [
+      "R72",
+      "R85",
+      "R118",
+      "R119",
+      "R120"
+     ]
+    }
+   ],
+   "evidence": [
+    "MODULES/COMMUNICATION/MODULES.COMMUNICATION.M7880-Intercom-System/MECHANICAL/1994 - M7880 - SA14-271.dwg : converted to DXF; each '10-066' label sits under '5K (A)' and a ref: R72 SIDETONE, R85, R118 (rear-panel optional speaker level ctl), R119, R120 (part-mute level ctl)",
+    "MODULES/COMMUNICATION/MODULES.COMMUNICATION.M7880-Intercom-System/OCR/1994 - M7880 - SA14-271.dwg.md : '390K 10-066 10-046 ... 10-036' (raw)",
+    "MODULES/METER/MODULES.METER.M405P-Extended-Range-VU-Meter/OCR/1995 - M405P - ITEMIMP.TXT.docx.md : 'Item - 10-066 - Added'"
+   ]
+  },
+  {
+   "pn": "10-067",
+   "values": [
+    "5K"
+   ],
+   "taper": "log (A)",
+   "build": "single with switch (SW1 is 'Part of R1')",
+   "switch": true,
+   "detent": false,
+   "maker": "Clarostat",
+   "confidence": "high",
+   "notes": "Index hit in M463 (1974 Submaster pdf.md) is an OCR error: page 4-2 image read shows 'WBS 10-007' for R1-R3 and R4-R6, not 10-067.",
+   "used_in": [
+    {
+     "module": "M7880 / microCOM / microCOM II (14-172 assembly)",
+     "refs": [
+      "R1",
+      "SW1"
+     ]
+    }
+   ],
+   "evidence": [
+    "MODULES/COMMUNICATION/MODULES.COMMUNICATION.M7880-Intercom-System/OCR/19xx - M7880 - DOC - M7880 - 14-172-02-004 - COMPONENT LAYOUT.wp.md : 'R1 Potentiometer 5K 'A' Clarostat WBS 10-067 ... SW1 (Part of R1)'",
+    "PRODUCTS/PRODUCTS.MICRO/microCOM/19xx - microCOM - DOC - M7880 - 14-172-02-004 - COMPONENT LAYOUT.wp.md : same list",
+    "MODULES/METER/MODULES.METER.M405P-Extended-Range-VU-Meter/OCR/1995 - M405P - ITEMIMP.TXT.docx.md : 'Item - 10-067 - Added'"
+   ]
+  },
+  {
+   "pn": "10-068",
+   "values": [
+    "5K"
+   ],
+   "taper": "linear",
+   "build": "4x5K linear + 1x5K stacked (5 elements)",
+   "switch": false,
+   "detent": false,
+   "maker": null,
+   "confidence": "medium",
+   "notes": "No module usage found in the index.",
+   "used_in": [],
+   "evidence": [
+    "MODULES/METER/MODULES.METER.M405P-Extended-Range-VU-Meter/OCR/1995 - M405P - ITEMIMP.TXT.docx.md : '10-068 POTENTIOMETER POT,4 X 5K LINEAR +1 X 5' (description truncated; taper of 5th element cut off)"
+   ]
+  },
+  {
+   "pn": "10-070",
+   "values": [],
+   "taper": null,
+   "build": null,
+   "switch": false,
+   "detent": false,
+   "maker": null,
+   "confidence": "low",
+   "notes": "In the 1995 item master (ITEMIMP) with no description; no parts list or drawing names it.",
+   "used_in": [],
+   "evidence": [
+    "MODULES/METER/MODULES.METER.M405P-Extended-Range-VU-Meter/OCR/1995 - M405P - ITEMIMP.TXT.docx.md : 'Item - 10-070 - Added' only"
+   ]
+  },
+  {
+   "pn": "10-071",
+   "values": [],
+   "taper": null,
+   "build": null,
+   "switch": false,
+   "detent": false,
+   "maker": null,
+   "confidence": "low",
+   "notes": "In the 1995 item master (ITEMIMP) with no description; no parts list or drawing names it.",
+   "used_in": [],
+   "evidence": [
+    "MODULES/METER/MODULES.METER.M405P-Extended-Range-VU-Meter/OCR/1995 - M405P - ITEMIMP.TXT.docx.md : 'Item - 10-071 - Added' only"
+   ]
+  },
+  {
+   "pn": "10-072",
+   "values": [
+    "5K"
+   ],
+   "taper": null,
+   "build": "dual",
+   "switch": false,
+   "detent": false,
+   "maker": "Clarostat (M901B/M901C, POD5); Piher (M905B list)",
+   "confidence": "high",
+   "notes": "Taper not stated anywhere. Two makers listed for the same WBS number.",
+   "used_in": [
+    {
+     "module": "M901B",
+     "refs": [
+      "R77"
+     ]
+    },
+    {
+     "module": "M901C",
+     "refs": [
+      "R77"
+     ]
+    },
+    {
+     "module": "M905B (SA14-273 10x1 stereo selector)",
+     "refs": [
+      "R22",
+      "R43",
+      "R60",
+      "R95"
+     ]
+    },
+    {
+     "module": "POD5 / POD5A",
+     "refs": [
+      "R47",
+      "R91"
+     ]
+    }
+   ],
+   "evidence": [
+    "MODULES/METER/MODULES.METER.M405P-Extended-Range-VU-Meter/OCR/1995 - M405P - ITEMIMP.TXT.docx.md : '10-072 POTENTIOMETER POT,DUAL 5K OHM'",
+    "MODULES/RENAISSANCE/MODULES.RENAISSANCE.M901B-Mic-Input-Module/OCR/1995 - M901B - 14-280-02-001 - SA14-280 - INPUT AMPLIFIER - ASSEMBLY.wp.md : 'R77 Potentiometer 5K Clarostat 10-072'",
+    "MODULES/RENAISSANCE/MODULES.RENAISSANCE.M905B-Studio-Monitor-Module/OCR/1994 - M905B - M905B - 14-273-02-001 - SA14-273 - 10X1 STEREO SELECTOR - ASSEMBLY.wp.md : 'R22/R43/R60/R95 Potentiometer 5K Piher 10-072'",
+    "PRODUCTS/PRODUCTS.PODS/POD5/SCHEMATICS/ORCAD/POD5/ORCAD/POD5.BOM : 'R47,R91 10-072'; POD5 component layout: 'R47 5K Potentiometer Clarostat 10-072'"
+   ]
+  },
+  {
+   "pn": "10-073",
+   "values": [
+    "5K"
+   ],
+   "taper": null,
+   "build": "single",
+   "switch": false,
+   "detent": false,
+   "maker": "Clarostat",
+   "confidence": "high",
+   "notes": "Taper not stated.",
+   "used_in": [
+    {
+     "module": "M901B",
+     "refs": [
+      "R66"
+     ]
+    },
+    {
+     "module": "M901C",
+     "refs": [
+      "R66"
+     ]
+    },
+    {
+     "module": "M405M",
+     "refs": [
+      "R1 (speaker level)"
+     ]
+    }
+   ],
+   "evidence": [
+    "MODULES/METER/MODULES.METER.M405P-Extended-Range-VU-Meter/OCR/1995 - M405P - ITEMIMP.TXT.docx.md : '10-073 POTENTIOMETER POT,SINGLE 5K OHM'",
+    "MODULES/RENAISSANCE/MODULES.RENAISSANCE.M901C-Line-Input-Module/OCR/1996 - M901C - 14-281-02-001 - SA14-281 - INPUT AMPLIFIER - ASSEMBLY.wp.md : 'R66 Potentiometer 5K Clarostat 10-073'",
+    "MODULES/METER/MODULES.METER.M405M-Extended-Range-VU-Monitoring-System/OCR/1995 - M405M - 14-292-02-003 - 3 P1 CONNECTOR 3-1 - LAYOUT.wp.md : 'R1 Speaker Level Clarostat WBS 10-073'"
+   ]
+  },
+  {
+   "pn": "10-075",
+   "values": [
+    "10K"
+   ],
+   "taper": null,
+   "build": "dual",
+   "switch": false,
+   "detent": false,
+   "maker": "Clarostat",
+   "confidence": "high",
+   "notes": "Taper not stated.",
+   "used_in": [
+    {
+     "module": "M901B",
+     "refs": [
+      "R36"
+     ]
+    },
+    {
+     "module": "M901C",
+     "refs": [
+      "R36"
+     ]
+    }
+   ],
+   "evidence": [
+    "MODULES/METER/MODULES.METER.M405P-Extended-Range-VU-Meter/OCR/1995 - M405P - ITEMIMP.TXT.docx.md : '10-075 POTENTIOMETER POT,DUAL 10K OHM'",
+    "MODULES/RENAISSANCE/MODULES.RENAISSANCE.M901B-Mic-Input-Module/OCR/1995 - M901B - 14-280-02-001 - SA14-280 - INPUT AMPLIFIER - ASSEMBLY.wp.md : 'R36 Potentiometer 10K Clarostat 10-075'",
+    "MODULES/RENAISSANCE/MODULES.RENAISSANCE.M901C-Line-Input-Module/OCR/1996 - M901C - 14-281-02-001 - SA14-281 - INPUT AMPLIFIER - ASSEMBLY.wp.md : 'R36 Potentiometer 10K Clarostat 10-075'"
+   ]
+  },
+  {
+   "pn": "10-076",
+   "values": [
+    "10K"
+   ],
+   "taper": null,
+   "build": "single",
+   "switch": false,
+   "detent": false,
+   "maker": null,
+   "confidence": "high",
+   "notes": "Taper and maker not stated.",
+   "used_in": [
+    {
+     "module": "M921",
+     "refs": [
+      "R99"
+     ]
+    }
+   ],
+   "evidence": [
+    "MODULES/METER/MODULES.METER.M405P-Extended-Range-VU-Meter/OCR/1995 - M405P - ITEMIMP.TXT.docx.md : '10-076 POTENTIOMETER POT,SINGLE 10K OHM'",
+    "MODULES/RENAISSANCE/MODULES.RENAISSANCE.M921/OCR/1996 - M921 - 14-325.pcb.md : 'R99 10-076' (PCB netlist footprint field)"
+   ]
+  },
+  {
+   "pn": "10-079",
+   "values": [
+    "10K"
+   ],
+   "taper": "log (A)",
+   "build": "dual",
+   "switch": false,
+   "detent": false,
+   "maker": "TOCOS",
+   "confidence": "high",
+   "notes": "1994 R2K use predates RoHS/TOCOS spec; maker for that era unknown. The 2015 ERP text itself was not found as a text file in the repo by grep.",
+   "used_in": [
+    {
+     "module": "R2K console (R203, 1994) control-room monitor level",
+     "refs": [
+      "R? (unannotated, dual: U22A/U22B -> U17/U18 SSM2142)"
+     ]
+    },
+    {
+     "module": "POD6 (sold wired; 10-079PCB stereo volume control PCB)",
+     "refs": []
+    },
+    {
+     "module": "Euro Rack Mixer routing REV 2/REV 3 (2014-15)",
+     "refs": [
+      "MAIN-PAN",
+      "CUE1-PAN",
+      "SENS"
+     ]
+    }
+   ],
+   "evidence": [
+    "2015 ERP export (per caller): 'RoHS Potentiometer - Dual 10K Log TOCOS'",
+    "CONSOLE/MODEL/CONSOLE.MODEL.R-series-Renaissance/R2K/1994 - R2K - R203 Iss1 Page 3 (1).pdf : rendered and read: dual-section pot 'R? 10-079' with CW marks feeding two SSM2142 line drivers",
+    "CONSOLE/CONSOLE.EuroConsole/MECHANICAL/Euro Rack Mixer (2014-15, APK)/EURO - ROUTING/WBS-Euro Routing/REV 3/EURO RACK REV 3.sch : parts MAIN-PAN, CUE1-PAN, SENS deviceset 'WBS_10-079_POT'"
+   ]
+  },
+  {
+   "pn": "10-080",
+   "values": [
+    "10K"
+   ],
+   "taper": "linear (B)",
+   "build": "dual",
+   "switch": false,
+   "detent": true,
+   "maker": null,
+   "confidence": "high",
+   "notes": "",
+   "used_in": [
+    {
+     "module": "Big VU Meter REV 5 (EuroConsole)",
+     "refs": [
+      "POT_A4",
+      "POT_A5"
+     ]
+    }
+   ],
+   "evidence": [
+    "2015 ERP export (per caller): 'Potentiometer Dual 10K Linear Taper with Center Detent'",
+    "CONSOLE/CONSOLE.EuroConsole/KICAD/Big_VU_Meter_REV5/Big_VU_Meter_REV5.kicad_sch : POT_A4, POT_A5 Value '10-080'",
+    "CONSOLE/CONSOLE.EuroConsole/README.md : 'Two WBS 10-080 pots set the ceiling'"
+   ]
+  },
+  {
+   "pn": "10-081",
+   "values": [
+    "10K"
+   ],
+   "taper": "log (A)",
+   "build": "dual with dual switch",
+   "switch": true,
+   "detent": false,
+   "maker": "TOCOS",
+   "confidence": "high",
+   "notes": "EuroConsole README calls the B300 parts '4 encoders (WBS 10-081)'; the schematic symbol is a dual pot + dual switch, so README wording is loose.",
+   "used_in": [
+    {
+     "module": "Encoder PCB 17.2 / B300_Main (EuroConsole)",
+     "refs": [
+      "SKY_POT1",
+      "EARTH_POT1",
+      "SUN_POT1",
+      "GRASS_POT1"
+     ]
+    },
+    {
+     "module": "Euro Rack Mixer routing REV 2/REV 3 (2014-15)",
+     "refs": [
+      "AUX1",
+      "AUX2",
+      "AUX3",
+      "AUX4",
+      "CUE1-VOL / CUEVOL"
+     ]
+    }
+   ],
+   "evidence": [
+    "2015 ERP export (per caller): 'Potentiometer Dual 10K with Switch, Logarithmic, TOCOS'",
+    "CONSOLE/CONSOLE.EuroConsole/KICAD/Encoder_PCB_17.2/Encoder_PCB_17.2_2.kicad_sch : symbol 'WBS_10-081_DUALPOT+DUALSWITCH', refs SKY_POT1, EARTH_POT1, SUN_POT1, GRASS_POT1",
+    "CONSOLE/CONSOLE.EuroConsole/MECHANICAL/Euro Rack Mixer (2014-15, APK)/EURO - ROUTING/WBS-Euro Routing/REV 3/EURO RACK REV 3.sch : AUX1-AUX4, CUEVOL deviceset 'WBS_10-081_DUALPOT+DUALSWITCH'"
+   ]
+  }
+ ],
+ "pot_numbers_unused": [
+  "10-010",
+  "10-016",
+  "10-018",
+  "10-021",
+  "10-024",
+  "10-030",
+  "10-031",
+  "10-041",
+  "10-051"
+ ],
+ "pot_misreads": [
+  {
+   "pn": "10-000",
+   "is": "10-008",
+   "note": "NOT A REAL PART NUMBER: OCR misread of WBS 10-008. No 10-000 exists in the archive."
+  },
+  {
+   "pn": "10-006",
+   "is": "10-008",
+   "note": "NOT A REAL PART NUMBER in the archive: OCR misread of WBS 10-008."
+  }
+ ],
+ "knobs": [
+  {
+   "pn": "020-2225",
+   "description": "Knob 10mm Black with 1/8 in. Shaft and no line Elma",
+   "catalogue": "RoHS 10mm Black Elma Knob with 1/8 in. Shaft and no line",
+   "category": "Hardware / Knobs and Knob Caps / LEGACY",
+   "source": "ERP parts list, 2015",
+   "maker": "Elma",
+   "status": "LEGACY"
+  },
+  {
+   "pn": "020-3225",
+   "description": "Knob 14.5mm Black with 1/8 in. Shaft and no line Elma",
+   "catalogue": "RoHS 14.5mm Black Elma Knob with 1/8 in. Shaft and no line",
+   "category": "Hardware / Knobs and Knob Caps / LEGACY",
+   "source": "ERP parts list, 2015",
+   "maker": "Elma",
+   "status": "CURRENT"
+  },
+  {
+   "pn": "020-3620",
+   "used_in": [
+    "M490F-Stereo-Input-Module"
+   ],
+   "maker": "Elma",
+   "description": ""
+  },
+  {
+   "pn": "021-1220",
+   "maker": "Elma",
+   "status": "LEGACY",
+   "description": "KNOB / 9mm - 1/8\" / GLOSSY / BLACK / TOP",
+   "source": "Vintage Parts price list",
+   "used_in": [
+    "M462-Equalizer-Module",
+    "M609-Remote-Sensitivity-Distribution-Amplifier",
+    "M612A-Audio-Distribution-Amplifier"
+   ]
+  },
+  {
+   "pn": "021-1225",
+   "maker": "Elma",
+   "status": "LEGACY",
+   "description": "KNOB / 9mm - 1/8\" / MATT / BLACK / TOP",
+   "source": "Vintage Parts price list",
+   "item_master": true
+  },
+  {
+   "pn": "021-2220",
+   "maker": "Elma",
+   "status": "LEGACY",
+   "description": "KNOB / 10mm - 1/8\" / GLOSSY / BLACK",
+   "source": "Vintage Parts price list",
+   "used_in": [
+    "M462C-Stereo-Equalizer-Module",
+    "M475A-Stereo-Monitor-Module",
+    "M562C-Stereo-Equalizer-Module"
+   ]
+  },
+  {
+   "pn": "021-2225",
+   "description": "Knob 10mm Black with 1/8 in. Shaft and White line Elma",
+   "catalogue": "RoHS 10mm Black Elma Knob with 1/8 in. Shaft and white line",
+   "category": "Hardware / Knobs and Knob Caps / LEGACY",
+   "source": "ERP parts list, 2015",
+   "maker": "Elma",
+   "status": "CURRENT",
+   "used_in": [
+    "D8212F",
+    "M445-Extended-Range-Meter",
+    "M462C-Stereo-Equalizer-Module",
+    "M472A-Stereo-Equalizer-Module",
+    "M520A-Mono-Input-Module",
+    "M521A-Stereo-Input-Module",
+    "M522-Equalizer-Module",
+    "M522B-Equalizer-Module",
+    "M523-Stereo-Submaster-Module",
+    "M562C-Stereo-Equalizer-Module",
+    "M7880-Intercom-System",
+    "M7880H-Intercom-Module",
+    "M8205-Audio-Distribution-Amplifier",
+    "M8205B",
+    "M901-Input-Module",
+    "M905B-Studio-Monitor-Module",
+    "M922-Equalizer-Module",
+    "microCOM",
+    "microCOM II"
+   ],
+   "item_master": true
+  },
+  {
+   "pn": "021-2520",
+   "used_in": [
+    "M405-Extended-Range-VU-Meter"
+   ],
+   "maker": "Elma",
+   "description": ""
+  },
+  {
+   "pn": "021-3225",
+   "item_master": true,
+   "maker": "Elma",
+   "description": ""
+  },
+  {
+   "pn": "021-3520",
+   "maker": "Elma",
+   "status": "LEGACY",
+   "description": "KNOB / 14.5mm - 1/4\" / GLOSSY / BLACK",
+   "source": "Vintage Parts price list",
+   "used_in": [
+    "880651-TVO-M1204B",
+    "L1202A",
+    "M453A-Cue-Amplifier",
+    "M462-Equalizer-Module",
+    "M467-Noise-Gate-and-Meter-Module",
+    "M471C-Stereo-Input-Module",
+    "M475A-Stereo-Monitor-Module",
+    "M490F-Stereo-Input-Module",
+    "M490N-Stereo-Input-Module",
+    "M609-Remote-Sensitivity-Distribution-Amplifier"
+   ]
+  },
+  {
+   "pn": "021-3525",
+   "maker": "Elma",
+   "status": "LEGACY",
+   "description": "KNOB / 14.5mm - 1/4\" / MATT / BLACK",
+   "source": "Vintage Parts price list",
+   "used_in": [
+    "M462-Equalizer-Module",
+    "M467-Noise-Gate-and-Meter-Module",
+    "M529-Communications-Module",
+    "M7880-Intercom-System",
+    "WBS-St-Series-Stereo-Console",
+    "microCOM",
+    "microCOM II"
+   ],
+   "item_master": true
+  },
+  {
+   "pn": "021-4104",
+   "used_in": [
+    "M463LA-Submaster-Module"
+   ],
+   "maker": "Elma",
+   "description": ""
+  },
+  {
+   "pn": "021-4520",
+   "used_in": [
+    "790236-Maryland-L3242A"
+   ],
+   "maker": "Elma",
+   "description": ""
+  },
+  {
+   "pn": "021-4525",
+   "used_in": [
+    "880134-CFTO-ST"
+   ],
+   "item_master": true,
+   "maker": "Elma",
+   "description": ""
+  },
+  {
+   "pn": "021-5520",
+   "used_in": [
+    "M405-Extended-Range-VU-Meter"
+   ],
+   "maker": "Elma",
+   "description": ""
+  },
+  {
+   "pn": "021-5525",
+   "item_master": true,
+   "maker": "Elma",
+   "description": ""
+  },
+  {
+   "pn": "023-2220",
+   "maker": "Elma",
+   "status": "LEGACY",
+   "description": "KNOB / 10mm - 1/8\" / GLOSSY / BLACK / WING",
+   "source": "Vintage Parts price list",
+   "used_in": [
+    "M471C-Stereo-Input-Module"
+   ]
+  },
+  {
+   "pn": "023-2225",
+   "description": "Knob 10mm Black with 1/8 in. Shaft with wing and White line Elma",
+   "catalogue": "RoHS 10mm Black Elma Knob with 1/8 in. Shaft with wing and white line",
+   "category": "Hardware / Knobs and Knob Caps / LEGACY",
+   "source": "ERP parts list, 2015",
+   "maker": "Elma",
+   "status": "LEGACY",
+   "used_in": [
+    "M520A-Mono-Input-Module",
+    "M521-Stereo-Input-Module",
+    "M521A-Stereo-Input-Module",
+    "M523-Stereo-Submaster-Module",
+    "M529-Communications-Module"
+   ],
+   "item_master": true
+  },
+  {
+   "pn": "023-2325",
+   "item_master": true,
+   "maker": "Elma",
+   "description": ""
+  },
+  {
+   "pn": "023-3220",
+   "used_in": [
+    "M490M-Stereo-Input-Module",
+    "M490N-Stereo-Input-Module",
+    "SA14-120-Stereo-Preamplifier"
+   ],
+   "maker": "Elma",
+   "description": ""
+  },
+  {
+   "pn": "023-3225",
+   "item_master": true,
+   "maker": "Elma",
+   "description": ""
+  },
+  {
+   "pn": "023-3520",
+   "maker": "Elma",
+   "status": "LEGACY",
+   "description": "KNOB / 14.5mm - 1/4\" / GLOSSY / BLACK / WING",
+   "source": "Vintage Parts price list",
+   "used_in": [
+    "M459-Effects-Switcher-Module",
+    "M462-Equalizer-Module",
+    "M462C-Stereo-Equalizer-Module",
+    "M471C-Stereo-Input-Module",
+    "M473B-Stereo-Submaster-Module",
+    "M490F-Stereo-Input-Module",
+    "M490L-Stereo-Input-Module",
+    "M562C-Stereo-Equalizer-Module"
+   ],
+   "item_master": true
+  },
+  {
+   "pn": "023-3525",
+   "maker": "Elma",
+   "status": "LEGACY",
+   "description": "KNOB / 14.5mm - 1/4\" / MATT / BLACK / WING",
+   "source": "Vintage Parts price list",
+   "used_in": [
+    "880651-TVO-M1204B",
+    "M462-Equalizer-Module",
+    "M462C-Stereo-Equalizer-Module",
+    "M472A-Stereo-Equalizer-Module",
+    "M522-Equalizer-Module",
+    "M522B-Equalizer-Module",
+    "M562C-Stereo-Equalizer-Module",
+    "M901-Input-Module",
+    "M922-Equalizer-Module"
+   ],
+   "item_master": true
+  },
+  {
+   "pn": "023-4520",
+   "used_in": [
+    "M405-Extended-Range-VU-Meter"
+   ],
+   "maker": "Elma",
+   "description": ""
+  },
+  {
+   "pn": "023-4525",
+   "item_master": true,
+   "maker": "Elma",
+   "description": ""
+  },
+  {
+   "pn": "S150-250-BLACK",
+   "description": "Knob 15mm Matte Black 1/4\" S.DIA",
+   "catalogue": "KNOB 15MM MATT BLACK 1/4 S.DIA",
+   "category": "Hardware / Knobs and Knob Caps / Current",
+   "source": "ERP parts list, 2015",
+   "status": "CURRENT"
+  },
+  {
+   "pn": "S151-125-BLACK",
+   "description": "Knob 15mm Matte Black 1/8\" S.DIA",
+   "catalogue": "KNOB 15MM MATT BLACK 1/8 S.DIA",
+   "category": "Hardware / Knobs and Knob Caps / Current",
+   "source": "ERP parts list, 2015",
+   "status": "CURRENT"
+  }
+ ],
+ "knob_caps": [
+  {
+   "pn": "040-1025",
+   "description": "Knob Cap 7mm Matte Black without line for 10mm knob Elma",
+   "catalogue": "RoHS 7mm Matte Black Elma Cap without line for 10mm knob",
+   "category": "Hardware / Knobs and Knob Caps / Current",
+   "source": "ERP parts list, 2015",
+   "maker": "Elma",
+   "status": "CURRENT"
+  },
+  {
+   "pn": "040-1035",
+   "maker": "Elma",
+   "status": "NOS",
+   "description": "CAP / 7mm / MATT / RED / NO LINE",
+   "source": "Vintage Parts price list"
+  },
+  {
+   "pn": "040-1055",
+   "description": "Knob Cap 7mm Matte Yellow without line for 10mm knob Elma",
+   "catalogue": "RoHS 7mm Matte Yellow Elma Cap without line for 10mm knob",
+   "category": "Hardware / Knobs and Knob Caps / LEGACY",
+   "source": "ERP parts list, 2015",
+   "maker": "Elma",
+   "status": "NOS"
+  },
+  {
+   "pn": "040-1065",
+   "description": "Knob Cap 7mm Matte Green without line for 10mm knob Elma",
+   "catalogue": "RoHS 7mm Matte Green Elma Cap without line for 10mm knob",
+   "category": "Hardware / Knobs and Knob Caps / Current",
+   "source": "ERP parts list, 2015",
+   "maker": "Elma",
+   "status": "CURRENT"
+  },
+  {
+   "pn": "040-1610",
+   "maker": "Elma",
+   "status": "LEGACY",
+   "description": "CAP / 7mm / MATT / GREY / WITH LINE",
+   "source": "Vintage Parts price list",
+   "used_in": [
+    "M471C-Stereo-Input-Module"
+   ]
+  },
+  {
+   "pn": "040-1615",
+   "description": "Knob Cap 7mm Matte Grey with line for 10mm knob Elma",
+   "catalogue": "RoHS 7mm Matte Grey Elma Cap with line for 10mm knob",
+   "category": "Hardware / Knobs and Knob Caps / LEGACY",
+   "source": "ERP parts list, 2015",
+   "used_in": [
+    "D8212F",
+    "M445-Extended-Range-Meter",
+    "M520A-Mono-Input-Module",
+    "M529-Communications-Module",
+    "M8205-Audio-Distribution-Amplifier",
+    "M8205B"
+   ],
+   "item_master": true,
+   "maker": "Elma",
+   "status": "LEGACY"
+  },
+  {
+   "pn": "040-1620",
+   "maker": "Elma",
+   "status": "LEGACY",
+   "description": "CAP / 7mm / GLOSSY / BLACK / WITH LINE",
+   "source": "Vintage Parts price list",
+   "used_in": [
+    "M471C-Stereo-Input-Module",
+    "M609-Remote-Sensitivity-Distribution-Amplifier",
+    "M612A-Audio-Distribution-Amplifier"
+   ]
+  },
+  {
+   "pn": "040-1625",
+   "description": "Knob Cap 7mm Matte Black with line for 10mm knob Elma",
+   "catalogue": "RoHS 7mm Matte Black Elma Cap with line for 10mm knob",
+   "category": "Hardware / Knobs and Knob Caps / LEGACY",
+   "source": "ERP parts list, 2015",
+   "maker": "Elma",
+   "status": "LEGACY",
+   "used_in": [
+    "M520A-Mono-Input-Module",
+    "M7880-Intercom-System",
+    "M7880H-Intercom-Module",
+    "M905B-Studio-Monitor-Module",
+    "microCOM",
+    "microCOM II"
+   ],
+   "item_master": true
+  },
+  {
+   "pn": "040-1630",
+   "maker": "Elma",
+   "status": "LEGACY",
+   "description": "CAP / 7mm / GLOSSY / RED / WITH LINE",
+   "source": "Vintage Parts price list",
+   "used_in": [
+    "M462-Equalizer-Module",
+    "M462C-Stereo-Equalizer-Module",
+    "M475A-Stereo-Monitor-Module",
+    "M562C-Stereo-Equalizer-Module"
+   ]
+  },
+  {
+   "pn": "040-1635",
+   "description": "Knob Cap 7mm Matte Red with line for 10mm knob Elma",
+   "catalogue": "RoHS 7mm Matte Red Elma Cap with line for 10mm knob",
+   "category": "Hardware / Knobs and Knob Caps / LEGACY",
+   "source": "ERP parts list, 2015",
+   "maker": "Elma",
+   "status": "LEGACY",
+   "used_in": [
+    "M462-Equalizer-Module",
+    "M462C-Stereo-Equalizer-Module",
+    "M522-Equalizer-Module",
+    "M522B-Equalizer-Module",
+    "M562C-Stereo-Equalizer-Module",
+    "M901-Input-Module",
+    "M922-Equalizer-Module"
+   ],
+   "item_master": true
+  },
+  {
+   "pn": "040-1650",
+   "maker": "Elma",
+   "status": "LEGACY",
+   "description": "CAP / 7mm / GLOSSY / YELLOW / WITH LINE",
+   "source": "Vintage Parts price list",
+   "used_in": [
+    "M462-Equalizer-Module",
+    "M462C-Stereo-Equalizer-Module"
+   ]
+  },
+  {
+   "pn": "040-1655",
+   "description": "Knob Cap 7mm Matte Yellow with line for 10mm knob Elma",
+   "catalogue": "RoHS 7mm Matte Yellow Elma Cap with line for 10mm knob",
+   "category": "Hardware / Knobs and Knob Caps / LEGACY",
+   "source": "ERP parts list, 2015",
+   "maker": "Elma",
+   "status": "LEGACY",
+   "used_in": [
+    "M462-Equalizer-Module",
+    "M462C-Stereo-Equalizer-Module",
+    "M522-Equalizer-Module",
+    "M522B-Equalizer-Module",
+    "M562C-Stereo-Equalizer-Module",
+    "M901-Input-Module",
+    "M922-Equalizer-Module"
+   ],
+   "item_master": true
+  },
+  {
+   "pn": "040-1660",
+   "maker": "Elma",
+   "status": "LEGACY",
+   "description": "CAP / 7mm / GLOSSY / GREEN / WITH LINE",
+   "source": "Vintage Parts price list",
+   "used_in": [
+    "M462-Equalizer-Module",
+    "M462C-Stereo-Equalizer-Module",
+    "M562C-Stereo-Equalizer-Module"
+   ]
+  },
+  {
+   "pn": "040-1665",
+   "description": "Knob Cap 7mm Matte Green with line for 10mm knob Elma",
+   "catalogue": "RoHS 7mm Matte Green Elma Cap with line for 10mm knob",
+   "category": "Hardware / Knobs and Knob Caps / LEGACY",
+   "source": "ERP parts list, 2015",
+   "maker": "Elma",
+   "status": "LEGACY",
+   "used_in": [
+    "M462-Equalizer-Module",
+    "M462C-Stereo-Equalizer-Module",
+    "M522-Equalizer-Module",
+    "M522B-Equalizer-Module",
+    "M901-Input-Module",
+    "M922-Equalizer-Module"
+   ],
+   "item_master": true
+  },
+  {
+   "pn": "040-2515",
+   "used_in": [
+    "M462-Equalizer-Module"
+   ],
+   "maker": "Elma",
+   "description": ""
+  },
+  {
+   "pn": "040-3020",
+   "used_in": [
+    "M459-Effects-Switcher-Module"
+   ],
+   "maker": "Elma",
+   "description": ""
+  },
+  {
+   "pn": "040-3025",
+   "description": "Knob Cap 10mm Matte Black without line for 14.5mm knob Elma",
+   "catalogue": "RoHS 10mm Matte Black Elma Cap without line for 14.5mm knob",
+   "category": "Hardware / Knobs and Knob Caps / LEGACY",
+   "source": "ERP parts list, 2015",
+   "maker": "Elma",
+   "status": "NOS"
+  },
+  {
+   "pn": "040-3035",
+   "description": "Knob Cap 10mm Matte Red without line for 14.5mm knob Elma",
+   "catalogue": "RoHS 10mm Matte Red Elma Cap without line for 14.5mm knob",
+   "category": "Hardware / Knobs and Knob Caps / LEGACY",
+   "source": "ERP parts list, 2015",
+   "maker": "Elma",
+   "status": "LEGACY"
+  },
+  {
+   "pn": "040-3055",
+   "description": "Knob Cap 10mm Matte Yellow without line for 14.5mm knob Elma",
+   "catalogue": "RoHS 10mm Matte Yellow Elma Cap without line for 14.5mm knob",
+   "category": "Hardware / Knobs and Knob Caps / LEGACY",
+   "source": "ERP parts list, 2015",
+   "maker": "Elma",
+   "status": "LEGACY"
+  },
+  {
+   "pn": "040-3065",
+   "description": "Knob Cap 10mm Matte Green without line for 14.5mm knob Elma",
+   "catalogue": "RoHS 10mm Matte Green Elma Cap without line for 14.5mm knob",
+   "category": "Hardware / Knobs and Knob Caps / Current",
+   "source": "ERP parts list, 2015",
+   "maker": "Elma",
+   "status": "CURRENT"
+  },
+  {
+   "pn": "040-3610",
+   "maker": "Elma",
+   "status": "LEGACY",
+   "description": "CAP / 10mm / GLOSSY / GREY / WITH LINE",
+   "source": "Vintage Parts price list",
+   "used_in": [
+    "L1202A",
+    "M475A-Stereo-Monitor-Module"
+   ]
+  },
+  {
+   "pn": "040-3615",
+   "description": "Knob Cap 10mm Matte Grey with line for 14.5mm knob Elma",
+   "catalogue": "RoHS 10mm Matte Grey Elma Cap with line for 14.5mm knob",
+   "category": "Hardware / Knobs and Knob Caps / LEGACY",
+   "source": "ERP parts list, 2015",
+   "maker": "Elma",
+   "status": "LEGACY",
+   "item_master": true
+  },
+  {
+   "pn": "040-3620",
+   "maker": "Elma",
+   "status": "LEGACY",
+   "description": "CAP / 10mm / GLOSSY / BLACK / WITH LINE",
+   "source": "Vintage Parts price list",
+   "used_in": [
+    "M453A-Cue-Amplifier",
+    "M467-Noise-Gate-and-Meter-Module",
+    "M471C-Stereo-Input-Module",
+    "M473B-Stereo-Submaster-Module",
+    "M490F-Stereo-Input-Module",
+    "M490M-Stereo-Input-Module",
+    "M490N-Stereo-Input-Module",
+    "M497A-Dual-Master-Module",
+    "M609-Remote-Sensitivity-Distribution-Amplifier"
+   ]
+  },
+  {
+   "pn": "040-3625",
+   "description": "Knob Cap 10mm Matte Black with line for 14.5mm knob Elma",
+   "catalogue": "RoHS 10mm Matte Black Elma Cap with line for 14.5mm knob",
+   "category": "Hardware / Knobs and Knob Caps / LEGACY",
+   "source": "ERP parts list, 2015",
+   "maker": "Elma",
+   "status": "LEGACY",
+   "used_in": [
+    "880651-TVO-M1204B",
+    "M467-Noise-Gate-and-Meter-Module",
+    "M529-Communications-Module",
+    "M7880-Intercom-System",
+    "WBS-St-Series-Stereo-Console",
+    "microCOM",
+    "microCOM II"
+   ],
+   "item_master": true
+  },
+  {
+   "pn": "040-3630",
+   "maker": "Elma",
+   "status": "LEGACY",
+   "description": "CAP / 10mm / GLOSSY / RED / WITH LINE",
+   "source": "Vintage Parts price list",
+   "used_in": [
+    "L1202A",
+    "M462-Equalizer-Module",
+    "M462C-Stereo-Equalizer-Module",
+    "M562C-Stereo-Equalizer-Module"
+   ]
+  },
+  {
+   "pn": "040-3635",
+   "description": "Knob Cap 10mm Matte Red with line for 14.5mm knob Elma",
+   "catalogue": "RoHS 10mm Matte Red Elma Cap with line for 14.5mm knob",
+   "category": "Hardware / Knobs and Knob Caps / LEGACY",
+   "source": "ERP parts list, 2015",
+   "maker": "Elma",
+   "status": "LEGACY",
+   "used_in": [
+    "M462-Equalizer-Module",
+    "M462C-Stereo-Equalizer-Module",
+    "M522-Equalizer-Module",
+    "M901-Input-Module",
+    "M922-Equalizer-Module"
+   ],
+   "item_master": true
+  },
+  {
+   "pn": "040-3650",
+   "maker": "Elma",
+   "status": "LEGACY",
+   "description": "CAP / 10mm / GLOSSY / YELLOW / WITH LINE",
+   "source": "Vintage Parts price list",
+   "used_in": [
+    "M462-Equalizer-Module",
+    "M462C-Stereo-Equalizer-Module"
+   ]
+  },
+  {
+   "pn": "040-3655",
+   "description": "Knob Cap 10mm Matte Yellow with line for 14.5mm knob Elma",
+   "catalogue": "RoHS 10mm Matte Yellow Elma Cap with line for 14.5mm knob",
+   "category": "Hardware / Knobs and Knob Caps / LEGACY",
+   "source": "ERP parts list, 2015",
+   "maker": "Elma",
+   "status": "LEGACY",
+   "used_in": [
+    "M462C-Stereo-Equalizer-Module",
+    "M522-Equalizer-Module",
+    "M522B-Equalizer-Module",
+    "M901-Input-Module",
+    "M922-Equalizer-Module"
+   ],
+   "item_master": true
+  },
+  {
+   "pn": "040-3660",
+   "maker": "Elma",
+   "status": "LEGACY",
+   "description": "CAP / 10mm / GLOSSY / GREEN / WITH LINE",
+   "source": "Vintage Parts price list",
+   "used_in": [
+    "L1202A",
+    "M462-Equalizer-Module",
+    "M462C-Stereo-Equalizer-Module"
+   ]
+  },
+  {
+   "pn": "040-3665",
+   "description": "Knob Cap 10mm Matte Green with line for 14.5mm knob Elma",
+   "catalogue": "RoHS 10mm Matte Green Elma Cap with line for 14.5mm knob",
+   "category": "Hardware / Knobs and Knob Caps / LEGACY",
+   "source": "ERP parts list, 2015",
+   "maker": "Elma",
+   "status": "LEGACY",
+   "used_in": [
+    "M462-Equalizer-Module",
+    "M462C-Stereo-Equalizer-Module",
+    "M522-Equalizer-Module",
+    "M522B-Equalizer-Module",
+    "M901-Input-Module",
+    "M922-Equalizer-Module"
+   ],
+   "item_master": true
+  },
+  {
+   "pn": "040-4610",
+   "used_in": [
+    "880134-CFTO-ST"
+   ],
+   "maker": "Elma",
+   "description": ""
+  },
+  {
+   "pn": "040-4615",
+   "item_master": true,
+   "maker": "Elma",
+   "description": ""
+  },
+  {
+   "pn": "040-4620",
+   "used_in": [
+    "790236-Maryland-L3242A"
+   ],
+   "maker": "Elma",
+   "description": ""
+  },
+  {
+   "pn": "040-4625",
+   "item_master": true,
+   "maker": "Elma",
+   "description": ""
+  },
+  {
+   "pn": "040-5025",
+   "item_master": true,
+   "maker": "Elma",
+   "description": ""
+  },
+  {
+   "pn": "040-5620",
+   "used_in": [
+    "M405-Extended-Range-VU-Meter"
+   ],
+   "maker": "Elma",
+   "description": ""
+  },
+  {
+   "pn": "C150-BLACK",
+   "description": "Knob Cap 15mm Matte Black No Line",
+   "catalogue": "KNOB CAP 15MM MATT BLK NO LINE",
+   "category": "Hardware / Knobs and Knob Caps / Current",
+   "source": "ERP parts list, 2015",
+   "status": "CURRENT"
+  }
+ ],
+ "switch_caps": [
+  {
+   "pn": "325-0071",
+   "description": "Switch Cap Red",
+   "catalogue": "325-0071",
+   "category": "Electromechanical / Switch / TH / cap",
+   "source": "ERP parts list, 2015",
+   "item_master": true
+  },
+  {
+   "pn": "325-0073",
+   "description": "Switch Cap Yellow",
+   "catalogue": "325-0073",
+   "category": "Electromechanical / Switch / TH / cap",
+   "source": "ERP parts list, 2015",
+   "used_in": [
+    "M490F-Stereo-Input-Module",
+    "M490G-Mic-Input-Module",
+    "M490H-Line-Input-Module",
+    "M490L-Stereo-Input-Module",
+    "M490M-Stereo-Input-Module",
+    "M490N-Stereo-Input-Module",
+    "M901A-Universal-Input-Module",
+    "M901B-Mic-Input-Module",
+    "M901C-Line-Input-Module",
+    "M901D-Input-Module",
+    "M901NW-Input-Module"
+   ],
+   "item_master": true
+  },
+  {
+   "pn": "326-0071",
+   "description": "5/8 x 3/4 Red Switch Cap (Dialight)",
+   "maker": "Dialight",
+   "source": "label database",
+   "used_in": [
+    "M901A-Universal-Input-Module",
+    "M901B-Mic-Input-Module",
+    "M901C-Line-Input-Module",
+    "M901D-Input-Module",
+    "M901NW-Input-Module"
+   ],
+   "item_master": true
+  },
+  {
+   "pn": "F01-01",
+   "maker": "ITT",
+   "status": "LEGACY",
+   "description": "BUTTON / F01-FMR /  / BLACK",
+   "source": "Vintage Parts price list"
+  },
+  {
+   "pn": "F01-02",
+   "maker": "ITT",
+   "status": "LEGACY",
+   "description": "BUTTON / F01-FMR /  / WHITE",
+   "source": "Vintage Parts price list",
+   "used_in": [
+    "microCOM II"
+   ]
+  },
+  {
+   "pn": "F01-03",
+   "maker": "ITT",
+   "status": "LEGACY",
+   "description": "BUTTON / F02-FG /  / RED",
+   "source": "Vintage Parts price list"
+  },
+  {
+   "pn": "F01-04",
+   "maker": "ITT",
+   "status": "LEGACY",
+   "description": "BUTTON / F01-FMR /  / GREY",
+   "source": "Vintage Parts price list"
+  },
+  {
+   "pn": "F02-01",
+   "maker": "ITT",
+   "status": "LEGACY",
+   "description": "BUTTON / F02-FG /  / BLACK",
+   "source": "Vintage Parts price list"
+  },
+  {
+   "pn": "F02-02",
+   "maker": "ITT",
+   "status": "LEGACY",
+   "description": "BUTTON / F02-FG /  / WHITE",
+   "source": "Vintage Parts price list"
+  },
+  {
+   "pn": "F02-04",
+   "maker": "ITT",
+   "status": "LEGACY",
+   "description": "BUTTON / F02-FG /  / GREY",
+   "source": "Vintage Parts price list"
+  },
+  {
+   "pn": "G003A",
+   "description": "Switch Cap Black",
+   "catalogue": "RoHS BLACK CAP",
+   "category": "Electromechanical / Switch / TH / cap",
+   "source": "ERP parts list, 2015"
+  },
+  {
+   "pn": "ITT M470 LED lens",
+   "maker": "ITT",
+   "status": "LEGACY",
+   "description": "BUTTON / M470 Lens - LED /  / RED",
+   "source": "Vintage Parts price list"
+  },
+  {
+   "pn": "KD0101",
+   "description": "Switch Cap Black",
+   "catalogue": "RoHS SWITCH CAP ITT BLACK",
+   "category": "Electromechanical / Switch / TH / cap",
+   "source": "ERP parts list, 2015",
+   "maker": "ITT"
+  },
+  {
+   "pn": "KD0102",
+   "description": "Switch Cap White",
+   "catalogue": "RoHS SWITCH CAP ITT WHITE",
+   "category": "Electromechanical / Switch / TH / cap",
+   "source": "ERP parts list, 2015",
+   "maker": "ITT"
+  },
+  {
+   "pn": "KD0103",
+   "description": "Switch Cap Red",
+   "catalogue": "RoHS SWITCH CAP ITT RED",
+   "category": "Electromechanical / Switch / TH / cap",
+   "source": "ERP parts list, 2015",
+   "maker": "ITT"
+  },
+  {
+   "pn": "KD0104",
+   "description": "Switch Cap Grey",
+   "catalogue": "RoHS SWITCH CAP ITT GREY",
+   "category": "Electromechanical / Switch / TH / cap",
+   "source": "ERP parts list, 2015",
+   "maker": "ITT"
+  },
+  {
+   "pn": "KD0106",
+   "description": "Switch Cap Yellow",
+   "catalogue": "RoHS SWITCH CAP ITT YELLOW",
+   "category": "Electromechanical / Switch / TH / cap",
+   "source": "ERP parts list, 2015",
+   "maker": "ITT"
+  },
+  {
+   "pn": "KD0108",
+   "description": "Switch Cap Green",
+   "catalogue": "RoHS SWITCH CAP ITT GREEN",
+   "category": "Electromechanical / Switch / TH / cap",
+   "source": "ERP parts list, 2015",
+   "maker": "ITT"
+  },
+  {
+   "pn": "TS-1-B6D1",
+   "description": "Switch Tactile Circle Red Cap with Red LED",
+   "catalogue": "CIRCLE TACTILE SWITCH RED CAP/RED LED",
+   "category": "Electromechanical / Switch / TH / cap",
+   "source": "ERP parts list, 2015"
+  },
+  {
+   "pn": "TS-1-B6D5",
+   "description": "Switch Tactile Circle Grey Cap with Red LED",
+   "catalogue": "CIRCLE TACTILE SWITCH GRY CAP/RED LED",
+   "category": "Electromechanical / Switch / TH / cap",
+   "source": "ERP parts list, 2015"
+  },
+  {
+   "pn": "TS-1-B6D6",
+   "description": "Switch Tactile Circle Black Cap with Red LED",
+   "catalogue": "CIRCLE TACTILE SWITCH BLK CAP/RED LED",
+   "category": "Electromechanical / Switch / TH / cap",
+   "source": "ERP parts list, 2015"
+  }
+ ]
+}
