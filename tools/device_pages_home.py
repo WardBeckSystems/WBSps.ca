@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
+# Copyright (c) 2016 Tony Kuzub. All rights reserved. Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca). Distribution and reuse, in part or in any form, is strictly frowned upon; usage and permissions: 1@like.audio
 """Give each product, sub-assembly and Premote repo a site of its own: its devices' wiki pages and simulations inside it.
 
 The user (2026-12-06): "whatever the site has the repo should have its own site as well"; "each repo should have a

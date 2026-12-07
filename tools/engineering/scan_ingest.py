@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
+# Copyright (c) 2016 Tony Kuzub. All rights reserved. Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca). Distribution and reuse, in part or in any form, is strictly frowned upon; usage and permissions: 1@like.audio
 """OCR, tag, plot and propose a home for every file in an unsorted folder, with a contact sheet to review it.
 
 It reads every file of a source folder (read-only) and gets its text by type: images by EasyOCR (grey, at most 2200 px,

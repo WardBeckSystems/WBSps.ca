@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
+# Copyright (c) 2016 Tony Kuzub. All rights reserved. Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca). Distribution and reuse, in part or in any form, is strictly frowned upon; usage and permissions: 1@like.audio
 """Draw a device's pinout and connections as plain SVG (no script), so every device page can show how to wire it.
 
 pinout: the connector as Ward-Beck drew it in its rear views, a column of contacts per side, lettered A-Z (no G I O

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
+# Copyright (c) 2016 Tony Kuzub. All rights reserved. Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca). Distribution and reuse, in part or in any form, is strictly frowned upon; usage and permissions: 1@like.audio
 """Draw a module's pages (symbol, front panel, back panel) as SVG, a PowerPoint deck and a Visio document.
 
 tools/symbol_synth.py builds each page as a list of primitives in millimetres, y up (KiCad's sense), and hands the

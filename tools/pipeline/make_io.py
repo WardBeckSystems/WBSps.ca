@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
+# Copyright (c) 2016 Tony Kuzub. All rights reserved. Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca). Distribution and reuse, in part or in any form, is strictly frowned upon; usage and permissions: 1@like.audio
 """Read every device's inputs, outputs, power and control from its own documents, for devices without an RTO-144 sheet.
 
 Ward-Beck's manuals and connector-layout sheets name every pin's signal ("600 OHM INPUT", "AUX 'A' DIRECT OUT +",

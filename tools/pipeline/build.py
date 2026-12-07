@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
+# Copyright (c) 2016 Tony Kuzub. All rights reserved. Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca). Distribution and reuse, in part or in any form, is strictly frowned upon; usage and permissions: 1@like.audio
 """File every archive copy under its module, product, console or job, named YEAR - CODE - title, and record it all.
 
 Stage 3 of the pipeline. It walks the archive view (WBSps.env, laid out by archive_store.py) and classifies each kept

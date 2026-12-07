@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
+# Copyright (c) 2016 Tony Kuzub. All rights reserved. Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca). Distribution and reuse, in part or in any form, is strictly frowned upon; usage and permissions: 1@like.audio
 """Find the Google Drive copy of every archive file, so the site can show a file from Drive when it is not on the site.
 
 The Drive listing (data/drive_listing.csv, the "files" tab of the sheet drive/drive_listing.gs writes in Google Apps

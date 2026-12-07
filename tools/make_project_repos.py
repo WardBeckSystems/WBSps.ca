@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
+# Copyright (c) 2016 Tony Kuzub. All rights reserved. Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca). Distribution and reuse, in part or in any form, is strictly frowned upon; usage and permissions: 1@like.audio
 """Every console and intercom project in 2026/Consoles as its own repository, homed in its family's index repo.
 
 The projects come from tools/make_job_repos.py (job numbers YY####, merged): CONSOLE.<job>-<client> for a console job,

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
+# Copyright (c) 2016 Tony Kuzub. All rights reserved. Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca). Distribution and reuse, in part or in any form, is strictly frowned upon; usage and permissions: 1@like.audio
 """Decide which drawings are shown turned, and by how much, so scans filed on their side are seen upright.
 
 Takes the rotation audit's clear verdicts (audit_rotation.py: "rotate 90 / 180 / 270", never "unsure") for every

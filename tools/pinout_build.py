@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
+# Copyright (c) 2016 Tony Kuzub. All rights reserved. Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca). Distribution and reuse, in part or in any form, is strictly frowned upon; usage and permissions: 1@like.audio
 """Build each module's RTO.json (its pinout) and KiCad symbol from the readings of its pinout pictures.
 
 Every pinout picture has a reading beside it, `<picture>.pinout.json` (format: tools/pinout_schema.md). For each

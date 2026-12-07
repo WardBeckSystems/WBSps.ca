@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
+# Copyright (c) 2016 Tony Kuzub. All rights reserved. Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca). Distribution and reuse, in part or in any form, is strictly frowned upon; usage and permissions: 1@like.audio
 """Trace every Ward-Beck drawing into vectors, upright, so the scans can be laid over, searched and turned into CAD.
 
 For each drawing in extractors/training/drawings.json (make_training.py), one file, _traces/<sha16>.svg, holds its

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
+# Copyright (c) 2016 Tony Kuzub. All rights reserved. Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca). Distribution and reuse, in part or in any form, is strictly frowned upon; usage and permissions: 1@like.audio
 """Put the drawing number in every drawing's file name as [DWG ##-###-##-###], the sign that the file is a drawing.
 
 It reads the drawing-number audit (tools/audit_dwg_numbers.py). For each drawing with one ##-###-##-### number:

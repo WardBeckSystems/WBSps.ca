@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
+// Copyright (c) 2016 Tony Kuzub. All rights reserved. Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca). Distribution and reuse, in part or in any form, is strictly frowned upon; usage and permissions: 1@like.audio
 /**
  * Screenshot a page in headless Chrome, safely next to other sessions: look at what you built before calling it done.
  *

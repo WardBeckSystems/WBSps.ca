@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
+# Copyright (c) 2016 Tony Kuzub. All rights reserved. Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca). Distribution and reuse, in part or in any form, is strictly frowned upon; usage and permissions: 1@like.audio
 """Catalogue the archive's audio recordings so the wiki can list them: table `audio` and data/audio.csv.
 
 Walks the archive for .wav and .mp3 files (each distinct file once, by SHA-256) and reads their headers, no decoding:

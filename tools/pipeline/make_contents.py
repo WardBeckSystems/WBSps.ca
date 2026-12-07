@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
+# Copyright (c) 2016 Tony Kuzub. All rights reserved. Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca). Distribution and reuse, in part or in any form, is strictly frowned upon; usage and permissions: 1@like.audio
 """Say what each archive file holds, in the order it holds it: a "Contents (JSON)" block at the end of every note.
 
 For every filed file with a note (<file>.md beside it, or <M>/OCR/<file>.md in a module folder: tools/module_layout.py

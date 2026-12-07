@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
+# Copyright (c) 2016 Tony Kuzub. All rights reserved. Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca). Distribution and reuse, in part or in any form, is strictly frowned upon; usage and permissions: 1@like.audio
 """Explain each traced drawing's vectors in a machine-readable sidecar beside the drawing, and in brief in its note.
 
 For every trace listed in _catalog/traces/xx.json (the SVG _traces/<sha16>.svg, from trace_drawings.py), beside each

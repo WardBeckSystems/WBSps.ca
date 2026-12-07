@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
+# Copyright (c) 2016 Tony Kuzub. All rights reserved. Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca). Distribution and reuse, in part or in any form, is strictly frowned upon; usage and permissions: 1@like.audio
 """A 3-D model (JSON, then STL) of every module whose front panel or mechanics are drawn in the archive.
 
 A module is taken when its MECHANICAL folder holds a traced mechanical drawing ("(traced).json"), an AutoCAD file,

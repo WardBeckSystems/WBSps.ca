@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
+# Copyright (c) 2016 Tony Kuzub. All rights reserved. Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca). Distribution and reuse, in part or in any form, is strictly frowned upon; usage and permissions: 1@like.audio
 """Convert one Tango-PCB Plus V2.02 ASCII board (.PCB) to KiCad (.kicad_pcb).
 
 It parses the Tango records (BOARD, COMP, PAD, LINE, ARC, VIA, TEXT, POLY) and builds the board through KiCad's own
