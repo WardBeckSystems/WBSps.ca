@@ -4,7 +4,7 @@
 
 The user (2026-12-06): "what are the links to the vst and AAX ... those should be bundled in the download as a second
 link below [the Audio Tap's Linux / macOS / Windows buttons] ... mac and PC". Each module repo publishes its own
-plugin-v<V> release (VST3, CLAP, standalone ×3 OS) and the private Ward-Beck-Pro-Tools publishes aax-v<V> (macOS +
+plugin-v<V> release (VST3, CLAP, standalone ×3 OS) and Ward-Beck-Pro-Tools publishes aax-v<V> (macOS +
 Windows). This gathers the latest of each into three zips:
 
   ward-beck-plugins-linux.zip     VST3/ CLAP/ Apps/ Uninstall/ README.txt
@@ -13,14 +13,14 @@ Windows). This gathers the latest of each into three zips:
 
 and uploads them to the release "plugins" of the public Ward-Beck-Plugin-Core:
   https://github.com/WardBeckSystems/Ward-Beck-Plugin-Core/releases/download/plugins/ward-beck-plugins-<os>.zip
-(the XTM's SETTINGS links there). Run here, not in CI, because the AAX comes from a private repo and this machine's
-gh login can read it; the AAX binaries themselves are public (free, PACE sign-only).
+(the XTM's SETTINGS links there). Run here after a release (every source release is public;
+the AAX is free, PACE sign-only).
 
 Reads:   gh releases of every module plugin repo + Ward-Beck-Pro-Tools (found by tools/release_increment.py)
 Writes:  the "plugins" release of WardBeckSystems/Ward-Beck-Plugin-Core (three zips, replaced)
 Status:  active
 Rerun:   any time; each run replaces the three zips with the latest releases
-Needs:   gh logged in as WardBeckSystems (reads the private AAX repo), unzip/zip (python zipfile)
+Needs:   gh logged in as WardBeckSystems (uploads to Plugin-Core), unzip/zip (python zipfile)
 
 Usage:
     python3 tools/plugin_bundle.py             # build and upload

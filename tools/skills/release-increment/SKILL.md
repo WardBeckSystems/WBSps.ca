@@ -19,7 +19,7 @@ python3 $T/release_increment.py --status 2.4.0    # the Windows / macOS / Linux 
 | TAP (core audio) | Ward-Beck-Audio-Tap | `v<V>` | release.yml: linux x86_64/arm64, windows, macos universal |
 | Plugin kit | Ward-Beck-Plugin-Core | `v<V>` | (library) |
 | Module plugins | every MODULES.<CAT>.<M> with SOFTWARE/plugin | `plugin-v<V>` | plugin.yml → plugin-release.yml: VST3 + CLAP + standalone ×3 OS |
-| AAX | Ward-Beck-Pro-Tools (private, `Plugin-Core/Pro Tools`) | `aax-v<V>` | aax.yml: macOS + Windows |
+| AAX | Ward-Beck-Pro-Tools (public; Avid SDKs in private Ward-Beck-Pro-Tools-SDK, `Plugin-Core/Pro Tools`) | `aax-v<V>` | aax.yml: macOS + Windows |
 | XTM | XTM.WBSps.ca | — | deploy.py --set-version (hosted) |
 
 ## Rules

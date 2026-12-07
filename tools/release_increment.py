@@ -11,7 +11,7 @@ release increment". One run takes every shipped piece to the same version:
   CORE       Ward-Beck-Plugin-Core      every member's version       tag v<V>        (the shared plugin kit, no build)
   PLUGINS    MODULES.<CAT>.<M> repos    SOFTWARE/plugin version      tag plugin-v<V> plugin.yml → plugin-release.yml:
              (every module with a plugin)                                            VST3 + CLAP + standalone, all 3 OS
-  AAX        Ward-Beck-Pro-Tools (private) aax/rust version          tag aax-v<V>    aax.yml: .aaxplugin, macOS + Windows
+  AAX        Ward-Beck-Pro-Tools (public)  aax/rust version          tag aax-v<V>    aax.yml: .aaxplugin, macOS + Windows
   XTM        XTM.WBSps.ca               package.json via deploy.py   (hosted)        deploy.py builds and uploads
 
 Steps, in order (each repo commits only its own version files: other sessions share these trees):
