@@ -20,7 +20,7 @@ changing a tool (`python3 tools/make_tools_readme.py`).
   *one-off* — a finished migration, kept as the record of what was done; *broken* — needs work before use.
 
 
-148 tools: 118 active · 16 library · 9 runtime · 3 one-off · 2 —.
+150 tools: 120 active · 16 library · 9 runtime · 3 one-off · 2 —.
 
 ## Contents
 
@@ -75,6 +75,7 @@ Site, wiki, repo and archive tools: each reads the data (catalogues, the repos, 
 | [`modules_home.py`](#t-tools-modules-home-py) | library | The list of module repos, and the 2026/Modules/<CAT>/<M> link farm that lets the pipeline find them. | 2026/Modules/<CAT>/<M> symbolic links to the clones (and nothing else: a real folder there stops it) | 3 commits, 2026-11-27 – 2026-12-06 |
 | [`move_relink.py`](#t-tools-move-relink-py) | active | After a folder of the site moved, fix every link the move broke. | the changed pages, in place (WBSps.ca's own, and with --in the pages inside submodules) | 8 commits, 2026-11-27 – 2026-12-06 |
 | [`nest_home.py`](#t-tools-nest-home-py) | active | Re-file the clones in WBSps.ca/Github.WardBeckSystems where tools/wbs_home.py says they belong. | moves clone folders; the index (gitlinks), .gitmodules, .gitignore, the relinked text files, tools/nest_moves.json | 2 commits, 2026-11-28 – 2026-12-06 |
+| [`on_github.py`](#t-tools-on-github-py) | active | Which files of a local folder are NOT on GitHub yet, matched by content (whatever their name or place). | nothing; --out FILE.tsv: one row per file not found (path, size, extension, renewed \| only here) | 1 commit, 2026-12-06 – 2026-12-06 |
 | [`one_copy.py`](#t-tools-one-copy-py) | active | Audit the disk against git: every repository checked out exactly once, where its index says it lives. | nothing (a report on stdout; --json for machines) | 2 commits, 2026-12-06 – 2026-12-06 |
 | [`pages_build.py`](#t-tools-pages-build-py) | active | Build the published site: WBSps.ca and every public submodule at its recorded commit, small files only. | OUT/ (the site tree, plus OUT/.nojekyll); prints the file count and size of the build | 9 commits, 2026-11-27 – 2026-12-06 |
 | [`pinout_build.py`](#t-tools-pinout-build-py) | active | Build each module's RTO.json (its pinout) and KiCad symbol from the readings of its pinout pictures. | per module: RTO.json, README.md (pinout section), KICAD/ (via symbol_synth); full run: Engineering/PINOUTS.md and Engineering/PINOUTS.html at the site root | 8 commits, 2026-11-26 – 2026-12-06 |
@@ -82,10 +83,11 @@ Site, wiki, repo and archive tools: each reads the data (catalogues, the repos, 
 | [`public_links.py`](#t-tools-public-links-py) | active | Point every link on the repos' own pages at the public site, at each file's place now. | the .html pages inside the submodules, in place (left for each repo to commit); logs/public_links.repos.txt | 4 commits, 2026-12-04 – 2026-12-06 |
 | [`qc_links.py`](#t-tools-qc-links-py) | active | QC test for links: every link in the given HTML / Markdown pages leads somewhere real, or the test fails. | nothing, unless --json FILE (every finding); prints a summary and each failure | 2 commits, 2026-12-06 – 2026-12-06 |
 | [`regen_module_readmes.py`](#t-tools-regen-module-readmes-py) | active | Rebuild every module repo's README from its files, then commit and push each clone. | README.md in each module clone (drive-only kind READMEs removed), a commit in each changed clone, pushed | 3 commits, 2026-11-27 – 2026-12-06 |
+| [`release_increment.py`](#t-tools-release-increment-py) | active | Release increment: one version number across the whole release, built for Linux, Windows and macOS. | version files, commits, tags and pushes in those repos; the hosted XTM (deploy.py) | 1 commit, 2026-12-06 – 2026-12-06 |
 | [`relink_media.py`](#t-tools-relink-media-py) | active | Point the site's broken links at where the files live now. | the pages with broken links, in place; _catalog/moved/<0-f>.json; with --report, a JSON of fixed / left links | 8 commits, 2026-11-26 – 2026-12-06 |
 | [`render_cad_pdfs.py`](#t-tools-render-cad-pdfs-py) | active | Render a PDF beside every CAD file in the archive, so each one can be read without the CAD program. | FOO.pdf (or <job> GERBERS.pdf) beside each source, FOO.pdf.md sidecars, a line in the source's .md; one row per item appended to tools/render_cad_pdfs.log.tsv | 6 commits, 2026-11-18 – 2026-12-06 |
 | [`run_suite.py`](#t-tools-run-suite-py) | active | Smoke-test the Rust image and data suite end to end, then open its web dashboard. | rust_image_data_suite/data_samples.txt, test_image.png (or .ppm), report_output.json; the release binary when it has to build; starts a background server process | 3 commits, 2026-11-18 – 2026-12-06 |
-| [`screenshot.mjs`](#t-tools-screenshot-mjs) | active | Screenshot a page in headless Chrome, safely next to other sessions: look at what you built before calling it done. | the PNG given by --out (default ./screenshot.png); a temporary profile, removed afterwards | 1 commit, 2026-12-06 – 2026-12-06 |
+| [`screenshot.mjs`](#t-tools-screenshot-mjs) | active | Screenshot a page in headless Chrome, safely next to other sessions: look at what you built before calling it done. | the PNG given by --out (default ./screenshot.png); a temporary profile, removed afterwards | 2 commits, 2026-12-06 – 2026-12-06 |
 | [`shrink_jpegs.py`](#t-tools-shrink-jpegs-py) | active | Bring JPEGs that are too big down to about 1 MB each (the user: "they should be 1 MB"). | the JPEGs in place (a .shrink.jpg temp beside each while it works); a commit in every repo touched, pushed unless --no-push | 2 commits, 2026-11-28 – 2026-12-06 |
 | [`sim_home.py`](#t-tools-sim-home-py) | active | Keep each device simulation in its device's repository, and the simulator's catalogue pointing at it. | _manifest.json ("dir" of every entry); move: the plugins, previews and art into <repo>/SIMULATION/ (git init of a repo not cloned yet); move and readme: the Simulations section of each repo's README.md (between the <!-- simulations --> markers) | 6 commits, 2026-12-04 – 2026-12-06 |
 | [`smoke_test.py`](#t-tools-smoke-test-py) | active | Check that the live sites answer after a deploy: WBSps.ca, XTM.WBSps.ca and the GitHub Pages mirror. | logs/smoke_test.log (appended; git-ignored) | 7 commits, 2026-11-22 – 2026-12-06 |
@@ -191,7 +193,7 @@ Engineering tools (was _tools/ in the Engineering repo): the archive index, the 
 | [`link_subassemblies.py`](#t-tools-engineering-link-subassemblies-py) | active | Each converted board linked to its sub-assembly's repo, and each sub-assembly's repo to its boards. | Engineering/PCB/<board>/board.json ("subassembly": {sa, title, repo, url}); Engineering/PCB/<board>/README.md (a "Sub-assembly:" line under the title, to the repo on GitHub); Engineering/PCB/index.html (the SA14-nnn under each board's card); <SA repo>/README.md (its boards linked) | 2 commits, 2026-12-06 – 2026-12-06 |
 | [`make_catalog.py`](#t-tools-engineering-make-catalog-py) | active | The site's search: a catalogue of every archive file, and search.html that searches it in the browser. | _catalog/catalog.json (every record with its text); _catalog/catalog.js (the records without text, as window.WBS_CATALOG); _catalog/text/NN.js (the text in 32 slices, loaded once someone types); _catalog/thumbs/*.jpg (--site-walk only; repo pictures are shown from GitHub); search.html when missing | 9 commits, 2026-11-18 – 2026-12-06 |
 | [`make_engineering_sheets.py`](#t-tools-engineering-make-engineering-sheets-py) | active | The site's engineering catalogue sheets, now that Engineering/ is emptied into the repos (2026-12-06). | the five sheets above (.md and .html, the wiki renderer: tools/internal_parts.render_wiki) | 2 commits, 2026-12-06 – 2026-12-06 |
-| [`make_index.py`](#t-tools-engineering-make-index-py) | active | The archive's front page, index.html: a typed index of every model, styled as a 1970s Ward-Beck manual. | index.html at the site root (or --out); only when it changed. Nothing with --dry-run or --check | 13 commits, 2026-11-18 – 2026-12-06 |
+| [`make_index.py`](#t-tools-engineering-make-index-py) | active | The archive's front page, index.html: a typed index of every model, styled as a 1970s Ward-Beck manual. | index.html at the site root (or --out); only when it changed. Nothing with --dry-run or --check | 14 commits, 2026-11-18 – 2026-12-06 |
 | [`make_rto144.py`](#t-tools-engineering-make-rto144-py) | active | RTO-144 connection sheets for every module in the RTO-144 jumper calculator workbook. | <output>/<CODE>/: "<CODE> - RTO-144 Connections.html" (and .pdf with --pdf), connector.svg, io.svg, <CODE>.rto144.json / .yaml / .md, <CODE>.kicad_sym; <output>/WBS_Modules.kicad_sym; <output>/index.html. Default output: Engineering/RTO-144 at the site root. | 7 commits, 2026-11-18 – 2026-12-06 |
 | [`panel_tpl.js`](#t-tools-engineering-panel-tpl-js) | library | Module panel layouts for the index's margin simulator: the controls each kind of Ward-Beck module shows. | nothing | 6 commits, 2026-11-18 – 2026-12-06 |
 | [`scan_ingest.py`](#t-tools-engineering-scan-ingest-py) | active | OCR, tag, plot and propose a home for every file in an unsorted folder, with a contact sheet to review it. | <out>/scans.db (table scans: text, tags, kind, proposed home, confidence, reasons; table meta); <out>/ocr/<rel>.ocr.json (OCR with boxes); <out>/render/<rel>.svg (HPGL plots); <out>/thumbs/ (320 px); <out>/index.html (contact sheet grouped by proposed home; assign homes by hand there and export assignments.json). The one run kept is the Engineering repo's Scans/wbsPS-NOT-UPLOADED (1,047 files, source "wbsPS-NOT UPLOADED", now the RECOVERY.WBSPS-Not-Uploaded repo). | 6 commits, 2026-11-18 – 2026-12-06 |
@@ -1520,6 +1522,40 @@ Source: [nest_home.py](nest_home.py)
 
 </details>
 
+<details id="t-tools-on-github-py"><summary><code>on_github.py</code> — Which files of a local folder are NOT on GitHub yet, matched by content (whatever their name or place).</summary>
+
+The check before an old source folder (2026/Consoles, 2026/_inbox …) goes to the Trash (tools/REORGANIZE.md step 8: "nothing left only on this disk"). Every clone's origin/main is read once: its git blob ids, and the sha256 of every LFS object. Then each local file is hashed both ways; a file whose bytes are in any clone is on GitHub (in whatever repo, under whatever name). The rest are listed, with what they are, so they can be distributed, or dropped for a known reason (a PSD made into a JPEG, a JPEG shrunk, a PDF package split, a duplicate picture that lost the dedupe).
+
+- **Reads:** every git clone under WBSps.ca/Github.WardBeckSystems (origin/main, else HEAD; no fetch: run tools/verify_repos.py first so the refs are current); the folders given
+- **Writes:** nothing; --out FILE.tsv: one row per file not found (path, size, extension, renewed | only here)
+- **Status:** active (written 2026-12-06 to empty 2026/)
+- **Rerun:** safe, read-only; the clone index is cached in /tmp/on_github_index.json for an hour (--fresh to rebuild)
+- **Needs:** git, git-lfs; standard library only
+- **Related:** tools/verify_repos.py, tools/one_copy.py, tools/distribute_to_repo.py, tools/REORGANIZE.md
+
+- **Did:** 1 commit, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: tools/on_github.py: which files of a folder are not on GitHub, by content (blob id / LFS oid) or by name; 2026/Consoles checked and trashed (trash_log…
+
+Usage:
+
+```sh
+python3 tools/on_github.py --help
+python3 tools/on_github.py 2026/Consoles                       # a summary: found / missing by extension
+python3 tools/on_github.py 2026/Consoles --out /tmp/missing.tsv
+python3 tools/on_github.py 2026/_inbox 2026/_private --fresh
+```
+
+Tutorial:
+
+1. python3 tools/verify_repos.py: every clone OK (pushed), so origin/main is what GitHub holds.
+2. Run this on the folder. A file not found is "renewed" (a repo has a file of that name: the shrunk JPEG, the
+   regenerated sidecar or page) or "only here". Exit 0 = nothing only here: the folder may go (gio trash, never rm).
+3. Otherwise read --out: distribute the files into their repos (tools/distribute_to_repo.py), or note why they are
+   not wanted, then run again.
+
+Source: [on_github.py](on_github.py)
+
+</details>
+
 <details id="t-tools-one-copy-py"><summary><code>one_copy.py</code> — Audit the disk against git: every repository checked out exactly once, where its index says it lives.</summary>
 
 The user's rule (2026-12-06): "the physical disk represents the git — folders are git repos, no duplicates, reference one another", and "the index repositories are the home for the submodules". This walks the workspace for every git checkout (a `.git` folder or file), groups them by GitHub URL and reports: DUPLICATE the same repository checked out in more than one folder (with each copy's state: commit, ahead / behind, uncommitted files), so the stale copies can be retired; NOT HOME a repository an index repo lists as its submodule (Console, Intercom, ...) checked out somewhere other than inside that index at the path the index gives; EMPTY a submodule folder of an index that holds no checkout (only the gitlink); DOUBLE REF a repository registered both by WBSps.ca and by an index repo (the index should be the only one). shared (not a fault) one repository that several repos register as their own submodule (Generators in the XTM and the Tap): each checkout is a reference its parent needs to build.
@@ -1763,6 +1799,43 @@ Source: [regen_module_readmes.py](regen_module_readmes.py)
 
 </details>
 
+<details id="t-tools-release-increment-py"><summary><code>release_increment.py</code> — Release increment: one version number across the whole release, built for Linux, Windows and macOS.</summary>
+
+The user (2026-12-06): "i would like to make a release 2.next one across the whole release and core audio... do a full vst build and aax build and mac and windows and linux.... full full full build... this should be a skill ... call it release increment". One run takes every shipped piece to the same version: TAP Ward-Beck-Audio-Tap [workspace.package] version tag v<V> release.yml: linux x86_64 + arm64, windows x86_64, macos universal CORE Ward-Beck-Plugin-Core every member's version tag v<V> (the shared plugin kit, no build) PLUGINS MODULES.<CAT>.<M> repos SOFTWARE/plugin version tag plugin-v<V> plugin.yml → plugin-release.yml: (every module with a plugin) VST3 + CLAP + standalone, all 3 OS AAX Ward-Beck-Pro-Tools (private) aax/rust version tag aax-v<V> aax.yml: .aaxplugin, macOS + Windows XTM XTM.WBSps.ca package.json via deploy.py (hosted) deploy.py builds and uploads Steps, in order (each repo commits only its own version files: other sessions share these trees): 1. gate the Linux builds and tests here: cargo test of the TAP workspace, tools/build_plugins.py (every plugin tested, bundled VST3 + CLAP, deployed and loaded in REAPER), cargo check of the AAX crate for each module feature, the XTM's type check. Any failure stops the release before anything is changed. 2. bump the versions (and each crate's own entry in its Cargo.lock) 3. commit each repo: `git commit -- <its version files>`, push main 4. tag the tags above, pushed: GitHub Actions builds Windows, macOS and Linux and publishes the releases 5. xtm python3 deploy.py --set-version <V>, then its "Build <V> (deployed)" commit 6. pointers each repo's superproject records its new commit (`git commit -- <gitlink>`) 7. status the CI runs each tag started, with their links (--status <V> any time after)
+
+- **Reads:** the repos above (found under WBSps.ca with tools/modules_home.py and tools/wbs_home.py)
+- **Writes:** version files, commits, tags and pushes in those repos; the hosted XTM (deploy.py)
+- **Status:** active
+- **Rerun:** a version already tagged in a repo is skipped there; --status only reads
+- **Needs:** git, gh (logged in as WardBeckSystems), cargo, node/npx, REAPER (or --no-reaper), network
+- **Related:** tools/build_plugins.py, XTM.WBSps.ca/deploy.py, Ward-Beck-Audio-Tap/.github/workflows/release.yml, Ward-Beck-Plugin-Core/.github/workflows/plugin-release.yml, tools/skills/release-increment/SKILL.md
+
+- **Did:** 1 commit, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: release-increment: one version across the TAP, Plugin-Core, every module plugin, AAX and the XTM; Linux gate (tests, REAPER load, AAX per module, tsc)…
+
+Usage:
+
+```sh
+python3 tools/release_increment.py                 # the plan: what would change, nothing done (dry run)
+python3 tools/release_increment.py --go            # gate, bump, commit, tag, push, deploy (minor: 2.3.x → 2.4.0)
+python3 tools/release_increment.py --go --bump patch
+python3 tools/release_increment.py --go --version 2.5.0
+python3 tools/release_increment.py --go --skip-gate --no-reaper
+python3 tools/release_increment.py --status 2.4.0  # the CI runs of a release
+```
+
+Tutorial:
+
+1. Close REAPER (the plugin test starts its own). Run with no arguments and read the plan: the version, and per
+   repo the files and tag. A repo with someone else's work staged is fine: only the version files are committed.
+2. --go. The gate takes a while (every plugin is built). A FAIL stops everything; fix it and run again.
+3. When it ends, --status <V> lists the Windows / macOS / Linux runs; a green run publishes its release. Signing
+   (Windows cert, Apple notarize, PACE for AAX) happens only where the repo's secrets exist.
+4. AAX covers the modules in aax/rust's [features]; a plugin module without one is listed as "no AAX yet".
+
+Source: [release_increment.py](release_increment.py)
+
+</details>
+
 <details id="t-tools-relink-media-py"><summary><code>relink_media.py</code> — Point the site's broken links at where the files live now.</summary>
 
 The media of WBSps.ca (photos, scans, drawings, PDFs, zips) was moved into the WardBeckSystems repos (clones in WBSps.ca/Github.WardBeckSystems); the pages still linked the old local paths, which GitHub Pages does not have. For every link tools/audit_site.py finds broken in the published pages: case the file is published in another letter case -> the published spelling (relative link) site path the site has it under another path (too many ../) -> that path, relative missing / the file is in a public WardBeckSystems repo -> that repo: pictures, scripts, styles and frames unpublished by raw.githubusercontent.com (Git LFS files by media.githubusercontent.com), links to the file's page on github.com _previews/<path>.jpg a generated thumbnail of a moved picture -> the picture itself, as above A file is found in the repos by its name (exact, then any letter case), then by the longest run of folder names it shares with the old path; then by its drawing number or its name without date / model prefixes (renamed files). A tie between repos, or a match on a common name alone, is left and listed. Private repos are never linked (visitors would get a 404); those links are listed. viewer.html?f=<old path> links keep their path: the old path -> repo path map is written to _catalog/moved/ (16 shards), and the viewer draws the file from GitHub. It changes only broken links, so a second run changes nothing.
@@ -1871,7 +1944,7 @@ Starts its own Chrome on a random DevTools port with a fresh profile (so no shar
 - **Needs:** Node 22+ (built-in fetch / WebSocket); google-chrome or chromium (or CHROME=/path); python3 for --serve
 - **Related:** tools/qc_links.py, tools/audit_site.py
 
-- **Did:** 1 commit, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
+- **Did:** 2 commits, 2026-12-06 to 2026-12-06. Latest — 2026-12-06: tools/screenshot.mjs: --touch (a phone: pointer coarse, mobile viewport) and --eval (run JS before the shot); 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -4803,7 +4876,7 @@ A black vinyl binder with a typed spine card; inside, typewritten letter pages o
 - **Needs:** standard library only; git (the PRODUCTS.* folders, the Engineering pages)
 - **Related:** tools/wbs_home.py, tools/pipeline/page_chrome.py, tools/pipeline/make_registers.py (reg_items, reg_used), tools/pipeline/make_mentions.py, tools/engineering/make_catalog.py (search.html), tools/qc_links.py
 
-- **Did:** 13 commits, 2026-11-18 to 2026-12-06. Latest — 2026-12-06: _tools moved to the site's tools/engineering (WBSps.ca): everything that builds the site lives in tools/; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 14 commits, 2026-11-18 to 2026-12-06. Latest — 2026-12-06: make_index: a device page moved into its repo is linked there (tools/device_pages_home.tsv); index.html regenerated (reproducible again); 2026-12-06: _tools moved to the site's tools/engineering (WBSps.ca): everything that builds the site lives in tools/
 
 Usage:
 
