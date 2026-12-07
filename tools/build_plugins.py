@@ -189,6 +189,17 @@ def reaper_test(cs):
         for c in cs:
             fh.write(f'VST3:{c["title"]}\nCLAP:{c["title"]}\n')
     e = dict(os.environ, WBS_OUT=out, WBS_LIST=lst)
+    # REAPER (PulseAudio mode) hangs opening the XTM bridge as its input (2026-11-25, again 2026-12-07): this REAPER
+    # alone takes another source
+    try:
+        src = subprocess.run(['pactl', 'get-default-source'], capture_output=True, text=True, timeout=5).stdout.strip()
+        if src.startswith('XTM_'):
+            names = [l.split('\t')[1] for l in subprocess.run(['pactl', 'list', 'short', 'sources'], capture_output=True, text=True, timeout=5).stdout.splitlines() if '\t' in l]
+            alt = next((n for n in names if n == 'wbs_input_bus.monitor'), next((n for n in names if not n.startswith('XTM_')), ''))
+            if alt:
+                e['PULSE_SOURCE'] = alt
+    except (OSError, subprocess.SubprocessError):
+        pass
     t0 = time.time()
     proc = subprocess.Popen([REAPER, '-nosplash', rpp, lua], env=e, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     why, quit_s = None, None

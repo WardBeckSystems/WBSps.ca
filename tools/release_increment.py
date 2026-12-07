@@ -33,7 +33,7 @@ Needs:   git, gh (logged in as WardBeckSystems), cargo, node/npx, REAPER (or --n
 
 Usage:
     python3 tools/release_increment.py                 # the plan: what would change, nothing done (dry run)
-    python3 tools/release_increment.py --go            # gate, bump, commit, tag, push, deploy (minor: 2.3.x → 2.4.0)
+    python3 tools/release_increment.py --go            # gate, bump, commit, tag, push, deploy (today's date: 26.12.7)
     python3 tools/release_increment.py --go --bump patch
     python3 tools/release_increment.py --go --version 2.5.0
     python3 tools/release_increment.py --go --skip-gate --no-reaper
@@ -51,6 +51,7 @@ Related: tools/build_plugins.py, XTM.WBSps.ca/deploy.py, Ward-Beck-Audio-Tap/.gi
          Ward-Beck-Plugin-Core/.github/workflows/plugin-release.yml, tools/skills/release-increment/SKILL.md
 """
 import argparse
+import datetime
 import json
 import os
 import re
@@ -172,6 +173,10 @@ def next_version(ps):
     if any(tags) and not all(tags):
         print(f'(resuming {vt}: tagged in {sum(tags)} of {len(tags)} repos)')
         return vt
+    if ARGS.bump == 'date':
+        # date-based releases (user, 2026-12-07: "bump all the releases to 26.12.7 … CICD date based"): YY.M.D
+        d = datetime.date.today()
+        return f'{d.year % 100}.{d.month}.{d.day}'
     major, minor, patch = top
     return {'major': f'{major + 1}.0.0', 'minor': f'{major}.{minor + 1}.0', 'patch': f'{major}.{minor}.{patch + 1}'}[ARGS.bump]
 
@@ -314,7 +319,7 @@ if __name__ == '__main__':
                                  'XTM; Linux gate here, Windows / macOS / Linux builds by the tags in GitHub Actions.')
     ap.add_argument('--go', action='store_true', help='do it (without: the plan only)')
     ap.add_argument('--dry-run', action='store_true', help='the plan only (the default)')
-    ap.add_argument('--bump', choices=['major', 'minor', 'patch'], default='minor', help='from the highest version now (default minor)')
+    ap.add_argument('--bump', choices=['date', 'major', 'minor', 'patch'], default='date', help="date: today's YY.M.D (the default); else from the highest version now")
     ap.add_argument('--version', help='this version (X.Y.Z) instead')
     ap.add_argument('--skip-gate', action='store_true', help='no local builds and tests first')
     ap.add_argument('--no-reaper', action='store_true', help='plugins built and deployed but not loaded in REAPER')
