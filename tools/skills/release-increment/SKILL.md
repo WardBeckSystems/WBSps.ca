@@ -32,5 +32,7 @@ python3 $T/release_increment.py --status 2.4.0    # the Windows / macOS / Linux 
 - **Windows and macOS build in CI only** (no local toolchains). Signing runs only where the repo has the secrets
   (Windows cert, Apple notarization, PACE sign-only for AAX); unsigned otherwise — report that, never add licensing.
 - **AAX covers only the modules in `aax/rust` [features]**; the plan lists the plugin modules with no AAX yet.
+- When the CI is green, `python3 tools/plugin_bundle.py` rebuilds the one-zip-per-OS bundle the XTM SETTINGS links to
+  (Plugin-Core release `plugins`: VST3, CLAP, AAX, apps, uninstallers).
 - After `--go`, follow with `--status <V>` and report each run's result and link. A failed run: read its log with
   `gh run view <id> --log-failed -R <repo>`, fix, and re-run that workflow (the version stays; tagged repos are skipped).

@@ -20,7 +20,7 @@ changing a tool (`python3 tools/make_tools_readme.py`).
   *one-off* — a finished migration, kept as the record of what was done; *broken* — needs work before use.
 
 
-150 tools: 120 active · 16 library · 9 runtime · 3 one-off · 2 —.
+151 tools: 121 active · 16 library · 9 runtime · 3 one-off · 2 —.
 
 ## Contents
 
@@ -79,6 +79,7 @@ Site, wiki, repo and archive tools: each reads the data (catalogues, the repos, 
 | [`one_copy.py`](#t-tools-one-copy-py) | active | Audit the disk against git: every repository checked out exactly once, where its index says it lives. | nothing (a report on stdout; --json for machines) | 2 commits, 2026-12-06 – 2026-12-06 |
 | [`pages_build.py`](#t-tools-pages-build-py) | active | Build the published site: WBSps.ca and every public submodule at its recorded commit, small files only. | OUT/ (the site tree, plus OUT/.nojekyll); prints the file count and size of the build | 9 commits, 2026-11-27 – 2026-12-06 |
 | [`pinout_build.py`](#t-tools-pinout-build-py) | active | Build each module's RTO.json (its pinout) and KiCad symbol from the readings of its pinout pictures. | per module: RTO.json, README.md (pinout section), KICAD/ (via symbol_synth); full run: Engineering/PINOUTS.md and Engineering/PINOUTS.html at the site root | 8 commits, 2026-11-26 – 2026-12-06 |
+| [`plugin_bundle.py`](#t-tools-plugin-bundle-py) | active | Plugin bundle: every Ward-Beck plug-in in one download per OS, at a link that never changes. | the "plugins" release of WardBeckSystems/Ward-Beck-Plugin-Core (three zips, replaced) | not in git history |
 | [`psd_to_jpg.py`](#t-tools-psd-to-jpg-py) | active | Turn every Photoshop .psd into a .jpg of its flattened image, so the archive holds no PSDs. | X.jpg beside each X.psd; deletes X.psd; renames X.psd.md -> X.jpg.md; with --git, stages in the file's repo | 3 commits, 2026-11-26 – 2026-12-06 |
 | [`public_links.py`](#t-tools-public-links-py) | active | Point every link on the repos' own pages at the public site, at each file's place now. | the .html pages inside the submodules, in place (left for each repo to commit); logs/public_links.repos.txt | 4 commits, 2026-12-04 – 2026-12-06 |
 | [`qc_links.py`](#t-tools-qc-links-py) | active | QC test for links: every link in the given HTML / Markdown pages leads somewhere real, or the test fails. | nothing, unless --json FILE (every finding); prints a summary and each failure | 2 commits, 2026-12-06 – 2026-12-06 |
@@ -1658,6 +1659,36 @@ Tutorial:
 5. Now and then run with no codes to refresh Engineering/PINOUTS.html (the list of everything to check).
 
 Source: [pinout_build.py](pinout_build.py)
+
+</details>
+
+<details id="t-tools-plugin-bundle-py"><summary><code>plugin_bundle.py</code> — Plugin bundle: every Ward-Beck plug-in in one download per OS, at a link that never changes.</summary>
+
+The user (2026-12-06): "what are the links to the vst and AAX ... those should be bundled in the download as a second link below [the Audio Tap's Linux / macOS / Windows buttons] ... mac and PC". Each module repo publishes its own plugin-v<V> release (VST3, CLAP, standalone ×3 OS) and the private Ward-Beck-Pro-Tools publishes aax-v<V> (macOS + Windows). This gathers the latest of each into three zips: ward-beck-plugins-linux.zip VST3/ CLAP/ Apps/ Uninstall/ README.txt ward-beck-plugins-macos.zip VST3/ CLAP/ AAX/ Apps/ Uninstall/ README.txt ward-beck-plugins-windows.zip VST3/ CLAP/ AAX/ Apps/ Uninstall/ README.txt and uploads them to the release "plugins" of the public Ward-Beck-Plugin-Core: https://github.com/WardBeckSystems/Ward-Beck-Plugin-Core/releases/download/plugins/ward-beck-plugins-<os>.zip (the XTM's SETTINGS links there). Run here, not in CI, because the AAX comes from a private repo and this machine's gh login can read it; the AAX binaries themselves are public (free, PACE sign-only).
+
+- **Reads:** gh releases of every module plugin repo + Ward-Beck-Pro-Tools (found by tools/release_increment.py)
+- **Writes:** the "plugins" release of WardBeckSystems/Ward-Beck-Plugin-Core (three zips, replaced)
+- **Status:** active
+- **Rerun:** any time; each run replaces the three zips with the latest releases
+- **Needs:** gh logged in as WardBeckSystems (reads the private AAX repo), unzip/zip (python zipfile)
+- **Related:** tools/release_increment.py, Ward-Beck-Plugin-Core/uninstall/, XTM.WBSps.ca/index.html (SETTINGS links)
+
+- **Did:** not in git history
+
+Usage:
+
+```sh
+python3 tools/plugin_bundle.py             # build and upload
+python3 tools/plugin_bundle.py --dry-run   # what would go in, nothing uploaded
+```
+
+Tutorial:
+
+1. After a release's CI is green (tools/release_increment.py --status <V>), run this.
+2. A plug-in whose release has not published yet is skipped with a note; run again later.
+3. TDM / RTAS are not built (Pro Tools 9-10 era toolchains, see Ward-Beck-Pro-Tools README).
+
+Source: [plugin_bundle.py](plugin_bundle.py)
 
 </details>
 
