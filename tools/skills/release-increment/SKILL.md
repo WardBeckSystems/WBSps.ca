@@ -1,0 +1,36 @@
+---
+name: release-increment
+description: Cut one release version across the whole Ward-Beck release — the Audio Tap (core audio), Plugin-Core, every module plugin (VST3 + CLAP + standalone), AAX and the XTM — gate it with the Linux builds and REAPER test, then tag so GitHub Actions builds Windows, macOS and Linux. Use when asked to "release", "release increment", "2.next", "full build", "bump the version everywhere", or to check how a release's builds are going.
+---
+
+# Release increment
+
+One command takes every shipped piece to the same version (default: the next minor above the highest version now).
+
+```sh
+T=/home/anthony/Documents/GitProjects/WBSps.ca/tools
+python3 $T/release_increment.py                   # the plan, nothing changed
+python3 $T/release_increment.py --go              # gate → bump → commit → tag → push → XTM deploy → pointers
+python3 $T/release_increment.py --status 2.4.0    # the Windows / macOS / Linux CI runs of a release
+```
+
+| Piece | Repo | Tag | Built by |
+|---|---|---|---|
+| TAP (core audio) | Ward-Beck-Audio-Tap | `v<V>` | release.yml: linux x86_64/arm64, windows, macos universal |
+| Plugin kit | Ward-Beck-Plugin-Core | `v<V>` | (library) |
+| Module plugins | every MODULES.<CAT>.<M> with SOFTWARE/plugin | `plugin-v<V>` | plugin.yml → plugin-release.yml: VST3 + CLAP + standalone ×3 OS |
+| AAX | Ward-Beck-Pro-Tools (private, `Plugin-Core/Pro Tools`) | `aax-v<V>` | aax.yml: macOS + Windows |
+| XTM | XTM.WBSps.ca | — | deploy.py --set-version (hosted) |
+
+## Rules
+
+- **Gate first.** `--go` runs the TAP's `cargo test --workspace`, `tools/build_plugins.py` (every plugin bundled and
+  loaded in REAPER: close REAPER first), `cargo check` of the AAX crate per module feature and the XTM's
+  `tsc`. A failure stops before anything changes. `--skip-gate` only when the user says so.
+- **Only version files are committed** (`git commit -- <files>`): these trees are shared with other sessions.
+- **Tags publish.** Pushing a tag starts public release builds; that is the point of the run, but say what was tagged.
+- **Windows and macOS build in CI only** (no local toolchains). Signing runs only where the repo has the secrets
+  (Windows cert, Apple notarization, PACE sign-only for AAX); unsigned otherwise — report that, never add licensing.
+- **AAX covers only the modules in `aax/rust` [features]**; the plan lists the plugin modules with no AAX yet.
+- After `--go`, follow with `--status <V>` and report each run's result and link. A failed run: read its log with
+  `gh run view <id> --log-failed -R <repo>`, fix, and re-run that workflow (the version stays; tagged repos are skipped).

@@ -1,0 +1,326 @@
+#!/usr/bin/env python3
+# Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
+"""Release increment: one version number across the whole release, built for Linux, Windows and macOS.
+
+The user (2026-12-06): "i would like to make a release 2.next one across the whole release and core audio... do a full
+vst build and aax build and mac and windows and linux.... full full full build... this should be a skill ... call it
+release increment". One run takes every shipped piece to the same version:
+
+  TAP        Ward-Beck-Audio-Tap        [workspace.package] version  tag v<V>        release.yml: linux x86_64 + arm64,
+                                                                                     windows x86_64, macos universal
+  CORE       Ward-Beck-Plugin-Core      every member's version       tag v<V>        (the shared plugin kit, no build)
+  PLUGINS    MODULES.<CAT>.<M> repos    SOFTWARE/plugin version      tag plugin-v<V> plugin.yml → plugin-release.yml:
+             (every module with a plugin)                                            VST3 + CLAP + standalone, all 3 OS
+  AAX        Ward-Beck-Pro-Tools (private) aax/rust version          tag aax-v<V>    aax.yml: .aaxplugin, macOS + Windows
+  XTM        XTM.WBSps.ca               package.json via deploy.py   (hosted)        deploy.py builds and uploads
+
+Steps, in order (each repo commits only its own version files: other sessions share these trees):
+  1. gate     the Linux builds and tests here: cargo test of the TAP workspace, tools/build_plugins.py (every plugin
+              tested, bundled VST3 + CLAP, deployed and loaded in REAPER), cargo check of the AAX crate for each
+              module feature, the XTM's type check. Any failure stops the release before anything is changed.
+  2. bump     the versions (and each crate's own entry in its Cargo.lock)
+  3. commit   each repo: `git commit -- <its version files>`, push main
+  4. tag      the tags above, pushed: GitHub Actions builds Windows, macOS and Linux and publishes the releases
+  5. xtm      python3 deploy.py --set-version <V>, then its "Build <V> (deployed)" commit
+  6. pointers each repo's superproject records its new commit (`git commit -- <gitlink>`)
+  7. status   the CI runs each tag started, with their links (--status <V> any time after)
+
+Reads:   the repos above (found under WBSps.ca with tools/modules_home.py and tools/wbs_home.py)
+Writes:  version files, commits, tags and pushes in those repos; the hosted XTM (deploy.py)
+Status:  active
+Rerun:   a version already tagged in a repo is skipped there; --status only reads
+Needs:   git, gh (logged in as WardBeckSystems), cargo, node/npx, REAPER (or --no-reaper), network
+
+Usage:
+    python3 tools/release_increment.py                 # the plan: what would change, nothing done (dry run)
+    python3 tools/release_increment.py --go            # gate, bump, commit, tag, push, deploy (minor: 2.3.x → 2.4.0)
+    python3 tools/release_increment.py --go --bump patch
+    python3 tools/release_increment.py --go --version 2.5.0
+    python3 tools/release_increment.py --go --skip-gate --no-reaper
+    python3 tools/release_increment.py --status 2.4.0  # the CI runs of a release
+
+Tutorial:
+    1. Close REAPER (the plugin test starts its own). Run with no arguments and read the plan: the version, and per
+       repo the files and tag. A repo with someone else's work staged is fine: only the version files are committed.
+    2. --go. The gate takes a while (every plugin is built). A FAIL stops everything; fix it and run again.
+    3. When it ends, --status <V> lists the Windows / macOS / Linux runs; a green run publishes its release. Signing
+       (Windows cert, Apple notarize, PACE for AAX) happens only where the repo's secrets exist.
+    4. AAX covers the modules in aax/rust's [features]; a plugin module without one is listed as "no AAX yet".
+
+Related: tools/build_plugins.py, XTM.WBSps.ca/deploy.py, Ward-Beck-Audio-Tap/.github/workflows/release.yml,
+         Ward-Beck-Plugin-Core/.github/workflows/plugin-release.yml, tools/skills/release-increment/SKILL.md
+"""
+import argparse
+import json
+import os
+import re
+import subprocess
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+TAP = os.path.join(ROOT, 'Ward-Beck-Audio-Tap')
+CORE = os.path.join(ROOT, 'Ward-Beck-Plugin-Core')
+AAX = os.path.join(CORE, 'Pro Tools')
+XTM = os.path.join(ROOT, 'XTM.WBSps.ca')
+TRAILER = '\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>'
+SEMVER = re.compile(r'^(\d+)\.(\d+)\.(\d+)$')
+
+
+def run(cmd, cwd, check=True, quiet=False, timeout=None):
+    """A command; its output (stdout + stderr). Raises on failure when `check`."""
+    p = subprocess.run(cmd, cwd=cwd, text=True, capture_output=True, timeout=timeout)
+    out = (p.stdout or '') + (p.stderr or '')
+    if check and p.returncode:
+        tail = '\n'.join(out.strip().splitlines()[-25:])
+        raise SystemExit(f'FAIL  {" ".join(cmd)}  (in {cwd})\n{tail}')
+    if not quiet and out.strip() and ARGS.verbose:
+        print(out.strip())
+    return out
+
+
+def git(cwd, *a, check=True):
+    return run(['git', *a], cwd, check=check, quiet=True).strip()
+
+
+def read(p):
+    with open(p) as f:
+        return f.read()
+
+
+def write(p, s):
+    with open(p, 'w') as f:
+        f.write(s)
+
+
+# ── the pieces of a release ─────────────────────────────────────────────────────────────────────────────────────────
+def toml_version(path, section=None):
+    s = read(path)
+    if section:
+        m = re.search(rf'^\[{re.escape(section)}\][^\[]*?^version = "([^"]+)"', s, re.M | re.S)
+    else:
+        m = re.search(r'^\[package\][^\[]*?^version = "([^"]+)"', s, re.M | re.S)
+    return m.group(1) if m else None
+
+
+def set_toml_version(path, v, section='package'):
+    s = read(path)
+    s2 = re.sub(rf'(^\[{re.escape(section)}\][^\[]*?^version = ")[^"]+(")', rf'\g<1>{v}\g<2>', s, count=1, flags=re.M | re.S)
+    write(path, s2)
+    return s2 != s
+
+
+def set_lock_version(lock, crate, v):
+    """The crate's own entry in a Cargo.lock (no network: cargo would re-resolve the git deps)."""
+    if not os.path.exists(lock):
+        return False
+    s = read(lock)
+    s2 = re.sub(rf'(\[\[package\]\]\nname = "{re.escape(crate)}"\nversion = ")[^"]+(")', rf'\g<1>{v}\g<2>', s)
+    write(lock, s2)
+    return s2 != s
+
+
+def crate_name(toml):
+    m = re.search(r'^name = "([^"]+)"', read(toml), re.M)
+    return m.group(1) if m else ''
+
+
+def pieces():
+    """Every repo of a release: name, dir, its version files (relative), the crates whose lock entries move, tag."""
+    out = []
+    if os.path.isdir(TAP):
+        # the crates that take the workspace's version
+        crates = [crate_name(os.path.join(TAP, t)) for t in run(['git', 'ls-files', '*Cargo.toml'], TAP, quiet=True).split()
+                  if os.path.exists(os.path.join(TAP, t)) and 'version.workspace = true' in read(os.path.join(TAP, t))]
+        crates = [c for c in crates if c]
+        out.append({'kind': 'TAP', 'dir': TAP, 'files': ['Cargo.toml', 'Cargo.lock'], 'section': 'workspace.package',
+                    'lock_crates': crates, 'tag': 'v{V}', 'version': toml_version(os.path.join(TAP, 'Cargo.toml'), 'workspace.package')})
+    if os.path.isdir(CORE):
+        members = re.findall(r'"([^"]+)"', re.search(r'members = \[([^\]]*)\]', read(os.path.join(CORE, 'Cargo.toml'))).group(1))
+        tomls = [f'{m}/Cargo.toml' for m in members if os.path.exists(os.path.join(CORE, m, 'Cargo.toml'))]
+        out.append({'kind': 'CORE', 'dir': CORE, 'files': tomls + ['Cargo.lock'], 'section': 'package', 'multi': tomls,
+                    'lock_crates': [crate_name(os.path.join(CORE, t)) for t in tomls], 'tag': 'v{V}',
+                    'version': toml_version(os.path.join(CORE, tomls[0])) if tomls else None})
+    core_crates = next((p['lock_crates'] for p in out if p['kind'] == 'CORE'), [])
+    import modules_home
+    for cat, code, d in modules_home.modules():
+        t = os.path.join(d, 'SOFTWARE', 'plugin', 'Cargo.toml')
+        if os.path.exists(t) and os.path.exists(os.path.join(d, '.github', 'workflows', 'plugin.yml')):
+            out.append({'kind': 'PLUGIN', 'code': code, 'dir': d, 'files': ['SOFTWARE/plugin/Cargo.toml', 'SOFTWARE/plugin/Cargo.lock'],
+                        'section': 'package', 'lock_crates': [crate_name(t), *core_crates], 'tag': 'plugin-v{V}', 'version': toml_version(t)})
+    t = os.path.join(AAX, 'aax', 'rust', 'Cargo.toml')
+    if os.path.exists(t):
+        out.append({'kind': 'AAX', 'dir': AAX, 'files': ['aax/rust/Cargo.toml', 'aax/rust/Cargo.lock'], 'section': 'package',
+                    'lock_crates': ['wbs-aax', *core_crates], 'tag': 'aax-v{V}', 'version': toml_version(t),
+                    'features': re.findall(r'^(m\w+) = ', read(t), re.M)})
+    if os.path.isdir(XTM):
+        out.append({'kind': 'XTM', 'dir': XTM, 'files': [], 'tag': '', 'version': json.load(open(os.path.join(XTM, 'package.json')))['version']})
+    return out
+
+
+def next_version(ps):
+    have = [tuple(map(int, SEMVER.match(p['version']).groups())) for p in ps if p.get('version') and SEMVER.match(p['version'])]
+    top = max(have) if have else (2, 0, 0)
+    if ARGS.version:
+        if not SEMVER.match(ARGS.version):
+            raise SystemExit(f'--version {ARGS.version}: want X.Y.Z')
+        return ARGS.version
+    # a release that stopped part way: the highest version is tagged in some repos, not all → finish that one
+    vt = '.'.join(map(str, top))
+    tags = [tagged(p, vt) for p in ps if p['tag']]
+    if any(tags) and not all(tags):
+        print(f'(resuming {vt}: tagged in {sum(tags)} of {len(tags)} repos)')
+        return vt
+    major, minor, patch = top
+    return {'major': f'{major + 1}.0.0', 'minor': f'{major}.{minor + 1}.0', 'patch': f'{major}.{minor}.{patch + 1}'}[ARGS.bump]
+
+
+def label(p):
+    return p.get('code') or os.path.basename(p['dir'])
+
+
+def tagged(p, V):
+    return bool(p['tag']) and bool(git(p['dir'], 'tag', '-l', p['tag'].format(V=V), check=False))
+
+
+# ── the steps ───────────────────────────────────────────────────────────────────────────────────────────────────────
+def gate(ps):
+    print('── gate: Linux builds and tests')
+    print('  TAP      cargo test --release --workspace')
+    run(['cargo', 'test', '--release', '--workspace'], TAP, timeout=3600)
+    print('  PLUGINS  tools/build_plugins.py' + (' --no-reaper' if ARGS.no_reaper else ' (every plugin loaded in REAPER)'))
+    p = subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'build_plugins.py'), *(['--no-reaper'] if ARGS.no_reaper else [])], cwd=ROOT)
+    if p.returncode:
+        raise SystemExit('FAIL  tools/build_plugins.py: see above')
+    aax = next((x for x in ps if x['kind'] == 'AAX'), None)
+    if aax:
+        # one module per AAX binary (the features are exclusive), as aax.yml's matrix builds them
+        for f in aax['features']:
+            print(f'  AAX      cargo check --features {f}')
+            run(['cargo', 'check', '--release', '--features', f], os.path.join(AAX, 'aax', 'rust'), timeout=3600)
+    print('  XTM      tsc --noEmit')
+    run(['npx', 'tsc', '--noEmit', '-p', '.'], XTM, timeout=900)
+    print('  gate passed')
+
+
+def bump(p, V):
+    d = p['dir']
+    if p['kind'] == 'CORE':
+        for t in p['multi']:
+            set_toml_version(os.path.join(d, t), V)
+    else:
+        set_toml_version(os.path.join(d, p['files'][0]), V, p['section'])
+    lock = os.path.join(d, os.path.dirname(p['files'][0]) if p['kind'] in ('PLUGIN', 'AAX') else '', 'Cargo.lock')
+    for c in p['lock_crates']:
+        set_lock_version(lock, c, V)
+
+
+def commit_push(p, V, msg):
+    d = p['dir']
+    # only the files git keeps (an ignored Cargo.lock moves on disk but is not committed)
+    files = [f for f in p['files'] if os.path.exists(os.path.join(d, f)) and git(d, 'ls-files', '--', f, check=False)]
+    if git(d, 'status', '--porcelain', '--', *files):
+        git(d, 'commit', '-q', '-m', msg + TRAILER, '--', *files)
+    branch = git(d, 'rev-parse', '--abbrev-ref', 'HEAD')
+    git(d, 'push', '-q', 'origin', branch)
+
+
+def tag_push(p, V):
+    t = p['tag'].format(V=V)
+    git(p['dir'], 'tag', '-a', t, '-m', f'Release {V}')
+    git(p['dir'], 'push', '-q', 'origin', t)
+    return t
+
+
+def pointer(d, why):
+    """The superproject that has `d` as a submodule records its new commit (only that gitlink)."""
+    sup = git(d, 'rev-parse', '--show-superproject-working-tree', check=False)
+    if not sup:
+        return
+    rel = os.path.relpath(d, sup)
+    if git(sup, 'status', '--porcelain', '--', rel, check=False):
+        git(sup, 'commit', '-q', '-m', f'Submodule pointer: {os.path.basename(d)} ({why}){TRAILER}', '--', rel)
+        git(sup, 'push', '-q', 'origin', git(sup, 'rev-parse', '--abbrev-ref', 'HEAD'))
+        pointer(sup, why)
+
+
+def repo_slug(d):
+    url = git(d, 'remote', 'get-url', 'origin', check=False)
+    m = re.search(r'github\.com[:/](.+?)(\.git)?$', url)
+    return m.group(1) if m else ''
+
+
+def status(ps, V):
+    print(f'── CI for {V}')
+    for p in ps:
+        if not p['tag']:
+            continue
+        t, slug = p['tag'].format(V=V), repo_slug(p['dir'])
+        out = run(['gh', 'run', 'list', '-R', slug, '-b', t, '-L', '3', '--json', 'workflowName,status,conclusion,url'], ROOT, check=False, quiet=True)
+        try:
+            runs = json.loads(out)
+        except ValueError:
+            runs = []
+        if not runs:
+            print(f'  {label(p):<12} {t:<16} no run (yet)')
+        for r in runs:
+            print(f'  {label(p):<12} {t:<16} {r["workflowName"]:<16} {r["status"]:<11} {r.get("conclusion") or "":<9} {r["url"]}')
+
+
+def main():
+    ps = pieces()
+    if ARGS.status:
+        status(ps, ARGS.status)
+        return
+    V = next_version(ps)
+    plugin_codes = {p['code'].lower() for p in ps if p['kind'] == 'PLUGIN'}
+    aax = next((p for p in ps if p['kind'] == 'AAX'), None)
+    print(f'Release {V}')
+    for p in ps:
+        state = 'tagged already, skipped' if tagged(p, V) else (p['tag'].format(V=V) if p['tag'] else 'deploy.py --set-version')
+        print(f'  {p["kind"]:<7} {label(p):<26} {p.get("version") or "?":<9} → {V:<8} {state}')
+    if aax:
+        missing = sorted(plugin_codes - set(aax['features']))
+        if missing:
+            print(f'  no AAX yet: {", ".join(m.upper() for m in missing)} (not in aax/rust [features])')
+    if not ARGS.go:
+        print('\n(dry run: nothing changed; --go to release)')
+        return
+    if not ARGS.skip_gate:
+        gate(ps)
+    for p in ps:
+        if p['kind'] == 'XTM' or tagged(p, V):
+            continue
+        print(f'── {p["kind"]} {label(p)}')
+        bump(p, V)
+        commit_push(p, V, f'Release {V}')
+        print(f'  tagged {tag_push(p, V)}')
+        pointer(p['dir'], f'release {V}')
+    xtm = next((p for p in ps if p['kind'] == 'XTM'), None)
+    if xtm and xtm['version'] != V:
+        print('── XTM deploy.py --set-version', V)
+        run([sys.executable, 'deploy.py', '--set-version', V], XTM, timeout=1800)
+        git(XTM, 'add', '-A', 'dist')
+        git(XTM, 'commit', '-q', '-m', f'Build {V} (deployed){TRAILER}', '--', 'dist', 'index.html', 'package.json', 'package-lock.json')
+        git(XTM, 'push', '-q', 'origin', git(XTM, 'rev-parse', '--abbrev-ref', 'HEAD'))
+        pointer(XTM, f'release {V}')
+    status(ps, V)
+    print(f'\nReleased {V}: python3 tools/release_increment.py --status {V} to follow the Windows / macOS / Linux builds')
+
+
+if __name__ == '__main__':
+    ap = argparse.ArgumentParser(description='One version across the TAP, Plugin-Core, every module plugin, AAX and the '
+                                 'XTM; Linux gate here, Windows / macOS / Linux builds by the tags in GitHub Actions.')
+    ap.add_argument('--go', action='store_true', help='do it (without: the plan only)')
+    ap.add_argument('--dry-run', action='store_true', help='the plan only (the default)')
+    ap.add_argument('--bump', choices=['major', 'minor', 'patch'], default='minor', help='from the highest version now (default minor)')
+    ap.add_argument('--version', help='this version (X.Y.Z) instead')
+    ap.add_argument('--skip-gate', action='store_true', help='no local builds and tests first')
+    ap.add_argument('--no-reaper', action='store_true', help='plugins built and deployed but not loaded in REAPER')
+    ap.add_argument('--status', metavar='V', help='the CI runs of release V, then stop')
+    ap.add_argument('-v', '--verbose', action='store_true')
+    ARGS = ap.parse_args()
+    if ARGS.dry_run:
+        ARGS.go = False
+    main()
