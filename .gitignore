@@ -239,3 +239,6 @@ hard drive recovery/
 /tools/pipeline/wbs_timeline.db
 # make_catalog.py full-text records (87 MB, a build product; search reads catalog.js)
 /WBSps.ca/_catalog/catalog.json
+
+# tool run logs (audit_site, device_pages_home, smoke tests): local output
+logs/
