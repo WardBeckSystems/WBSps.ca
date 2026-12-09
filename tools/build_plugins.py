@@ -57,7 +57,8 @@ import modules_home  # noqa: E402  the module clones: (category, code, clone fol
 import wbs_home  # noqa: E402  where a repo's clone is
 
 # Plugins that are not a module's: (code on the command line, repo; the crate is the repo's root)
-PLUGIN_REPOS = [('WATERMARK', 'Ward-Beck-Watermark')]
+# (code, repo[, the crate's folder in it]): SONIC's crate is DIST.WBSps.ca/plugin (an XTM submodule)
+PLUGIN_REPOS = [('WATERMARK', 'Ward-Beck-Watermark'), ('SONIC', 'DIST.WBSps.ca', 'plugin')]
 # Plugins in Ward-Beck-Plugin-Core's own workspace: (code, member folder). Bundles land in the core's target/.
 CORE_PLUGINS = [('MXLBRIDGE', 'bridge')]  # WBS MXL Bridge, the conduit to MXL (docs/MXL-BRIDGE.md)
 
@@ -82,10 +83,10 @@ def crates():
     out = []
     # (Cargo.toml, code, sort key): modules sort by <CAT>/<M> as before
     tomls = [(os.path.join(d, 'SOFTWARE', 'plugin', 'Cargo.toml'), m, f'{cat}/{m}') for cat, m, d in modules_home.modules()]
-    for code, repo in PLUGIN_REPOS:
-        d = wbs_home.repo_dir(repo)
+    for code, repo, *sub in PLUGIN_REPOS:
+        d = next((x for x in [wbs_home.repo_dir(repo), os.path.join(ROOT, 'XTM.WBSps.ca', repo)] if x and os.path.isdir(x)), None)
         if d:
-            tomls.append((os.path.join(d, 'Cargo.toml'), code, '~' + repo))   # after the modules, as before
+            tomls.append((os.path.join(d, *sub, 'Cargo.toml'), code, '~' + repo))   # after the modules, as before
     for toml, code, _ in sorted((t for t in tomls if os.path.exists(t[0])), key=lambda t: t[2]):
         d = os.path.dirname(toml)
         if ARGS and code not in ARGS:
