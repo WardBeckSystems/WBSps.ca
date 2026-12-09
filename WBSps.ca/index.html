@@ -267,7 +267,7 @@ u { text-decoration-thickness: 1.5px; text-underline-offset: 4px }
     <dl class="facts">
       <dt>Models:</dt><dd>584 in 27 categories</dd>
       <dt>Files:</dt><dd>9,483</dd>
-      <dt>Issued:</dt><dd>December 6, 2026 by make_index.py</dd>
+      <dt>Issued:</dt><dd>December 8, 2026 by make_index.py</dd>
     </dl>
     <h3 class="sect"><u>Special Thanks:</u></h3>
     <p class="para">This archive is kept online with help from these people:</p>
@@ -2364,7 +2364,8 @@ const q = document.getElementById('q'), count = document.getElementById('count')
 q.addEventListener('input', () => {
   const term = q.value.trim().toLowerCase();
   let shown = 0;
-  document.querySelectorAll('[data-cat]').forEach(sec => {
+  // the sections only (each row carries data-cat too: counting a row as a section hid every match)
+  document.querySelectorAll('[data-cat]:not(.row)').forEach(sec => {
     let n = 0;
     sec.querySelectorAll('.row[data-code]').forEach(r => {
       const hit = !term || r.dataset.code.includes(term);

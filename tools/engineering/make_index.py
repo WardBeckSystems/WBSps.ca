@@ -703,7 +703,8 @@ const q = document.getElementById('q'), count = document.getElementById('count')
 q.addEventListener('input', () => {{
   const term = q.value.trim().toLowerCase();
   let shown = 0;
-  document.querySelectorAll('[data-cat]').forEach(sec => {{
+  // the sections only (each row carries data-cat too: counting a row as a section hid every match)
+  document.querySelectorAll('[data-cat]:not(.row)').forEach(sec => {{
     let n = 0;
     sec.querySelectorAll('.row[data-code]').forEach(r => {{
       const hit = !term || r.dataset.code.includes(term);
