@@ -285,7 +285,7 @@ From AUDIT_DIR/losers.tsv, for each loser inside a repo clone under G_DIR (the c
 - **Needs:** git (push rights to the WardBeckSystems repos), standard library only
 - **Related:** tools/audit_images.py, tools/wbs_home.py
 
-- **Did:** 4 commits, 2026-11-26 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
+- **Did:** 4 commits, 2026-11-26 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -320,7 +320,7 @@ It reads the drawing-number audit (tools/audit_dwg_numbers.py). For each drawing
 - **Needs:** standard library only
 - **Related:** tools/audit_dwg_numbers.py, tools/wbs_home.py, tools/audit_site.py
 
-- **Did:** 5 commits, 2026-11-27 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
+- **Did:** 5 commits, 2026-11-27 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -353,7 +353,7 @@ The pipeline still thinks in 2026-relative module paths (Modules/<CAT>/<M>/...; 
 - **Needs:** standard library only (sqlite3)
 - **Related:** tools/sort_module_folders.py, tools/recategorize_modules.py, tools/modules_home.py, tools/relink_media.py
 
-- **Did:** 4 commits, 2026-11-25 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
+- **Did:** 4 commits, 2026-11-25 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -387,7 +387,7 @@ Read-only for the archive. It walks every clone in WBSps.ca/Github.WardBeckSyste
 - **Needs:** pdftotext (poppler-utils) for PDF text; otherwise standard library
 - **Related:** tools/apply_dwg_names.py, tools/wbs_home.py
 
-- **Did:** 4 commits, 2026-11-27 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
+- **Did:** 4 commits, 2026-11-27 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -418,7 +418,7 @@ Every picture under the ROOTs (hard links count once) is measured once: its size
 - **Needs:** Pillow, numpy; 12 worker processes; a first run over the whole home folder takes a long time
 - **Related:** tools/apply_audit.py, tools/wbs_home.py, tools/drop_thumbnails.py
 
-- **Did:** 4 commits, 2026-11-26 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
+- **Did:** 4 commits, 2026-11-26 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -453,7 +453,7 @@ Five audits, each passes or fails with every finding listed: doors the front doo
 - **Needs:** standard library; git; gh (logged in) for the build audit; network for doors, crawl and external
 - **Related:** tools/relink_media.py, tools/smoke_test.py, tools/pages_build.py
 
-- **Did:** 4 commits, 2026-11-26 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
+- **Did:** 4 commits, 2026-11-26 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -525,7 +525,7 @@ The queue is tools/repo_queue.json: a list of {"name", "path" (the local clone, 
 - **Needs:** git, gh (logged in to an account that can create repos in WardBeckSystems), network
 - **Related:** tools/wbs_home.py, tools/make_project_repos.py, tools/create_module_repos.sh
 
-- **Did:** 4 commits, 2026-11-27 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
+- **Did:** 4 commits, 2026-11-27 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -558,7 +558,7 @@ It runs XTM.WBSps.ca/deploy.py (which bumps the XTM version, builds it and uploa
 - **Needs:** bash, python3, npm (the XTM build), FTP credentials (docker/.env or the environment), network
 - **Related:** XTM.WBSps.ca/deploy.py, tools/smoke_test.py, tools/audit_site.py
 
-- **Did:** 4 commits, 2026-11-22 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 4 commits, 2026-11-22 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
 
 Usage:
 
@@ -590,7 +590,7 @@ The user (2026-12-06): "whatever the site has the repo should have its own site 
 - **Needs:** python markdown package (the user's install); git; node not needed
 - **Related:** tools/move_relink.py, tools/public_links.py, tools/pages_build.py (SITE_PART), tools/sim_home.py, tools/pipeline/make_wiki.py, tools/pipeline/make_html.py
 
-- **Did:** 2 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Device pages home: each product device's wiki page and simulator in its series repo (user: "whatever the site has the repo should have its own site as…
+- **Did:** 2 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Device pages home: each product device's wiki page and simulator in its series repo (user: "whatever the site has the repo should have its own site as…
 
 Usage:
 
@@ -627,7 +627,7 @@ A file goes, with its note (.md) and its tracings ("<name> (traced).dxf/.json"),
 - **Needs:** git, gh (WardBeckSystems), gio (Trash); tools/wbs_home.py, tools/module_layout.py
 - **Related:** tools/distribute_to_repo.py, tools/relink_media.py, tools/module_layout.py, tools/create_repos.py
 
-- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Site root moved into WBSps.ca/: pages, _catalog, _traces, _previews, _lib, PAGES, siumulation-plugins; timelines its own repo
+- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Site root moved into WBSps.ca/: pages, _catalog, _traces, _previews, _lib, PAGES, siumulation-plugins; timelines its own repo
 
 Usage:
 
@@ -660,7 +660,7 @@ Engineering/ held the engineering builds of 2026-11: board conversions (PCB/<boa
 - **Needs:** git, gh, gio; tools/wbs_home.py, tools/disperse_documents.py
 - **Related:** tools/disperse_documents.py, tools/relink_media.py, tools/engineering/link_subassemblies.py
 
-- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Site root moved into WBSps.ca/: pages, _catalog, _traces, _previews, _lib, PAGES, siumulation-plugins; timelines its own repo
+- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Site root moved into WBSps.ca/: pages, _catalog, _traces, _previews, _lib, PAGES, siumulation-plugins; timelines its own repo
 
 Usage:
 
@@ -684,7 +684,7 @@ Files are MOVED (same disk, no extra space); a file already in the clone with th
 - **Needs:** git, git-lfs (for files over 100 MB), zip (--zip-big), push rights to the repo; tools/psd_to_jpg.py (Pillow)
 - **Related:** tools/wbs_home.py, tools/psd_to_jpg.py, tools/relink_media.py, tools/make_project_repos.py
 
-- **Did:** 8 commits, 2026-11-26 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
+- **Did:** 8 commits, 2026-11-26 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -720,7 +720,7 @@ KiCad has no fixed target for some Eagle layers (Pads, Vias, Origins, Test, Rest
 - **Needs:** KiCad 9 with its Python module (pcbnew), run with the python that KiCad's pcbnew is installed for
 - **Related:** tools/kicad_checks.py, tools/wbs_home.py
 
-- **Did:** 3 commits, 2026-11-27 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
+- **Did:** 3 commits, 2026-11-27 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -753,7 +753,7 @@ For each package listed in _catalog/manual_sections.json (repo, file, folder, ti
 - **Needs:** Ghostscript (gs), poppler-utils (pdfseparate, pdfunite), git
 - **Related:** tools/relink_media.py, tools/make_console_series_pages.py, tools/wbs_home.py
 
-- **Did:** 4 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
+- **Did:** 4 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -787,7 +787,7 @@ The forum's MySQL dumps are parsed without a database (newest dump first; an old
 - **Needs:** standard library; for OCR the archive's OCR venv (public/extractors/ocr_tool/venv-gpu, easyocr + torch) or --no-ocr
 - **Related:** tools/make_module_readmes.py, tools/module_specs.py, tools/pipeline/ocr_media.py, tools/modules_home.py
 
-- **Did:** 6 commits, 2026-11-26 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 6 commits, 2026-11-26 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
 
 Usage:
 
@@ -820,7 +820,7 @@ The data, _catalog/internal_parts.json, was gathered from every parts list, sche
 - **Needs:** standard library only (imports tools/pipeline/make_html.py, which needs its own packages)
 - **Related:** tools/split_parts.py, tools/pipeline/make_parts.py, tools/pipeline/make_html.py, tools/wbs_home.py
 
-- **Did:** 9 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: WBS 10 Series Potentiometers: own sheet (WBS-10SeriesPotentiometers.htm) and repo WardBeckSystems/Potentiometers, a folder per number like the Transfo…
+- **Did:** 9 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: WBS 10 Series Potentiometers: own sheet (WBS-10SeriesPotentiometers.htm) and repo WardBeckSystems/Potentiometers, a folder per number like the Transfo…
 
 Usage:
 
@@ -853,7 +853,7 @@ The public repos are the submodules registered in .gitmodules under the home fol
 - **Needs:** KiCad 9 (kicad-cli on PATH), git
 - **Related:** tools/eagle2kicad_pcb.py, tools/symbol_synth.py, tools/wbs_home.py, viewer.html
 
-- **Did:** 5 commits, 2026-11-28 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
+- **Did:** 5 commits, 2026-11-28 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -888,7 +888,7 @@ The facts of each series (what it is, read from its manuals; dated evidence; siz
 - **Needs:** python package markdown
 - **Related:** tools/explode_manual.py, tools/make_project_repos.py, tools/pipeline/make_drive_links.py, tools/wbs_home.py
 
-- **Did:** 7 commits, 2026-11-27 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
+- **Did:** 7 commits, 2026-11-27 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -920,7 +920,7 @@ Jobs are named YY#### (two-digit year, four-digit number): 5-digit numbers as wr
 - **Needs:** standard library only; git
 - **Related:** tools/make_project_repos.py, tools/make_console_series_pages.py, tools/wbs_home.py
 
-- **Did:** 6 commits, 2026-11-26 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools: 37 retired (work done, inputs gone), the module SVG gallery homed, one copy of every repo audited
+- **Did:** 6 commits, 2026-11-26 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools: 37 retired (work done, inputs gone), the module SVG gallery homed, one copy of every repo audited
 
 Usage:
 
@@ -953,7 +953,7 @@ For a module folder (2026/Modules/<CAT>/<M>, a link into the module's clone; a c
 - **Needs:** standard library only
 - **Related:** tools/regen_module_readmes.py, tools/module_layout.py, tools/modules_home.py, tools/pinout_build.py, tools/forum_quotes.py, tools/module_specs.py
 
-- **Did:** 12 commits, 2026-11-25 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
+- **Did:** 12 commits, 2026-11-25 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -989,7 +989,7 @@ Each module shows its front panel (MECHANICAL/<M> - front panel.svg, from 2026/_
 - **Needs:** standard library
 - **Related:** tools/make_panels.py, tools/module_extras.py, tools/modules_home.py, tools/make_symbol_showcase.py
 
-- **Did:** 12 commits, 2026-11-25 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools: 37 retired (work done, inputs gone), the module SVG gallery homed, one copy of every repo audited
+- **Did:** 12 commits, 2026-11-25 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools: 37 retired (work done, inputs gone), the module SVG gallery homed, one copy of every repo audited
 
 Usage:
 
@@ -1022,7 +1022,7 @@ Each panel comes from the best thing in the archive that shows the module's face
 - **Needs:** numpy, opencv-python (cv2), Pillow, cairosvg (--sheet); node (tools/pipeline/trace_svg.cjs, for untraced drawings)
 - **Related:** tools/wbs_home.py, tools/module_extras.py, tools/module_models.py, tools/symbol_synth.py, tools/panels.json, tools/m900_series.json, tools/pipeline/trace_svg.cjs, tools/make_module_svg_gallery.py
 
-- **Did:** 8 commits, 2026-11-25 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 8 commits, 2026-11-25 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
 
 Usage:
 
@@ -1060,7 +1060,7 @@ The projects come from tools/make_job_repos.py (job numbers YY####, merged): CON
 - **Needs:** gh (logged in as WardBeckSystems), git, tools/distribute_to_repo.py; network
 - **Related:** tools/make_job_repos.py, tools/distribute_to_repo.py, tools/wbs_home.py, tools/one_copy.py, tools/project_repos.json
 
-- **Did:** 10 commits, 2026-11-26 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
+- **Did:** 10 commits, 2026-11-26 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -1096,7 +1096,7 @@ gather() puts together everything known of each SA14-nnn (issues A, B ... are th
 - **Needs:** standard library
 - **Related:** tools/engineering/link_subassemblies.py, tools/audit_dwg_numbers.py, tools/apply_dwg_names.py, tools/wbs_home.py, tools/make_transformers.py
 
-- **Did:** 10 commits, 2026-11-27 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
+- **Did:** 10 commits, 2026-11-27 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -1132,7 +1132,7 @@ It lists every module repo whose KICAD/ folder holds the synthesized <M>.pptx, w
 - **Needs:** standard library (imports tools/symbol_synth.py)
 - **Related:** tools/symbol_synth.py, tools/kicad_checks.py, tools/make_panels.py
 
-- **Did:** 5 commits, 2026-11-28 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
+- **Did:** 5 commits, 2026-11-28 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -1164,7 +1164,7 @@ Each tool documents itself in one shape (a purpose line, a function paragraph, t
 - **Needs:** standard library only; git
 - **Related:** tools/wbs_home.py, RULEBOOK.md
 
-- **Did:** 4 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 4 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
 
 Usage:
 
@@ -1195,7 +1195,7 @@ It reads the three transformer registers (PAGES/Register-*-transformers-*.md): f
 - **Needs:** standard library
 - **Related:** tools/wbs_home.py, PAGES/Transformers.html, tools/make_subassemblies.py
 
-- **Did:** 6 commits, 2026-11-27 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
+- **Did:** 6 commits, 2026-11-27 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -1227,7 +1227,7 @@ The data is <repo>/MECHANICAL/parts.json: one entry per WBS-CUSTOM / Metal Shop 
 - **Needs:** standard library
 - **Related:** tools/wbs_home.py, tools/make_subassemblies.py
 
-- **Did:** 3 commits, 2026-12-05 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
+- **Did:** 3 commits, 2026-12-05 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -1263,7 +1263,7 @@ For each module (the 2026/Modules/<CAT>/<M> links to the clones, tools/modules_h
 - **Needs:** node (tools/pipeline/trace_cad.cjs, for the KiCad schematics); standard library otherwise
 - **Related:** tools/modules_home.py, tools/module_layout.py, tools/make_panels.py, tools/pinout_build.py, tools/symbol_synth.py, tools/pipeline/trace_cad.cjs, tools/pipeline/run_all.sh
 
-- **Did:** 8 commits, 2026-11-25 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 8 commits, 2026-11-25 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
 
 Usage:
 
@@ -1299,7 +1299,7 @@ A module repo (MODULES.<CAT>.<M>-<Function>) keeps its files in kind folders. ki
 - **Needs:** standard library; Pillow for colourful() (without it every picture counts as a scan)
 - **Related:** tools/sort_module_folders.py, tools/modules_home.py, tools/wbs_home.py, tools/module_extras.py
 
-- **Did:** 6 commits, 2026-11-25 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
+- **Did:** 6 commits, 2026-11-25 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -1333,7 +1333,7 @@ A module is taken when its MECHANICAL folder holds a traced mechanical drawing (
 - **Needs:** python packages cairosvg, opencv-python (cv2), numpy, Pillow; node for tools/stl/make_stl.mjs afterwards
 - **Related:** tools/stl/make_stl.mjs, tools/make_panels.py, tools/module_specs.py, tools/regen_module_readmes.py, tools/pipeline/make_wiki.py (reads index.json)
 
-- **Did:** 4 commits, 2026-11-27 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
+- **Did:** 4 commits, 2026-11-27 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -1368,7 +1368,7 @@ The function of each module lives in tools/module_names.tsv (module<TAB>function
 - **Needs:** gh, logged in as an account that may rename WardBeckSystems repos (the remote rename only); git
 - **Related:** tools/make_module_readmes.py, tools/modules_home.py, tools/wbs_home.py, tools/module_names.tsv
 
-- **Did:** 6 commits, 2026-11-26 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
+- **Did:** 6 commits, 2026-11-26 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -1403,7 +1403,7 @@ For each module it finds the module's documents in the archive's OCR database (t
 - **Needs:** standard library; /usr/share/dict/american-english or british-english (wamerican / wbritish) for the word checks
 - **Related:** tools/make_module_readmes.py, tools/modules_home.py, tools/forum_quotes.py, tools/module_models.py
 
-- **Did:** 5 commits, 2026-11-26 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
+- **Did:** 5 commits, 2026-11-26 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -1436,7 +1436,7 @@ Every module repo is a submodule cloned in WBSps.ca/Github.WardBeckSystems/MODUL
 - **Needs:** standard library
 - **Related:** tools/wbs_home.py, tools/module_layout.py, tools/module_repo_names.py
 
-- **Did:** 4 commits, 2026-11-27 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
+- **Did:** 4 commits, 2026-11-27 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -1469,7 +1469,7 @@ OLD NEW pairs (paths from the WBSps.ca root) are moves that happened: a page now
 - **Needs:** git; standard library only
 - **Related:** tools/relink_media.py, tools/audit_site.py, tools/fix_link_parens.py, tools/move_submodules_home.py
 
-- **Did:** 9 commits, 2026-11-27 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
+- **Did:** 9 commits, 2026-11-27 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -1502,7 +1502,7 @@ Names repeated ten or more times are kept in a folder (MODULES/<CAT>/, CONSOLE/,
 - **Needs:** git; standard library only
 - **Related:** tools/wbs_home.py, tools/move_submodules_home.py, tools/public_links.py, tools/sim_home.py
 
-- **Did:** 3 commits, 2026-11-28 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
+- **Did:** 3 commits, 2026-11-28 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -1535,7 +1535,7 @@ The check before an old source folder (2026/Consoles, 2026/_inbox …) goes to t
 - **Needs:** git, git-lfs; standard library only
 - **Related:** tools/verify_repos.py, tools/one_copy.py, tools/distribute_to_repo.py, tools/REORGANIZE.md
 
-- **Did:** 2 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: tools/on_github.py: which files of a folder are not on GitHub, by content (blob id / LFS oid) or by name; 2026/Consoles checked and trashed (trash_log…
+- **Did:** 2 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: tools/on_github.py: which files of a folder are not on GitHub, by content (blob id / LFS oid) or by name; 2026/Consoles checked and trashed (trash_log…
 
 Usage:
 
@@ -1569,7 +1569,7 @@ The user's rule (2026-12-06): "the physical disk represents the git — folders 
 - **Needs:** git; standard library only
 - **Related:** tools/wbs_home.py (repo_dir finds clones, index homes first), tools/verify_repos.py, tools/pages_build.py
 
-- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools: 37 retired (work done, inputs gone), the module SVG gallery homed, one copy of every repo audited
+- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools: 37 retired (work done, inputs gone), the module SVG gallery homed, one copy of every repo audited
 
 Usage:
 
@@ -1605,7 +1605,7 @@ GitHub Pages cannot take the whole archive (the module repos alone are 36 GB; a 
 - **Needs:** git; network for submodules with no local clone
 - **Related:** tools/public_links.py (imports SITE_PART), tools/audit_site.py, 404.html, .github/workflows/pages.yml
 
-- **Did:** 10 commits, 2026-11-27 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
+- **Did:** 10 commits, 2026-11-27 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -1640,7 +1640,7 @@ Every pinout picture has a reading beside it, `<picture>.pinout.json` (format: t
 - **Needs:** python packages that tools/symbol_synth.py needs for its outputs (python-pptx, ezdxf ...); KiCad to check symbols
 - **Related:** tools/symbol_synth.py, tools/pinout_schema.md, tools/make_module_readmes.py, tools/kicad_checks.py, tools/wbs_home.py
 
-- **Did:** 9 commits, 2026-11-26 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
+- **Did:** 9 commits, 2026-11-26 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -1674,7 +1674,7 @@ The user (2026-12-06): "what are the links to the vst and AAX ... those should b
 - **Needs:** gh logged in as WardBeckSystems (uploads to Plugin-Core), unzip/zip (python zipfile)
 - **Related:** tools/release_increment.py, Ward-Beck-Plugin-Core/uninstall/, XTM.WBSps.ca/index.html (SETTINGS links)
 
-- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: plugin_bundle: every plug-in in one zip per OS at a fixed link (Plugin-Core release plugins); XTM pointer (build 2.5.2)
+- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: plugin_bundle: every plug-in in one zip per OS at a fixed link (Plugin-Core release plugins); XTM pointer (build 2.5.2)
 
 Usage:
 
@@ -1738,7 +1738,7 @@ Each X.psd under the PATHs becomes X.jpg (X (from psd).jpg when an X.jpg is alre
 - **Needs:** ImageMagick (convert, identify); git for --git
 - **Related:** tools/psd_sweep.sh, tools/distribute_to_repo.py, tools/shrink_jpegs.py
 
-- **Did:** 4 commits, 2026-11-26 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
+- **Did:** 4 commits, 2026-11-26 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -1770,7 +1770,7 @@ The pages inside WBSps.ca's public submodules (module, console, product repos: t
 - **Needs:** git; standard library only
 - **Related:** tools/pages_build.py, tools/nest_home.py, tools/relink_media.py, tools/audit_site.py
 
-- **Did:** 5 commits, 2026-12-04 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: public_links: each repo its own site (links out of the repo absolute, its own files relative; site root WBSps.ca/; DOCUMENTS/Engineering dispersal map…
+- **Did:** 5 commits, 2026-12-04 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: public_links: each repo its own site (links out of the repo absolute, its own files relative; site root WBSps.ca/; DOCUMENTS/Engineering dispersal map…
 
 Usage:
 
@@ -1804,7 +1804,7 @@ Generic: works on any static site or docs tree, not only WBSps.ca. Each page's l
 - **Needs:** standard library only; git for --changed / --since / the unpublished check (skipped outside a git repo)
 - **Related:** tools/audit_site.py, tools/public_links.py, tools/relink_media.py
 
-- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
+- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -1842,7 +1842,7 @@ For each module (tools/modules_home.py module_dirs(), or only the CODEs given): 
 - **Needs:** git with push rights to the WardBeckSystems module repos (network)
 - **Related:** tools/make_module_readmes.py, tools/module_models.py, tools/modules_home.py, tools/pinout_build.py
 
-- **Did:** 4 commits, 2026-11-27 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
+- **Did:** 4 commits, 2026-11-27 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -1876,7 +1876,7 @@ The user (2026-12-06): "i would like to make a release 2.next one across the who
 - **Needs:** git, gh (logged in as WardBeckSystems), cargo, node/npx, REAPER (or --no-reaper), network
 - **Related:** tools/build_plugins.py, XTM.WBSps.ca/deploy.py, Ward-Beck-Audio-Tap/.github/workflows/release.yml, Ward-Beck-Plugin-Core/.github/workflows/plugin-release.yml, tools/skills/release-increment/SKILL.md
 
-- **Did:** 4 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Release: date-based versions (YY.M.D); REAPER test takes another input than the XTM bridge; pointers; 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio
+- **Did:** 4 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Release: date-based versions (YY.M.D); REAPER test takes another input than the XTM bridge; pointers; 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio
 
 Usage:
 
@@ -1913,7 +1913,7 @@ The media of WBSps.ca (photos, scans, drawings, PDFs, zips) was moved into the W
 - **Needs:** git, gh (logged in, network: repo visibility)
 - **Related:** tools/audit_site.py, tools/move_relink.py, tools/public_links.py, tools/explode_manual.py, viewer.html
 
-- **Did:** 9 commits, 2026-11-26 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Viewer: every file opens, wherever it lives now
+- **Did:** 9 commits, 2026-11-26 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Viewer: every file opens, wherever it lives now
 
 Usage:
 
@@ -1945,7 +1945,7 @@ FOO.DWG -> FOO.pdf AutoCAD DWG (R12..2010) : LibreDWG dwg2dxf -> ezdxf -> PDF FO
 - **Needs:** LibreDWG dwg2dxf, LibreOffice (cdr), a venv with ezdxf>=1.3, gerbonara, olefile, PyMuPDF (made by --setup; the script re-runs itself under it); network once for --setup
 - **Related:** tools/module_layout.py (note_for), tools/kicad_checks.py, tools/engineering/ (KiCad conversions)
 
-- **Did:** 7 commits, 2026-11-18 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 7 commits, 2026-11-18 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
 
 Usage:
 
@@ -1979,7 +1979,7 @@ Builds rust_image_data_suite (cargo build --release) when its binary is missing,
 - **Needs:** cargo (Rust) to build; Pillow optional (PPM fallback); a browser
 - **Related:** rust_image_data_suite/, public/extractors/
 
-- **Did:** 4 commits, 2026-11-18 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 4 commits, 2026-11-18 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
 
 Usage:
 
@@ -2010,7 +2010,7 @@ Starts its own Chrome on a random DevTools port with a fresh profile (so no shar
 - **Needs:** Node 22+ (built-in fetch / WebSocket); google-chrome or chromium (or CHROME=/path); python3 for --serve
 - **Related:** tools/qc_links.py, tools/audit_site.py
 
-- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: tools/screenshot.mjs: --touch (a phone: pointer coarse, mobile viewport) and --eval (run JS before the shot)
+- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: tools/screenshot.mjs: --touch (a phone: pointer coarse, mobile viewport) and --eval (run JS before the shot)
 
 Usage:
 
@@ -2045,7 +2045,7 @@ For each path in a list file, a JPEG over 1,000,000 bytes is resized to at most 
 - **Needs:** ImageMagick (convert), git; push rights to the repos (as WardBeckSystems)
 - **Related:** tools/psd_to_jpg.py, tools/audit_images.py, tools/apply_audit.py
 
-- **Did:** 3 commits, 2026-11-28 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
+- **Did:** 3 commits, 2026-11-28 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -2079,7 +2079,7 @@ The user (2026-12-04): "these simulations should live on the repo of the device"
 - **Needs:** standard library only (git for a new repo); node to rebuild the catalogue afterwards
 - **Related:** tools/wbs_home.py, tools/nest_home.py, tools/simulation/build_catalog.js, tools/simulation/make_previews.js
 
-- **Did:** 7 commits, 2026-12-04 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 7 commits, 2026-12-04 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
 
 Usage:
 
@@ -2115,7 +2115,7 @@ It looks up the three host names, then fetches a fixed list of pages and files (
 - **Needs:** standard library only; network access
 - **Related:** tools/deploy.sh, tools/audit_site.py
 
-- **Did:** 8 commits, 2026-11-22 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
+- **Did:** 8 commits, 2026-11-22 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -2146,7 +2146,7 @@ The kind folders are SCHEMATICS/ MECHANICAL/ PINOUTS/ MANUALS/ PHOTOS/ SOFTWARE/
 - **Needs:** git; tools/module_layout.py, tools/modules_home.py
 - **Related:** tools/module_layout.py, tools/modules_home.py, tools/apply_module_moves.py, tools/make_module_readmes.py
 
-- **Did:** 6 commits, 2026-11-25 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
+- **Did:** 6 commits, 2026-11-25 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -2180,7 +2180,7 @@ From PARTS.md (made by the inventory pipeline, tools/pipeline/make_parts.py, and
 - **Needs:** standard library only; tools/internal_parts.py and tools/pipeline/make_html.py (the wiki renderer)
 - **Related:** tools/internal_parts.py, tools/pipeline/make_parts.py, tools/pipeline/make_html.py
 
-- **Did:** 5 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 5 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
 
 Usage:
 
@@ -2212,7 +2212,7 @@ tools/symbol_synth.py builds each page as a list of primitives in millimetres, y
 - **Needs:** python-pptx (pptx only); everything else standard library
 - **Related:** tools/symbol_synth.py, tools/make_symbol_showcase.py
 
-- **Did:** 3 commits, 2026-11-28 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
+- **Did:** 3 commits, 2026-11-28 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -2248,7 +2248,7 @@ Two steps, both per module repository (WBSps.ca/Github.WardBeckSystems/MODULES/�
 - **Needs:** ezdxf, python-pptx; Inkscape (front panel PNG, run with a clean environment); tools/wbs_home.py, tools/symbol_sheets.py
 - **Related:** tools/symbol_sheets.py, tools/pinout_build.py, tools/make_panels.py, tools/kicad_checks.py, tools/make_symbol_showcase.py, tools/wbs_home.py
 
-- **Did:** 6 commits, 2026-11-28 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: tools/symbol_synth.py reads each module's RTO-144 sheet and I/O pins from its own PINOUTS/ folder
+- **Did:** 6 commits, 2026-11-28 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: tools/symbol_synth.py reads each module's RTO-144 sheet and I/O pins from its own PINOUTS/ folder
 
 Usage:
 
@@ -2285,7 +2285,7 @@ The private repo WardBeckSystems/WBSps.ca-Site-building-tools is the home of eve
 - **Needs:** git (with subtree), network, the WardBeckSystems GitHub login
 - **Related:** tools/make_tools_readme.py, tools/README.md, .github/workflows/pages.yml
 
-- **Did:** 2 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: tools/tools_repo.sh: tools/ in step with its private home, WardBeckSystems/WBSps.ca-Site-building-tools (push / pull / status via git subtree)
+- **Did:** 2 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: tools/tools_repo.sh: tools/ in step with its private home, WardBeckSystems/WBSps.ca-Site-building-tools (push / pull / status via git subtree)
 
 Usage:
 
@@ -2320,7 +2320,7 @@ For each clone (eight at a time) it fetches origin and compares: files in the fo
 - **Needs:** git, git-lfs (for repos with LFS), pgrep; network access to GitHub
 - **Related:** tools/wbs_home.py, tools/modules_home.py, tools/distribute_to_repo.py, tools/REORGANIZE.md
 
-- **Did:** 6 commits, 2026-11-26 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
+- **Did:** 6 commits, 2026-11-26 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -2355,7 +2355,7 @@ Every tool that needs a clone asks here instead of building the path by hand. It
 - **Needs:** standard library only
 - **Related:** tools/nest_home.py, tools/modules_home.py, tools/module_layout.py, tools/sim_home.py
 
-- **Did:** 5 commits, 2026-11-28 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
+- **Did:** 5 commits, 2026-11-28 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -2395,7 +2395,7 @@ The timeline database (tools/pipeline/wbs_timeline.db) and the wiki generator th
 - **Needs:** git; standard library only
 - **Related:** tools/wbs_home.py, tools/relink_media.py, tools/public_links.py, tools/pipeline/make_wiki.py, tools/pipeline/make_html.py, tools/disperse_engineering.py, tools/disperse_documents.py
 
-- **Did:** 2 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Step 6: wiki, timeline and catalogues in root mode; tools/where_now.py resolves 2026 paths to where they live now
+- **Did:** 2 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Step 6: wiki, timeline and catalogues in root mode; tools/where_now.py resolves 2026 paths to where they live now
 
 Usage:
 
@@ -2431,7 +2431,7 @@ Every original file the archive ever held keeps its archive path (the key the da
 - **Needs:** standard library only
 - **Related:** tools/pipeline/run_all.sh, tools/pipeline/build.py, tools/pipeline/make_everything.py
 
-- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
 
 Usage:
 
@@ -2464,7 +2464,7 @@ Walks the archive for .wav and .mp3 files (each distinct file once, by SHA-256) 
 - **Needs:** standard library only
 - **Related:** tools/pipeline/run_all.sh, tools/pipeline/archive_store.py, tools/pipeline/make_wiki.py
 
-- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
 
 Usage:
 
@@ -2495,7 +2495,7 @@ For every drawing image (a drawing number in its name, or filed in a module's SC
 - **Needs:** the OCR venv: easyocr, torch, numpy, Pillow (2026/extractors/ocr_tool/venv-gpu); OCR_GPU=1 for the GPU
 - **Related:** tools/pipeline/make_rotation.py, tools/pipeline/reread_turned.py, tools/pipeline/scan_one.py
 
-- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
 
 Usage:
 
@@ -2528,7 +2528,7 @@ It picks the OCR'd pages whose text has a parts-list heading (PARTS LIST, REFERE
 - **Needs:** the OCR venv (easyocr, torch, Pillow; public/extractors/ocr_tool/venv-gpu), pdftoppm (poppler-utils); OCR_GPU=1 for the GPU
 - **Related:** tools/pipeline/make_bom.py, tools/pipeline/ocr_media.py, tools/pipeline/run_all.sh
 
-- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
 
 Usage:
 
@@ -2559,7 +2559,7 @@ Stage 3 of the pipeline. It walks the archive view (WBSps.env, laid out by archi
 - **Needs:** standard library; tools/module_layout.py
 - **Related:** tools/pipeline/run_all.sh, tools/pipeline/archive_store.py, tools/pipeline/find_dates.py, tools/module_layout.py
 
-- **Did:** 4 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 4 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
 
 Usage:
 
@@ -2591,7 +2591,7 @@ window.WbsCam, bundled by esbuild from 2026/extractors/src/camDraw.ts (npm run b
 - **Needs:** a browser; to rebuild, Node and esbuild in 2026/extractors
 - **Related:** tools/pipeline/import_cam.py, tools/pipeline/cam_template.html, tools/pipeline/make_site.py
 
-- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
 
 Usage:
 
@@ -2622,7 +2622,7 @@ ImageMagick converts .psd .pct .pict .cr2 .bmp (first layer, flattened, at most 
 - **Needs:** ImageMagick (convert), LibreOffice (libreoffice --headless)
 - **Related:** tools/pipeline/ocr_media.py, tools/pipeline/archive_store.py
 
-- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
 
 Usage:
 
@@ -2653,7 +2653,7 @@ Only the 1-in-256 slice of the Drive map that holds a path is fetched (_catalog/
 - **Needs:** a browser
 - **Related:** tools/pipeline/make_drive_links.py, tools/engineering/make_catalog.py, tools/pipeline/wbs_drawings.js
 
-- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
 
 Usage:
 
@@ -2684,7 +2684,7 @@ Each kind is read its own way: .dxf TEXT / MTEXT / ATTRIB / block-attribute valu
 - **Needs:** ezdxf (python package) for DXF; otherwise standard library
 - **Related:** tools/pipeline/extract_office.py, tools/pipeline/unzip_all.py, tools/pipeline/import_cam.py, tools/pipeline/import_orcad.py
 
-- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
 
 Usage:
 
@@ -2716,7 +2716,7 @@ A .docx is a zip: the text of word/document.xml, then its headers and footers, i
 - **Needs:** standard library only
 - **Related:** tools/pipeline/extract_office.py, tools/pipeline/extract_cad.py, tools/pipeline/find_dates.py
 
-- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
 
 Usage:
 
@@ -2747,7 +2747,7 @@ No OCR is needed for these. WordPerfect .wp/.wpd, Word .doc, .rtf and Excel .xls
 - **Needs:** LibreOffice (libreoffice --headless) for .wp/.wpd/.doc/.rtf/.xls; tools/pipeline/xlsx_read.py
 - **Related:** tools/pipeline/extract_docs.py, tools/pipeline/extract_cad.py, tools/pipeline/xlsx_read.py, tools/pipeline/unzip_all.py
 
-- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
 
 Usage:
 
@@ -2779,7 +2779,7 @@ A PDF whose first three pages give more than 300 letters and digits has a text l
 - **Needs:** pdfinfo, pdftotext, pdftoppm (poppler-utils); for OCR the OCR venv (easyocr, torch)
 - **Related:** tools/pipeline/ocr_media.py, tools/pipeline/ocr_queue2.sh, tools/pipeline/find_dates.py
 
-- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
 
 Usage:
 
@@ -2810,7 +2810,7 @@ Each step has its script, a plain description and a count query against the time
 - **Needs:** standard library only
 - **Related:** tools/pipeline/run_all.sh, tools/pipeline/file_facts.py, tools/pipeline/scan_one.py
 
-- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
 
 Usage:
 
@@ -2841,7 +2841,7 @@ Given a path relative to 2026/ (the pipeline's working tree, as in the files tab
 - **Needs:** standard library only
 - **Related:** tools/pipeline/extractors.py, tools/pipeline/build.py, tools/pipeline/scan_one.py
 
-- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
 
 Usage:
 
@@ -2872,7 +2872,7 @@ Each page's text (whitespace flattened) is searched with six patterns, strongest
 - **Needs:** standard library only
 - **Related:** tools/pipeline/build.py, tools/pipeline/make_dates_infer.py, tools/pipeline/scan_one.py
 
-- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
 
 Usage:
 
@@ -2903,7 +2903,7 @@ Walks the archive trees under ROOT (TREES: Consoles, Modules, Products, DOCUMENT
 - **Needs:** standard library only; tools/module_layout.py
 - **Related:** tools/pipeline/page_chrome.py, tools/pipeline/folder_watch.py, tools/pipeline/make_html.py, tools/engineering/link_subassemblies.py, tools/module_layout.py, tools/pipeline/run_all.sh
 
-- **Did:** 4 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 4 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
 
 Usage:
 
@@ -2941,7 +2941,7 @@ A background watcher. Every 30 s (at the lowest priority, nice 19) it takes each
 - **Needs:** standard library only; tools/pipeline/folder_index.py and page_chrome.py
 - **Related:** tools/pipeline/folder_index.py, tools/pipeline/page_chrome.py, tools/pipeline/run_all.sh
 
-- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
 
 Usage:
 
@@ -2974,7 +2974,7 @@ The pages that name a module (the mentions table, from make_mentions.py) are rea
 - **Needs:** easyocr, Pillow, torch (the OCR venv: public/extractors/ocr_tool/venv-gpu); pdftoppm (poppler-utils); a GPU when OCR_GPU=1. Only the standard library with --no-ocr.
 - **Related:** tools/pipeline/make_mentions.py, tools/pipeline/make_contents.py (uses hot_boxes), tools/pipeline/run_all.sh
 
-- **Did:** 4 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 4 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
 
 Usage:
 
@@ -3009,7 +3009,7 @@ Gerber photoplots, NC drill tapes, aperture lists and HPGL pen plots are found b
 - **Needs:** standard library only; unzip (for imploded ZIP members)
 - **Related:** tools/pipeline/import_orcad.py, tools/pipeline/cam.js, tools/pipeline/cam_template.html, tools/pipeline/archive_store.py, tools/pipeline/run_all.sh
 
-- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
 
 Usage:
 
@@ -3040,7 +3040,7 @@ Every .SCH, .NET, .BOM and .LIB file is found in the archive folders and inside 
 - **Needs:** standard library only; unzip (for imploded ZIP members)
 - **Related:** tools/pipeline/import_cam.py, tools/pipeline/orcad_template.html, tools/pipeline/archive_store.py, tools/pipeline/run_all.sh
 
-- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
 
 Usage:
 
@@ -3072,7 +3072,7 @@ Each record goes into the database as a blob (JSON as UTF-8), tagged with the fi
 - **Needs:** standard library only
 - **Related:** tools/pipeline/build.py, tools/pipeline/archive_store.py, tools/pipeline/find_dates.py, tools/pipeline/run_all.sh
 
-- **Did:** 4 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 4 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
 
 Usage:
 
@@ -3102,7 +3102,7 @@ Walks ROOT/ADVERTISEMENTS for pictures (.jpg .jpeg .png; folders starting with .
 - **Needs:** Pillow (for the previews; a failed preview is reported and skipped)
 - **Related:** tools/pipeline/ad_dates.json, tools/pipeline/ad_timeline_template.html, tools/pipeline/build.py, tools/pipeline/folder_index.py (leaves this page alone), tools/pipeline/run_all.sh
 
-- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
 
 Usage:
 
@@ -3134,7 +3134,7 @@ The spine photos sit in WBSps.env/Binder Spines, each named from its spine: "860
 - **Needs:** standard library only
 - **Related:** tools/pipeline/build.py, tools/pipeline/make_wiki.py, tools/pipeline/make_timeline.py, tools/pipeline/run_all.sh
 
-- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
 
 Usage:
 
@@ -3166,7 +3166,7 @@ A parts list is any page whose text has a "Parts List" / "PARTS LIST" / "Referen
 - **Needs:** standard library only
 - **Related:** tools/pipeline/bom_ocr.py, tools/pipeline/make_wiki.py, tools/pipeline/make_contents.py, tools/pipeline/make_registers.py, tools/pipeline/run_all.sh
 
-- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
 
 Usage:
 
@@ -3196,7 +3196,7 @@ Two sources. console_lives.json holds what the archivist knows (WILMA ...): each
 - **Needs:** standard library only
 - **Related:** tools/pipeline/console_lives.json, tools/pipeline/make_wiki.py, tools/pipeline/make_timeline.py, tools/pipeline/make_dates_infer.py, tools/pipeline/run_all.sh
 
-- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
 
 Usage:
 
@@ -3227,7 +3227,7 @@ For every filed file with a note (<file>.md beside it, or <M>/OCR/<file>.md in a
 - **Needs:** standard library only; tools/module_layout.py
 - **Related:** tools/pipeline/make_html.py, tools/pipeline/trace_drawings.py, tools/pipeline/make_mentions.py, tools/pipeline/make_io.py, tools/module_layout.py, tools/pipeline/run_all.sh
 
-- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
 
 Usage:
 
@@ -3259,7 +3259,7 @@ For every trace listed in _catalog/traces/xx.json (the SVG _traces/<sha16>.svg, 
 - **Needs:** numpy; trace_drawings.py's own needs when something is left to trace (use the OCR venv: 2026/extractors/ocr_tool/venv-gpu/bin/python, as run_all.sh does)
 - **Related:** tools/pipeline/trace_drawings.py, tools/pipeline/make_training.py, tools/pipeline/refresh_notes.py, tools/pipeline/make_contents.py, tools/module_layout.py, tools/pipeline/run_all.sh
 
-- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
 
 Usage:
 
@@ -3293,7 +3293,7 @@ Models with no year, or a year only borrowed from a sibling ("family"), are date
 - **Needs:** standard library only
 - **Related:** tools/pipeline/build.py (reads inferred_years.json), tools/pipeline/console_lives.json, tools/pipeline/make_consoles.py, tools/pipeline/make_timeline.py, tools/pipeline/run_all.sh
 
-- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
 
 Usage:
 
@@ -3325,7 +3325,7 @@ The Drive listing (data/drive_listing.csv, the "files" tab of the sheet drive/dr
 - **Needs:** standard library only; a fresh drive_listing.csv downloaded by hand from the Apps Script sheet
 - **Related:** tools/pipeline/drive_lookup.js, tools/pipeline/drive/drive_listing.gs, tools/make_module_readmes.py, tools/pipeline/trace_drawings.py (same 256-slice hash), tools/pipeline/run_all.sh
 
-- **Did:** 4 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 4 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
 
 Usage:
 
@@ -3360,7 +3360,7 @@ Walks the archive (sidecars and Thumbs.db left out), hashes each file (SHA-256; 
 - **Needs:** standard library only
 - **Related:** tools/pipeline/everything_template.html, tools/pipeline/archive_store.py, tools/pipeline/make_sections.py, tools/pipeline/make_site.py, tools/pipeline/page_chrome.py, tools/pipeline/run_all.sh
 
-- **Did:** 4 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: make_everything.py writes the finder in place at the site root
+- **Did:** 4 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: make_everything.py writes the finder in place at the site root
 
 Usage:
 
@@ -3393,7 +3393,7 @@ Every PAGES/*.md (and Home.md, PARTS.md, STATUS.md, FILE-TYPES.md) becomes an .h
 - **Needs:** python markdown package (the user's install: run with python3, not python3 -I)
 - **Related:** tools/pipeline/make_wiki.py, tools/pipeline/make_contents.py, tools/pipeline/make_rotation.py, tools/pipeline/folder_index.py, tools/internal_parts.py
 
-- **Did:** 7 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: run_all.sh in root mode, no site/ copy; REORGANIZE step 6: what is done and what is left
+- **Did:** 7 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: run_all.sh in root mode, no site/ copy; REORGANIZE step 6: what is done and what is left
 
 Usage:
 
@@ -3431,7 +3431,7 @@ Ward-Beck's manuals and connector-layout sheets name every pin's signal ("600 OH
 - **Needs:** standard library only
 - **Related:** tools/pipeline/wbs_pinout.py, tools/pipeline/make_wiki.py, tools/pipeline/make_contents.py, tools/pipeline/ocr_spell.py
 
-- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
 
 Usage:
 
@@ -3464,7 +3464,7 @@ Reads the text of every page (OCR, text layers, Word text) and looks for module 
 - **Needs:** standard library only
 - **Related:** tools/pipeline/hotspots.py, tools/pipeline/make_wiki.py, tools/engineering/make_index.py
 
-- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
 
 Usage:
 
@@ -3496,7 +3496,7 @@ For every model filed under Modules/, Products/ or Consoles/Models/ in the archi
 - **Needs:** standard library only
 - **Related:** tools/pipeline/make_wiki.py, tools/pipeline/make_site.py, tools/module_layout.py
 
-- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
 
 Usage:
 
@@ -3528,7 +3528,7 @@ For each filed copy in the database: Word / WordPerfect / Excel / CorelDRAW / RT
 - **Needs:** libreoffice, ImageMagick (convert), python ezdxf; pcb_render.py (here)
 - **Related:** tools/pipeline/pcb_render.py, tools/pipeline/make_html.py, tools/pipeline/make_viewer.py, tools/pipeline/make_site.py
 
-- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
 
 Usage:
 
@@ -3561,7 +3561,7 @@ Finds part numbers of six families in file names and drawing title blocks: 60-n 
 - **Needs:** standard library only
 - **Related:** tools/pipeline/make_bom.py, tools/pipeline/title_blocks.py, tools/pipeline/make_wiki.py
 
-- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
 
 Usage:
 
@@ -3592,7 +3592,7 @@ Takes the rotation audit's clear verdicts (audit_rotation.py: "rotate 90 / 180 /
 - **Needs:** standard library only
 - **Related:** tools/pipeline/audit_rotation.py, tools/pipeline/make_html.py, tools/pipeline/make_training.py
 
-- **Did:** 4 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 4 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
 
 Usage:
 
@@ -3626,7 +3626,7 @@ Sections are found by their headings in capitals (CIRCUIT DESCRIPTION, SPECIFICA
 - **Needs:** standard library only
 - **Related:** tools/pipeline/make_wiki.py, tools/module_specs.py
 
-- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
 
 Usage:
 
@@ -3657,7 +3657,7 @@ The old page drew one generic front panel and audio model for every model in the
 - **Needs:** standard library only
 - **Related:** tools/pipeline/sim_links.py, tools/pipeline/sim_pages.py, tools/sim_home.py, tools/pipeline/make_site.py, tools/pipeline/page_chrome.py
 
-- **Did:** 5 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 5 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
 
 Usage:
 
@@ -3691,7 +3691,7 @@ A library. The site is the WBSps.ca repo root; the generators that write root pa
 - **Needs:** standard library only
 - **Related:** tools/make_project_repos.py, tools/pages_build.py, tools/pipeline/page_chrome.py, tools/RETIRED.tsv
 
-- **Did:** 5 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 5 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
 
 Usage:
 
@@ -3727,7 +3727,7 @@ Dumps modules, jobs, job_modules, files and the dates found in documents as CSV.
 - **Needs:** standard library only
 - **Related:** tools/pipeline/timeline_template.html, tools/pipeline/make_consoles.py, tools/pipeline/software_listings.py, tools/pipeline/make_site.py
 
-- **Did:** 5 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: run_all.sh in root mode, no site/ copy; REORGANIZE step 6: what is done and what is left
+- **Did:** 5 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: run_all.sh in root mode, no site/ copy; REORGANIZE step 6: what is done and what is left
 
 Usage:
 
@@ -3761,7 +3761,7 @@ One record per drawing image: a drawing number in its name, or filed in a module
 - **Needs:** Pillow + numpy (photo check); with --detect easyocr (public/extractors/ocr_tool/venv-gpu, OCR_GPU=1) and poppler-utils (pdfinfo, pdftotext, pdftoppm)
 - **Related:** tools/pipeline/trace_drawings.py, tools/pipeline/make_curve_notes.py, tools/pipeline/make_rotation.py, tools/module_layout.py
 
-- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
 
 Usage:
 
@@ -3795,7 +3795,7 @@ viewer.html is viewer_template.html with the table of file types filled in (what
 - **Needs:** python3 with the markdown package (make_html.render; run it with python3, not python3 -I)
 - **Related:** tools/pipeline/viewer_template.html, tools/pipeline/make_previews.py, tools/pipeline/make_html.py, tools/pipeline/make_site.py, tools/pipeline/page_chrome.py
 
-- **Did:** 5 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 5 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
 
 Usage:
 
@@ -3830,7 +3830,7 @@ Makes: Home.md (start page); PAGES/Timeline.md (every dated item, decade by deca
 - **Needs:** standard library and the python markdown package (the .html sheets); openpyxl / xlrd for the software listings (without them the last data/software.json is used)
 - **Related:** tools/pipeline/make_html.py, tools/pipeline/make_contents.py, tools/pipeline/wbs_pinout.py, tools/pipeline/software_listings.py, tools/pipeline/sim_links.py, tools/pipeline/make_packages.py
 
-- **Did:** 6 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: run_all.sh in root mode, no site/ copy; REORGANIZE step 6: what is done and what is left
+- **Did:** 6 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: run_all.sh in root mode, no site/ copy; REORGANIZE step 6: what is done and what is left
 
 Usage:
 
@@ -3866,7 +3866,7 @@ Walks each folder (skipping thumbnail, compiled and Trash folders). Each distinc
 - **Needs:** easyocr + torch + Pillow (public/extractors/ocr_tool/venv or venv-gpu), poppler-utils (pdfinfo, pdftotext, pdftoppm). Environment: OCR_GPU=1 (use the GPU), OCR_REVERSE=1 (work from the end), OCR_PROGRESS=<file> ("<done> <total>")
 - **Related:** tools/pipeline/ocr_everything.sh, tools/pipeline/extract_text.py, tools/pipeline/ocr_spell.py, tools/forum_quotes.py
 
-- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
 
 Usage:
 
@@ -3900,7 +3900,7 @@ The dictionary is the archive's own clean text (PDF text layers, Word and Office
 - **Needs:** standard library only (the wamerican / wbritish word lists help)
 - **Related:** tools/pipeline/ocr_media.py, tools/pipeline/refresh_notes.py, tools/pipeline/make_io.py
 
-- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
 
 Usage:
 
@@ -3931,7 +3931,7 @@ Walks a folder for .html pages. Each page gets <script src="…/_catalog/wbs_sca
 - **Needs:** standard library only
 - **Related:** tools/pipeline/wbs_scan.js, tools/pipeline/wbs_skin.css, tools/pipeline/folder_index.py, tools/pipeline/run_all.sh
 
-- **Did:** 4 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 4 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
 
 Usage:
 
@@ -3971,7 +3971,7 @@ Reads Tango-PCB PLUS ASCII (.pcb, 1980s, units = mils) and Eagle 6+ XML (.brd, u
 - **Needs:** standard library only
 - **Related:** tools/pipeline/make_previews.py, tools/pipeline/import_cam.py
 
-- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
 
 Usage:
 
@@ -4003,7 +4003,7 @@ Two kinds. List price: original Ward-Beck price schedules found in the OCR'd pag
 - **Needs:** the OCR venv (easyocr) for pages not yet cached; pdftoppm (poppler)
 - **Related:** tools/pipeline/ocr_queue.sh, tools/pipeline/make_wiki.py, tools/pipeline/make_dates_infer.py
 
-- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
 
 Usage:
 
@@ -4035,7 +4035,7 @@ For every file in the database that has recovered pages and a note, the note's "
 - **Needs:** standard library only (tools/module_layout.py)
 - **Related:** tools/pipeline/ocr_spell.py, tools/module_layout.py, tools/pipeline/make_curve_notes.py
 
-- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
 
 Usage:
 
@@ -4067,7 +4067,7 @@ The first title-block pass read every scan as it lay, so a drawing on its side o
 - **Needs:** the OCR venv (easyocr, torch, Pillow); OCR_GPU=1 to use the GPU
 - **Related:** tools/pipeline/title_blocks.py, tools/pipeline/audit_rotation.py, tools/pipeline/make_rotation.py
 
-- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
 
 Usage:
 
@@ -4099,7 +4099,7 @@ Run after OCR (extract_text.py / ocr_media.py) has filled wbs_timeline.db. 2026/
 - **Needs:** python3 (with the user's markdown package for make_html.py), the OCR venv (easyocr, torch, numpy, Pillow, scikit-image, scipy), node + npm (2026/extractors), poppler (pdftoppm, pdftotext), unzip
 - **Related:** tools/pipeline/archive_store.py, tools/pipeline/build.py, tools/pipeline/make_wiki.py, tools/pipeline/page_chrome.py, tools/pipeline/make_site.py (the gate), tools/pipeline/stats_loop.sh, tools/REORGANIZE.md
 
-- **Did:** 5 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: run_all.sh in root mode, no site/ copy; REORGANIZE step 6: what is done and what is left
+- **Did:** 5 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: run_all.sh in root mode, no site/ copy; REORGANIZE step 6: what is done and what is left
 
 Usage:
 
@@ -4135,7 +4135,7 @@ The scanner page of the WBSps extractor suite (2026/extractors) calls this for e
 - **Needs:** the OCR venv (easyocr, torch, numpy, Pillow); pdftotext and pdftoppm (poppler); OCR_GPU=1 to use the GPU
 - **Related:** tools/pipeline/title_blocks.py, tools/pipeline/build.py, tools/pipeline/find_dates.py, tools/pipeline/audit_rotation.py, tools/pipeline/extractors.py
 
-- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
 
 Usage:
 
@@ -4167,7 +4167,7 @@ A simulation plugin (siumulation-plugins/_manifest.json) matches a device page (
 - **Needs:** standard library only
 - **Related:** tools/pipeline/sim_pages.py, tools/pipeline/make_wiki.py, tools/pipeline/make_sim.py, tools/pipeline/run_all.sh
 
-- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
 
 Usage:
 
@@ -4201,7 +4201,7 @@ For each ready plugin in the simulator catalogue (window.SIM_CATALOG in siumulat
 - **Needs:** standard library only
 - **Related:** tools/pipeline/sim_links.py, tools/pipeline/make_wiki.py, tools/pipeline/make_html.py
 
-- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
 
 Usage:
 
@@ -4234,7 +4234,7 @@ Sources (WBS - DATA SHUFFLER/): "WBS - #SOFTWARE LISTINGS OFFICIAL - FULL HISTOR
 - **Needs:** openpyxl (the .xlsx); xlrd (the .xls copy, optional). Not in `python3 -I`: run with the user's python3.
 - **Related:** tools/pipeline/make_wiki.py, tools/pipeline/make_timeline.py
 
-- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
 
 Usage:
 
@@ -4268,7 +4268,7 @@ Measures progress in the timeline database itself (logs are buffered until a ste
 - **Needs:** standard library only; `ps`
 - **Related:** tools/pipeline/stats_loop.sh, tools/pipeline/run_all.sh, tools/pipeline/title_blocks.py
 
-- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
 
 Usage:
 
@@ -4300,7 +4300,7 @@ Runs stats.py on the archive tree every 60 seconds at the lowest priority (nice 
 - **Needs:** bash, python3, nice
 - **Related:** tools/pipeline/stats.py, tools/pipeline/run_all.sh
 
-- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
 
 Usage:
 
@@ -4332,7 +4332,7 @@ Drawing numbers are [size] <job or model>-<type>-<sheet>, e.g. B 72032-02-001 (j
 - **Needs:** parse: standard library only. ocr: the OCR venv (easyocr, torch, Pillow); OCR_GPU=1 to use the GPU
 - **Related:** tools/pipeline/reread_turned.py, tools/pipeline/build.py, tools/pipeline/scan_one.py, tools/pipeline/people.json
 
-- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
 
 Usage:
 
@@ -4396,7 +4396,7 @@ GENERATED: an esbuild bundle (IIFE, global TraceCad) of 2026/extractors/src/trac
 - **Needs:** a browser
 - **Related:** tools/pipeline/trace_cad.cjs, tools/pipeline/trace_overlay.js, tools/pipeline/trace_drawings.py
 
-- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
 
 Usage:
 
@@ -4425,7 +4425,7 @@ For each drawing in extractors/training/drawings.json (make_training.py), one fi
 - **Needs:** the OCR venv (numpy, Pillow, scikit-image, scipy); node; pdftoppm (poppler); TRACE_JOBS (default 6) worker processes
 - **Related:** tools/pipeline/make_training.py, tools/pipeline/trace_svg.cjs, tools/pipeline/trace_cad.cjs, tools/pipeline/trace_overlay.js, tools/pipeline/make_curve_notes.py
 
-- **Did:** 4 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 4 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
 
 Usage:
 
@@ -4463,7 +4463,7 @@ traceLookup(path) finds a file's trace in _catalog/traces/xx.json (1-in-256 slic
 - **Needs:** a browser with fetch, DecompressionStream and ES modules (pdf.js)
 - **Related:** tools/pipeline/trace_drawings.py, tools/pipeline/trace_cad.js, tools/pipeline/wbs_drawings.js, tools/pipeline/make_viewer.py
 
-- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
 
 Usage:
 
@@ -4523,7 +4523,7 @@ Walks ARCHIVE_DIR for .zip files (forum attachments, galleries and compiled outp
 - **Needs:** standard library only; `unzip` (Info-ZIP) for old PKZIP methods
 - **Related:** tools/pipeline/extract_office.py, tools/pipeline/extract_cad.py, tools/pipeline/run_all.sh
 
-- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
 
 Usage:
 
@@ -4555,7 +4555,7 @@ A card is <figure class="dw" data-f="<2026 path>" data-t="<sha16>" data-made="sv
 - **Needs:** a browser; trace_overlay.js and drive_lookup.js loaded before it
 - **Related:** tools/pipeline/trace_overlay.js, tools/pipeline/make_wiki.py, tools/pipeline/make_html.py, tools/pipeline/drive_lookup.js
 
-- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
 
 Usage:
 
@@ -4585,7 +4585,7 @@ Built from OPEN-AIR's controls (libControl: WBS-ELMA knobs, LTP fader, wink and 
 - **Needs:** a browser; loaded before it: _catalog/libcontrol/react.js, react-dom.js, libcontrol.js (+ libcontrol.css) and _catalog/wbs_panel.js (for the layouts)
 - **Related:** tools/pipeline/wbs_panel.js, tools/pipeline/make_html.py, tools/pipeline/simulator_template.html
 
-- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
 
 Usage:
 
@@ -4615,7 +4615,7 @@ The layouts are the simulator's own (TPL and tplFor): make_html.py fills them in
 - **Needs:** a browser
 - **Related:** tools/pipeline/wbs_live_panel.js, tools/pipeline/make_html.py, tools/pipeline/simulator_template.html, tools/engineering/make_index.py
 
-- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
 
 Usage:
 
@@ -4645,7 +4645,7 @@ pinout: the connector as Ward-Beck drew it in its rear views, a column of contac
 - **Needs:** standard library only
 - **Related:** tools/pipeline/make_wiki.py, tools/pipeline/make_io.py, tools/pipeline/wbs_spice.js
 
-- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
 
 Usage:
 
@@ -4677,7 +4677,7 @@ The pictures are the page's Pictures grid (.thumbs, make_html.py): alternately i
 - **Needs:** a browser; drive_lookup.js loaded before it
 - **Related:** tools/pipeline/make_html.py, tools/pipeline/drive_lookup.js, tools/pipeline/wbs_drawings.js
 
-- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
 
 Usage:
 
@@ -4717,7 +4717,7 @@ In the spirit of the Balanced Audio engine (spice-view.js, floating-meters.js): 
 - **Needs:** a browser
 - **Related:** tools/pipeline/make_wiki.py, tools/pipeline/make_html.py, tools/pipeline/make_io.py, tools/pipeline/wbs_pinout.py
 
-- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
 
 Usage:
 
@@ -4747,7 +4747,7 @@ read(path) opens the workbook as the zip it is, takes the shared strings, follow
 - **Needs:** standard library only
 - **Related:** tools/pipeline/extract_office.py, tools/pipeline/make_parts.py
 
-- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
 
 Usage:
 
@@ -4784,7 +4784,7 @@ Reads each module from the pipeline database (code, category, year, name, docume
 - **Needs:** standard library only (sqlite3)
 - **Related:** tools/symbol_synth.py, tools/kicad_checks.py, tools/engineering/make_rto144.py, kicad.html
 
-- **Did:** 8 commits, 2026-11-18 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: _tools moved to the site's tools/engineering (WBSps.ca): everything that builds the site lives in tools/
+- **Did:** 8 commits, 2026-11-18 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: _tools moved to the site's tools/engineering (WBSps.ca): everything that builds the site lives in tools/
 
 Usage:
 
@@ -4817,7 +4817,7 @@ It walks a source folder (read-only) for .PCB and .BRD files and groups identica
 - **Needs:** KiCad 9 (kicad-cli, and its pcbnew Python module for Eagle boards); tools/engineering/tango2kicad.py, titles.py
 - **Related:** tools/engineering/tango2kicad.py, tools/engineering/titles.py, tools/engineering/link_subassemblies.py, tools/engineering/scan_ingest.py, tools/make_subassemblies.py
 
-- **Did:** 8 commits, 2026-11-18 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: _tools moved to the site's tools/engineering (WBSps.ca): everything that builds the site lives in tools/
+- **Did:** 8 commits, 2026-11-18 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: _tools moved to the site's tools/engineering (WBSps.ca): everything that builds the site lives in tools/
 
 Usage:
 
@@ -4851,7 +4851,7 @@ It reads which boards belong to which SUBASSEMBLY.SA14-nnn repo (tools/subassemb
 - **Needs:** standard library only
 - **Related:** tools/make_subassemblies.py, tools/engineering/convert_boards.py, tools/pipeline/folder_index.py, tools/wbs_home.py
 
-- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
+- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools modernised and catalogued: every tool with a tutorial, --help, the new layout; link QC; skills
 
 Usage:
 
@@ -4884,7 +4884,7 @@ It walks every public archive repo's local clone (WBSps.ca/Github.WardBeckSystem
 - **Needs:** pdftoppm (poppler-utils) and Pillow for thumbnails (not needed with --no-thumbs)
 - **Related:** tools/module_layout.py, tools/pipeline/page_chrome.py, tools/pipeline/make_viewer.py (uses the thumbnails)
 
-- **Did:** 10 commits, 2026-11-18 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: _tools moved to the site's tools/engineering (WBSps.ca): everything that builds the site lives in tools/
+- **Did:** 10 commits, 2026-11-18 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: _tools moved to the site's tools/engineering (WBSps.ca): everything that builds the site lives in tools/
 
 Usage:
 
@@ -4918,7 +4918,7 @@ Engineering/ used to hold the files and a page per folder. The files live in the
 - **Needs:** standard library; tools/internal_parts.py, tools/wbs_home.py
 - **Related:** tools/disperse_engineering.py, tools/engineering/convert_boards.py, tools/engineering/make_rto144.py
 
-- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Site root moved into WBSps.ca/: pages, _catalog, _traces, _previews, _lib, PAGES, siumulation-plugins; timelines its own repo
+- **Did:** 3 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Site root moved into WBSps.ca/: pages, _catalog, _traces, _previews, _lib, PAGES, siumulation-plugins; timelines its own repo
 
 Usage:
 
@@ -4942,7 +4942,7 @@ A black vinyl binder with a typed spine card; inside, typewritten letter pages o
 - **Needs:** standard library only; git (the PRODUCTS.* folders, the Engineering pages)
 - **Related:** tools/wbs_home.py, tools/pipeline/page_chrome.py, tools/pipeline/make_registers.py (reg_items, reg_used), tools/pipeline/make_mentions.py, tools/engineering/make_catalog.py (search.html), tools/qc_links.py
 
-- **Did:** 16 commits, 2026-11-18 to 2026-12-08. Latest — 2026-12-08: Archive index: Find model works again (a row's data-cat made it its own section and hid every match); 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio
+- **Did:** 16 commits, 2026-11-18 to 2026-12-08. Latest — 2026-12-08: Archive index: Find model works again (a row's data-cat made it its own section and hid every match); 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio
 
 Usage:
 
@@ -4980,7 +4980,7 @@ It reads each module row of the workbook's Database tab (rear connector pins, au
 - **Needs:** openpyxl, PyYAML; google-chrome for --pdf
 - **Related:** tools/wbs_home.py, tools/engineering/rto144_verified.yaml, tools/engineering/build_kicad_libraries.py, tools/pipeline/page_chrome.py
 
-- **Did:** 8 commits, 2026-11-18 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: _tools moved to the site's tools/engineering (WBSps.ca): everything that builds the site lives in tools/
+- **Did:** 8 commits, 2026-11-18 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: _tools moved to the site's tools/engineering (WBSps.ca): everything that builds the site lives in tools/
 
 Usage:
 
@@ -5013,7 +5013,7 @@ TPL maps a module kind (input, eq, comp, sum, select, monitor, meter, da, amp, o
 - **Needs:** a browser (inlined into a page script); node --check to test the syntax
 - **Related:** tools/engineering/make_index.py
 
-- **Did:** 7 commits, 2026-11-18 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: _tools moved to the site's tools/engineering (WBSps.ca): everything that builds the site lives in tools/
+- **Did:** 7 commits, 2026-11-18 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: _tools moved to the site's tools/engineering (WBSps.ca): everything that builds the site lives in tools/
 
 Usage:
 
@@ -5042,7 +5042,7 @@ It reads every file of a source folder (read-only) and gets its text by type: im
 - **Needs:** the EasyOCR venv (public/extractors/ocr_tool/venv/bin/python), Pillow, PyMuPDF; LibreOffice (soffice), Ghostscript (gs) for those types
 - **Related:** tools/engineering/titles.py, tools/engineering/convert_boards.py, tools/engineering/make_catalog.py
 
-- **Did:** 7 commits, 2026-11-18 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: _tools moved to the site's tools/engineering (WBSps.ca): everything that builds the site lives in tools/
+- **Did:** 7 commits, 2026-11-18 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: _tools moved to the site's tools/engineering (WBSps.ca): everything that builds the site lives in tools/
 
 Usage:
 
@@ -5077,7 +5077,7 @@ It parses the Tango records (BOARD, COMP, PAD, LINE, ARC, VIA, TEXT, POLY) and b
 - **Needs:** KiCad 9's pcbnew Python module (the system python3 where KiCad is installed)
 - **Related:** tools/engineering/convert_boards.py
 
-- **Did:** 7 commits, 2026-11-18 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: _tools moved to the site's tools/engineering (WBSps.ca): everything that builds the site lives in tools/
+- **Did:** 7 commits, 2026-11-18 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: _tools moved to the site's tools/engineering (WBSps.ca): everything that builds the site lives in tools/
 
 Usage:
 
@@ -5109,7 +5109,7 @@ The OCR text of a title block (or, for a document, its best heading among the fi
 - **Needs:** standard library only
 - **Related:** tools/engineering/scan_ingest.py, tools/engineering/convert_boards.py
 
-- **Did:** 7 commits, 2026-11-18 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: _tools moved to the site's tools/engineering (WBSps.ca): everything that builds the site lives in tools/
+- **Did:** 7 commits, 2026-11-18 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: _tools moved to the site's tools/engineering (WBSps.ca): everything that builds the site lives in tools/
 
 Usage:
 
@@ -5143,7 +5143,7 @@ For each product in siumulation-plugins/_manifest.json it finds the plugin in it
 - **Needs:** Node 18+ (no packages)
 - **Related:** tools/sim_home.py, tools/simulation/make_previews.js
 
-- **Did:** 5 commits, 2026-12-04 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 5 commits, 2026-12-04 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
 
 Usage:
 
@@ -5175,7 +5175,7 @@ For each "ready" plugin in siumulation-plugins/plugins.js it opens siumulation.h
 - **Needs:** Node 22+ (its own fetch and WebSocket); google-chrome or chromium
 - **Related:** tools/simulation/build_catalog.js, tools/sim_home.py
 
-- **Did:** 4 commits, 2026-12-04 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 4 commits, 2026-12-04 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
 
 Usage:
 
@@ -5207,7 +5207,7 @@ The 2016|49 drafting sets (#ARTWORK #DA #2016) print each panel face as a separa
 - **Needs:** pdftocairo (poppler-utils), numpy, Pillow
 - **Related:** tools/simulation/abs1_panel_extract.py, tools/simulation/make_previews.js, tools/sim_home.py
 
-- **Did:** 4 commits, 2026-12-04 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
+- **Did:** 4 commits, 2026-12-04 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools: everything that builds the site now in tools/, with a README of what each does and did
 
 Usage:
 
@@ -5243,7 +5243,7 @@ tools/module_models.py writes a 3-D model description (<Mxxx>.model.json) into e
 - **Needs:** Node 18+, python3 (for tools/wbs_home.py), three.js: cd tools/stl && npm install
 - **Related:** tools/stl/module_model.js, tools/module_models.py, tools/wbs_home.py
 
-- **Did:** 4 commits, 2026-11-27 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools read their inputs from the repos, not from 2026/ or gone paths
+- **Did:** 4 commits, 2026-11-27 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools read their inputs from the repos, not from 2026/ or gone paths
 
 Usage:
 
@@ -5269,7 +5269,7 @@ Source: [stl/make_stl.mjs](stl/make_stl.mjs)
 buildModule(THREE, model, opts) -> THREE.Group opts: {knobs, body, holes, t, d, segments} toSTL(THREE, object, name) -> ArrayBuffer (binary STL, mm)
 
 
-- **Did:** 2 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions 1@like.audio; 2026-12-06: Tools read their inputs from the repos, not from 2026/ or gone paths
+- **Did:** 2 commits, 2026-12-06 to 2026-12-07. Latest — 2026-12-07: Copyright (c) 2016 Tony Kuzub, author; Ward-Beck Systems a trademark; usage and permissions i@like.audio; 2026-12-06: Tools read their inputs from the repos, not from 2026/ or gone paths
 
 Source: [stl/module_model.js](stl/module_model.js)
 
