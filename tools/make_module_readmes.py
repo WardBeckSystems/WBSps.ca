@@ -218,6 +218,10 @@ def forum_line(moddir):
     return [f'**On the WBSps forum (2006|39 - 2014|47):** [{n} topic{"s" * (n != 1)}](FORUM.md): what owners and technicians said about it.', '']
 
 
+PLUGIN_LINE = ('**Plugin (VST3 / CLAP / standalone):** [manual](SOFTWARE/plugin/MANUAL.md), with the panel and every '
+               'control explained · [download and build](SOFTWARE/plugin/README.md)')
+
+
 def readme(moddir, drive):
     rel = os.path.relpath(moddir, Y2026)                 # Modules/<CAT>/<M>
     _, cat, mod = rel.split(os.sep)
@@ -226,6 +230,10 @@ def readme(moddir, drive):
     out = [f'# {module_repo_names.title(mod)} · {cat.title().replace("-", " ")}', '']
     out.append(f'Ward-Beck Systems {mod}' + (f', {year_tag(years[0])}' if years else '') +
                f'. Wiki page: [{mod} on WBSps.ca]({SITE}/PAGES/{quote(mod)}.html)')
+    # the module's plugin and its manual, on the repo's home page (user, 2026-12-09: "be sure each manual.md is on the
+    # github of the module")
+    if os.path.exists(os.path.join(moddir, 'SOFTWARE', 'plugin', 'MANUAL.md')):
+        out += ['', PLUGIN_LINE]
     out += ['', '| Folder | What is in it | Files |', '|---|---|---|']
     for k in KINDS:
         n = sum(1 for kk, _, _ in files if kk == k) if k != 'OCR' else \
