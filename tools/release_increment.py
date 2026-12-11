@@ -17,7 +17,9 @@ release increment". One run takes every shipped piece to the same version:
 Steps, in order (each repo commits only its own version files: other sessions share these trees):
   1. gate     the Linux builds and tests here: cargo test of the TAP workspace, tools/build_plugins.py (every plugin
               tested, bundled VST3 + CLAP, deployed and loaded in REAPER), cargo check of the AAX crate for each
-              module feature, the XTM's type check. Any failure stops the release before anything is changed.
+              module feature, the XTM's type check, then the Self-Test (Self-Test/self_test.py: a WAV through the
+              whole chain, PL400 → MXL → AES67 → RX → router → the XTM's meters, and the CBC MXL test set, measured
+              at every point; its own Tap on :18467). Any failure stops the release before anything is changed.
   2. bump     the versions (and each crate's own entry in its Cargo.lock)
   3. commit   each repo: `git commit -- <its version files>`, push main
   4. tag      the tags above, pushed: GitHub Actions builds Windows, macOS and Linux and publishes the releases
@@ -206,6 +208,15 @@ def gate(ps):
             run(['cargo', 'check', '--release', '--features', f], os.path.join(AAX, 'aax', 'rust'), timeout=3600)
     print('  XTM      tsc --noEmit')
     run(['npx', 'tsc', '--noEmit', '-p', '.'], XTM, timeout=900)
+    if ARGS.no_self_test:
+        print('  SELF-TEST skipped (--no-self-test)')
+    else:
+        # the signal chain itself, end to end, on the meters (user, 2026-12-11: "tested on the meters as a part of the release")
+        print('  SELF-TEST  cargo build --release, then Self-Test/self_test.py')
+        run(['cargo', 'build', '--release'], TAP, timeout=3600)
+        p = subprocess.run([sys.executable, os.path.join(ROOT, 'Self-Test', 'self_test.py')], cwd=os.path.join(ROOT, 'Self-Test'))
+        if p.returncode:
+            raise SystemExit('FAIL  Self-Test: see above (report in Self-Test/report/self-test.md)')
     print('  gate passed')
 
 
@@ -323,6 +334,7 @@ if __name__ == '__main__':
     ap.add_argument('--version', help='this version (X.Y.Z) instead')
     ap.add_argument('--skip-gate', action='store_true', help='no local builds and tests first')
     ap.add_argument('--no-reaper', action='store_true', help='plugins built and deployed but not loaded in REAPER')
+    ap.add_argument('--no-self-test', action='store_true', help='leave the Self-Test (the signal chain on the meters) out of the gate')
     ap.add_argument('--status', metavar='V', help='the CI runs of release V, then stop')
     ap.add_argument('-v', '--verbose', action='store_true')
     ARGS = ap.parse_args()

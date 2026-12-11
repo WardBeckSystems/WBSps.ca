@@ -26,7 +26,9 @@ python3 $T/release_increment.py --status 2.4.0    # the Windows / macOS / Linux 
 
 - **Gate first.** `--go` runs the TAP's `cargo test --workspace`, `tools/build_plugins.py` (every plugin bundled and
   loaded in REAPER: close REAPER first), `cargo check` of the AAX crate per module feature and the XTM's
-  `tsc`. A failure stops before anything changes. `--skip-gate` only when the user says so.
+  `tsc`, then the **Self-Test** (`Self-Test/self_test.py`: a WAV through PL400 → MXL → AES67 → RX → router → the
+  XTM meters, plus the CBC MXL test set; its own Tap on :18467, never the live one). A failure stops before
+  anything changes. `--skip-gate` / `--no-self-test` only when the user says so.
 - **Only version files are committed** (`git commit -- <files>`): these trees are shared with other sessions.
 - **Tags publish.** Pushing a tag starts public release builds; that is the point of the run, but say what was tagged.
 - **Windows and macOS build in CI only** (no local toolchains). Signing runs only where the repo has the secrets
