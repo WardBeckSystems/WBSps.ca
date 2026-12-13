@@ -45,3 +45,5 @@ wbs-peak-limiter = { path = "Ward-Beck-Audio-Tap/modules/Peak-Limiter.WBSps.ca/r
 wbs-m423 = { path = "Ward-Beck-Audio-Tap/modules/Long-Delay.WBSps.ca/rust" }
 [patch."https://github.com/WardBeckSystems/Parametric-EQ.WBSps.ca"]
 wbs-parametric-eq = { path = "Ward-Beck-Audio-Tap/modules/Parametric-EQ.WBSps.ca/rust" }
+[patch."https://github.com/WardBeckSystems/Leveler.WBSps.ca"]
+wbs-leveler = { path = "Ward-Beck-Audio-Tap/modules/Leveler.WBSps.ca/rust" }
