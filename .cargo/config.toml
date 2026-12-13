@@ -47,3 +47,9 @@ wbs-m423 = { path = "Ward-Beck-Audio-Tap/modules/Long-Delay.WBSps.ca/rust" }
 wbs-parametric-eq = { path = "Ward-Beck-Audio-Tap/modules/Parametric-EQ.WBSps.ca/rust" }
 [patch."https://github.com/WardBeckSystems/Leveler.WBSps.ca"]
 wbs-leveler = { path = "Ward-Beck-Audio-Tap/modules/Leveler.WBSps.ca/rust" }
+[patch."https://github.com/WardBeckSystems/Graphic-EQ.WBSps.ca"]
+wbs-graphic-eq = { path = "Ward-Beck-Audio-Tap/modules/Graphic-EQ.WBSps.ca/rust" }
+[patch."https://github.com/WardBeckSystems/Crossover.WBSps.ca"]
+wbs-crossover = { path = "Ward-Beck-Audio-Tap/modules/Crossover.WBSps.ca/rust" }
+[patch."https://github.com/WardBeckSystems/FIR-Filter.WBSps.ca"]
+wbs-fir-filter = { path = "Ward-Beck-Audio-Tap/modules/FIR-Filter.WBSps.ca/rust" }
