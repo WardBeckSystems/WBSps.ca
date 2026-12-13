@@ -122,3 +122,5 @@ Excluded: MXL-SDK and mxl-hands-on (third party), MXL-Explorer.WBSps.ca (being b
 2026-12-12 21:43 | B22-small-modules | Microphones.Like.audio | d845065 | OK | README/TEST only (no .ts/.rs)
 2026-12-12 21:43 | B22-small-modules | - | - | DONE | 29 repos pushed; modular-check: 0 imports between modules; Microphones.Like.audio pushed with LikeDotAudio credentials
 2026-12-12 21:53 | main | XTM + Tap | ad418827c | OK | sweep done (22/22, 0 imports between modules, Tap tests 0 fail); live Tap rebuilt (MXL explorer live: ring -13.4 LUFS ref tone, gstreamer -20.0 domain_1); gooseneck removed; deployed 26.12.12-6
+2026-12-12 22:03 | triage | 87 open issues | - | START | 5 agents: re-check each issue on the current code, post a Plan comment (status, where, steps, test, size)
+2026-12-12 22:13 | triage | 87 open issues | - | OK | plan comments posted on all 87 (XTM 47, Tap 18, modules 21, PTP 1); fixed Tap CI: Cart-Library 78ace98 + P160 201b16e split files were uncommitted (pointers a0f1f152a)
