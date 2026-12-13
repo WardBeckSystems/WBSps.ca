@@ -39,3 +39,5 @@ wbs-feedback-suppressor = { path = "Ward-Beck-Audio-Tap/modules/Feedback-Suppres
 wbs-ambient-compensator = { path = "Ward-Beck-Audio-Tap/modules/Ambient-Compensator.WBSps.ca/rust" }
 [patch."https://github.com/WardBeckSystems/Fade-Generator.WBSps.ca"]
 wbs-m807 = { path = "Ward-Beck-Audio-Tap/modules/Fade-Generator.WBSps.ca/rust" }
+[patch."https://github.com/WardBeckSystems/Peak-Limiter.WBSps.ca"]
+wbs-peak-limiter = { path = "Ward-Beck-Audio-Tap/modules/Peak-Limiter.WBSps.ca/rust" }
