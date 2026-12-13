@@ -56,3 +56,7 @@ wbs-crossover = { path = "Ward-Beck-Audio-Tap/modules/Crossover.WBSps.ca/rust" }
 wbs-fir-filter = { path = "Ward-Beck-Audio-Tap/modules/FIR-Filter.WBSps.ca/rust" }
 [patch."https://github.com/WardBeckSystems/Pitch-Shifter.WBSps.ca"]
 wbs-pitch-shifter = { path = "Ward-Beck-Audio-Tap/modules/Pitch-Shifter.WBSps.ca/rust" }
+[patch."https://github.com/WardBeckSystems/RTA.WBSps.ca"]
+wbs-rta = { path = "Ward-Beck-Audio-Tap/modules/RTA.WBSps.ca/rust" }
+[patch."https://github.com/WardBeckSystems/Transfer-Function.WBSps.ca"]
+wbs-transfer-function = { path = "Ward-Beck-Audio-Tap/modules/Transfer-Function.WBSps.ca/rust" }
