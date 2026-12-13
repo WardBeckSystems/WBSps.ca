@@ -124,3 +124,96 @@ Excluded: MXL-SDK and mxl-hands-on (third party), MXL-Explorer.WBSps.ca (being b
 2026-12-12 21:53 | main | XTM + Tap | ad418827c | OK | sweep done (22/22, 0 imports between modules, Tap tests 0 fail); live Tap rebuilt (MXL explorer live: ring -13.4 LUFS ref tone, gstreamer -20.0 domain_1); gooseneck removed; deployed 26.12.12-6
 2026-12-12 22:03 | triage | 87 open issues | - | START | 5 agents: re-check each issue on the current code, post a Plan comment (status, where, steps, test, size)
 2026-12-12 22:13 | triage | 87 open issues | - | OK | plan comments posted on all 87 (XTM 47, Tap 18, modules 21, PTP 1); fixed Tap CI: Cart-Library 78ace98 + P160 201b16e split files were uncommitted (pointers a0f1f152a)
+2026-12-12 22:33 | solve | 87 issues | - | START | one agent per issue, 21 chains (dependent issues in order), 10 at a time
+2026-12-12 22:34 | issue | COMS.WBSps.ca#4 | 2c92636 | FIXED | turret MIC OFF after restart (took recommendation)
+2026-12-12 22:35 | issue | XTM.WBSps.ca#88 | f5e19c7 | FIXED | tx cards cached per rings answer, isShown eye check, bars-only poll 4/s
+2026-12-12 22:37 | issue | XTM.WBSps.ca#89 | 89f97b2 | PARTLY | whole .WBS: one LOGIC copy (TAP logic.json); defaults-only per group left; gzip not done (plain JSON kept)
+2026-12-12 22:37 | issue | WardBeckSystems/XTM.WBSps.ca#90 | 20aca50 | FIXED | Ward-Beck.com crosspoint LEDs green, caps keep input colour (recommendation)
+2026-12-12 22:38 | issue | WardBeckSystems/XTM.WBSps.ca#95 | XTM cbea28c, Loudness 2fd3848 | FIXED | NTP receipts from Tap chrony log or COARSE HTTP Date; no random/seeded receipts
+2026-12-12 22:40 | issue | XTM#78 | b17e7cd | FIXED | want POSTs coalesced 50 ms + pace margin + held drops; want-count.mjs 135->12 POSTs
+2026-12-12 22:40 | issue | WardBeckSystems/Timer.WBSps.ca#1 | 69f862a | FIXED | module test counts .udt-key (38); no other stale selectors
+2026-12-12 22:40 | issue | Ward-Beck-Audio-Tap#21 | 336a8cc | FIXED | receiver/ams81 slot errors say rx1-rx16 (built from SLOTS), test added
+2026-12-12 22:41 | issue | WardBeckSystems/MIDI.WBSps.ca#1 | 0b2be09 | FIXED | midi/bank max 41 = CHANNELS-7, test added
+2026-12-12 22:42 | issue | WardBeckSystems/Loudness.WBSps.ca#1 | dfa19ea | FIXED | lime glow uses LIME_DB -18 (was -20); check-lime-line.mjs
+2026-12-12 22:43 | issue | Stream-Deck.WBSps.ca#1 | Tap 62ca85c | FIXED | USB driver feature on, libudev-dev in CI/Docker, udev rule 0fd9 in install/uninstall
+2026-12-12 22:44 | issue | XTM.WBSps.ca#44 | d5af95c | FIXED | tools/perf-launch.mjs perf budget (Tap blocked) + deploy.py warning
+2026-12-12 22:44 | issue | XTM.WBSps.ca#39 | c58c3c7 | PARTLY | 50 views lazy-mounted (lazy-mount.ts); launch DOM 90.5k->23.5k; router/generators/data still eager
+2026-12-12 22:45 | issue | XTM.WBSps.ca#42 | IS-07 44e2fa3 0b68aa6, Tap 0c93a04, XTM 7a61e60 bf9540d | PARTLY | is07/params paged, flow too_big cap + /api/stream/stats, queued fallback, dead tally scanner gone; left: split /api/status+/api/aes67, live budget check
+2026-12-12 22:46 | issue | WardBeckSystems/XTM.WBSps.ca#91 | COMS b77e64d | PARTLY | COMS A/B select (wbs-webrtc-<slot>, 20 ms/2 s/5 ms xfade, GET ab) + 5 tests; str0m/opus-codec not in offline cache, repo/face/model no. left
+2026-12-12 22:48 | issue | XTM.WBSps.ca#46 | - | PARTLY | tracking: perf-launch numbers posted (launch/tab, blocked+live); filed #97 venue floor, #98 dBFS scope; stays open
+2026-12-12 22:48 | issue | WardBeckSystems/XTM.WBSps.ca#62 | Tap 09819a2 | FIXED | rings on want: flows unborn until first read/page want; dry-run no page 37 MB /dev/shm (was 1.6 GB); WBS_RINGS_EAGER=1
+2026-12-12 22:49 | issue | XTM.WBSps.ca#83 | Browser.WBSps.ca 93fea5d | PARTLY | SOURCE screen whole words (MASTER BUS); by-hand browser/mic/headphone checklist left
+2026-12-12 22:49 | issue | XTM.WBSps.ca#47 | XTM 3634d6b ee790d9 + 32 module repos | FIXED | tapBase()/servedByTap() in src/core/tap-base.ts; no LNA prompt or download links on a Tap-served page; modular-check guards literals; live check waits for Tap site build
+2026-12-12 22:49 | issue | WardBeckSystems/Ward-Beck-Audio-Tap#9 | Tap 9a241ee; ANC a721f49; IS-07 6e78bc7; IS-12 85942a4; IS-04 d87f216; ST2138 ee88633; Ember+ 76f4785 | FIXED | Local only: receive gate on every join/browse/sniffer, local_only in /api/aoip+/api/discovery, no needless mDNS daemons; dry-run shows only 127.0.0.1 TCP
+2026-12-12 22:50 | issue | WardBeckSystems/XTM.WBSps.ca#64 | b655c94 (earlier) | CLOSED | CI main runs finish: 40/40 completed, 0 cancelled; red runs = Loudness ntp types, separate
+2026-12-12 22:50 | issue | WardBeckSystems/Computer.WBSps.ca#2 | Tap bdb3d98, Computer 6426777 2b561f4, 14 module repos | FIXED | spawn_named helper; all Tap threads named; group_of cuts only after separator; live check after next Tap install
+2026-12-12 22:50 | issue | WardBeckSystems/COMS.WBSps.ca#3 | 20c3e8c | FIXED | turret speaker dims -20 dB (dim_db) in 10 ms while its patched mic is open; DIM knob on M7886
+2026-12-12 22:51 | issue | Stream-Deck.WBSps.ca#2 | 0b51d9a | BLOCKED | no device: TEST.md device checklist added; hardware test left
+2026-12-12 22:51 | issue | XTM.WBSps.ca#60 | f52cfcb | FIXED | every MXL DOMAIN card on DMF 1, flows after, ten modules kept
+2026-12-12 22:51 | issue | WardBeckSystems/Ward-Beck-Audio-Tap#22 | 17ffa2f | FIXED | MXL edge bridge dead fold_51 removed; master stays 6 ch
+2026-12-12 22:52 | issue | WardBeckSystems/XTM.WBSps.ca#79 | XTM cf959e1, Monitor 45af1ab | FIXED | HP knob shares hpStatus; /api/headphones reads kept links (no pactl per GET)
+2026-12-12 22:52 | issue | Loudness.WBSps.ca#2 | c2fbe74 | FIXED | time-axis click zone = time labels band via computeLayout; foot no longer opens clock
+2026-12-12 22:53 | issue | WardBeckSystems/Faders.WBSps.ca#1 | 55e36fb | FIXED | signal path: live AUX sends only (send_live shared with mix); sub-groups + INTERCOM talk on MASTER/AUX
+2026-12-12 22:54 | issue | XTM.WBSps.ca#96 | XTM 9a67d82, Tap f3b8996 | FIXED | discovery lists only reported AoIP/CBC flows; no fixed Dante/RAVENNA/SAP/MoipBuddy
+2026-12-12 22:54 | issue | WardBeckSystems/NDI.WBSps.ca#1 | NDI 1394e91 | FIXED | NDI runtime load retries (30 s, forced on GET /api/ndi); finder waits for runtime
+2026-12-12 22:55 | issue | Ward-Beck-Audio-Tap#20 | 256610a | PARTLY | flows share one answer/target, meters one line/frame, hash not body, per-target get_cpu in stats; live measure + heaptrack left
+2026-12-12 22:57 | issue | XTM.WBSps.ca#84 | - | PARTLY | done by another session (1fc27ee, build 26.12.12-14); left open for that session: 8 ms flush cap + new trace
+2026-12-12 22:58 | issue | Ward-Beck-Audio-Tap#23 | e44c918 | FIXED | BPM watch paces with Instant (due helper); no wall-clock underflow
+2026-12-12 23:00 | issue | WardBeckSystems/COMS.WBSps.ca#2 | Tap 1c58582, NDI 6d55f65, COMS 2bb97cb | FIXED | loop guard follows path::upstream; NDI RX of own TX names its input flow
+2026-12-12 23:00 | issue | XTM.WBSps.ca#82 | MIDI.WBSps.ca e926cea | PARTLY | virtual:null correct (aconnect client = analyzer listener); live attach test + TEST.md; by-hand keyboard/DAW checklist left
+2026-12-12 23:00 | issue | WardBeckSystems/XTM.WBSps.ca#63 | Tap dd200c3, Statebase dc76ecd, XTM 0c3a019 | FIXED | REWINDLE: change log 5 min/1,000 + history/undo routes, X-WBS-Client, Ctrl+Z/Ctrl+Shift+Z, card lists last changes
+2026-12-12 23:01 | issue | WardBeckSystems/Computer.WBSps.ca#1 | Computer 6e728f2, Tap 4782c39 | PARTLY | win.rs + mac.rs back ends; clippy clean on win-gnu + aarch64-darwin; needs a live Windows/macOS Tap test
+2026-12-12 23:01 | issue | XTM.WBSps.ca#38 | 845fc16 | FIXED | lazy pickers verified (live Tap: max 2 opts/picker); place WHAT picker shared; perf-launch pickerOptions budget
+2026-12-12 23:02 | issue | XTM.WBSps.ca#43 | XTM 38e6077, COMS e4f0c0f, Faders 5a67069 | PARTLY | patchRack updates changed modules in place (patch-in-place.ts); COMS on patchRack; live perf budgets not measured
+2026-12-12 23:03 | issue | XTM.WBSps.ca#94 | a930db4 | FIXED | clock window binds keys once per overlay; jsdom test check-clock-popup.mjs
+2026-12-12 23:03 | issue | WardBeckSystems/PPM.WBSps.ca#1 | XTM 0791c5c, PPM 6f8ca06 | FIXED | calculateCoefficients keeps Nordic/fast peak via ppmBallisticPreset; check-ppm-recalc.mjs
+2026-12-12 23:03 | issue | LikeDotAudio/APK.plugin.clock.PTP#1 | 3f15c41 | FIXED | sync_health + ptp-monitor summary use verdict_on(clock NIC); holdover claim per NIC; verdict() test-only; 2 two-NIC tests
+2026-12-12 23:03 | issue | XTM.WBSps.ca#49 | WebRouter@546205e XTM@e2801c3 | FIXED | TX-8 face (WebRouter/src/tx8.ts) first in TRANSMITTERS; lamps <1 s, 409 refused alarm
+2026-12-12 23:04 | issue | Ward-Beck-Audio-Tap#3 | - | CLOSED | verified: v26.12.12 + nightly list 6 packages; package-site offline smoke + image-site green
+2026-12-12 23:06 | issue | XTM.WBSps.ca#80 | XTM 02ed6c5, Loudness cdaa6b1 | FIXED | meter worklet 1024-frame transferred blocks (46/s), paused on MXL feed/hidden page; LRA one value/100 ms, sorted 5 min history, -20 LU gate
+2026-12-12 23:07 | issue | XTM.WBSps.ca#85 | 0c840da | FIXED | fitBays: shown views only, calculated pitch (max 5 layouts), per-bay RO + signature cache; test check-bay-fit.mjs
+2026-12-12 23:07 | issue | Ward-Beck-Audio-Tap#10 | Tap 378edcf, Distribution b529d35, XTM 4083a68 | PARTLY | TEST MODE holds synths, test AES67 TX, DA outputs, wraps; SETTINGS key; left: face dot alarms, Tap rack lamp, tcpdump check
+2026-12-12 23:08 | issue | WardBeckSystems/NDI.WBSps.ca#2 | Tap afecf2f, NDI 9b49367 | FIXED | NDI RX: buffer (frame+40 ms) + 5 ms pacing on TAI via shared wbs_mxl::ClockedWriter; slips/buffer_ms in /api/ndi
+2026-12-12 23:08 | issue | WardBeckSystems/Phase.WBSps.ca#1 | XTM 5c1740f, Phase f81c3f2 | FIXED | one phase LED mapping (phaseLedOf) for JS + WASM; phaseLedLinear removed; check-phase-led.mjs
+2026-12-12 23:09 | issue | XTM.WBSps.ca#92 | c71a5c9 | FIXED | bpm-feed.ts localStorage through lsGet/lsSet; check-storage-guard.mjs
+2026-12-12 23:09 | issue | XTM.WBSps.ca#25 | Tap f4e4923, PLACE.STAGE 3d39ec0, Cart-Library 9febae9, LTC 08357a4 | PARTLY | graph islands=1, Hop::idle, generator/zone/cart origins, fault folding; COMS/faders/CLD islands + XTM view left
+2026-12-12 23:10 | issue | WardBeckSystems/Microcom-Simulator#2 | b9fc9e9 | FIXED | patch keyed by venue (stable.rs/ts), venues.mjs appends new + --check in CI
+2026-12-12 23:11 | issue | NDI.WBSps.ca#3 | cbd0651 | CLOSED | index: split into #4 tally, #5 metadata, #6 NDI LINE; README Discovery Server note; IS-12/Ember+ params verified
+2026-12-12 23:11 | issue | WardBeckSystems/Ward-Beck-Audio-Tap#19 | Tap 1ad25f4+264b298, IS-12 4dbef84, IS-07 9e3ae1a, SNMP 2160bee, Ember+ 7ac1461 | FIXED | utils/nmos-model + utils/tally libraries; MIRRORS exception removed
+2026-12-12 23:12 | issue | WardBeckSystems/POD22.WBSps.ca#1 | POD22 6378a6e, XTM 2146426 | FIXED | PEAK HOLD BS1 works; decay at POD-22 rates 24dB/3.0s and 24dB/1.5s; check-pod22-ballistics.mjs
+2026-12-12 23:13 | issue | XTM.WBSps.ca#93 | df422f0 | FIXED | ID key returns to drawn label after copy (copy-flash.ts + check)
+2026-12-12 23:13 | issue | XTM.WBSps.ca#22 | Faders 3fec170 4f932b9 bf9949b, COMS 8d5bf69 5044ede 61ec97f, Tap e1bc8ef, XTM 154f1c3 | PARTLY | first step done: /api/faders + /api/coms TS types generated from Rust schemars schema (gen-types.mjs, CI --check); POST bodies + other modules left
+2026-12-12 23:15 | issue | Ward-Beck-Audio-Tap#18 | Microcom-Simulator@52da5d6 | FIXED | MICROCOM .WBS round trip tests + BASE shape guard; old PROD01-32 not carried (microcom.classic.json kept)
+2026-12-12 23:17 | issue | XTM.WBSps.ca#50 | XTM@91a41f1 WebRouter@7767787 | FIXED | sound-server + Profile faces (WebRouter) in SETTINGS; shared /api/sound read; model slots empty; jsdom check-tap-faces
+2026-12-12 23:17 | issue | Ward-Beck-Audio-Tap#13 | 8e83d0f | PARTLY | installers: --profile/-Profile menu + firewall per profile, uninstall --purge, Docker WBS_PROFILE, kit-test per profile; VM runs per OS left
+2026-12-12 23:19 | issue | WardBeckSystems/COMS.WBSps.ca#1 | Microcom-Simulator ea2f47f, COMS 0d75b69 | FIXED | picked place switches MICROCOM III at once (App.goProduction); MCR picker follows engine facMeta.controls; no clamp to 32
+2026-12-12 23:19 | issue | XTM.WBSps.ca#41 | 4f4266f | FIXED | bridge + POD-22 aspect-ratio while empty; launch CLS 0.13 -> <0.01 all layouts
+2026-12-12 23:23 | issue | XTM.WBSps.ca#77 | XTM b4d8a35, Self-Test 42e71b1 | FIXED | VU pin = load-time McCurdy knob set ref -20 dBu; WASM rmsDb; one levels writer; feed-rate coefficients; Self-Test judges VU+RMS, PASS
+2026-12-12 23:25 | issue | WardBeckSystems/Microcom-Simulator#1 | 95ca64d | PARTLY | save re-diffs only changed productions (~300 ms -> ~8 ms) + write off the engine lock; cfgdelta/meta-on-demand protocol steps left
+2026-12-12 23:27 | issue | Ward-Beck-Audio-Tap#5 | a0a45c6 f4e252e 8b381b8 | FIXED | install round trip workflow on Linux/macOS/Windows runners passes; macOS defaults [*.] bug fixed
+2026-12-12 23:29 | issue | WardBeckSystems/Ward-Beck-Audio-Tap#17 | Microcom-Simulator 44f7fcf | PARTLY | DSP chunks per venue + intercom mix table + dsp status; flows wait on ELASTIC-DSP 1-4 and Tap #20
+2026-12-12 23:29 | M495 | limiter | PLACE.STAGE.WBSps.ca 29176d3 | OK | M466 limiter (M466L of Plugin-Core inserts + hard ceiling) on each zone after LEVEL/DIM/MUTE/TALK; LIMIT THLD/LIM/RLS + LIMIT 12/6 lamps on the M495; 18 venues tests + clippy + tsc + modular-check pass; Tap Cargo.lock gains wbs-inserts under wbs-venues (left uncommitted with others hunks), pointers not bumped
+2026-12-12 23:31 | issue | XTM.WBSps.ca#45 | XTM 9ee89ac, Generators 615c507 | PARTLY | themes on demand (critical CSS 510->408 kB), :has audit + check; left: view CSS with its view, 2 big :has
+2026-12-12 23:31 | router | tape on meter | WebRouter 0c97e6e | OK | POD02 VU = window crop, tape on the glass over the pivot, row 1 keys ~6px up; 6 themes checked; XTM pointer not bumped
+2026-12-12 23:33 | issue | WardBeckSystems/Ward-Beck-Audio-Tap#11 | Tap 83e5745, NMOS-IS-04 b6abf98 | PARTLY | lab refused off Linux; toolkit + CBC stack supervised; lab/ packaged; clean-Ubuntu accept test left
+2026-12-12 23:35 | issue | XTM.WBSps.ca#48 | XTM 53ffcb3 | FIXED | tap.html: TAP rack (RX-8 TX-8 ABS-16 ARP sound profile) + CBC rack (5 checks, 4 CBC faces); dist-tap/tap.html 306 kB single file; test check-tap-page.mjs
+2026-12-12 23:37 | issue | XTM.WBSps.ca#74 | XTM 08776ef, WebRouter 5cd5008, COMS 3302dc0, PL400 85ac141, Faders 5172d13, A566 6363989 | FIXED | keyframes/transitions composited (opacity/transform); check-themes fails on painting @keyframes
+2026-12-12 23:37 | issue | XTM.WBSps.ca#86 | cdc5e4b | FIXED | view switch only writes; racks fit after layout (RO flush), atoms cache, discovery RO fit, idle address write; switch task 60->7 ms, forced layouts 200->0-2
+2026-12-12 23:41 | issue | WardBeckSystems/XTM.WBSps.ca#87 | XTM 1303b4d, NMOS-BCP-008 c5f42f7 | FIXED | BCP-008 rack report scoped to slot stage, IO counts, event-driven; check-rack-report.mjs
+2026-12-12 23:41 | issue | Ward-Beck-Audio-Tap#12 | Tap 8cba055, NMOS-IS-04 94030b4 | PARTLY | writable IS-05 RX 1-16 (full/lab, logged) + NVIDIA controller-ui in lab (never pulled by the Tap: NGC terms); lab-box accept test + AMWA IS-05-01 left
+2026-12-12 23:41 | issue | WardBeckSystems/Ward-Beck-Audio-Tap#14 | Tap eff5dba, XTM 5532bf6 | FIXED | Tap embeds WBS_TAP_PAGE (XTM rack) else built-in; per-page self-test; tap_page in status; release.yml tap-page artifact (live once XTM_REF >= XTM#48)
+2026-12-12 23:42 | issue | WardBeckSystems/XTM.WBSps.ca#24 | Tap 6660bcc, Faders 1af36ec, A566 f589619, STAGE edf1603, WBSps.ca 83e589276, XTM a47cdd8, +56 module snapshot commits | FIXED | golden files: wbs-golden + router/faders/A566/stage; module-test --golden/--bless face snapshots in CI
+2026-12-12 23:45 | issue | XTM.WBSps.ca#7 | Tap cb62db1 | PARTLY | macOS diag label + test; windows/kit-test.ps1 --check; Windows proof + macOS process tap need hardware
+2026-12-12 23:46 | issue | XTM.WBSps.ca#40 | XTM 31db073 | FIXED | frame-batch.ts measure/mutate + check-layout-reads.mjs lint in CI (warning); quad sides + tape copies read-then-write
+2026-12-12 23:47 | issue | Ward-Beck-Audio-Tap#15 | Tap a1b01fa, XTM ae952f4 | FIXED | docs: profiles/site/TEST MODE, 74 WBS_* vars table + CI check, manuals, docker; link-qc clean
+2026-12-12 23:47 | issue | WardBeckSystems/XTM.WBSps.ca#11 | Tap 47d3574 | PARTLY | kit-test report: OS/TAP/BROWSER/step times/stuck question; kit.html send+network; kit-runs.md; five outside runs left
+2026-12-12 23:47 | issue | XTM.WBSps.ca#9 | - | BLOCKED | macOS notarise: workflow written; needs Apple Developer ID cert + 6 org secrets + fresh Mac test
+2026-12-12 23:48 | issue | WardBeckSystems/Ward-Beck-Audio-Tap#4 | XTM 1c180ed, WebRouter 0592efb, WBSps.ca 3b85e2db5, Tap 89639c0 | FIXED | XTM reads /api/version: reload stale Tap copy / VERSION alarm on Profile face; release_increment pins XTM_REF
+2026-12-12 23:57 | issue | Ward-Beck-Audio-Tap#16 | Tap 9facf44, XTM f10675a | PARTLY | site self-update built (apps/siteupdate, repoint, release assets, XTM prompt); real-release run left
+2026-12-13 00:00 | issue | WardBeckSystems/XTM.WBSps.ca#81 | 11053df | FIXED | dot-select poll only over pickers on screen (onShown), stops when none; setSelect(); test check-dot-select-lazy
+2026-12-13 00:04 | issue | XTM.WBSps.ca#76 | XTM 4664985, Faders c63c6bc | PARTLY | .wbs-mod contain; Faders html:has -> xtm-faders-both class; check-page-has.mjs; open for #39 #43 #45 + budget
+2026-12-13 00:24 | issue | WardBeckSystems/XTM.WBSps.ca#75 | 1970de4 | FIXED | afterPaint: click lights key, switch after paint; ShownTimer skips on input; perf-launch clicks INP 720-888 -> 80-112 ms
+2026-12-13 00:26 | nielsen | any audio in | XTM 7f68f53, Ward-Beck-Audio-Tap 8346816 | OK | ND INPUT = /api/racks/flows STREAM MANAGER (388 sources live), Tap decodes ch 1-2; tests check-nielsen-sources.mjs + cargo any_flow_can_be_watched_and_is_read; no pointer bump/deploy
+2026-12-13 00:28 | issue | XTM.WBSps.ca#73 | 39740a0 | CLOSED | measured: launch CLS 0.003, after switch to CONSOLE 0-0.0003; perf-launch tab adds tabCls; 0.52 was after-click shifts
+2026-12-13 00:31 | ui | dot screens east-west | XTM 282b652; ANC 9630b4c RPC 332d34a NDI ab46d17 Browser bb823d8 Stream-Deck 3c96180 Sprockets 4d48d68 CLD a1eebcf Distribution db4c4d6 MXL-Explorer e53e18e PLACE.STAGE 47532e7 PreMix f6bd803 LTC 8ebd986 | OK | shared :where(.wbs-mod) .dm-name full-row rule + east() unlit-cell pattern in dot-name.ts; NIELSEN screens = VU width; pointers not bumped
+2026-12-13 00:32 | main | pointers | XTM 659d5f3, Tap 3ee30bf, root d29900b77 | OK | issue run done (59 fixed+2 closed, 23 partly, 2 blocked, 1 no-change); dot screens east-west; Nielsen any input; M495 limiter; router tape
