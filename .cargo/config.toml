@@ -31,6 +31,8 @@ wbs-m406b = { path = "2026/Modules/DYNAMICS/M406B/SOFTWARE/plugin" }
 # The new modules' DSP crates (DSP audit 2026-12-13), each in its own repo, from the Tap's clone
 [patch."https://github.com/WardBeckSystems/Trim.WBSps.ca"]
 wbs-m425 = { path = "Ward-Beck-Audio-Tap/modules/Trim.WBSps.ca/rust" }
+[patch."https://github.com/WardBeckSystems/Variable-Filter.WBSps.ca"]
+wbs-variable-filter = { path = "Ward-Beck-Audio-Tap/modules/Variable-Filter.WBSps.ca/rust" }
 [patch."https://github.com/WardBeckSystems/Feedback-Suppressor.WBSps.ca"]
 wbs-feedback-suppressor = { path = "Ward-Beck-Audio-Tap/modules/Feedback-Suppressor.WBSps.ca/rust" }
 [patch."https://github.com/WardBeckSystems/Ambient-Compensator.WBSps.ca"]
