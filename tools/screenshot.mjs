@@ -18,6 +18,7 @@
  *     node tools/screenshot.mjs https://wbsps.ca/ --out /tmp/home.png
  *     node tools/screenshot.mjs index.html#p51 --serve . --size 1500x1000 --out /tmp/p51.png
  *     node tools/screenshot.mjs dist/#filters --serve /tmp/build --scale 2 --clip 800,780,1220,1300 --wait 6000
+ *     node tools/screenshot.mjs '#data' --serve /tmp/build --block '*://localhost:8467/*'   # the page with no Tap
  *
  * Tutorial:
  *     1. Build to a scratch folder (never share another session's dev server or port), then --serve it.
@@ -45,7 +46,9 @@ const HELP = `usage: screenshot.mjs URL|PATH [--out FILE] [--serve DIR] [--size 
   --full          the whole page height, not just the window
   --wait MS       wait after load before the shot (default 4000)
   --eval JS       run this in the page just before the shot (scroll a box, dismiss a banner); its value is printed
-  --touch         a phone or tablet: touch screen (pointer: coarse) and a mobile viewport`;
+  --touch         a phone or tablet: touch screen (pointer: coarse) and a mobile viewport
+  --block PATTERN never load a URL matching this pattern (* wildcards; repeatable), e.g. '*://localhost:8467/*' to
+                  keep a page off a live service from its first request (a fixed state for a golden snapshot)`;
 
 const { values: o, positionals } = parseArgs({
   allowPositionals: true,
@@ -53,6 +56,7 @@ const { values: o, positionals } = parseArgs({
     out: { type: 'string', default: 'screenshot.png' }, serve: { type: 'string' }, size: { type: 'string', default: '1600x1000' },
     scale: { type: 'string', default: '1' }, clip: { type: 'string' }, full: { type: 'boolean' },
     wait: { type: 'string', default: '4000' }, touch: { type: 'boolean' }, eval: { type: 'string' }, help: { type: 'boolean', short: 'h' },
+    block: { type: 'string', multiple: true },
   },
 });
 if (o.help || positionals.length !== 1) { console.log(HELP); process.exit(o.help ? 0 : 2); }
@@ -105,6 +109,8 @@ await new Promise((r) => { ws.onopen = r; });
 await send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: Number(o.scale), mobile: Boolean(o.touch) });
 if (o.touch) await send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 5 });
 await send('Page.enable');
+// --block: the blocked requests fail in the page, as with the service stopped; set before the first request
+if (o.block?.length) { await send('Network.enable'); await send('Network.setBlockedURLs', { urls: o.block }); }
 await sleep(o.serve ? 500 : 0);
 await send('Page.navigate', { url });
 await sleep(Number(o.wait));
