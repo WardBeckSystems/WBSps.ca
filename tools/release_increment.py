@@ -21,9 +21,11 @@ Steps, in order (each repo commits only its own version files: other sessions sh
               whole chain, PL400 → MXL → AES67 → RX → router → the XTM's meters, and the CBC MXL test set, measured
               at every point; its own Tap on :18467). Any failure stops the release before anything is changed.
   2. bump     the versions (and each crate's own entry in its Cargo.lock)
-  3. commit   each repo: `git commit -- <its version files>`, push main
-  4. tag      the tags above, pushed: GitHub Actions builds Windows, macOS and Linux and publishes the releases
-  5. xtm      python3 deploy.py --set-version <V>, then its "Build <V> (deployed)" commit
+  3. xtm      python3 deploy.py --set-version <V>, then its "Build <V> (deployed)" commit, pushed. This comes before
+              the TAP tag: the TAP pins that commit in XTM_REF (Ward-Beck-Audio-Tap#4), and its release builds the
+              site ("Tap with benefits") from the XTM at XTM_REF
+  4. commit   each repo: `git commit -- <its version files>`, push main. The TAP's version files include XTM_REF
+  5. tag      the tags above, pushed: GitHub Actions builds Windows, macOS and Linux and publishes the releases
   6. pointers each repo's superproject records its new commit (`git commit -- <gitlink>`)
   7. status   the CI runs each tag started, with their links (--status <V> any time after)
 
@@ -137,7 +139,8 @@ def pieces():
         crates = [crate_name(os.path.join(TAP, t)) for t in run(['git', 'ls-files', '*Cargo.toml'], TAP, quiet=True).split()
                   if os.path.exists(os.path.join(TAP, t)) and 'version.workspace = true' in read(os.path.join(TAP, t))]
         crates = [c for c in crates if c]
-        out.append({'kind': 'TAP', 'dir': TAP, 'files': ['Cargo.toml', 'Cargo.lock'], 'section': 'workspace.package',
+        # XTM_REF: the XTM commit whose build the Tap serves at / (Ward-Beck-Audio-Tap#4); main() writes it after the XTM deploy
+        out.append({'kind': 'TAP', 'dir': TAP, 'files': ['Cargo.toml', 'Cargo.lock', 'XTM_REF'], 'section': 'workspace.package',
                     'lock_crates': crates, 'tag': 'v{V}', 'version': toml_version(os.path.join(TAP, 'Cargo.toml'), 'workspace.package')})
     if os.path.isdir(CORE):
         members = re.findall(r'"([^"]+)"', re.search(r'members = \[([^\]]*)\]', read(os.path.join(CORE, 'Cargo.toml'))).group(1))
@@ -232,6 +235,38 @@ def bump(p, V):
         set_lock_version(lock, c, V)
 
 
+def xtm_pin_now():
+    """The XTM commit that the TAP's XTM_REF pins now, or ''. Why: the plan shows the old pin beside the new one."""
+    try:
+        return read(os.path.join(TAP, 'XTM_REF')).strip()
+    except OSError:
+        return ''
+
+
+def xtm_build_commit(V):
+    """The XTM's "Build <V> (deployed)" commit, or ''. Why: the TAP pins it in XTM_REF (Ward-Beck-Audio-Tap#4)."""
+    return git(XTM, 'log', '-1', '--format=%H', '--fixed-strings', f'--grep=Build {V} (deployed)', check=False)
+
+
+def xtm_deploy(V):
+    """Deploys the XTM at version V and pushes its "Build <V> (deployed)" commit. Gives that commit (the TAP's new pin).
+
+    Why: it runs before the TAP is bumped and tagged, so the TAP's XTM_REF and the release that builds its site from
+    XTM_REF name an XTM commit that is already on GitHub (Ward-Beck-Audio-Tap#4).
+    """
+    sha = xtm_build_commit(V)
+    if sha:
+        print(f'── XTM Build {V} deployed already: {sha[:7]}')
+        return sha
+    print('── XTM deploy.py --set-version', V)
+    run([sys.executable, 'deploy.py', '--set-version', V], XTM, timeout=1800)
+    git(XTM, 'add', '-A', 'dist')
+    git(XTM, 'commit', '-q', '-m', f'Build {V} (deployed){TRAILER}', '--', 'dist', 'index.html', 'package.json', 'package-lock.json')
+    git(XTM, 'push', '-q', 'origin', git(XTM, 'rev-parse', '--abbrev-ref', 'HEAD'))
+    pointer(XTM, f'release {V}')
+    return git(XTM, 'rev-parse', 'HEAD')
+
+
 def commit_push(p, V, msg):
     d = p['dir']
     # only the files git keeps (an ignored Cargo.lock moves on disk but is not committed)
@@ -300,27 +335,29 @@ def main():
         missing = sorted(plugin_codes - set(aax['features']))
         if missing:
             print(f'  no AAX yet: {", ".join(m.upper() for m in missing)} (not in aax/rust [features])')
+    tap = next((p for p in ps if p['kind'] == 'TAP'), None)
+    if tap:
+        old, new = xtm_pin_now(), xtm_build_commit(V)
+        print(f'  TAP files: {", ".join(tap["files"])}')
+        print(f'  XTM_REF  {old[:7] or "(none)"} → {new[:7] if new else f"the XTM commit Build {V} (deployed), made first"}')
     if not ARGS.go:
         print('\n(dry run: nothing changed; --go to release)')
         return
     if not ARGS.skip_gate:
         gate(ps)
+    xtm = next((p for p in ps if p['kind'] == 'XTM'), None)
+    pin = xtm_deploy(V) if xtm else ''
     for p in ps:
         if p['kind'] == 'XTM' or tagged(p, V):
             continue
         print(f'── {p["kind"]} {label(p)}')
         bump(p, V)
+        if p['kind'] == 'TAP' and pin:
+            write(os.path.join(TAP, 'XTM_REF'), pin + '\n')
+            print(f'  XTM_REF → {pin[:7]}')
         commit_push(p, V, f'Release {V}')
         print(f'  tagged {tag_push(p, V)}')
         pointer(p['dir'], f'release {V}')
-    xtm = next((p for p in ps if p['kind'] == 'XTM'), None)
-    if xtm and xtm['version'] != V:
-        print('── XTM deploy.py --set-version', V)
-        run([sys.executable, 'deploy.py', '--set-version', V], XTM, timeout=1800)
-        git(XTM, 'add', '-A', 'dist')
-        git(XTM, 'commit', '-q', '-m', f'Build {V} (deployed){TRAILER}', '--', 'dist', 'index.html', 'package.json', 'package-lock.json')
-        git(XTM, 'push', '-q', 'origin', git(XTM, 'rev-parse', '--abbrev-ref', 'HEAD'))
-        pointer(XTM, f'release {V}')
     status(ps, V)
     print(f'\nReleased {V}: python3 tools/release_increment.py --status {V} to follow the Windows / macOS / Linux builds')
 
