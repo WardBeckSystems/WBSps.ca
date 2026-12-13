@@ -99,3 +99,26 @@ Excluded: MXL-SDK and mxl-hands-on (third party), MXL-Explorer.WBSps.ca (being b
 2026-12-12 21:30 | B22-small-modules | PreMix.WBSps.ca | 3a125ec | OK | lib.rs split into mix/worker/api/store; 5 rust tests, clippy, tsc clean
 2026-12-12 21:32 | main | XTM.WBSps.ca | d0e15db | OK | deployed build 26.12.12-4 (MXL explorer + sweep so far)
 2026-12-12 21:32 | B21-meters | Phase.WBSps.ca | b900ee8 | OK | 12 .ts STE+Why; split phase-correlation -> phase-side + lissajous-points; VU/WebRouter imports -> shells; tsc+asc OK; issue #1
+2026-12-12 21:33 | B22-small-modules | Distribution.WBSps.ca | a099a77 | OK | lib.rs split into copy/api/store; 8 rust tests, clippy, tsc clean
+2026-12-12 21:35 | B21-meters | PPM.WBSps.ca | 5dc12f3 | OK | 21 .ts STE+Why (11 assembly, 10 web); no split; README/TEST; tsc+asc OK; issue #1
+2026-12-12 21:35 | B22-small-modules | CLD.WBSps.ca | 4c865bd | OK | lib.rs split into ring/worker/api/store; 3 rust tests, clippy, tsc clean
+2026-12-12 21:37 | B22-small-modules | Rosetta.WBSps.ca | fbe4e29 | OK | comments + README/TEST; no split (shared module state); tsc clean, check-rosetta OK
+2026-12-12 21:41 | B22-small-modules | PLACE.ARENA.WBSps.ca | 74af717 | OK | comments + README/TEST; tsc clean
+2026-12-12 21:41 | B22-small-modules | PLACE.BOBSLEIGH.WBSps.ca | 65b7985 | OK | comments + README/TEST; tsc clean
+2026-12-12 21:41 | B22-small-modules | PLACE.BOXING.WBSps.ca | 59742f3 | OK | comments + README/TEST; tsc clean
+2026-12-12 21:41 | B22-small-modules | PLACE.CONCERTHALL.WBSps.ca | 259651c | OK | comments + README/TEST; tsc clean
+2026-12-12 21:41 | B22-small-modules | PLACE.GATHERING.WBSps.ca | 76fd830 | OK | comments + README/TEST; tsc clean
+2026-12-12 21:41 | B22-small-modules | PLACE.HOCKEY.WBSps.ca | 55955f9 | OK | comments + README/TEST; tsc clean
+2026-12-12 21:41 | B22-small-modules | PLACE.OPENFIELD.WBSps.ca | a700aa0 | OK | comments + README/TEST; tsc clean
+2026-12-12 21:41 | B22-small-modules | PLACE.PINGPONG.WBSps.ca | 4841267 | OK | comments + README/TEST; tsc clean
+2026-12-12 21:41 | B22-small-modules | PLACE.PLACES.WBSps.ca | 30c3f96 | OK | comments + README/TEST; tsc clean
+2026-12-12 21:41 | B22-small-modules | PLACE.SPORTS.WBSps.ca | 8042a62 | OK | comments + README/TEST; tsc clean
+2026-12-12 21:41 | B22-small-modules | PLACE.STADIUM.WBSps.ca | 5f1af82 | OK | comments + README/TEST; tsc clean
+2026-12-12 21:41 | B22-small-modules | PLACE.STUDIOAUDIENCE.WBSps.ca | 90018ac | OK | comments + README/TEST; tsc clean
+2026-12-12 21:41 | B22-small-modules | PLACE.STUDIO.WBSps.ca | 2f2dfcd | OK | comments + README/TEST; tsc clean
+2026-12-12 21:42 | B22-small-modules | PLACE.SWIMMING.WBSps.ca | e150e63 | OK | comments + README/TEST; tsc clean
+2026-12-12 21:42 | B22-small-modules | PLACE.TENNIS.WBSps.ca | 3d8492c | OK | comments + README/TEST; tsc clean
+2026-12-12 21:42 | B22-small-modules | Placements.WBSps.ca | 030660e | OK | README/TEST only (no code); check-places OK
+2026-12-12 21:43 | B22-small-modules | Microphones.Like.audio | d845065 | OK | README/TEST only (no .ts/.rs)
+2026-12-12 21:43 | B22-small-modules | - | - | DONE | 29 repos pushed; modular-check: 0 imports between modules; Microphones.Like.audio pushed with LikeDotAudio credentials
+2026-12-12 21:53 | main | XTM + Tap | ad418827c | OK | sweep done (22/22, 0 imports between modules, Tap tests 0 fail); live Tap rebuilt (MXL explorer live: ring -13.4 LUFS ref tone, gstreamer -20.0 domain_1); gooseneck removed; deployed 26.12.12-6
