@@ -33,3 +33,5 @@ wbs-m406b = { path = "2026/Modules/DYNAMICS/M406B/SOFTWARE/plugin" }
 wbs-m425 = { path = "Ward-Beck-Audio-Tap/modules/Trim.WBSps.ca/rust" }
 [patch."https://github.com/WardBeckSystems/Feedback-Suppressor.WBSps.ca"]
 wbs-feedback-suppressor = { path = "Ward-Beck-Audio-Tap/modules/Feedback-Suppressor.WBSps.ca/rust" }
+[patch."https://github.com/WardBeckSystems/Ambient-Compensator.WBSps.ca"]
+wbs-ambient-compensator = { path = "Ward-Beck-Audio-Tap/modules/Ambient-Compensator.WBSps.ca/rust" }
