@@ -66,3 +66,5 @@ wbs-multi-tap-echo = { path = "Ward-Beck-Audio-Tap/modules/Multi-Tap-Echo.WBSps.
 wbs-flanger = { path = "Ward-Beck-Audio-Tap/modules/Flanger.WBSps.ca/rust" }
 [patch."https://github.com/WardBeckSystems/Frequency-Shifter.WBSps.ca"]
 wbs-frequency-shifter = { path = "Ward-Beck-Audio-Tap/modules/Frequency-Shifter.WBSps.ca/rust" }
+[patch."https://github.com/WardBeckSystems/Channel-Shuffler.WBSps.ca"]
+wbs-m468s = { path = "Ward-Beck-Audio-Tap/modules/Channel-Shuffler.WBSps.ca/rust" }
