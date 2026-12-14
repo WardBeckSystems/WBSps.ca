@@ -60,3 +60,13 @@ wbs-pitch-shifter = { path = "Ward-Beck-Audio-Tap/modules/Pitch-Shifter.WBSps.ca
 wbs-rta = { path = "Ward-Beck-Audio-Tap/modules/RTA.WBSps.ca/rust" }
 [patch."https://github.com/WardBeckSystems/Transfer-Function.WBSps.ca"]
 wbs-transfer-function = { path = "Ward-Beck-Audio-Tap/modules/Transfer-Function.WBSps.ca/rust" }
+[patch."https://github.com/WardBeckSystems/Expander.WBSps.ca"]
+wbs-expander = { path = "Ward-Beck-Audio-Tap/modules/Expander.WBSps.ca/rust" }
+[patch."https://github.com/WardBeckSystems/RMS-Limiter.WBSps.ca"]
+wbs-rms-limiter = { path = "Ward-Beck-Audio-Tap/modules/RMS-Limiter.WBSps.ca/rust" }
+[patch."https://github.com/WardBeckSystems/Multi-Tap-Echo.WBSps.ca"]
+wbs-multi-tap-echo = { path = "Ward-Beck-Audio-Tap/modules/Multi-Tap-Echo.WBSps.ca/rust" }
+[patch."https://github.com/WardBeckSystems/Flanger.WBSps.ca"]
+wbs-flanger = { path = "Ward-Beck-Audio-Tap/modules/Flanger.WBSps.ca/rust" }
+[patch."https://github.com/WardBeckSystems/Frequency-Shifter.WBSps.ca"]
+wbs-frequency-shifter = { path = "Ward-Beck-Audio-Tap/modules/Frequency-Shifter.WBSps.ca/rust" }
