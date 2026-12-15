@@ -68,3 +68,5 @@ wbs-flanger = { path = "Ward-Beck-Audio-Tap/modules/Flanger.WBSps.ca/rust" }
 wbs-frequency-shifter = { path = "Ward-Beck-Audio-Tap/modules/Frequency-Shifter.WBSps.ca/rust" }
 [patch."https://github.com/WardBeckSystems/Channel-Shuffler.WBSps.ca"]
 wbs-m468s = { path = "Ward-Beck-Audio-Tap/modules/Channel-Shuffler.WBSps.ca/rust" }
+[patch."https://github.com/WardBeckSystems/Ward-Beck-Generators"]
+wbs-generators = { path = "Ward-Beck-Audio-Tap/Generators/rust" }

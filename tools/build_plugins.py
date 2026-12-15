@@ -5,7 +5,7 @@
 Plugins come from three places: every module clone with a SOFTWARE/plugin crate (the clones in
 WBSps.ca/Github.WardBeckSystems/MODULES/, listed by tools/modules_home.py), the plugin repos that are not a module's
 (PLUGIN_REPOS: Ward-Beck-Watermark, found with tools/wbs_home.py), and members of Ward-Beck-Plugin-Core's own
-workspace (CORE_PLUGINS: the MXL bridge). For each:
+workspace (CORE_PLUGINS: the MXL bridge, the LTC Generator, the wbs-modules bundle). For each:
   1. cargo test --no-default-features          the DSP's own tests
   2. cargo xtask bundle <crate> --release       target/bundled/<crate>.vst3 and .clap
   3. deploy                                     the VST3 into ~/.vst3 and the CLAP into ~/.clap, the folders on
@@ -60,7 +60,11 @@ import wbs_home  # noqa: E402  where a repo's clone is
 # (code, repo[, the crate's folder in it]): SONIC's crate is DIST.WBSps.ca/plugin (an XTM submodule)
 PLUGIN_REPOS = [('WATERMARK', 'Ward-Beck-Watermark'), ('SONIC', 'DIST.WBSps.ca', 'plugin')]
 # Plugins in Ward-Beck-Plugin-Core's own workspace: (code, member folder). Bundles land in the core's target/.
-CORE_PLUGINS = [('MXLBRIDGE', 'bridge')]  # WBS MXL Bridge, the conduit to MXL (docs/MXL-BRIDGE.md)
+CORE_PLUGINS = [
+    ('MXLBRIDGE', 'bridge'),   # WBS MXL Bridge, the conduit to MXL (docs/MXL-BRIDGE.md)
+    ('LTCGEN', 'ltc'),         # WBS LTC Generator: every LTC generator of the Tap's LTC rack (2026-12-14)
+    ('MODULES', 'modules'),    # the newer modules, one bundle of eleven plugins (M466C … M406L, 2026-12-14)
+]
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CORE = os.path.join(ROOT, 'Ward-Beck-Plugin-Core')   # the submodule at the WBSps.ca root (has the bridge member)
@@ -101,8 +105,10 @@ def crates():
             continue
         name = re.search(r'^name = "([^"]+)"', read(os.path.join(d, 'Cargo.toml')), re.M).group(1)
         lib = ''.join(read(f) for f in glob.glob(os.path.join(d, 'src', '*.rs')))
-        title = re.search(r'const NAME: &\'static str = "([^"]+)"', lib).group(1)
-        out.append({'code': code, 'dir': d, 'crate': name, 'title': title, 'target': os.path.join(CORE, 'target')})
+        m = re.search(r'const NAME: &\'static str = "([^"]+)"', lib)
+        # a bundle of several plugins (wbs-modules): module_plugin!(Ty, "M466C", "m466c", "Compressor", …) each
+        titles = [m.group(1)] if m else [f'WBS {i} {n}' for i, n in re.findall(r'module_plugin!\(\w+, "(\w+)", "\w+", "([^"]+)"', lib)]
+        out.append({'code': code, 'dir': d, 'crate': name, 'title': titles[0], 'titles': titles, 'target': os.path.join(CORE, 'target')})
     return out
 
 
@@ -188,7 +194,8 @@ def reaper_test(cs):
         fh.write('<REAPER_PROJECT 0.1 "7.0" 0\n>\n')
     with open(lst, 'w') as fh:
         for c in cs:
-            fh.write(f'VST3:{c["title"]}\nCLAP:{c["title"]}\n')
+            for t in c.get('titles') or [c['title']]:
+                fh.write(f'VST3:{t}\nCLAP:{t}\n')
     e = dict(os.environ, WBS_OUT=out, WBS_LIST=lst)
     # REAPER (PulseAudio mode) hangs opening the XTM bridge as its input (2026-11-25, again 2026-12-07): this REAPER
     # alone takes another source
