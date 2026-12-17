@@ -63,9 +63,9 @@ const { values: o, positionals } = parseArgs({
 if (o.help || positionals.length !== 1) { console.log(HELP); process.exit(o.help ? 0 : 2); }
 
 // The Audio Tap on this machine is live: a page here never reaches it (2026-12-17: pages of tests had POSTed to it). Its
-// ports (the Tap, Ember+, the NMOS nodes, ST 2138, RPC) are shut in Chrome itself, so also for the workers of a page, and
+// ports (the Tap, Ember+, the NMOS nodes, ST 2138, RPC, OSC) are shut in Chrome itself, so also for the workers of a page, and
 // again for each page. There is no way to open them.
-const TAP_PORTS = [8467, 9000, 9012, 9013, 9014, 9015, 9016];
+const TAP_PORTS = [8467, 9000, 9012, 9013, 9014, 9015, 9016, 9017];
 const NO_TAP = `--host-resolver-rules=${TAP_PORTS.map((p) => `MAP *:${p} ~NOTFOUND`).join(',')}`;
 /** A command that ends when this process ends, also when this process is killed (setpriv of Linux; else as it is). */
 const withMe = (cmd, args) => {
