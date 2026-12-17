@@ -130,7 +130,7 @@ Ward-Beck designed and drew its own audio transformers. The type numbers are a f
 
 ### 60-14 — 60-14 / Input Transformer
 
-[1978|11](Year-1978.md) · drawn [MRW](Person-MRW.md) · 3 drawings
+[1978|11](Year-1978.md) · drawn [MRW (Manfred Witzman)](Person-MRW.md) · 3 drawings
 
 **Used in:** [M529](../Github.WardBeckSystems/MODULES/COMMUNICATION/MODULES.COMMUNICATION.M529-Communications-Module/), [M703B](../Github.WardBeckSystems/MODULES/COMMUNICATION/MODULES.COMMUNICATION.M703B-Intercom-Pre-and-Output-Amplifier/)
 
@@ -140,7 +140,7 @@ Ward-Beck designed and drew its own audio transformers. The type numbers are a f
 
 ### 60-15 — 60-15 / Input Transformer
 
-date not read · drawn [MRW](Person-MRW.md) · 1 drawing
+date not read · drawn [MRW (Manfred Witzman)](Person-MRW.md) · 1 drawing
 
 [![60-15](https://raw.githubusercontent.com/WardBeckSystems/PHOTOS/main/Drawings/19xx%20-%20B%2060-15%20-%2060-15%20INPUT%20TRANSFORMER%20-%20DRN%20MRW%20-%20ENG%20RKB%20-%20ISS%201.png)](../Github.WardBeckSystems/PHOTOS/Drawings/19xx%20-%20B%2060-15%20-%2060-15%20INPUT%20TRANSFORMER%20-%20DRN%20MRW%20-%20ENG%20RKB%20-%20ISS%201.png)
 
@@ -416,7 +416,7 @@ date not read · drawn [P MAHONEY](Person-P-MAHONEY.md) · 1 drawing
 
 ### 80-22 — 80-22 / Power Transformer
 
-[1979|12](Year-1979.md) · drawn [MRW](Person-MRW.md) · 1 drawing
+[1979|12](Year-1979.md) · drawn [MRW (Manfred Witzman)](Person-MRW.md) · 1 drawing
 
 **Used in:** [M632](../Github.WardBeckSystems/MODULES/POWER/MODULES.POWER.M632-Power-Supply/)
 
@@ -436,7 +436,7 @@ date not read · drawn [P MAHONEY](Person-P-MAHONEY.md) · 1 drawing
 
 ### 80-24 — 80-24 / Power Transformer
 
-[1979|12](Year-1979.md) · drawn [MRW](Person-MRW.md) · 2 drawings
+[1979|12](Year-1979.md) · drawn [MRW (Manfred Witzman)](Person-MRW.md) · 2 drawings
 
 **Used in:** [M611](../Github.WardBeckSystems/MODULES/POWER/MODULES.POWER.M611-Power-Supply/)
 

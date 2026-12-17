@@ -1391,7 +1391,9 @@ def build():
     write('Advertisements', '\n'.join(out))
 
     # people
-    out = [front(type='index', title='People'), '# People', '', '<a id="drawing-staff"></a>', '## Drawing staff', '',
+    out = [front(type='index', title='People'), '# People', '',
+           f'{link("Oral History — Rumblings from the factory", "Oral-History.md")}: the Beck family\'s answers about the people, '
+           'the factory and the modules (tools/factory_rumblings.py).', '', '<a id="drawing-staff"></a>', '## Drawing staff', '',
            'Initials from the drawing title blocks (DRN = drawn, CKD = checked, APP = approved, ENG = engineer). '
            'Names come from `tools/pipeline/people.json`; add a name there and re-run to fill in more.', '',
            table(['Initials', 'Name', 'Drawings', 'Roles', 'Active'],
@@ -1604,6 +1606,7 @@ def build():
             f'- {link("Consoles & jobs", "PAGES/Consoles.md")}',
             f'- {link("Console lives", "PAGES/Console-lives.md")} — consoles re-homed with their users: WILMA and the Members\' consoles',
             f'- {link("People", "PAGES/People.md")} — who drew and checked the drawings',
+            f'- {link("Oral History", "PAGES/Oral-History.md")} — rumblings from the factory: the Beck family\'s answers',
             f'- {link("Prices", "PAGES/Prices.md")} — list prices and used values by year',
             f'- {link("Software", "PAGES/Software.md")} — firmware in every device: versions and what changed in each',
             f'- {link("Parts lists", "PAGES/Parts-lists.md")} — bills of materials by board',

@@ -12,7 +12,7 @@ beside <x>) and traced copies are not shown. With --insert, only the data block 
 clone. readme(), load_drive() and pin_table() are also used by regen_module_readmes.py and pinout_build.py.
 
 Reads:   the module folders (tools/modules_home.py) and their files: RTO.json, Specifications.json,
-         CircuitDescription.json, FORUM.md, OCR/; 2026/_catalog/drive/*.json (Drive ids)
+         CircuitDescription.json, FORUM.md, LISTINGS/README.md, RUMBLINGS.md, OCR/; 2026/_catalog/drive/*.json (Drive ids)
 Writes:  <module>/README.md (whole; with --insert only the block between the module-data markers)
 Status:  active (also a library: imported by tools/regen_module_readmes.py and tools/pinout_build.py)
 Rerun:   safe: each README is rewritten from the module's files; --insert replaces its own block
@@ -218,6 +218,26 @@ def forum_line(moddir):
     return [f'**On the WBSps forum (2006|39 - 2014|47):** [{n} topic{"s" * (n != 1)}](FORUM.md): what owners and technicians said about it.', '']
 
 
+def listings_line(moddir):
+    """The module's LISTINGS/ folder (2027/tools/Filtered Growth/push_growth.py): times it came up for sale."""
+    f = os.path.join(moddir, 'LISTINGS', 'README.md')
+    if not os.path.exists(f):
+        return []
+    n = sum(1 for l in open(f, encoding='utf-8') if l.startswith('## '))
+    return [f'**For sale:** [{n} listing{"s" * (n != 1)}](LISTINGS/README.md) seen on eBay, Reverb and Facebook Marketplace: '
+            'pictures at full size, price, place and date.', '']
+
+
+def rumblings_line(moddir):
+    """The module's RUMBLINGS.md (tools/factory_rumblings.py): the Beck family's answers about it and the factory."""
+    f = os.path.join(moddir, 'RUMBLINGS.md')
+    if not os.path.exists(f):
+        return []
+    n = sum(1 for l in open(f, encoding='utf-8') if l.startswith('### '))
+    return [f'**Rumblings from the factory:** [{n} answer{"s" * (n != 1)}](RUMBLINGS.md) from the Beck family: '
+            'how it was made, bought and looked after.', '']
+
+
 PLUGIN_LINE = ('**Plugin (VST3 / CLAP / standalone):** [manual](SOFTWARE/plugin/MANUAL.md), with the panel and every '
                'control explained · [download and build](SOFTWARE/plugin/README.md)')
 
@@ -242,7 +262,7 @@ def readme(moddir, drive):
         if n:   # an empty folder is not data: only the folders that hold something
             out.append(f'| [{k}/]({k}/) | {SHORT[k]} | {n} |')
     out.append('')
-    block = forum_line(moddir) + spec_section(moddir) + circuit_section(moddir)
+    block = forum_line(moddir) + listings_line(moddir) + rumblings_line(moddir) + spec_section(moddir) + circuit_section(moddir)
     out += ([BEGIN, ''] + block + [END, ''] if block else [])
     total = missing = 0
     for k, title in SECTIONS:
@@ -302,7 +322,7 @@ def insert_data(moddir):
         return False
     text = open(f, encoding='utf-8').read()
     text = re.sub(re.escape(BEGIN) + r'.*?' + re.escape(END) + r'\n*', '', text, flags=re.S)
-    block = forum_line(moddir) + spec_section(moddir) + circuit_section(moddir)
+    block = forum_line(moddir) + listings_line(moddir) + rumblings_line(moddir) + spec_section(moddir) + circuit_section(moddir)
     if block:
         lines = text.split('\n')
         at = next((i for i, l in enumerate(lines) if l.startswith('| [OCR/]')), None)

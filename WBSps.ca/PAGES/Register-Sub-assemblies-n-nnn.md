@@ -81,7 +81,7 @@ Used in: [M405P](../Github.WardBeckSystems/MODULES/METER/MODULES.METER.M405P-Ext
 
 ### 4-114 — EXPANDED PUSHBUTTON INPUT / SCHEMATIC
 
-[1975|8](Year-1975.md) · drawn [MRW](Person-MRW.md) · 1 drawing
+[1975|8](Year-1975.md) · drawn [MRW (Manfred Witzman)](Person-MRW.md) · 1 drawing
 
 Used in: [M460A](../Github.WardBeckSystems/MODULES/INPUT-PRE-AMPS/MODULES.INPUT-PRE-AMPS.M460A-Input-Module/)
 
@@ -121,7 +121,7 @@ Used in: [M405P](../Github.WardBeckSystems/MODULES/METER/MODULES.METER.M405P-Ext
 
 ### 4-131 — M4-131X / RELAY MODULE SCHEMATIC
 
-[1976|9](Year-1976.md) · drawn [PA](Person-PA.md) · 1 drawing
+[1976|9](Year-1976.md) · drawn [PA (Peter Afendedies)](Person-PA.md) · 1 drawing
 
 Used in: [M462A](../Github.WardBeckSystems/MODULES/FILTERS/MODULES.FILTERS.M462A-Equalizer-Module/)
 
@@ -301,7 +301,7 @@ Used in: [M453A](../Github.WardBeckSystems/MODULES/AMPLIFIERS/MODULES.AMPLIFIERS
 
 ### 6-106 — Mating Connector Pins Used Are
 
-[1976|9](Year-1976.md) · drawn [MRW](Person-MRW.md) · 12 drawings
+[1976|9](Year-1976.md) · drawn [MRW (Manfred Witzman)](Person-MRW.md) · 12 drawings
 
 Used in: [M405P](../Github.WardBeckSystems/MODULES/METER/MODULES.METER.M405P-Extended-Range-VU-Meter/), [M466](../Github.WardBeckSystems/MODULES/DYNAMICS/MODULES.DYNAMICS.M466-Limiter-Compressor-Module/), [M466C](../Github.WardBeckSystems/MODULES/DYNAMICS/MODULES.DYNAMICS.M466C-Limiter-Compressor-Module/)
 
@@ -311,7 +311,7 @@ Used in: [M405P](../Github.WardBeckSystems/MODULES/METER/MODULES.METER.M405P-Ext
 
 ### 7-107 — 7-107 / DYNAMIC MIC PRE-AMP / SCHEMATIC
 
-[1977|10](Year-1977.md) · drawn [MRW](Person-MRW.md) · 1 drawing
+[1977|10](Year-1977.md) · drawn [MRW (Manfred Witzman)](Person-MRW.md) · 1 drawing
 
 Used in: [M405P](../Github.WardBeckSystems/MODULES/METER/MODULES.METER.M405P-Extended-Range-VU-Meter/)
 
@@ -321,7 +321,7 @@ Used in: [M405P](../Github.WardBeckSystems/MODULES/METER/MODULES.METER.M405P-Ext
 
 ### 7-112 — Component Side Nqie Components
 
-[1983|16](Year-1983.md) · drawn [TR](Person-TR.md) · 23 drawings
+[1983|16](Year-1983.md) · drawn [TR (Tom Tet (?))](Person-TR.md) · 23 drawings
 
 Used in: [M405P](../Github.WardBeckSystems/MODULES/METER/MODULES.METER.M405P-Extended-Range-VU-Meter/), [M490E](../Github.WardBeckSystems/MODULES/INPUT-PRE-AMPS/MODULES.INPUT-PRE-AMPS.M490E-Stereo-Input-Module/), [M490F](../Github.WardBeckSystems/MODULES/INPUT-PRE-AMPS/MODULES.INPUT-PRE-AMPS.M490F-Stereo-Input-Module/), [M490L](../Github.WardBeckSystems/MODULES/INPUT-PRE-AMPS/MODULES.INPUT-PRE-AMPS.M490L-Stereo-Input-Module/)
 

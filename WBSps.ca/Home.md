@@ -17,6 +17,7 @@ A wiki of the Ward-Beck Systems archive: **521** modules, products and console m
 - [Consoles & jobs](PAGES/Consoles.md)
 - [Console lives](PAGES/Console-lives.md) — consoles re-homed with their users: WILMA and the Members' consoles
 - [People](PAGES/People.md) — who drew and checked the drawings
+- [Oral History](PAGES/Oral-History.md) — rumblings from the factory: the Beck family's answers
 - [Prices](PAGES/Prices.md) — list prices and used values by year
 - [Software](PAGES/Software.md) — firmware in every device: versions and what changed in each
 - [Parts lists](PAGES/Parts-lists.md) — bills of materials by board

@@ -171,7 +171,7 @@ Used in: [M485](../Github.WardBeckSystems/MODULES/POWER/MODULES.POWER.M485-25V-P
 
 ### 80-22 — 80-22 / POWER TRANSFORMER
 
-[1979|12](Year-1979.md) · drawn [MRW](Person-MRW.md) · 1 drawing
+[1979|12](Year-1979.md) · drawn [MRW (Manfred Witzman)](Person-MRW.md) · 1 drawing
 
 Used in: [M632](../Github.WardBeckSystems/MODULES/POWER/MODULES.POWER.M632-Power-Supply/)
 
@@ -191,7 +191,7 @@ Used in: [M605A](../Github.WardBeckSystems/MODULES/AMPLIFIERS/MODULES.AMPLIFIERS
 
 ### 80-24 — 80-24 / POWER TRANSFORMER
 
-[1979|12](Year-1979.md) · drawn [MRW](Person-MRW.md) · 2 drawings
+[1979|12](Year-1979.md) · drawn [MRW (Manfred Witzman)](Person-MRW.md) · 2 drawings
 
 Used in: [M611](../Github.WardBeckSystems/MODULES/POWER/MODULES.POWER.M611-Power-Supply/)
 

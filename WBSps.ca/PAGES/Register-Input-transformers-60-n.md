@@ -123,7 +123,7 @@ Used in: [M470A](../Github.WardBeckSystems/MODULES/INPUT-PRE-AMPS/MODULES.INPUT-
 
 ### 60-14 — 60-14 / INPUT TRANSFORMER
 
-[1978|11](Year-1978.md) · drawn [MRW](Person-MRW.md) · 3 drawings
+[1978|11](Year-1978.md) · drawn [MRW (Manfred Witzman)](Person-MRW.md) · 3 drawings
 
 Used in: [M529](../Github.WardBeckSystems/MODULES/COMMUNICATION/MODULES.COMMUNICATION.M529-Communications-Module/), [M703B](../Github.WardBeckSystems/MODULES/COMMUNICATION/MODULES.COMMUNICATION.M703B-Intercom-Pre-and-Output-Amplifier/)
 
@@ -133,7 +133,7 @@ Used in: [M529](../Github.WardBeckSystems/MODULES/COMMUNICATION/MODULES.COMMUNIC
 
 ### 60-15 — 60-15 / INPUT TRANSFORMER
 
-drawn [MRW](Person-MRW.md) · 1 drawing
+drawn [MRW (Manfred Witzman)](Person-MRW.md) · 1 drawing
 
 [19xx - B 60-15 - 60-15 INPUT TRANSFORMER - DRN MRW - ENG RKB - ISS 1.png](../Github.WardBeckSystems/PHOTOS/Drawings/19xx%20-%20B%2060-15%20-%2060-15%20INPUT%20TRANSFORMER%20-%20DRN%20MRW%20-%20ENG%20RKB%20-%20ISS%201.png)
 

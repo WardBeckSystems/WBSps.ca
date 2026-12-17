@@ -5,6 +5,8 @@ title: "People"
 
 # People
 
+[Oral History — Rumblings from the factory](Oral-History.md): the Beck family's answers about the people, the factory and the modules (tools/factory_rumblings.py).
+
 <a id="drawing-staff"></a>
 ## Drawing staff
 
@@ -13,9 +15,9 @@ Initials from the drawing title blocks (DRN = drawn, CKD = checked, APP = approv
 | Initials | Name | Drawings | Roles | Active |
 |---|---|---|---|---|
 | [GEB](Person-GEB.md) | Gerry E. Bell | 600 | approved, checked, drawn, engineer | 1972–1999 |
-| [MRW](Person-MRW.md) | — | 474 | drawn, engineer | 1971–1989 |
+| [MRW](Person-MRW.md) | Manfred Witzman | 474 | drawn, engineer | 1971–1989 |
 | [DRG](Person-DRG.md) | — | 291 | checked, drawn, engineer | 1988–1998 |
-| [PA](Person-PA.md) | — | 278 | drawn, engineer | 1975–1994 |
+| [PA](Person-PA.md) | Peter Afendedies | 278 | drawn, engineer | 1975–1994 |
 | [SRH](Person-SRH.md) | — | 174 | drawn, engineer | 1978–1979 |
 | [PC](Person-PC.md) | — | 159 | approved, checked, drawn, engineer | 1973–1990 |
 | [DM](Person-DM.md) | — | 137 | checked, drawn | 1974–1978 |
@@ -26,7 +28,7 @@ Initials from the drawing title blocks (DRN = drawn, CKD = checked, APP = approv
 | [DJG](Person-DJG.md) | — | 53 | drawn | 1968–1971 |
 | [DS](Person-DS.md) | — | 46 | checked, drawn | 1973–1988 |
 | [SM](Person-SM.md) | — | 45 | drawn, engineer | 1994–1996 |
-| [TR](Person-TR.md) | — | 43 | checked, drawn, engineer | 1983–1984 |
+| [TR](Person-TR.md) | Tom Tet (?) | 43 | checked, drawn, engineer | 1983–1984 |
 | [WS](Person-WS.md) | — | 43 | drawn, engineer | 1988–1994 |
 | [BD](Person-BD.md) | — | 42 | approved, drawn | 1985–1988 |
 | [RM](Person-RM.md) | — | 41 | approved, checked, drawn, engineer | 1970–1988 |
