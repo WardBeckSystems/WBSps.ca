@@ -10,6 +10,7 @@ The WBSps.ca archive is kept online with help from these people:
 - Arthur Bastos
 - Warren Beck
 - Catherine North Electronics
+- Pete Emminger
 - Mike Green
 - Gruning Audioworks, LLC
 - Anne Gutiw
@@ -27,5 +28,6 @@ The WBSps.ca archive is kept online with help from these people:
 - GGGarth Richardson
 - Chris Sampson
 - Elizabeth Smith
+- Andrew Starks
 - Paul Steen
 - Hawksley Workman
