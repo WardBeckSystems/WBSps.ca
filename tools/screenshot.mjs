@@ -5,7 +5,8 @@
  *
  * Starts its own Chrome on a random DevTools port with a fresh profile (so no shared port, no cached service worker,
  * no other session clicking your page), optionally serves a folder on a random local port, loads the URL, waits,
- * and writes a PNG — the whole page area or a clipped region, at any pixel scale. Chrome and the server stop after.
+ * and writes a PNG — the whole page area or a clipped region, at any pixel scale. Chrome and the server stop after, also
+ * when this process is killed. The page never reaches the live Audio Tap of this machine: its ports are always shut.
  *
  * Reads:   the URL (http(s)://, or a path inside --serve DIR), the network only if the page asks for it
  * Writes:  the PNG given by --out (default ./screenshot.png); a temporary profile, removed afterwards
@@ -18,7 +19,7 @@
  *     node tools/screenshot.mjs https://wbsps.ca/ --out /tmp/home.png
  *     node tools/screenshot.mjs index.html#p51 --serve . --size 1500x1000 --out /tmp/p51.png
  *     node tools/screenshot.mjs dist/#filters --serve /tmp/build --scale 2 --clip 800,780,1220,1300 --wait 6000
- *     node tools/screenshot.mjs '#data' --serve /tmp/build --block '*://localhost:8467/*'   # the page with no Tap
+ *     node tools/screenshot.mjs '#data' --serve /tmp/build --block '*://wbsps.ca/*'   # the page without a service (the Tap: always)
  *
  * Tutorial:
  *     1. Build to a scratch folder (never share another session's dev server or port), then --serve it.
@@ -47,8 +48,8 @@ const HELP = `usage: screenshot.mjs URL|PATH [--out FILE] [--serve DIR] [--size 
   --wait MS       wait after load before the shot (default 4000)
   --eval JS       run this in the page just before the shot (scroll a box, dismiss a banner); its value is printed
   --touch         a phone or tablet: touch screen (pointer: coarse) and a mobile viewport
-  --block PATTERN never load a URL matching this pattern (* wildcards; repeatable), e.g. '*://localhost:8467/*' to
-                  keep a page off a live service from its first request (a fixed state for a golden snapshot)`;
+  --block PATTERN never load a URL matching this pattern (* wildcards; repeatable), e.g. '*://wbsps.ca/*' to
+                  keep a page off a live service from its first request (the ports of the Audio Tap are always blocked)`;
 
 const { values: o, positionals } = parseArgs({
   allowPositionals: true,
@@ -60,6 +61,16 @@ const { values: o, positionals } = parseArgs({
   },
 });
 if (o.help || positionals.length !== 1) { console.log(HELP); process.exit(o.help ? 0 : 2); }
+
+// The Audio Tap on this machine is live: a page here never reaches it (2026-12-17: pages of tests had POSTed to it). Its
+// ports (the Tap, Ember+, the NMOS nodes, ST 2138, RPC) are shut in Chrome itself, so also for the workers of a page, and
+// again for each page. There is no way to open them.
+const TAP_PORTS = [8467, 9000, 9012, 9013, 9014, 9015, 9016];
+const NO_TAP = `--host-resolver-rules=${TAP_PORTS.map((p) => `MAP *:${p} ~NOTFOUND`).join(',')}`;
+/** A command that ends when this process ends, also when this process is killed (setpriv of Linux; else as it is). */
+const withMe = (cmd, args) => {
+  try { execFileSync('which', ['setpriv'], { stdio: 'ignore' }); return ['setpriv', ['--pdeathsig', 'KILL', cmd, ...args]]; } catch { return [cmd, args]; }
+};
 
 const port = () => 20000 + Math.floor(Math.random() * 20000);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -76,20 +87,20 @@ const cleanup = async () => {   // stop Chrome and the server, then remove the p
   try { rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); } catch { /* a temp dir: the OS clears it */ }
 };
 const done = async (code) => { await cleanup(); process.exit(code); };
-process.on('SIGINT', () => done(130));
+for (const s of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.on(s, () => done(130));
 
 let url = positionals[0];
 if (o.serve) {
   const sp = port();
-  procs.push(spawn('python3', ['-m', 'http.server', String(sp), '-b', '127.0.0.1', '-d', resolve(o.serve)], { stdio: 'ignore' }));
+  procs.push(spawn(...withMe('python3', ['-m', 'http.server', String(sp), '-b', '127.0.0.1', '-d', resolve(o.serve)]), { stdio: 'ignore' }));
   url = `http://127.0.0.1:${sp}/${url.replace(/^\.?\//, '')}`;
 } else if (!/^[a-z]+:/.test(url) && existsSync(url.split(/[?#]/)[0])) {
   url = 'file://' + resolve(url);
 }
 
 const dp = port();
-procs.push(spawn(chromeBin, ['--headless=new', '--disable-gpu', '--no-first-run', `--user-data-dir=${profile}`,
-  `--remote-debugging-port=${dp}`, `--window-size=${w},${h}`, 'about:blank'], { stdio: 'ignore' }));
+procs.push(spawn(...withMe(chromeBin, ['--headless=new', '--mute-audio', NO_TAP, '--disable-gpu', '--no-first-run', `--user-data-dir=${profile}`,
+  `--remote-debugging-port=${dp}`, `--window-size=${w},${h}`, 'about:blank']), { stdio: 'ignore' }));
 
 let target;
 for (let i = 0; i < 50 && !target; i++) {
@@ -98,6 +109,7 @@ for (let i = 0; i < 50 && !target; i++) {
 }
 if (!target) { console.error('Chrome did not start'); await done(1); }
 
+let ended = false;
 const ws = new WebSocket(target.webSocketDebuggerUrl);
 let id = 0; const pending = {};
 const send = (method, params = {}) => new Promise((res, rej) => {
@@ -105,12 +117,14 @@ const send = (method, params = {}) => new Promise((res, rej) => {
 });
 ws.onmessage = (e) => { const m = JSON.parse(e.data); if (m.id && pending[m.id]) (m.error ? pending[m.id].rej(new Error(m.error.message)) : pending[m.id].res(m.result)); };
 await new Promise((r) => { ws.onopen = r; });
+ws.onclose = () => { if (!ended) { console.error('Chrome closed before the picture'); void done(1); } };
 
 await send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: Number(o.scale), mobile: Boolean(o.touch) });
 if (o.touch) await send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 5 });
 await send('Page.enable');
 // --block: the blocked requests fail in the page, as with the service stopped; set before the first request
-if (o.block?.length) { await send('Network.enable'); await send('Network.setBlockedURLs', { urls: o.block }); }
+await send('Network.enable');
+await send('Network.setBlockedURLs', { urls: [...TAP_PORTS.map((p) => `*:${p}*`), ...(o.block ?? [])] });
 await sleep(o.serve ? 500 : 0);
 await send('Page.navigate', { url });
 await sleep(Number(o.wait));
@@ -129,5 +143,6 @@ else if (o.full) {
 const { data } = await send('Page.captureScreenshot', shot);
 writeFileSync(o.out, Buffer.from(data, 'base64'));
 console.log(`${o.out}: ${url}`);
+ended = true;
 ws.close();
 await done(0);
