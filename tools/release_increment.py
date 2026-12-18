@@ -259,7 +259,9 @@ def xtm_deploy(V):
         print(f'── XTM Build {V} deployed already: {sha[:7]}')
         return sha
     print('── XTM deploy.py --set-version', V)
-    run([sys.executable, 'deploy.py', '--set-version', V], XTM, timeout=1800)
+    # RELEASE_NO_DRIVE=1: skip the Google Drive copy (it ran past the timeout on 2026-12-18); send it later with
+    # deploy.py --drive-only
+    run([sys.executable, 'deploy.py', '--set-version', V, *(['--no-drive'] if os.environ.get('RELEASE_NO_DRIVE') else [])], XTM, timeout=1800)
     git(XTM, 'add', '-A', 'dist')
     git(XTM, 'commit', '-q', '-m', f'Build {V} (deployed){TRAILER}', '--', 'dist', 'index.html', 'package.json', 'package-lock.json')
     git(XTM, 'push', '-q', 'origin', git(XTM, 'rev-parse', '--abbrev-ref', 'HEAD'))
