@@ -54,6 +54,10 @@ ENDPOINTS = [
     ("ward-beck.com",             "https://ward-beck.com/"),
     ("mediaexchangelayer.com",    "https://mediaexchangelayer.com/"),
     ("mccurdyradio.ca",           "https://mccurdyradio.ca/"),
+    ("leitchclocks.com",          "https://leitchclocks.com/"),
+    # the second LEITCH domain (user, 2026-12-18: "leitchtechnology.com should be routing shortly", "add it to the smoke tests")
+    ("leitchtechnology.com",      "https://leitchtechnology.com/"),
+    ("leitchtechnology.com /version.json", "https://leitchtechnology.com/version.json"),
     ("xtm.wbsps.ca Audio Tab",     "https://xtm.wbsps.ca/tools/ward-beck-audio-tab.py"),
     ("gh-pages Root",              "https://wardbecksystems.github.io/WBSps.ca/"),
 ]
