@@ -281,7 +281,8 @@ def main():
             for st, what, *rest in r['lines']:
                 print(f'  {st:4} {what:48} {rest[0] if rest else ""}')
                 bad += st != 'OK'
-            if not r.get('complete') or len(r['lines']) != 2 * len(live):
+            # two lines (VST3 + CLAP) per plugin; a bundle (wbs-modules) holds several plugins
+            if not r.get('complete') or len(r['lines']) != 2 * sum(len(c.get('titles') or [c['title']]) for c in live):
                 print('  FAIL the test script did not finish')
                 bad += 1
     print('\nALL PASSED' if not bad else f'\n{bad} FAILED')
