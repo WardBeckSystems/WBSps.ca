@@ -237,10 +237,34 @@ def logo_svg():
 
 
 def thanks():
-    """Names listed as '- name' in THANKS.md."""
-    if not exists('THANKS.md'):
-        return []
-    return [l[2:].strip() for l in open(site('THANKS.md'), encoding='utf-8') if l.startswith('- ')]
+    """Names listed as '- name' in THANKS.md, then the wall of fame (preservation-society supporters.json) not already there.
+
+    Why: the user asked for the wall of fame on the WBSps list (user, 2026-12-17: "the wall of fame should be added to
+    the WBSPS list"). supporters.json stays the one list of the wall of fame (the XTM's QUOTES reads it too).
+    """
+    names = [l[2:].strip() for l in open(site('THANKS.md'), encoding='utf-8') if l.startswith('- ')] if exists('THANKS.md') else []
+    fame = site('Github.WardBeckSystems', 'preservation-society', 'supporters.json')
+    if os.path.exists(fame):
+        for p in json.load(open(fame, encoding='utf-8')).get('people', []):
+            if p.get('name') and p['name'] not in names:
+                names.append(p['name'])
+    # by surname, as THANKS.md is (a company or a family by its first word)
+    return sorted(names, key=lambda n: ((n.split()[-1] if short_name(n) != n else n).lower(), n.lower()))
+
+
+# A name that is a company, a site or a family, not one person: shown whole.
+NOT_A_PERSON = re.compile(r'(\.(com|ca|org|net)\b|,|\bLLC\b|\bInc\b|\bElectronics\b|\bAudio\w*\b|\bFamily\b)', re.I)
+
+
+def short_name(n):
+    """A person's name as first name and last initial ("Richard L. Hess" -> "Richard H."); others whole.
+
+    Why: the user asked for it (user, 2026-12-17: "first name last initial").
+    """
+    w = n.split()
+    if len(w) < 2 or NOT_A_PERSON.search(n):
+        return n
+    return ' '.join(x for x in w[:-1] if not re.fullmatch(r'[A-Z]\.', x)) + f' {w[-1][0]}.'
 
 
 # ---------------------------------------------------------------------------------------------------- the models
@@ -471,7 +495,7 @@ def render(ix, issued):
     names = thanks()
     THANKS = (f'''<h3 class="sect"><u>Special Thanks:</u></h3>
     <p class="para">This archive is kept online with help from these people:</p>
-    <ul class="thanks">{"".join(f"<li>{e(n)}</li>" for n in names)}</ul>''' if names else '')
+    <div class="thanks-roll"><ul class="thanks">{"".join(f"<li>{e(short_name(n))}</li>" for n in names)}</ul><ul class="thanks" aria-hidden="true">{"".join(f"<li>{e(short_name(n))}</li>" for n in names)}</ul></div>''' if names else '')
     FIND = '''<div class="find">
       <label for="q">Find model:</label>
       <input id="q" type="search" placeholder="M441M or summing" autocomplete="off" spellcheck="false">
@@ -528,9 +552,18 @@ u {{ text-decoration-thickness: 1.5px; text-underline-offset: 4px }}
 .logo {{ width: 82%; color: var(--logo) }}
 .logo svg, .mark svg {{ display: block; width: 100%; height: auto }}
 .mark {{ width: min(60%, 260px); margin: 0 auto 1.6em; color: var(--type) }}
-.thanks {{ list-style: none; margin: 0; padding: 0; columns: 2 16ch; column-gap: 2em }}
-.thanks li {{ padding-left: 2ch; text-indent: -2ch; break-inside: avoid }}
-.thanks li::before {{ content: "- " }}
+/* the names roll up like film credits (user, 2026-12-17: "that list should scroll"); a hover holds them; still for a
+   reader who asks for less motion, then all in two columns */
+.thanks-roll {{ height: 12em; overflow: hidden; -webkit-mask-image: linear-gradient(transparent, #000 15%, #000 85%, transparent); mask-image: linear-gradient(transparent, #000 15%, #000 85%, transparent) }}
+.thanks {{ list-style: none; margin: 0; padding: 0; text-align: center; animation: thanks-roll 60s linear infinite }}
+.thanks-roll:hover .thanks {{ animation-play-state: paused }}
+.thanks li {{ padding: 0.15em 0 }}
+@keyframes thanks-roll {{ to {{ transform: translateY(-100%) }} }}
+@media (prefers-reduced-motion: reduce) {{
+  .thanks-roll {{ height: auto; -webkit-mask-image: none; mask-image: none }}
+  .thanks {{ animation: none; columns: 2 16ch; column-gap: 2em; text-align: left }}
+  .thanks[aria-hidden] {{ display: none }}
+}}
 
 .page {{ position: relative; width: 100%; max-width: 8.5in; background: var(--paper); color-scheme: light;
   padding: clamp(28px, 7vw, 76px) clamp(20px, 8vw, 84px) 64px clamp(34px, 10vw, 104px);
