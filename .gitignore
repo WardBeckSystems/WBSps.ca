@@ -232,11 +232,9 @@ hard drive recovery/
 
 # the pipeline's working tree: not published (the root site is the one copy; 404.html sends /2026/… to /…)
 /2026/
-# tools/pipeline's state stays in the archive working tree (2026/timelines): links to it, not versioned
-/tools/pipeline/data
-/tools/pipeline/logs
-/tools/pipeline/drive
-/tools/pipeline/wbs_timeline.db
+# tools/ is private (user, 2026-12-19: "not on git at all", "all these should be private"): a working clone of
+# WardBeckSystems/WBSps.ca-Site-building-tools (private), never tracked here
+/tools/
 # make_catalog.py full-text records (87 MB, a build product; search reads catalog.js)
 /WBSps.ca/_catalog/catalog.json
 
