@@ -22,6 +22,14 @@ jobs:
           fetch-depth: 1
           submodules: false
           lfs: false
+      # the site-building tools are private (user, 2026-12-19: "all these should be private"): checked out from their own
+      # repo with the TOOLS_TOKEN secret (read access to WardBeckSystems/WBSps.ca-Site-building-tools)
+      - uses: actions/checkout@v4
+        with:
+          repository: WardBeckSystems/WBSps.ca-Site-building-tools
+          token: ${{ secrets.TOOLS_TOKEN }}
+          path: tools
+          fetch-depth: 1
       - name: Site (files up to 1 MB; larger ones open from their repo on GitHub)
         run: python3 tools/pages_build.py _site --max-bytes 1000000 --jobs 16
       - uses: actions/upload-pages-artifact@v3
