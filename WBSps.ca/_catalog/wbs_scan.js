@@ -6,8 +6,12 @@
  * sweeps the part of the sheet that has just come into view.
  * Off when the reader asks for reduced motion.
  *
- * Also on every page: the LIKE.AUDIO link, always in the bottom right corner, and in the top right a coffee cup
- * (paypal.me/APKaudio) that gives a little shake when the reader stops moving the pointer.
+ * Also on every page: the LIKE.AUDIO link, always in the bottom right corner, and in the top right a coffee cup that
+ * gives a little shake when the reader stops moving the pointer. A click on the cup opens "Make a donation to the WBSps
+ * preservation society": the ways to give as plain link buttons (user, 2026-12-19: "the wbsps should have buttons for
+ * donations of the sorts as normal links"), as the XTM's cup does (XTM src/views/donate-cup.ts).
+ * HARDWARE, SOFTWARE, DOCUMENTATION: a new issue on WardBeckSystems/preservation-society; BUY A MUG, PAYPAL, REQUEST A
+ * FEATURE: paypal.me/APKaudio; REPORT A BUG: a new issue on WardBeckSystems/WBSps.ca, the page filled in.
  * And the letterhead (the index's): the Ward-Beck mark, "WBSps.ca Archive", where the records come from, at the top of
  * every sheet of paper that does not already carry it.
  */
@@ -16,17 +20,46 @@
     title: 'like.audio', className: 'wbs-like' });
   badge.style.cssText = 'position:fixed;right:10px;bottom:10px;z-index:30;font:700 11px/1 "Courier Prime","Courier New",monospace;letter-spacing:.12em;' +
     'color:#e8e4d8;background:#1f1e1cdd;border:1px solid #4a4843;border-radius:3px;padding:5px 8px;text-decoration:none';
-  const cup = Object.assign(document.createElement('a'), { href: 'https://paypal.me/APKaudio', target: '_blank', rel: 'noopener',
-    title: 'Buy the archivist a coffee (PayPal: APKaudio)', className: 'wbs-coffee', ariaLabel: 'Buy a coffee: PayPal APKaudio' });
+  const TITLE = 'Make a donation to the WBSps preservation society';
+  const cup = Object.assign(document.createElement('button'), { type: 'button', title: TITLE, className: 'wbs-coffee', ariaLabel: TITLE });
+  cup.setAttribute('aria-expanded', 'false');
+  const PAYPAL = 'https://paypal.me/APKaudio';
+  const offer = (kind) => 'https://github.com/WardBeckSystems/preservation-society/issues/new?title=' + encodeURIComponent('Donation: ' + kind) +
+    '&body=' + encodeURIComponent('I would like to donate ' + kind + ' to the WBSps preservation society.\n\nWhat it is:\n\nWhere it is:\n');
+  const bug = () => 'https://github.com/WardBeckSystems/WBSps.ca/issues/new?labels=bug&title=' + encodeURIComponent('Bug: ') +
+    '&body=' + encodeURIComponent('What happened:\n\nWhat I expected:\n\nPage: ' + location.href + '\nBrowser: ' + navigator.userAgent + '\n');
+  const esc = (v) => v.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+  const card = Object.assign(document.createElement('div'), { className: 'wbs-coffee-card', hidden: true });
+  card.setAttribute('role', 'dialog');
+  card.setAttribute('aria-label', TITLE);
+  const ways = () => [['HARDWARE', offer('hardware')], ['SOFTWARE', offer('software')], ['DOCUMENTATION', offer('documentation')],
+    ['BUY A MUG', PAYPAL], ['PAYPAL', PAYPAL], ['REQUEST A FEATURE', PAYPAL], ['REPORT A BUG', bug()]]
+    .map(([n, h]) => `<a href="${esc(h)}" target="_blank" rel="noopener noreferrer">${n}</a>`).join('');
+  const shut = () => { card.hidden = true; cup.setAttribute('aria-expanded', 'false'); };
+  cup.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (!card.hidden) return shut();
+    card.innerHTML = `<p>${TITLE}</p>` + ways();
+    card.hidden = false;
+    cup.setAttribute('aria-expanded', 'true');
+  });
+  addEventListener('pointerdown', (e) => { if (!card.hidden && !card.contains(e.target) && !cup.contains(e.target)) shut(); }, true);
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') shut(); });
+  card.addEventListener('click', (e) => { if (e.target.closest('a')) shut(); });
   cup.innerHTML = '<svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><g fill="none" stroke="#1f1e1c" stroke-width="2.2" stroke-linecap="round">' +
     '<path d="M9 16h19v9a8 8 0 0 1-8 8h-3a8 8 0 0 1-8-8z" fill="#fbfaf4"/><path d="M28 18h3a4 4 0 0 1 0 8h-3"/><path d="M6 35h25"/>' +
     '<path class="st" d="M14 12c-2-2 2-3 0-6M19 12c-2-2 2-3 0-6M24 12c-2-2 2-3 0-6" stroke-width="1.6"/></g></svg>';
   cup.style.cssText = 'position:fixed;right:10px;top:10px;z-index:30;display:block;line-height:0;background:#fbfaf4ee;border:1px solid #cfcabc;' +
-    'border-radius:50%;padding:4px;box-shadow:0 2px 8px #0004';
+    'border-radius:50%;padding:4px;box-shadow:0 2px 8px #0004;cursor:pointer';
   const css = document.createElement('style');
   css.textContent = '@keyframes wbs-shake{0%,100%{transform:rotate(0)}15%{transform:rotate(-14deg)}30%{transform:rotate(12deg)}45%{transform:rotate(-9deg)}' +
     '60%{transform:rotate(6deg)}75%{transform:rotate(-3deg)}}.wbs-coffee.shake{animation:wbs-shake .8s ease-in-out}.wbs-coffee:hover{transform:scale(1.08)}' +
-    '@media print{.wbs-coffee,.wbs-like{display:none}}';
+    '.wbs-coffee-card{position:fixed;right:10px;top:58px;z-index:31;width:230px;box-sizing:border-box;padding:12px;background:#fbfaf4;' +
+    'border:1px solid #cfcabc;border-radius:4px;box-shadow:0 4px 16px #0005;font:700 12px/1.3 "Courier Prime","Courier New",monospace;color:#1f1e1c}' +
+    '.wbs-coffee-card[hidden]{display:none}.wbs-coffee-card p{margin:0 0 10px;font-size:13px}' +
+    '.wbs-coffee-card a{display:block;margin:6px 0 0;padding:7px 10px;border:1px solid #1f1e1c;border-radius:3px;color:#1f1e1c;' +
+    'text-decoration:none;letter-spacing:.08em;background:#fff}.wbs-coffee-card a:hover,.wbs-coffee-card a:focus-visible{background:#1f1e1c;color:#fbfaf4}' +
+    '@media print{.wbs-coffee,.wbs-like,.wbs-coffee-card{display:none}}';
   let idle = null, moved = false;
   const shake = () => { cup.classList.remove('shake'); void cup.offsetWidth; cup.classList.add('shake'); idle = setTimeout(shake, 7000); };
   addEventListener('pointermove', () => {   // still for a moment after moving: the cup asks, then again now and then
@@ -52,7 +85,7 @@
     '.wbs-lh img{width:70px;flex:none;opacity:.85}.wbs-lh p{margin:0}.wbs-lh small{color:#6d6a63}';
   (document.body ? Promise.resolve() : new Promise(r => addEventListener('DOMContentLoaded', r))).then(() => {
     document.head.appendChild(css);
-    document.body.append(badge, cup);
+    document.body.append(badge, cup, card);
     letterhead();
   });
 })();
