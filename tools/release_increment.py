@@ -83,7 +83,15 @@ def run(cmd, cwd, check=True, quiet=False, timeout=None):
     out = (p.stdout or '') + (p.stderr or '')
     if check and p.returncode:
         tail = '\n'.join(out.strip().splitlines()[-25:])
-        raise SystemExit(f'FAIL  {" ".join(cmd)}  (in {cwd})\n{tail}')
+        # the whole output kept: a test's panic is in stdout, long before the tail (the 26.12.21 gate showed only
+        # "error: test failed")
+        full = os.path.join('/tmp', f'release-fail-{os.getpid()}.log')
+        try:
+            write(full, out)
+        except OSError:
+            full = '(not kept)'
+        fails = [l for l in out.splitlines() if l.startswith('---- ') or 'panicked at' in l][:12]
+        raise SystemExit(f'FAIL  {" ".join(cmd)}  (in {cwd})\n' + '\n'.join(fails) + f'\n{tail}\n  the whole output: {full}')
     if not quiet and out.strip() and ARGS.verbose:
         print(out.strip())
     return out
