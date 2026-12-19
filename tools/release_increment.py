@@ -13,6 +13,9 @@ release increment". One run takes every shipped piece to the same version:
              (every module with a plugin)                                            VST3 + CLAP + standalone, all 3 OS
   AAX        Ward-Beck-Pro-Tools (public)  aax/rust version          tag aax-v<V>    aax.yml: .aaxplugin, macOS + Windows
   XTM        XTM.WBSps.ca               package.json via deploy.py   (hosted)        deploy.py builds and uploads
+  OBS        Ward-Beck-OBS-Plugin       core + plugin versions       tag v<V>        built by the TAP's release (submodule OBS/,
+                                                                                 moved to this commit); --obs-assets V copies
+                                                                                 the files to the plugin's own release
 
 Steps, in order (each repo commits only its own version files: other sessions share these trees):
   1. gate     the Linux builds and tests here: cargo test of the TAP workspace, tools/build_plugins.py (every plugin
@@ -69,6 +72,7 @@ TAP = os.path.join(ROOT, 'Ward-Beck-Audio-Tap')
 CORE = os.path.join(ROOT, 'Ward-Beck-Plugin-Core')
 AAX = os.path.join(CORE, 'Pro Tools')
 XTM = os.path.join(ROOT, 'XTM.WBSps.ca')
+OBS = os.path.join(XTM, 'Ward-Beck-OBS-Plugin')   # the OBS Studio plugin's home; the TAP has it again as submodule OBS/
 TRAILER = '\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>'
 SEMVER = re.compile(r'^(\d+)\.(\d+)\.(\d+)$')
 
@@ -134,13 +138,21 @@ def crate_name(toml):
 def pieces():
     """Every repo of a release: name, dir, its version files (relative), the crates whose lock entries move, tag."""
     out = []
+    # the OBS plugin first: the TAP's release builds it from the TAP's submodule OBS/, which main() moves to this
+    # release's OBS commit before the TAP is committed (user, 2026-12-19: "new taps and new drivers that all match the
+    # same revision. including the OBS plugin")
+    if os.path.isdir(OBS):
+        tomls = [t for t in ('core/Cargo.toml', 'plugin/Cargo.toml') if os.path.exists(os.path.join(OBS, t))]
+        out.append({'kind': 'OBS', 'dir': OBS, 'files': tomls + ['Cargo.lock'], 'section': 'package', 'multi': tomls,
+                    'lock_crates': [crate_name(os.path.join(OBS, t)) for t in tomls], 'tag': 'v{V}',
+                    'version': toml_version(os.path.join(OBS, tomls[0])) if tomls else None})
     if os.path.isdir(TAP):
         # the crates that take the workspace's version
         crates = [crate_name(os.path.join(TAP, t)) for t in run(['git', 'ls-files', '*Cargo.toml'], TAP, quiet=True).split()
                   if os.path.exists(os.path.join(TAP, t)) and 'version.workspace = true' in read(os.path.join(TAP, t))]
         crates = [c for c in crates if c]
         # XTM_REF: the XTM commit whose build the Tap serves at / (Ward-Beck-Audio-Tap#4); main() writes it after the XTM deploy
-        out.append({'kind': 'TAP', 'dir': TAP, 'files': ['Cargo.toml', 'Cargo.lock', 'XTM_REF'], 'section': 'workspace.package',
+        out.append({'kind': 'TAP', 'dir': TAP, 'files': ['Cargo.toml', 'Cargo.lock', 'XTM_REF', 'OBS'], 'section': 'workspace.package',
                     'lock_crates': crates, 'tag': 'v{V}', 'version': toml_version(os.path.join(TAP, 'Cargo.toml'), 'workspace.package')})
     if os.path.isdir(CORE):
         members = re.findall(r'"([^"]+)"', re.search(r'members = \[([^\]]*)\]', read(os.path.join(CORE, 'Cargo.toml'))).group(1))
@@ -225,7 +237,7 @@ def gate(ps):
 
 def bump(p, V):
     d = p['dir']
-    if p['kind'] == 'CORE':
+    if p['kind'] in ('CORE', 'OBS'):
         for t in p['multi']:
             set_toml_version(os.path.join(d, t), V)
     else:
@@ -233,6 +245,36 @@ def bump(p, V):
     lock = os.path.join(d, os.path.dirname(p['files'][0]) if p['kind'] in ('PLUGIN', 'AAX') else '', 'Cargo.lock')
     for c in p['lock_crates']:
         set_lock_version(lock, c, V)
+
+
+def tap_obs_follow(sha):
+    """The TAP's submodule OBS/ goes to the OBS plugin's release commit (the TAP's release builds the plugin from it)."""
+    d = os.path.join(TAP, 'OBS')
+    if not sha or not os.path.isdir(d):
+        return
+    git(d, 'fetch', '-q', 'origin')
+    git(d, 'checkout', '-q', '--', 'Cargo.lock', check=False)   # a build inside the TAP leaves [[patch.unused]] here
+    git(d, 'checkout', '-q', sha)
+    print(f'  OBS/ → {sha[:7]}')
+
+
+def obs_release(V):
+    """The OBS plugin's GitHub release v<V>, with the plugin files the TAP's release v<V> built (the TAP builds them)."""
+    slug, tap_slug = repo_slug(OBS), repo_slug(TAP)
+    tmp = os.path.join('/tmp', f'obs-release-{V}')
+    os.makedirs(tmp, exist_ok=True)
+    run(['gh', 'release', 'download', f'v{V}', '-R', tap_slug, '-p', 'wbs-tap-obs-*', '-D', tmp, '--clobber'], ROOT)
+    files = [os.path.join(tmp, f) for f in sorted(os.listdir(tmp))]
+    if not files:
+        raise SystemExit(f'the TAP release v{V} has no wbs-tap-obs-* files yet')
+    have = run(['gh', 'release', 'view', f'v{V}', '-R', slug, '--json', 'tagName'], ROOT, check=False, quiet=True)
+    if have:
+        run(['gh', 'release', 'upload', f'v{V}', '-R', slug, '--clobber', *files], ROOT)
+    else:
+        run(['gh', 'release', 'create', f'v{V}', '-R', slug, '--verify-tag', '-t', f'WBS TAP for OBS {V}',
+             '-n', f'The OBS Studio plugin of release {V}, built by the Tap\'s release (https://github.com/{tap_slug}/releases/tag/v{V}); '
+                   'the Tap\'s installer puts it into OBS.', *files], ROOT)
+    print(f'  OBS release v{V}: {", ".join(os.path.basename(f) for f in files)}')
 
 
 def xtm_pin_now():
@@ -328,6 +370,9 @@ def main():
     if ARGS.status:
         status(ps, ARGS.status)
         return
+    if ARGS.obs_assets:
+        obs_release(ARGS.obs_assets)
+        return
     V = next_version(ps)
     plugin_codes = {p['code'].lower() for p in ps if p['kind'] == 'PLUGIN'}
     aax = next((p for p in ps if p['kind'] == 'AAX'), None)
@@ -351,6 +396,7 @@ def main():
         gate(ps)
     xtm = next((p for p in ps if p['kind'] == 'XTM'), None)
     pin = xtm_deploy(V) if xtm else ''
+    obs_sha = git(OBS, 'rev-parse', 'HEAD') if tagged(next((p for p in ps if p['kind'] == 'OBS'), {'tag': ''}), V) else ''
     for p in ps:
         if p['kind'] == 'XTM' or tagged(p, V):
             continue
@@ -359,7 +405,11 @@ def main():
         if p['kind'] == 'TAP' and pin:
             write(os.path.join(TAP, 'XTM_REF'), pin + '\n')
             print(f'  XTM_REF → {pin[:7]}')
+        if p['kind'] == 'TAP':
+            tap_obs_follow(obs_sha)
         commit_push(p, V, f'Release {V}')
+        if p['kind'] == 'OBS':
+            obs_sha = git(OBS, 'rev-parse', 'HEAD')
         print(f'  tagged {tag_push(p, V)}')
         pointer(p['dir'], f'release {V}')
     status(ps, V)
@@ -377,6 +427,7 @@ if __name__ == '__main__':
     ap.add_argument('--no-reaper', action='store_true', help='plugins built and deployed but not loaded in REAPER')
     ap.add_argument('--no-self-test', action='store_true', help='leave the Self-Test (the signal chain on the meters) out of the gate')
     ap.add_argument('--note', action='append', metavar='TEXT', help='one more line of every tag message, e.g. "SIZE: why the archives grew" (the TAP size gate); may be given more than once')
+    ap.add_argument('--obs-assets', metavar='V', help="once the TAP's release V is published: the OBS plugin's GitHub release V with the plugin files the TAP built")
     ap.add_argument('--status', metavar='V', help='the CI runs of release V, then stop')
     ap.add_argument('-v', '--verbose', action='store_true')
     ARGS = ap.parse_args()
