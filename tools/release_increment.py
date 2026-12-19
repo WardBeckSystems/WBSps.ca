@@ -281,7 +281,9 @@ def commit_push(p, V, msg):
 
 def tag_push(p, V):
     t = p['tag'].format(V=V)
-    git(p['dir'], 'tag', '-a', t, '-m', f'Release {V}')
+    # --note: more lines of the tag message, such as "SIZE: <why>" for the TAP's size gate (Tap #24, #56)
+    notes = [a for n in (ARGS.note or []) for a in ('-m', n)]
+    git(p['dir'], 'tag', '-a', t, '-m', f'Release {V}', *notes)
     git(p['dir'], 'push', '-q', 'origin', t)
     return t
 
@@ -374,6 +376,7 @@ if __name__ == '__main__':
     ap.add_argument('--skip-gate', action='store_true', help='no local builds and tests first')
     ap.add_argument('--no-reaper', action='store_true', help='plugins built and deployed but not loaded in REAPER')
     ap.add_argument('--no-self-test', action='store_true', help='leave the Self-Test (the signal chain on the meters) out of the gate')
+    ap.add_argument('--note', action='append', metavar='TEXT', help='one more line of every tag message, e.g. "SIZE: why the archives grew" (the TAP size gate); may be given more than once')
     ap.add_argument('--status', metavar='V', help='the CI runs of release V, then stop')
     ap.add_argument('-v', '--verbose', action='store_true')
     ARGS = ap.parse_args()
