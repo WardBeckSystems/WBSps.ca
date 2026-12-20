@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.5.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.5",
-  "serialNumber": "urn:uuid:393f204c-e2c9-561a-8654-69c27193f80d",
+  "serialNumber": "urn:uuid:a0989da2-c5d2-50c3-a974-d4a5a409f08e",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-20T07:39:11Z",
+    "timestamp": "2026-12-20T07:45:39Z",
     "tools": [
       {
         "vendor": "Ward-Beck Systems",
@@ -14,10 +14,10 @@
       }
     ],
     "component": {
-      "bom-ref": "root:WBSps.ca@0.0.0+c56628161a90",
+      "bom-ref": "root:WBSps.ca@0.0.0+05dca9d65324",
       "type": "application",
       "name": "WBSps.ca",
-      "version": "0.0.0+c56628161a90",
+      "version": "0.0.0+05dca9d65324",
       "licenses": [
         {
           "license": {
@@ -31,11 +31,11 @@
           "url": "https://github.com/WardBeckSystems/WBSps.ca"
         }
       ],
-      "purl": "pkg:github/WardBeckSystems/WBSps.ca@c56628161a905fbbc7a827fdd2f9d736bcbd384d",
+      "purl": "pkg:github/WardBeckSystems/WBSps.ca@05dca9d653243a4b0aec7ecc1695be1059c66601",
       "properties": [
         {
           "name": "git:commit",
-          "value": "c56628161a905fbbc7a827fdd2f9d736bcbd384d"
+          "value": "05dca9d653243a4b0aec7ecc1695be1059c66601"
         }
       ]
     }
@@ -13286,10 +13286,10 @@
       ]
     },
     {
-      "bom-ref": "pkg:github/WardBeckSystems/Ward-Beck-Audio-Tap@c68423c73cd3d0ff14bc4a54ef2526a25855c139",
+      "bom-ref": "pkg:github/WardBeckSystems/Ward-Beck-Audio-Tap@ddc6cd2332aafd5d2a5e04f787e839ab9da30758",
       "type": "library",
       "name": "Ward-Beck-Audio-Tap",
-      "version": "c68423c73cd3",
+      "version": "ddc6cd2332aa",
       "scope": "required",
       "properties": [
         {
@@ -13302,10 +13302,10 @@
         },
         {
           "name": "git:commit",
-          "value": "c68423c73cd3d0ff14bc4a54ef2526a25855c139"
+          "value": "ddc6cd2332aafd5d2a5e04f787e839ab9da30758"
         }
       ],
-      "purl": "pkg:github/WardBeckSystems/Ward-Beck-Audio-Tap@c68423c73cd3d0ff14bc4a54ef2526a25855c139",
+      "purl": "pkg:github/WardBeckSystems/Ward-Beck-Audio-Tap@ddc6cd2332aafd5d2a5e04f787e839ab9da30758",
       "externalReferences": [
         {
           "type": "vcs",
@@ -13314,10 +13314,10 @@
       ]
     },
     {
-      "bom-ref": "pkg:github/WardBeckSystems/Ward-Beck-Plugin-Core@2c19e5de328e07beaf87f05bdf986f82c33e7f87",
+      "bom-ref": "pkg:github/WardBeckSystems/Ward-Beck-Plugin-Core@a76c427dd849a9b268e49155c4ad7ce64991eb68",
       "type": "library",
       "name": "Ward-Beck-Plugin-Core",
-      "version": "2c19e5de328e",
+      "version": "a76c427dd849",
       "scope": "required",
       "properties": [
         {
@@ -13330,10 +13330,10 @@
         },
         {
           "name": "git:commit",
-          "value": "2c19e5de328e07beaf87f05bdf986f82c33e7f87"
+          "value": "a76c427dd849a9b268e49155c4ad7ce64991eb68"
         }
       ],
-      "purl": "pkg:github/WardBeckSystems/Ward-Beck-Plugin-Core@2c19e5de328e07beaf87f05bdf986f82c33e7f87",
+      "purl": "pkg:github/WardBeckSystems/Ward-Beck-Plugin-Core@a76c427dd849a9b268e49155c4ad7ce64991eb68",
       "externalReferences": [
         {
           "type": "vcs",
@@ -13398,10 +13398,10 @@
       ]
     },
     {
-      "bom-ref": "pkg:github/WardBeckSystems/XTM.WBSps.ca@6194f263566fe33ac3dbdfa551c60be4a393ca7b",
+      "bom-ref": "pkg:github/WardBeckSystems/XTM.WBSps.ca@85e6758f96f54c7f85e15034dc4b135ebfe7b967",
       "type": "library",
       "name": "XTM.WBSps.ca",
-      "version": "6194f263566f",
+      "version": "85e6758f96f5",
       "scope": "required",
       "properties": [
         {
@@ -13414,10 +13414,10 @@
         },
         {
           "name": "git:commit",
-          "value": "6194f263566fe33ac3dbdfa551c60be4a393ca7b"
+          "value": "85e6758f96f54c7f85e15034dc4b135ebfe7b967"
         }
       ],
-      "purl": "pkg:github/WardBeckSystems/XTM.WBSps.ca@6194f263566fe33ac3dbdfa551c60be4a393ca7b",
+      "purl": "pkg:github/WardBeckSystems/XTM.WBSps.ca@85e6758f96f54c7f85e15034dc4b135ebfe7b967",
       "externalReferences": [
         {
           "type": "vcs",
@@ -13456,7 +13456,7 @@
   ],
   "dependencies": [
     {
-      "ref": "root:WBSps.ca@0.0.0+c56628161a90",
+      "ref": "root:WBSps.ca@0.0.0+05dca9d65324",
       "dependsOn": [
         "pkg:github/WardBeckSystems/ADVERTISEMENTS@90ad3ee99fce010e8434d73a78288c64ed2a8928",
         "pkg:github/WardBeckSystems/Console@88234b1ebb33f36fe2a968dbb2df1b81f45f3676",
@@ -13931,10 +13931,10 @@
         "pkg:github/WardBeckSystems/Self-Test@c445b8c568f9eb4dce033fb7cc4b9171b1551a8a",
         "pkg:github/WardBeckSystems/Transformers@9119bb4846d88ab6658d39bc1c76426004d6a1d9",
         "pkg:github/WardBeckSystems/WBSps@c6d0cd2416da3200bd296a5f5f94f36561a67e81",
-        "pkg:github/WardBeckSystems/Ward-Beck-Audio-Tap@c68423c73cd3d0ff14bc4a54ef2526a25855c139",
-        "pkg:github/WardBeckSystems/Ward-Beck-Plugin-Core@2c19e5de328e07beaf87f05bdf986f82c33e7f87",
+        "pkg:github/WardBeckSystems/Ward-Beck-Audio-Tap@ddc6cd2332aafd5d2a5e04f787e839ab9da30758",
+        "pkg:github/WardBeckSystems/Ward-Beck-Plugin-Core@a76c427dd849a9b268e49155c4ad7ce64991eb68",
         "pkg:github/WardBeckSystems/Ward-Beck-VST-Plugins@27a64ccc7966eaa28d35b4e2026efab7a558d89a",
-        "pkg:github/WardBeckSystems/XTM.WBSps.ca@6194f263566fe33ac3dbdfa551c60be4a393ca7b",
+        "pkg:github/WardBeckSystems/XTM.WBSps.ca@85e6758f96f54c7f85e15034dc4b135ebfe7b967",
         "pkg:github/WardBeckSystems/YOU_TUBE@68b2f11441067b772bb7fed40622cf70bcf38bd5",
         "pkg:github/WardBeckSystems/timelines@5354f6d33a5a8270ec402e935ff17f53c23ef23e"
       ]

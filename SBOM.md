@@ -1,8 +1,8 @@
 # Software Bill of Materials (SBOM) — WBSps.ca
 
-- **Version:** `0.0.0+c56628161a90`
+- **Version:** `0.0.0+05dca9d65324`
 - **License:** `Apache-2.0`
-- **Generated (UTC):** `2026-12-20T07:39:11Z`
+- **Generated (UTC):** `2026-12-20T07:45:39Z`
 - **Format:** CycloneDX 1.5 (`sbom.cdx.json`)
 - **Total Components:** `479`
 
