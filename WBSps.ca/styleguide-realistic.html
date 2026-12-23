@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>REALISTIC — the radio shop console look: style guide</title>
+  <style>
+    :root {
+      /* Surface & Chassis Tokens */
+      --bg-chassis: #161719;
+      --bg-panel: #1d1f22;
+      --bg-channel: #191b1e;
+      --bg-recess: #0f1012;
+      --border-hairline: #cfd3d8;
+      --border-dim: #34383e;
+
+      /* Ink & Silkscreen Tokens */
+      --ink-primary: #eceff2;
+      --ink-secondary: #b7bdc4;
+      --ink-muted: #7c838c;
+
+      /* Signal & Meter Tokens */
+      --vu-cream: #f4ebd0;
+      --vu-amber: #f59e0b;
+      --vu-glow: #d97706;
+      --signal-red: #d93829;
+      --signal-red-glow: rgba(217, 56, 41, 0.45);
+
+      /* Hardware Geometry */
+      --radius-rack: 6px;
+      --radius-control: 2px;
+      --font-display: "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: #101113;
+      color: var(--ink-primary);
+      font-family: var(--font-display);
+      letter-spacing: 0.04em;
+      line-height: 1.45;
+    }
+
+    /* Outer Console Frame */
+    .console-shell {
+      max-width: 1120px;
+      margin: 28px auto;
+      padding: 20px 24px 32px;
+      background: var(--bg-chassis);
+      border: 1px solid var(--border-dim);
+      border-left: 10px solid #111214;
+      border-right: 10px solid #111214;
+      border-radius: var(--radius-rack);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    /* Header / Top Silkscreen Bar */
+    .console-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 16px;
+      border-bottom: 1.5px solid var(--border-hairline);
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+    }
+
+    .brand-wordmark {
+      font-size: 1.5rem;
+      font-weight: 800;
+      font-style: italic;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      border-bottom: 2px solid var(--ink-primary);
+      padding-right: 10px;
+    }
+
+    .brand-sub {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--ink-secondary);
+    }
+
+    .power-module {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+    }
+
+    .led-red {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--signal-red);
+      box-shadow: 0 0 10px var(--signal-red-glow), inset 0 0 2px #ffb4ad;
+    }
+
+    /* Section Framing */
+    section {
+      margin-top: 28px;
+      border-top: 1px solid var(--border-hairline);
+      padding-top: 14px;
+    }
+
+    .section-label {
+      display: inline-block;
+      margin-top: -25px;
+      margin-bottom: 14px;
+      padding: 0 10px;
+      background: var(--bg-chassis);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--ink-primary);
+    }
+
+    /* Swatches */
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+    }
+
+    .swatch {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-dim);
+      border-radius: var(--radius-control);
+      overflow: hidden;
+    }
+
+    .swatch-chip {
+      height: 54px;
+      border-bottom: 1px solid var(--border-dim);
+    }
+
+    .swatch-meta {
+      padding: 8px 10px;
+      font-size: 0.72rem;
+    }
+
+    .swatch-meta code {
+      display: block;
+      font-family: var(--font-mono);
+      color: var(--ink-secondary);
+      margin-top: 2px;
+    }
+
+    /* VU Meters */
+    .meter-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+
+    .vu-meter {
+      position: relative;
+      height: 112px;
+      background: radial-gradient(circle at 50% 85%, #ffd27d 0%, var(--vu-amber) 58%, var(--vu-glow) 100%);
+      border: 3px solid #0d0e10;
+      border-radius: var(--radius-control);
+      padding: 10px 14px;
+      color: #191510;
+      overflow: hidden;
+      box-shadow: inset 0 4px 14px rgba(0, 0, 0, 0.45);
+    }
+
+    .vu-arc {
+      position: absolute;
+      left: 50%;
+      bottom: -58px;
+      width: 210px;
+      height: 130px;
+      transform: translateX(-50%);
+      border: 2px solid #231d16;
+      border-bottom: none;
+      border-radius: 140px 140px 0 0;
+    }
+
+    .vu-arc::after {
+      content: "";
+      position: absolute;
+      inset: 10px 10px 0;
+      border-top: 3px solid var(--signal-red);
+      border-radius: 130px 130px 0 0;
+      clip-path: inset(0 0 65% 68%);
+    }
+
+    .vu-needle {
+      position: absolute;
+      left: 50%;
+      bottom: 8px;
+      width: 2px;
+      height: 82px;
+      background: var(--signal-red);
+      transform-origin: bottom center;
+      transform: rotate(var(--angle, 14deg));
+    }
+
+    .vu-label {
+      position: relative;
+      z-index: 2;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .vu-ch {
+      position: relative;
+      z-index: 2;
+      margin-top: 56px;
+      text-align: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+    }
+
+    /* Channel Strip Controls */
+    .strip-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+    }
+
+    .channel {
+      background: var(--bg-channel);
+      border-left: 1px solid var(--border-hairline);
+      border-right: 1px solid var(--border-dim);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .ch-title {
+      width: 100%;
+      text-align: center;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      border-bottom: 1px solid var(--border-dim);
+      padding-bottom: 6px;
+    }
+
+    /* Toggle Switch */
+    .toggle-btn {
+      appearance: none;
+      width: 58px;
+      height: 22px;
+      background: var(--bg-recess);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-control);
+      position: relative;
+      cursor: pointer;
+    }
+
+    .toggle-btn::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 18px;
+      height: 16px;
+      background: #2b2e33;
+      border: 1px solid var(--ink-primary);
+      transition: transform 0.15s ease;
+    }
+
+    .toggle-btn[aria-pressed="true"]::after {
+      transform: translateX(34px);
+      background: var(--ink-primary);
+    }
+
+    /* Rotary Pot */
+    .pot-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      color: var(--ink-secondary);
+    }
+
+    .pot {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #3a3e45, #121316 72%);
+      border: 1.5px solid #090a0c;
+      position: relative;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.55);
+    }
+
+    .pot::after {
+      content: "";
+      position: absolute;
+      top: 4px;
+      left: 50%;
+      width: 2.5px;
+      height: 15px;
+      background: var(--ink-primary);
+      transform: translateX(-50%);
+    }
+
+    /* Fader Scale */
+    .fader-track {
+      width: 100%;
+      height: 132px;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      background: repeating-linear-gradient(
+        to bottom,
+        var(--border-hairline) 0 1px,
+        transparent 1px 12px
+      );
+      background-size: 72% 12px;
+      background-position: center 6px;
+    }
+
+    .fader-slot {
+      width: 6px;
+      height: 100%;
+      background: var(--bg-recess);
+      border: 1px solid var(--border-dim);
+      position: relative;
+    }
+
+    .fader-cap {
+      position: absolute;
+      left: 50%;
+      bottom: 24px;
+      width: 34px;
+      height: 16px;
+      transform: translateX(-50%);
+      background: linear-gradient(to bottom, #3a3d42, #181a1d);
+      border: 1px solid var(--ink-primary);
+      border-radius: 1px;
+    }
+
+    .ch-footer {
+      width: 100%;
+      text-align: center;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      border-top: 1px solid var(--border-hairline);
+      padding-top: 6px;
+    }
+  </style>
+</head>
+<body>
+  <main class="console-shell">
+    <header class="console-header">
+      <div class="brand-lockup">
+        <span class="brand-wordmark">Realistic</span>
+        <span class="brand-sub">Stereo Audio Mixer — Style Guide</span>
+      </div>
+      <div class="power-module">
+        <span class="led-red" aria-hidden="true"></span>
+        <span>Power</span>
+      </div>
+    </header>
+
+    <section aria-labelledby="sec-palette">
+      <div class="section-label" id="sec-palette">Color &amp; Finish Tokens</div>
+      <div class="swatch-grid">
+        <div class="swatch">
+          <div class="swatch-chip" style="background:#161719;"></div>
+          <div class="swatch-meta">Chassis Matte<code>#161719</code></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-chip" style="background:#eceff2;"></div>
+          <div class="swatch-meta">Silkscreen Ink<code>#ECEFF2</code></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-chip" style="background:#f59e0b;"></div>
+          <div class="swatch-meta">VU Backlight<code>#F59E0B</code></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-chip" style="background:#d93829;"></div>
+          <div class="swatch-meta">Peak / Power LED<code>#D93829</code></div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="sec-meters">
+      <div class="section-label" id="sec-meters">VU Meter Modules</div>
+      <div class="meter-row">
+        <div class="vu-meter" style="--angle: 12deg;">
+          <div class="vu-label">VU</div>
+          <div class="vu-arc"></div>
+          <div class="vu-needle"></div>
+          <div class="vu-ch">Left</div>
+        </div>
+        <div class="vu-meter" style="--angle: 22deg;">
+          <div class="vu-label">VU</div>
+          <div class="vu-arc"></div>
+          <div class="vu-needle"></div>
+          <div class="vu-ch">Right</div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="sec-controls">
+      <div class="section-label" id="sec-controls">Channel Strip Components</div>
+      <div class="strip-grid">
+        <div class="channel">
+          <div class="ch-title">Mic Atten / Line</div>
+          <button class="toggle-btn" type="button" aria-pressed="false" aria-label="Toggle Mic Attenuation" onclick="this.setAttribute('aria-pressed', this.getAttribute('aria-pressed') === 'true' ? 'false' : 'true')"></button>
+          <div class="pot-wrap">
+            <div class="pot" style="transform: rotate(-18deg);"></div>
+            <span>Pan Pot</span>
+          </div>
+          <div class="fader-track">
+            <div class="fader-slot">
+              <div class="fader-cap"></div>
+            </div>
+          </div>
+          <div class="ch-footer">Mic 1 / Line 1</div>
+        </div>
+
+        <div class="channel">
+          <div class="ch-title">EQ &amp; Cue</div>
+          <button class="toggle-btn" type="button" aria-pressed="true" aria-label="Toggle Line Cue" onclick="this.setAttribute('aria-pressed', this.getAttribute('aria-pressed') === 'true' ? 'false' : 'true')"></button>
+          <div class="pot-wrap">
+            <div class="pot" style="transform: rotate(28deg);"></div>
+            <span>LO — EQ — HI</span>
+          </div>
+          <div class="fader-track">
+            <div class="fader-slot">
+              <div class="fader-cap" style="bottom: 64px;"></div>
+            </div>
+          </div>
+          <div class="ch-footer">Master Volume</div>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

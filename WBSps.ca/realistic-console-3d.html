@@ -1,0 +1,1816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Realistic Stereo Mixing Console — 3D Interactive</title>
+  <style>
+    :root {
+      /* Dynamic wear factor controlled by slider (0 = Mint, 1 = Road-Worn) */
+      --wear: 0.65;
+
+      /* Core Chassis Tokens */
+      --chassis-dark: #0e0f12;
+      --chassis-mid: #1a1c20;
+      --chassis-light: #282b31;
+      --faceplate-top: #1d1f23;
+      --faceplate-bot: #121316;
+      --cheek-color: #111215;
+
+      /* Silkscreen */
+      --silk: rgba(235, 239, 244, 0.92);
+      --silk-dim: rgba(205, 211, 218, 0.52);
+
+      /* Meters & LEDs */
+      --vu-unlit-a: #dcd3b8;
+      --vu-unlit-b: #bcae8a;
+      --vu-lit-a: #ffe49e;
+      --vu-lit-b: #f2a127;
+      --vu-lit-c: #b96612;
+      --led-red: #ff3b2f;
+      --led-off: #3a1614;
+
+      --font-ui: "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 25%, #2b2e35 0%, #15171b 48%, #0a0b0d 100%);
+      color: var(--silk);
+      font-family: var(--font-ui);
+      letter-spacing: 0.04em;
+    }
+
+    /* Subtle studio ambient vignette */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse at 50% 100%, rgba(255, 190, 90, 0.04), transparent 55%),
+        repeating-linear-gradient(0deg, rgba(255,255,255,0.012) 0px, rgba(255,255,255,0.012) 1px, transparent 1px, transparent 3px);
+      z-index: 0;
+    }
+
+    /* Top Control HUD */
+    .hud-bar {
+      position: fixed;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 100;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px 14px;
+      padding: 8px 14px;
+      max-width: calc(100vw - 24px);
+      background: rgba(16, 18, 21, 0.84);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.55);
+    }
+
+    .hud-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hud-btn {
+      appearance: none;
+      background: linear-gradient(to bottom, #2c3037, #1b1e23);
+      color: #e6eaef;
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-family: var(--font-ui);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .hud-btn:hover {
+      border-color: rgba(255,255,255,0.35);
+      background: linear-gradient(to bottom, #373c45, #22262c);
+    }
+
+    .hud-btn.active {
+      background: linear-gradient(to bottom, #f59e0b, #b45309);
+      color: #120d05;
+      border-color: #fde68a;
+      box-shadow: 0 0 12px rgba(245, 158, 11, 0.35);
+    }
+
+    .hud-slider-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #c2c8d0;
+    }
+
+    .hud-slider-wrap input[type="range"] {
+      width: 78px;
+      accent-color: #f59e0b;
+      cursor: pointer;
+    }
+
+    .hint-pill {
+      position: fixed;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 90;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(230, 234, 240, 0.55);
+      background: rgba(12, 13, 16, 0.65);
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 5px 12px;
+      border-radius: 999px;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    /* 3D Stage */
+    .stage {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      perspective: 1400px;
+      perspective-origin: 50% 48%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: grab;
+      z-index: 1;
+    }
+
+    .stage:active {
+      cursor: grabbing;
+    }
+
+    .scene-pivot {
+      transform-style: preserve-3d;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    .scene-pivot.dragging {
+      transition: none;
+    }
+
+    /* Soft desk contact shadow beneath chassis */
+    .floor-shadow {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 820px;
+      height: 540px;
+      background: radial-gradient(ellipse at center, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.45) 50%, transparent 74%);
+      transform: translate(-50%, -50%) translateZ(-78px) translateY(34px);
+      pointer-events: none;
+      filter: blur(18px);
+    }
+
+    /* ===========================
+       3D CONSOLE CHASSIS
+    ============================ */
+    .console-3d {
+      position: relative;
+      width: 780px;
+      height: 520px;
+      transform-style: preserve-3d;
+    }
+
+    .console-3d.hidden,
+    .module-3d.hidden {
+      display: none;
+    }
+
+    /* Extruded 3D box faces */
+    .box-face {
+      position: absolute;
+      backface-visibility: hidden;
+    }
+
+    /* Top Deck with Knurled Trim Pots */
+    .face-top {
+      width: 780px;
+      height: 76px;
+      left: 0;
+      top: 0;
+      transform-origin: top center;
+      transform: rotateX(90deg) translateZ(0px) translateY(-76px);
+      background:
+        linear-gradient(to bottom, #0d0e11 0%, #1d2025 35%, #2a2d34 65%, #16181c 100%);
+      border: 1px solid #090a0c;
+      box-shadow: inset 0 -6px 14px rgba(0,0,0,0.65);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 38px;
+      transform-style: preserve-3d;
+    }
+
+    .trim-row {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      transform-style: preserve-3d;
+    }
+
+    .trim-pot-3d {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background:
+        repeating-conic-gradient(#7d838d 0deg 8deg, #32363c 8deg 16deg);
+      border: 1px solid #0c0d0f;
+      box-shadow:
+        0 4px 6px rgba(0,0,0,0.7),
+        inset 0 2px 3px rgba(255,255,255,0.28);
+      transform: translateZ(14px);
+      position: relative;
+    }
+
+    .trim-pot-3d::after {
+      content: "";
+      position: absolute;
+      inset: 4px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #9ba1aa, #464b52 75%);
+    }
+
+    .rca-jack {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #060607 34%, #b5bcc4 38%, #636870 72%, #1d1f23 100%);
+      box-shadow: 0 2px 5px rgba(0,0,0,0.8);
+      transform: translateZ(8px);
+    }
+
+    /* Bottom Bevel Face */
+    .face-bottom {
+      width: 780px;
+      height: 76px;
+      left: 0;
+      bottom: 0;
+      transform-origin: bottom center;
+      transform: rotateX(-90deg) translateY(76px);
+      background: linear-gradient(to top, #090a0c, #1c1f24);
+      border: 1px solid #090a0c;
+    }
+
+    /* Left & Right Heavy Side Cheeks */
+    .face-left, .face-right {
+      width: 76px;
+      height: 520px;
+      top: 0;
+      background:
+        linear-gradient(to right, #0a0b0d 0%, #1c1e22 25%, #24272d 55%, #121316 100%);
+      border: 1px solid #0a0b0c;
+      box-shadow: inset 0 0 20px rgba(0,0,0,0.6);
+    }
+
+    .face-left {
+      left: 0;
+      transform-origin: left center;
+      transform: rotateY(-90deg) translateX(-76px);
+    }
+
+    .face-right {
+      right: 0;
+      transform-origin: right center;
+      transform: rotateY(90deg) translateX(76px);
+    }
+
+    /* Front Main Faceplate */
+    .face-front {
+      position: absolute;
+      inset: 0;
+      transform-style: preserve-3d;
+      background:
+        linear-gradient(155deg, rgba(255,255,255,0.065) 0%, transparent 32%, transparent 72%, rgba(0,0,0,0.38) 100%),
+        linear-gradient(to bottom, var(--faceplate-top) 0%, #17191d 42%, var(--faceplate-bot) 100%);
+      border: 2px solid #0a0b0d;
+      border-left: 16px solid #131518;
+      border-right: 16px solid #131518;
+      border-radius: 5px;
+      box-shadow:
+        inset 0 2px 1px rgba(255,255,255,0.16),
+        inset 0 -3px 10px rgba(0,0,0,0.75),
+        0 20px 50px rgba(0,0,0,0.65);
+      padding: 18px 22px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    /* Brushed Anodized Grain + Realistic Wear / Patina Overlay */
+    .wear-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      opacity: var(--wear);
+      transition: opacity 0.2s ease;
+      background:
+        /* Micro horizontal brushed metal grain */
+        repeating-linear-gradient(
+          0deg,
+          rgba(255,255,255,0.018) 0px,
+          rgba(255,255,255,0.018) 1px,
+          transparent 1px,
+          transparent 2.5px
+        ),
+        /* Fingertip sheen / rub around crossfader */
+        radial-gradient(ellipse 170px 54px at 56% 91%, rgba(255,255,255,0.095), transparent 72%),
+        /* Slight wear rub around master fader & Mic 1-2 */
+        radial-gradient(ellipse 70px 110px at 87% 68%, rgba(255,255,255,0.06), transparent 75%),
+        radial-gradient(ellipse 140px 90px at 20% 66%, rgba(255,255,255,0.045), transparent 75%),
+        /* Warm dust patina along top seam & corners */
+        radial-gradient(circle at 3% 4%, rgba(185,168,136,0.16), transparent 16%),
+        radial-gradient(circle at 97% 4%, rgba(185,168,136,0.14), transparent 16%),
+        radial-gradient(circle at 4% 96%, rgba(185,168,136,0.14), transparent 14%),
+        radial-gradient(circle at 96% 96%, rgba(185,168,136,0.12), transparent 14%);
+    }
+
+    /* Micro-scratches SVG overlay */
+    .scratch-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 3;
+      opacity: calc(var(--wear) * 0.65);
+    }
+
+    /* Corner Phillips Chassis Screws */
+    .screw {
+      position: absolute;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      z-index: 10;
+      background:
+        radial-gradient(circle at 35% 32%, #595e66, #1a1c20 68%, #0a0b0d 100%);
+      border: 1px solid #090a0c;
+      box-shadow:
+        0 1px 2px rgba(255,255,255,0.12),
+        0 0 calc(var(--wear) * 8px) rgba(170, 154, 125, calc(var(--wear) * 0.35));
+    }
+    .screw::before, .screw::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      background: #0d0e10;
+      transform: translate(-50%, -50%) rotate(28deg);
+    }
+    .screw::before { width: 7px; height: 1.5px; }
+    .screw::after { width: 1.5px; height: 7px; }
+    .screw.tl { top: 8px; left: 8px; }
+    .screw.tr { top: 8px; right: 8px; }
+    .screw.bl { bottom: 8px; left: 8px; }
+    .screw.br { bottom: 8px; right: 8px; }
+
+    /* ===========================
+       HEADER: VU METERS + BRAND + POWER
+    ============================ */
+    .top-band {
+      position: relative;
+      z-index: 5;
+      display: grid;
+      grid-template-columns: 350px 1fr 90px;
+      align-items: center;
+      gap: 18px;
+      padding: 4px 10px 14px;
+      border-bottom: 1.5px solid var(--silk);
+      transform-style: preserve-3d;
+    }
+
+    .vu-pair {
+      display: flex;
+      gap: 14px;
+      transform-style: preserve-3d;
+    }
+
+    .vu-bezel {
+      flex: 1;
+      text-align: center;
+      transform: translateZ(4px);
+    }
+
+    .vu-window {
+      position: relative;
+      height: 86px;
+      border-radius: 3px;
+      border: 3px solid #0b0c0e;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 90%, var(--vu-unlit-a) 0%, var(--vu-unlit-b) 85%);
+      box-shadow:
+        inset 0 6px 14px rgba(0,0,0,0.55),
+        inset 0 -3px 8px rgba(0,0,0,0.35),
+        0 1px 0 rgba(255,255,255,0.12);
+      transition: background 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .console-3d.powered .vu-window,
+    .module-3d.powered .vu-window {
+      background:
+        radial-gradient(circle at 50% 82%, var(--vu-lit-a) 0%, var(--vu-lit-b) 56%, var(--vu-lit-c) 100%);
+      box-shadow:
+        inset 0 4px 12px rgba(90, 42, 0, 0.45),
+        0 0 18px rgba(245, 158, 11, 0.35),
+        0 1px 0 rgba(255,255,255,0.15);
+    }
+
+    /* Glass sheen + slight yellowing patina */
+    .vu-window::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(128deg, rgba(255,255,255,0.36) 0%, rgba(255,255,255,0.06) 28%, transparent 30%),
+        rgba(205, 178, 102, calc(var(--wear) * 0.14));
+    }
+
+    .vu-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .vu-needle {
+      position: absolute;
+      left: 50%;
+      bottom: -4px;
+      width: 2px;
+      height: 76px;
+      background: linear-gradient(to top, #201210 0%, #c9241b 32%, #e83226 100%);
+      transform-origin: bottom center;
+      transform: translateX(-50%) rotate(-40deg);
+      box-shadow: 2px 1px 3px rgba(0,0,0,0.4);
+      will-change: transform;
+      z-index: 2;
+    }
+
+    .vu-pivot-cap {
+      position: absolute;
+      left: 50%;
+      bottom: -10px;
+      width: 26px;
+      height: 20px;
+      border-radius: 50%;
+      transform: translateX(-50%);
+      background: #141210;
+      z-index: 3;
+    }
+
+    .vu-sub {
+      margin-top: 4px;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      color: var(--silk);
+      position: relative;
+    }
+    .vu-sub::before, .vu-sub::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      width: 38%;
+      height: 1px;
+      background: var(--silk-dim);
+    }
+    .vu-sub::before { left: 0; }
+    .vu-sub::after { right: 0; }
+
+    .brand-center {
+      text-align: center;
+      padding-left: 6px;
+    }
+
+    .brand-logo {
+      display: inline-block;
+      font-size: 26px;
+      font-weight: 900;
+      font-style: italic;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--silk);
+      border-bottom: 2.5px solid var(--silk);
+      padding: 0 6px 1px 2px;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.8);
+    }
+
+    .brand-model {
+      margin-top: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--silk);
+    }
+
+    /* Power Pilot Lamp + Toggle */
+    .power-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .pilot-bezel {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #44484f, #111214 70%);
+      border: 1.5px solid #090a0c;
+      display: grid;
+      place-items: center;
+      box-shadow:
+        0 3px 6px rgba(0,0,0,0.75),
+        inset 0 1px 2px rgba(255,255,255,0.2);
+    }
+
+    .pilot-jewel {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #6d2824, var(--led-off) 75%);
+      transition: all 0.25s ease;
+    }
+
+    .console-3d.powered .pilot-jewel {
+      background: radial-gradient(circle at 35% 35%, #ffc9c4, var(--led-red) 55%, #9b1109 100%);
+      box-shadow: 0 0 14px rgba(255, 59, 47, 0.9), 0 0 28px rgba(255, 59, 47, 0.45);
+    }
+
+    .power-label {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    /* ===========================
+       MAIN MIXER BANKS
+    ============================ */
+    .banks-row {
+      position: relative;
+      z-index: 5;
+      flex: 1;
+      display: grid;
+      grid-template-columns: 3fr 2fr 1.05fr;
+      gap: 0;
+      margin-top: 12px;
+      transform-style: preserve-3d;
+    }
+
+    .bank {
+      display: flex;
+      flex-direction: column;
+      padding: 0 6px;
+      position: relative;
+      transform-style: preserve-3d;
+    }
+
+    .bank + .bank {
+      border-left: 1.5px solid var(--silk);
+    }
+
+    .bank-header {
+      text-align: center;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      border: 1px solid var(--silk);
+      border-bottom: 1.5px solid var(--silk);
+      padding: 2px 0;
+      margin: 0 4px 10px;
+    }
+
+    .bank-strips {
+      flex: 1;
+      display: grid;
+      transform-style: preserve-3d;
+    }
+
+    .bank-mic .bank-strips { grid-template-columns: repeat(3, 1fr); }
+    .bank-phono .bank-strips { grid-template-columns: repeat(2, 1fr); }
+    .bank-master .bank-strips { grid-template-columns: 1fr; }
+
+    .strip {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2px 6px 6px;
+      position: relative;
+      transform-style: preserve-3d;
+    }
+
+    .strip + .strip {
+      border-left: 1px solid rgba(235, 239, 244, 0.25);
+    }
+
+    .ctrl-label {
+      font-size: 8.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--silk);
+      text-align: center;
+    }
+
+    /* ===========================
+       3D ROTARY KNOB (PAN / MONITOR)
+    ============================ */
+    .knob-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      margin: 2px 0 8px;
+      transform-style: preserve-3d;
+    }
+
+    .knob-dial {
+      position: relative;
+      width: 54px;
+      height: 54px;
+      display: grid;
+      place-items: center;
+      cursor: ns-resize;
+      /* Silkscreen radial ticks */
+      background:
+        repeating-conic-gradient(
+          from -140deg,
+          var(--silk) 0deg 2deg,
+          transparent 2deg 28deg
+        );
+      border-radius: 50%;
+      mask-image: radial-gradient(circle, transparent 58%, black 60%, black 70%, transparent 72%);
+      -webkit-mask-image: radial-gradient(circle, transparent 58%, black 60%, black 70%, transparent 72%);
+    }
+
+    .knob-host {
+      position: relative;
+      width: 54px;
+      height: 54px;
+      display: grid;
+      place-items: center;
+      cursor: ns-resize;
+      transform-style: preserve-3d;
+    }
+
+    .knob-ticks {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .knob-body {
+      position: relative;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 30% 25%, #4b5058 0%, #23262b 48%, #0e0f12 100%);
+      border: 1.5px solid #090a0c;
+      box-shadow:
+        0 8px 14px rgba(0,0,0,0.82),
+        inset 0 2px 3px rgba(255,255,255,0.22),
+        inset 0 -3px 6px rgba(0,0,0,0.8);
+      transform: translateZ(12px) rotate(var(--deg, 0deg));
+      transition: transform 0.04s linear;
+    }
+
+    /* Fluted skirt ridge + white pointer line */
+    .knob-body::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 3px;
+      width: 2.5px;
+      height: 15px;
+      background: #f0f4f8;
+      transform: translateX(-50%);
+      border-radius: 1px;
+      box-shadow: 0 0 2px rgba(0,0,0,0.7);
+    }
+
+    .knob-lr {
+      display: flex;
+      justify-content: space-between;
+      width: 42px;
+      font-size: 7.5px;
+      color: var(--silk-dim);
+      margin-top: -6px;
+    }
+
+    /* ===========================
+       CUE PUSHBUTTON & SLIDE SWITCHES
+    ============================ */
+    .cue-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      margin: 2px 0;
+    }
+
+    .cue-btn {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #3d4148, #121316 75%);
+      border: 1.5px solid #090a0c;
+      box-shadow:
+        0 4px 6px rgba(0,0,0,0.8),
+        inset 0 1px 2px rgba(255,255,255,0.22);
+      cursor: pointer;
+      transform: translateZ(6px);
+      transition: all 0.14s ease;
+    }
+
+    .cue-btn.active {
+      background: radial-gradient(circle at 35% 35%, #ff9b95, #d92d20 65%, #7a140d 100%);
+      box-shadow:
+        0 0 12px rgba(255, 59, 47, 0.75),
+        0 2px 3px rgba(0,0,0,0.85);
+      transform: translateZ(3px);
+    }
+
+    .slide-switch-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      margin: 4px 0 8px;
+    }
+
+    .slide-labels {
+      display: flex;
+      justify-content: space-between;
+      width: 68px;
+      font-size: 7.2px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--silk);
+    }
+
+    .slide-track {
+      position: relative;
+      width: 38px;
+      height: 15px;
+      background: #08090b;
+      border: 1px solid #3c4047;
+      border-radius: 2px;
+      box-shadow: inset 0 2px 5px rgba(0,0,0,0.95);
+      cursor: pointer;
+    }
+
+    .slide-thumb {
+      position: absolute;
+      top: 1px;
+      left: 2px;
+      width: 15px;
+      height: 11px;
+      border-radius: 1px;
+      background: linear-gradient(to bottom, #545a63, #23262b);
+      border: 1px solid #d5dae0;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.8);
+      transition: transform 0.14s ease;
+    }
+
+    .slide-track.right .slide-thumb {
+      transform: translateX(17px);
+    }
+
+    .num-badge {
+      display: inline-grid;
+      place-items: center;
+      width: 14px;
+      height: 14px;
+      background: var(--silk);
+      color: #111316;
+      font-size: 9px;
+      font-weight: 900;
+      border-radius: 1px;
+      margin-bottom: 4px;
+    }
+
+    /* ===========================
+       VERTICAL LINEAR FADERS
+    ============================ */
+    .fader-area {
+      position: relative;
+      width: 100%;
+      height: 162px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transform-style: preserve-3d;
+      /* Silkscreened 0-10 horizontal tick ladder */
+      background:
+        repeating-linear-gradient(
+          to bottom,
+          rgba(235, 239, 244, 0.75) 0px,
+          rgba(235, 239, 244, 0.75) 1px,
+          transparent 1px,
+          transparent 14.2px
+        );
+      background-size: 74% 144px;
+      background-position: center center;
+      background-repeat: no-repeat;
+    }
+
+    .fader-scale-nums {
+      position: absolute;
+      right: 4px;
+      top: 6px;
+      bottom: 6px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      font-size: 7px;
+      font-family: var(--font-mono);
+      color: var(--silk-dim);
+      pointer-events: none;
+    }
+
+    .fader-slot {
+      position: relative;
+      width: 8px;
+      height: 146px;
+      background: #060708;
+      border: 1px solid #2b2e35;
+      border-radius: 3px;
+      box-shadow: inset 0 2px 8px rgba(0,0,0,1);
+      cursor: ns-resize;
+      transform-style: preserve-3d;
+    }
+
+    .fader-cap {
+      position: absolute;
+      left: 50%;
+      width: 34px;
+      height: 18px;
+      transform: translate(-50%, 50%) translateZ(14px);
+      background:
+        linear-gradient(to bottom, #4b5059 0%, #23262c 35%, #111216 68%, #2e3239 100%);
+      border: 1px solid #0b0c0e;
+      border-radius: 2px;
+      box-shadow:
+        0 10px 16px rgba(0,0,0,0.85),
+        inset 0 1px 1px rgba(255,255,255,0.35);
+      cursor: ns-resize;
+    }
+
+    /* Crisp white center indicator bar on fader cap */
+    .fader-cap::after {
+      content: "";
+      position: absolute;
+      left: 3px;
+      right: 3px;
+      top: 50%;
+      height: 2px;
+      transform: translateY(-50%);
+      background: #f0f4f8;
+      box-shadow: 0 0 2px rgba(0,0,0,0.8);
+    }
+
+    /* ===========================
+       BOTTOM DECK: MONITOR + CROSSFADER + RS
+    ============================ */
+    .bottom-band {
+      position: relative;
+      z-index: 5;
+      display: grid;
+      grid-template-columns: 220px 1fr 90px;
+      align-items: center;
+      gap: 16px;
+      padding: 10px 16px 2px;
+      border-top: 1px solid rgba(235, 239, 244, 0.25);
+      transform-style: preserve-3d;
+    }
+
+    .monitor-block {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .phones-jack {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #050506 38%, #c0c6cf 42%, #595e66 75%, #131518 100%);
+      border: 1px solid #090a0c;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.85);
+    }
+
+    .xfade-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      transform-style: preserve-3d;
+    }
+
+    .xfade-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+    }
+
+    .xfade-scale {
+      font-family: var(--font-mono);
+      font-size: 8.5px;
+      letter-spacing: 0.9em;
+      padding-left: 0.9em;
+      color: var(--silk);
+    }
+
+    .xfade-slot {
+      position: relative;
+      width: 256px;
+      height: 10px;
+      background: #060708;
+      border: 1px solid #30343b;
+      border-radius: 3px;
+      box-shadow: inset 0 2px 6px rgba(0,0,0,1);
+      cursor: ew-resize;
+      transform-style: preserve-3d;
+    }
+
+    .xfade-cap {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 18px;
+      height: 30px;
+      transform: translate(-50%, -50%) translateZ(14px);
+      background:
+        linear-gradient(to right, #4b5059 0%, #202328 38%, #101114 68%, #343840 100%);
+      border: 1px solid #0a0b0d;
+      border-radius: 2px;
+      box-shadow:
+        0 10px 14px rgba(0,0,0,0.85),
+        inset 0 1px 1px rgba(255,255,255,0.35);
+      cursor: ew-resize;
+    }
+
+    .xfade-cap::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      bottom: 3px;
+      left: 50%;
+      width: 2px;
+      transform: translateX(-50%);
+      background: #f0f4f8;
+    }
+
+    .rs-badge {
+      justify-self: end;
+      border: 2px solid var(--silk);
+      padding: 3px 8px;
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      color: var(--silk);
+    }
+
+    /* ===========================
+       EXPLODED SAMPLE MODULE VIEW
+    ============================ */
+    .module-3d {
+      position: relative;
+      width: 290px;
+      height: 490px;
+      transform-style: preserve-3d;
+    }
+
+    .mod-layer {
+      position: absolute;
+      inset: 0;
+      border-radius: 6px;
+      transform-style: preserve-3d;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Backplate */
+    .mod-back {
+      background: linear-gradient(145deg, #2a2d33, #111215);
+      border: 2px solid #090a0c;
+      transform: translateZ(calc(-40px * var(--explode, 1)));
+      box-shadow: 0 26px 50px rgba(0,0,0,0.8);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 14px;
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      color: var(--silk-dim);
+    }
+
+    /* Internal PCB & Slide Pot Rail Layer */
+    .mod-pcb {
+      background:
+        repeating-linear-gradient(90deg, rgba(212, 168, 72, 0.08) 0 2px, transparent 2px 12px),
+        linear-gradient(to bottom, #173a2c, #0f271e);
+      border: 2px solid #0a1b14;
+      transform: translateZ(0px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-around;
+      padding: 36px 24px;
+    }
+
+    .pcb-pot-box {
+      width: 48px;
+      height: 185px;
+      background: linear-gradient(to right, #3a3e44, #636870, #2d3036);
+      border: 1px solid #0c0d0f;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.65);
+      position: relative;
+    }
+
+    .pcb-pot-box::after {
+      content: "100K LIN";
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: rgba(255,255,255,0.6);
+      writing-mode: vertical-rl;
+    }
+
+    /* Silkscreen Anodized Faceplate */
+    .mod-face {
+      background:
+        linear-gradient(155deg, rgba(255,255,255,0.08) 0%, transparent 35%),
+        linear-gradient(to bottom, #1e2024, #121316);
+      border: 2px solid #0b0c0e;
+      transform: translateZ(calc(46px * var(--explode, 1)));
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow:
+        inset 0 2px 1px rgba(255,255,255,0.18),
+        0 18px 36px rgba(0,0,0,0.65);
+    }
+
+    .mod-tag {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      border-bottom: 1.5px solid var(--silk);
+      width: 100%;
+      text-align: center;
+      padding-bottom: 6px;
+    }
+
+    /* Floating Exploded Controls */
+    .mod-float-note {
+      position: absolute;
+      right: -135px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: #f59e0b;
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+      border-left: 2px solid #f59e0b;
+      padding-left: 8px;
+      pointer-events: none;
+    }
+
+    @media (max-width: 820px) {
+      .hud-bar { gap: 6px; padding: 6px 10px; }
+      .mod-float-note { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Top HUD -->
+  <div class="hud-bar" role="toolbar" aria-label="Console 3D Controls">
+    <div class="hud-group">
+      <button class="hud-btn active" data-view="iso">Isometric 3D</button>
+      <button class="hud-btn" data-view="front">Front</button>
+      <button class="hud-btn" data-view="top">Top-Down</button>
+      <button class="hud-btn" data-view="module">Sample Module</button>
+    </div>
+
+    <div class="hud-group">
+      <button class="hud-btn" id="audioToggleBtn" title="Toggle Web Audio Test Tone Simulator">Audio Sim: Off</button>
+      <button class="hud-btn" id="resetBtn">Reset</button>
+    </div>
+
+    <div class="hud-group">
+      <label class="hud-slider-wrap">
+        <span>Wear</span>
+        <input type="range" id="wearSlider" min="0" max="1" step="0.01" value="0.65" />
+      </label>
+      <label class="hud-slider-wrap" id="explodeWrap" style="display:none;">
+        <span>Explode</span>
+        <input type="range" id="explodeSlider" min="0" max="1.6" step="0.05" value="1" />
+      </label>
+    </div>
+  </div>
+
+  <div class="hint-pill">Drag to orbit 3D &bull; Drag faders &amp; knobs &bull; Click Power / CUE / Slides</div>
+
+  <!-- 3D Perspective Stage -->
+  <div class="stage" id="stage">
+    <div class="scene-pivot" id="pivot">
+      <div class="floor-shadow"></div>
+
+      <!-- FULL 3D CONSOLE -->
+      <div class="console-3d powered" id="console3d">
+        <!-- Rear/Top Trim Deck -->
+        <div class="box-face face-top">
+          <div class="trim-row">
+            <div class="rca-jack" title="Mic 1 Input"></div>
+            <div class="rca-jack" title="Mic 2 Input"></div>
+            <div class="rca-jack" title="Mic 3 Input"></div>
+          </div>
+          <div class="trim-row">
+            <div class="trim-pot-3d"></div>
+            <div class="trim-pot-3d"></div>
+            <div class="trim-pot-3d"></div>
+            <div class="trim-pot-3d"></div>
+            <div class="trim-pot-3d"></div>
+            <div class="trim-pot-3d"></div>
+          </div>
+          <div class="trim-row">
+            <div class="rca-jack"></div>
+            <div class="rca-jack"></div>
+            <div class="rca-jack"></div>
+            <div class="rca-jack"></div>
+          </div>
+        </div>
+
+        <div class="box-face face-bottom"></div>
+        <div class="box-face face-left"></div>
+        <div class="box-face face-right"></div>
+
+        <!-- Front Faceplate -->
+        <div class="face-front">
+          <div class="wear-overlay"></div>
+
+          <!-- SVG micro-scratches for realistic glits of use -->
+          <svg class="scratch-layer" viewBox="0 0 780 520" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M22 44 L86 38" stroke="rgba(255,255,255,0.22)" stroke-width="0.7" fill="none"/>
+            <path d="M688 52 L742 58" stroke="rgba(255,255,255,0.18)" stroke-width="0.6" fill="none"/>
+            <path d="M380 462 L442 456" stroke="rgba(255,255,255,0.26)" stroke-width="0.8" fill="none"/>
+            <path d="M475 478 L538 486" stroke="rgba(255,255,255,0.22)" stroke-width="0.6" fill="none"/>
+            <path d="M652 388 L698 370" stroke="rgba(255,255,255,0.2)" stroke-width="0.7" fill="none"/>
+            <path d="M126 392 L162 406" stroke="rgba(255,255,255,0.14)" stroke-width="0.6" fill="none"/>
+          </svg>
+
+          <!-- Chassis Screws -->
+          <div class="screw tl"></div>
+          <div class="screw tr"></div>
+          <div class="screw bl"></div>
+          <div class="screw br"></div>
+
+          <!-- Header Band -->
+          <div class="top-band">
+            <div class="vu-pair">
+              <div class="vu-bezel">
+                <div class="vu-window">
+                  <svg class="vu-svg" viewBox="0 0 160 86">
+                    <path d="M18 58 A76 76 0 0 1 112 31" fill="none" stroke="#221912" stroke-width="2"/>
+                    <path d="M112 31 A76 76 0 0 1 142 58" fill="none" stroke="#c9241b" stroke-width="3"/>
+                    <g font-family="Arial Narrow, sans-serif" font-size="8" font-weight="700" fill="#1e1711">
+                      <text x="20" y="44">20</text>
+                      <text x="42" y="34">10</text>
+                      <text x="64" y="28">5</text>
+                      <text x="86" y="27">3</text>
+                      <text x="108" y="31">0</text>
+                      <text x="130" y="42" fill="#b31f17">+3</text>
+                      <text x="72" y="64" font-size="11" letter-spacing="2">VU</text>
+                    </g>
+                  </svg>
+                  <div class="vu-needle" id="vuNeedleL"></div>
+                  <div class="vu-pivot-cap"></div>
+                </div>
+                <div class="vu-sub">LEFT</div>
+              </div>
+
+              <div class="vu-bezel">
+                <div class="vu-window">
+                  <svg class="vu-svg" viewBox="0 0 160 86">
+                    <path d="M18 58 A76 76 0 0 1 112 31" fill="none" stroke="#221912" stroke-width="2"/>
+                    <path d="M112 31 A76 76 0 0 1 142 58" fill="none" stroke="#c9241b" stroke-width="3"/>
+                    <g font-family="Arial Narrow, sans-serif" font-size="8" font-weight="700" fill="#1e1711">
+                      <text x="20" y="44">20</text>
+                      <text x="42" y="34">10</text>
+                      <text x="64" y="28">5</text>
+                      <text x="86" y="27">3</text>
+                      <text x="108" y="31">0</text>
+                      <text x="130" y="42" fill="#b31f17">+3</text>
+                      <text x="72" y="64" font-size="11" letter-spacing="2">VU</text>
+                    </g>
+                  </svg>
+                  <div class="vu-needle" id="vuNeedleR"></div>
+                  <div class="vu-pivot-cap"></div>
+                </div>
+                <div class="vu-sub">RIGHT</div>
+              </div>
+            </div>
+
+            <div class="brand-center">
+              <div class="brand-logo">Realistic</div>
+              <div class="brand-model">Stereo Mixing Console</div>
+            </div>
+
+            <div class="power-box" id="powerToggle" role="button" tabindex="0" aria-label="Toggle Power">
+              <div class="pilot-bezel"><div class="pilot-jewel"></div></div>
+              <div class="power-label">Power</div>
+            </div>
+          </div>
+
+          <!-- Mixer Strip Banks -->
+          <div class="banks-row">
+            <!-- MIC 1-3 -->
+            <div class="bank bank-mic">
+              <div class="bank-header">MIC 1 &nbsp;&bull;&nbsp; MIC 2 &nbsp;&bull;&nbsp; MIC 3</div>
+              <div class="bank-strips">
+                <!-- Mic 1 -->
+                <div class="strip">
+                  <div class="ctrl-label">PAN POT</div>
+                  <div class="knob-host" data-knob="pan1" data-val="0.4">
+                    <div class="knob-body"></div>
+                  </div>
+                  <div class="knob-lr"><span>L</span><span>R</span></div>
+                  <div class="fader-area">
+                    <div class="fader-slot" data-fader="mic1" data-val="0.62">
+                      <div class="fader-cap"></div>
+                    </div>
+                  </div>
+                </div>
+                <!-- Mic 2 -->
+                <div class="strip">
+                  <div class="ctrl-label">PAN POT</div>
+                  <div class="knob-host" data-knob="pan2" data-val="0.5">
+                    <div class="knob-body"></div>
+                  </div>
+                  <div class="knob-lr"><span>L</span><span>R</span></div>
+                  <div class="fader-area">
+                    <div class="fader-slot" data-fader="mic2" data-val="0.48">
+                      <div class="fader-cap"></div>
+                    </div>
+                  </div>
+                </div>
+                <!-- Mic 3 -->
+                <div class="strip">
+                  <div class="ctrl-label">PAN POT</div>
+                  <div class="knob-host" data-knob="pan3" data-val="0.62">
+                    <div class="knob-body"></div>
+                  </div>
+                  <div class="knob-lr"><span>L</span><span>R</span></div>
+                  <div class="fader-area">
+                    <div class="fader-slot" data-fader="mic3" data-val="0.35">
+                      <div class="fader-cap"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- PHONO - TAPE / AUX -->
+            <div class="bank bank-phono">
+              <div class="bank-header">PHONO &ndash; TAPE / AUX</div>
+              <div class="bank-strips">
+                <!-- Strip 1 -->
+                <div class="strip">
+                  <div class="cue-wrap">
+                    <div class="ctrl-label">CUE</div>
+                    <button type="button" class="cue-btn" data-cue="1" aria-label="Cue 1"></button>
+                  </div>
+                  <div class="slide-switch-wrap">
+                    <div class="slide-labels"><span>PHONO</span><span>TAPE</span></div>
+                    <div class="slide-track" data-slide="src1"><div class="slide-thumb"></div></div>
+                  </div>
+                  <div class="num-badge">1</div>
+                  <div class="fader-area">
+                    <div class="fader-slot" data-fader="phono1" data-val="0.72">
+                      <div class="fader-cap"></div>
+                    </div>
+                  </div>
+                </div>
+                <!-- Strip 2 -->
+                <div class="strip">
+                  <div class="cue-wrap">
+                    <div class="ctrl-label">CUE</div>
+                    <button type="button" class="cue-btn active" data-cue="2" aria-label="Cue 2"></button>
+                  </div>
+                  <div class="slide-switch-wrap">
+                    <div class="slide-labels"><span>PHONO</span><span>AUX</span></div>
+                    <div class="slide-track right" data-slide="src2"><div class="slide-thumb"></div></div>
+                  </div>
+                  <div class="num-badge">2</div>
+                  <div class="fader-area">
+                    <div class="fader-slot" data-fader="phono2" data-val="0.58">
+                      <div class="fader-cap"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- MASTER VOLUME -->
+            <div class="bank bank-master">
+              <div class="bank-header">MASTER VOLUME</div>
+              <div class="bank-strips">
+                <div class="strip">
+                  <div class="slide-switch-wrap" style="margin-top: 16px;">
+                    <div class="slide-labels" style="width:78px;"><span>MONO</span><span>STEREO</span></div>
+                    <div class="slide-track right" data-slide="mono"><div class="slide-thumb"></div></div>
+                  </div>
+                  <div class="fader-area" style="height: 186px;">
+                    <div class="fader-scale-nums">
+                      <span>10</span><span>8</span><span>6</span><span>4</span><span>2</span><span>0</span>
+                    </div>
+                    <div class="fader-slot" style="height: 166px;" data-fader="master" data-val="0.78">
+                      <div class="fader-cap"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Band: Phones, Monitor Level, Crossfader, RS Badge -->
+          <div class="bottom-band">
+            <div class="monitor-block">
+              <div class="phones-jack" title="Headphone Output"></div>
+              <div class="knob-wrap" style="margin:0;">
+                <div class="ctrl-label">MONITOR LEVEL</div>
+                <div class="knob-host" data-knob="monitor" data-val="0.55" style="transform:scale(0.86);">
+                  <div class="knob-body"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="xfade-block">
+              <div class="xfade-header">
+                <span class="num-badge" style="margin:0;">1</span>
+                <span>FADER</span>
+                <span class="num-badge" style="margin:0;">2</span>
+              </div>
+              <div class="xfade-scale">5 4 3 2 1 0 1 2 3 4 5</div>
+              <div class="xfade-slot" id="crossfader" data-val="0.5">
+                <div class="xfade-cap" id="crossfaderCap"></div>
+              </div>
+            </div>
+
+            <div class="rs-badge">RS</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- EXPLODED 3D SAMPLE CHANNEL MODULE -->
+      <div class="module-3d hidden powered" id="module3d" style="--explode: 1;">
+        <!-- Layer 1: Steel Backplate -->
+        <div class="mod-layer mod-back">
+          <span>STEEL SUB-CHASSIS</span>
+          <div class="mod-float-note" style="bottom: 18px;">01. Shielded Backplate</div>
+        </div>
+
+        <!-- Layer 2: Internal PCB & Slide Potentiometer -->
+        <div class="mod-layer mod-pcb">
+          <div class="pcb-pot-box"></div>
+          <div class="mod-float-note" style="top: 46%;">02. 100K Linear PCB Assembly</div>
+        </div>
+
+        <!-- Layer 3: Anodized Silkscreen Faceplate -->
+        <div class="mod-layer mod-face">
+          <div class="wear-overlay"></div>
+          <div class="mod-tag">Sample Strip &bull; Ch 1</div>
+
+          <div class="cue-wrap">
+            <div class="ctrl-label">CUE</div>
+            <button type="button" class="cue-btn active" onclick="this.classList.toggle('active')"></button>
+          </div>
+
+          <div class="knob-wrap">
+            <div class="ctrl-label">PAN POT</div>
+            <div class="knob-host" data-knob="modPan" data-val="0.5">
+              <div class="knob-body"></div>
+            </div>
+            <div class="knob-lr"><span>L</span><span>R</span></div>
+          </div>
+
+          <div class="slide-switch-wrap">
+            <div class="slide-labels"><span>PHONO</span><span>TAPE</span></div>
+            <div class="slide-track" onclick="this.classList.toggle('right')"><div class="slide-thumb"></div></div>
+          </div>
+
+          <div class="fader-area" style="height: 170px;">
+            <div class="fader-slot" data-fader="modFader" data-val="0.65" style="height:150px;">
+              <div class="fader-cap"></div>
+            </div>
+          </div>
+
+          <div class="mod-float-note" style="top: 14%;">03. Silkscreened Faceplate</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const stage = document.getElementById('stage');
+      const pivot = document.getElementById('pivot');
+      const console3d = document.getElementById('console3d');
+      const module3d = document.getElementById('module3d');
+      const vuNeedleL = document.getElementById('vuNeedleL');
+      const vuNeedleR = document.getElementById('vuNeedleR');
+      const powerToggle = document.getElementById('powerToggle');
+      const wearSlider = document.getElementById('wearSlider');
+      const explodeSlider = document.getElementById('explodeSlider');
+      const explodeWrap = document.getElementById('explodeWrap');
+      const audioToggleBtn = document.getElementById('audioToggleBtn');
+      const resetBtn = document.getElementById('resetBtn');
+      const viewBtns = document.querySelectorAll('.hud-btn[data-view]');
+
+      // Camera & View Presets
+      const presets = {
+        iso:    { rx: 18, ry: -16, rz: 0, s: 0.92 },
+        front:  { rx: 2,  ry: 0,   rz: 0, s: 0.95 },
+        top:    { rx: 48, ry: 0,   rz: 0, s: 0.86 },
+        module: { rx: 14, ry: -32, rz: 0, s: 1.05 }
+      };
+
+      let cam = { ...presets.iso };
+      let currentView = 'iso';
+
+      // Mixer Control State
+      const state = {
+        powered: true,
+        audioOn: false,
+        mono: false,
+        crossfader: 0.5,
+        faders: {
+          mic1: 0.62,
+          mic2: 0.48,
+          mic3: 0.35,
+          phono1: 0.72,
+          phono2: 0.58,
+          master: 0.78,
+          modFader: 0.65
+        },
+        knobs: {
+          pan1: 0.4,
+          pan2: 0.5,
+          pan3: 0.62,
+          monitor: 0.55,
+          modPan: 0.5
+        }
+      };
+
+      function applyCamera() {
+        const vwScale = Math.min(1, window.innerWidth / 900);
+        const effScale = cam.s * (currentView === 'module' ? Math.max(0.75, vwScale * 1.08) : Math.max(0.45, vwScale));
+        pivot.style.transform =
+          `scale(${effScale.toFixed(3)}) rotateX(${cam.rx.toFixed(2)}deg) rotateY(${cam.ry.toFixed(2)}deg) rotateZ(${cam.rz.toFixed(2)}deg)`;
+      }
+
+      window.addEventListener('resize', applyCamera);
+
+      // View Switcher
+      viewBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const v = btn.dataset.view;
+          currentView = v;
+          viewBtns.forEach(b => b.classList.toggle('active', b === btn));
+
+          if (v === 'module') {
+            console3d.classList.add('hidden');
+            module3d.classList.remove('hidden');
+            explodeWrap.style.display = 'flex';
+          } else {
+            module3d.classList.add('hidden');
+            console3d.classList.remove('hidden');
+            explodeWrap.style.display = 'none';
+          }
+          cam = { ...presets[v] };
+          applyCamera();
+        });
+      });
+
+      resetBtn.addEventListener('click', () => {
+        cam = { ...presets[currentView] };
+        applyCamera();
+      });
+
+      // Wear & Patina Slider
+      wearSlider.addEventListener('input', (e) => {
+        document.documentElement.style.setProperty('--wear', e.target.value);
+      });
+
+      // Explode Layer Slider (Sample Module)
+      explodeSlider.addEventListener('input', (e) => {
+        module3d.style.setProperty('--explode', e.target.value);
+      });
+
+      // 3D Stage Orbit Drag (mouse & touch)
+      let orbitDrag = false;
+      let lastX = 0, lastY = 0;
+
+      function startOrbit(e) {
+        if (e.target.closest('[data-fader], [data-knob], #crossfader, .cue-btn, .slide-track, #powerToggle')) {
+          return;
+        }
+        orbitDrag = true;
+        pivot.classList.add('dragging');
+        const pt = e.touches ? e.touches[0] : e;
+        lastX = pt.clientX;
+        lastY = pt.clientY;
+      }
+
+      function moveOrbit(e) {
+        if (!orbitDrag) return;
+        const pt = e.touches ? e.touches[0] : e;
+        const dx = pt.clientX - lastX;
+        const dy = pt.clientY - lastY;
+        lastX = pt.clientX;
+        lastY = pt.clientY;
+        cam.ry = Math.max(-72, Math.min(72, cam.ry + dx * 0.35));
+        cam.rx = Math.max(-35, Math.min(68, cam.rx - dy * 0.3));
+        applyCamera();
+      }
+
+      function endOrbit() {
+        orbitDrag = false;
+        pivot.classList.remove('dragging');
+      }
+
+      stage.addEventListener('mousedown', startOrbit);
+      window.addEventListener('mousemove', moveOrbit);
+      window.addEventListener('mouseup', endOrbit);
+      stage.addEventListener('touchstart', startOrbit, { passive: true });
+      window.addEventListener('touchmove', moveOrbit, { passive: true });
+      window.addEventListener('touchend', endOrbit);
+
+      // Power Toggle
+      powerToggle.addEventListener('click', () => {
+        state.powered = !state.powered;
+        console3d.classList.toggle('powered', state.powered);
+        if (!state.powered && gainNode) {
+          gainNode.gain.setTargetAtTime(0, audioCtx.currentTime, 0.04);
+        }
+      });
+
+      // Cue Pushbuttons
+      document.querySelectorAll('.cue-btn[data-cue]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          btn.classList.toggle('active');
+        });
+      });
+
+      // Slide Switches
+      document.querySelectorAll('.slide-track[data-slide]').forEach(sw => {
+        sw.addEventListener('click', () => {
+          sw.classList.toggle('right');
+          if (sw.dataset.slide === 'mono') {
+            state.mono = !sw.classList.contains('right');
+          }
+        });
+      });
+
+      // Vertical Faders
+      document.querySelectorAll('.fader-slot[data-fader]').forEach(slot => {
+        const key = slot.dataset.fader;
+        const cap = slot.querySelector('.fader-cap');
+
+        const renderFader = (val) => {
+          const pct = Math.max(0, Math.min(1, val));
+          state.faders[key] = pct;
+          cap.style.bottom = `${pct * 100}%`;
+        };
+        renderFader(parseFloat(slot.dataset.val || 0.5));
+
+        const updateFromEvent = (e) => {
+          const rect = slot.getBoundingClientRect();
+          const pt = e.touches ? e.touches[0] : e;
+          const pct = 1 - (pt.clientY - rect.top) / rect.height;
+          renderFader(pct);
+        };
+
+        const onStart = (e) => {
+          e.stopPropagation();
+          updateFromEvent(e);
+          const onMove = (ev) => updateFromEvent(ev);
+          const onUp = () => {
+            window.removeEventListener('mousemove', onMove);
+            window.removeEventListener('mouseup', onUp);
+            window.removeEventListener('touchmove', onMove);
+            window.removeEventListener('touchend', onUp);
+          };
+          window.addEventListener('mousemove', onMove);
+          window.addEventListener('mouseup', onUp);
+          window.addEventListener('touchmove', onMove, { passive: true });
+          window.addEventListener('touchend', onUp);
+        };
+
+        slot.addEventListener('mousedown', onStart);
+        slot.addEventListener('touchstart', onStart, { passive: true });
+      });
+
+      // Horizontal Crossfader
+      const xfSlot = document.getElementById('crossfader');
+      const xfCap = document.getElementById('crossfaderCap');
+
+      function renderCrossfader(val) {
+        const pct = Math.max(0, Math.min(1, val));
+        state.crossfader = pct;
+        xfCap.style.left = `${pct * 100}%`;
+      }
+      renderCrossfader(0.5);
+
+      const xfMove = (e) => {
+        const rect = xfSlot.getBoundingClientRect();
+        const pt = e.touches ? e.touches[0] : e;
+        renderCrossfader((pt.clientX - rect.left) / rect.width);
+      };
+
+      const xfStart = (e) => {
+        e.stopPropagation();
+        xfMove(e);
+        const onUp = () => {
+          window.removeEventListener('mousemove', xfMove);
+          window.removeEventListener('mouseup', onUp);
+          window.removeEventListener('touchmove', xfMove);
+          window.removeEventListener('touchend', onUp);
+        };
+        window.addEventListener('mousemove', xfMove);
+        window.addEventListener('mouseup', onUp);
+        window.addEventListener('touchmove', xfMove, { passive: true });
+        window.addEventListener('touchend', onUp);
+      };
+
+      xfSlot.addEventListener('mousedown', xfStart);
+      xfSlot.addEventListener('touchstart', xfStart, { passive: true });
+
+      // Rotary Knobs
+      document.querySelectorAll('.knob-host[data-knob]').forEach(host => {
+        const key = host.dataset.knob;
+        const body = host.querySelector('.knob-body');
+
+        const renderKnob = (val) => {
+          const pct = Math.max(0, Math.min(1, val));
+          state.knobs[key] = pct;
+          const deg = -135 + pct * 270;
+          body.style.setProperty('--deg', `${deg}deg`);
+        };
+        renderKnob(parseFloat(host.dataset.val || 0.5));
+
+        const onStart = (e) => {
+          e.stopPropagation();
+          const pt = e.touches ? e.touches[0] : e;
+          const startY = pt.clientY;
+          const startVal = state.knobs[key];
+
+          const onMove = (ev) => {
+            const p = ev.touches ? ev.touches[0] : ev;
+            renderKnob(startVal + (startY - p.clientY) / 110);
+          };
+          const onUp = () => {
+            window.removeEventListener('mousemove', onMove);
+            window.removeEventListener('mouseup', onUp);
+            window.removeEventListener('touchmove', onMove);
+            window.removeEventListener('touchend', onUp);
+          };
+          window.addEventListener('mousemove', onMove);
+          window.addEventListener('mouseup', onUp);
+          window.addEventListener('touchmove', onMove, { passive: true });
+          window.addEventListener('touchend', onUp);
+        };
+
+        host.addEventListener('mousedown', onStart);
+        host.addEventListener('touchstart', onStart, { passive: true });
+      });
+
+      // Optional Web Audio API Signal Simulator
+      let audioCtx = null;
+      let osc = null;
+      let gainNode = null;
+
+      audioToggleBtn.addEventListener('click', () => {
+        state.audioOn = !state.audioOn;
+        if (state.audioOn) {
+          if (!audioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            audioCtx = new Ctx();
+            osc = audioCtx.createOscillator();
+            gainNode = audioCtx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.value = 110;
+            gainNode.gain.value = 0;
+            osc.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
+            osc.start();
+          }
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          audioToggleBtn.textContent = 'Audio Sim: On';
+          audioToggleBtn.classList.add('active');
+        } else {
+          if (gainNode && audioCtx) {
+            gainNode.gain.setTargetAtTime(0, audioCtx.currentTime, 0.05);
+          }
+          audioToggleBtn.textContent = 'Audio Sim: Off';
+          audioToggleBtn.classList.remove('active');
+        }
+      });
+
+      // Live Ballistic VU Meter Animation Loop
+      let lvlL = 0, lvlR = 0;
+      function animateVU(ts) {
+        const t = ts * 0.004;
+        if (state.powered) {
+          const micSum = (state.faders.mic1 + state.faders.mic2 + state.faders.mic3) / 3;
+          const deck1 = state.faders.phono1 * (1 - state.crossfader);
+          const deck2 = state.faders.phono2 * state.crossfader;
+          const master = state.faders.master;
+
+          const pulseL = (Math.sin(t * 2.1) * 0.16 + Math.sin(t * 5.3) * 0.11 + 0.72);
+          const pulseR = (Math.cos(t * 1.9) * 0.16 + Math.sin(t * 4.7) * 0.12 + 0.72);
+
+          let targetL = Math.min(1, (micSum * 0.5 + deck1 * 0.9 + deck2 * 0.35) * master * pulseL * 1.15);
+          let targetR = Math.min(1, (micSum * 0.5 + deck2 * 0.9 + deck1 * 0.35) * master * pulseR * 1.15);
+
+          if (state.mono) {
+            const avg = (targetL + targetR) * 0.5;
+            targetL = avg;
+            targetR = avg;
+          }
+
+          lvlL += (targetL - lvlL) * 0.16;
+          lvlR += (targetR - lvlR) * 0.16;
+
+          if (state.audioOn && gainNode && audioCtx) {
+            gainNode.gain.setTargetAtTime((lvlL + lvlR) * 0.04 * state.knobs.monitor, audioCtx.currentTime, 0.04);
+            osc.frequency.setTargetAtTime(110 + lvlL * 95, audioCtx.currentTime, 0.06);
+          }
+        } else {
+          lvlL += (0 - lvlL) * 0.1;
+          lvlR += (0 - lvlR) * 0.1;
+        }
+
+        vuNeedleL.style.transform = `translateX(-50%) rotate(${(-42 + lvlL * 82).toFixed(1)}deg)`;
+        vuNeedleR.style.transform = `translateX(-50%) rotate(${(-42 + lvlR * 82).toFixed(1)}deg)`;
+        requestAnimationFrame(animateVU);
+      }
+
+      applyCamera();
+      requestAnimationFrame(animateVU);
+    })();
+  </script>
+</body>
+</html>
