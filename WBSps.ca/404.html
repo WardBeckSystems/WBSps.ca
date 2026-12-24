@@ -17,7 +17,7 @@
   // The site publishes files up to 1 MB (tools/pages_build.py); a bigger one is in its repository on GitHub.
   // A project inside an index repo (CONSOLE/Console/<folder>, INTERCOM/Intercom/<folder>) is its own repository:
   // _catalog/index_homes.js (tools/make_project_repos.py --index) names it.
-  var x = p.match(/\/Github\.WardBeckSystems\/([A-Z]+\/[A-Za-z]+)\/([^\/]+)\/?(.*)$/),
+  var x = p.match(/\/Github\.WardBeckSystems\/([A-Z]+\/[A-Za-z.]+)\/([^\/]+)\/?(.*)$/),
       homes = window.WBS_INDEX_HOMES || {}, own = x && homes[x[1]] && homes[x[1]][decodeURIComponent(x[2])];
   if (own) {
     var f = /\.[A-Za-z0-9]{1,5}$/.test(x[3]) && !/\.html?$/i.test(x[3]);
