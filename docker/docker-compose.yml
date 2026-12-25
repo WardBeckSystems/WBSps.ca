@@ -1,6 +1,8 @@
 # WBSps.ca: local deployment of the whole archive site, every image, scan and PDF included.
 #   docker compose up -d        then open http://localhost:8067
-# The site (2026/) and the original archive (WBSps.env/) are mounted read-only: nothing in the web container can change them.
+# The site (../WBSps.ca/) and the originals are mounted read-only: nothing in the web container can change them.
+# The originals (WBSps.env/) are not in any git repository: without them an empty stand-in folder is mounted.
+# See README.md.
 name: wbsps_ca
 services:
   wbsps:
@@ -10,8 +12,19 @@ services:
     ports:
       - "127.0.0.1:8067:80"          # this machine only; change to "8067:80" to share it on the local network
     volumes:
-      - ../2026:/srv/WBSps.ca/2026:ro
-      - ../WBSps.env:/srv/WBSps.ca/WBSps.env:ro
+      # create_host_path: false stops with "bind source path does not exist" instead of serving an empty folder
+      - type: bind
+        source: ../WBSps.ca
+        target: /srv/WBSps.ca
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${WBSPS_ORIGINALS:-./no-originals}
+        target: /srv/WBSps.env
+        read_only: true
+        bind:
+          create_host_path: false
       - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
     healthcheck:
       test: ["CMD", "wget", "-qO-", "http://127.0.0.1/index.html"]

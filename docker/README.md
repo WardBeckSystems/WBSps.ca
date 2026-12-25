@@ -2,20 +2,40 @@
 
 > **The archive online: https://wardbecksystems.github.io/WBSps.ca/** (repository: https://github.com/WardBeckSystems/WBSps.ca)
 
-The whole archive site served from this machine, with every image, scan, PDF and drawing included. The public GitHub Pages site (`../site`, built by `2026/timelines/make_site.py`) has only the pages and their meta links.
+The archive site served from this machine, straight from the repository's `WBSps.ca/` folder (the same folder GitHub Pages publishes).
 
 ```
-cd docker
-docker compose up -d          # start the container "WBSps.ca"
-open http://localhost:8067    # the binder index
+git clone https://github.com/WardBeckSystems/WBSps.ca.git   # large: the site alone is most of a gigabyte
+cd WBSps.ca/docker
+docker compose up -d wbsps    # start the web container "WBSps.ca"
+docker compose ps             # says "healthy" after about a minute
+# then open http://localhost:8067 in a browser: the binder index
 docker compose down           # stop it
 ```
 
-- `2026/` is the web root. `WBSps.env/` (the originals) is served at `/WBSps.env/`, so the "open original" links work.
-- Both are mounted read-only, so the container can never change the archive.
+Name the service (`wbsps`) as above unless you also want the FTP drop box below, which needs a password first.
+
+- `WBSps.ca/` is the web root. It and the originals are mounted read-only, so the container can never change the archive.
 - It is bound to 127.0.0.1. To share it on your local network, change the port line in `docker-compose.yml` to `"8067:80"`.
-- Nothing needs rebuilding in the container: re-run `tools/pipeline/run_all.sh` and refresh the browser.
-- The timeline database, scripts and `.git` are never served.
+- Nothing needs rebuilding in the container: after a `git pull`, refresh the browser.
+- Databases, scripts, history bundles and `.git` are never served.
+
+## What a fresh clone does not have
+
+- **Module repositories** (`WBSps.ca/Github.WardBeckSystems/`) are git submodules, so their scans, drawings and PDFs are missing until you fetch them. A link to a missing one is handled as on GitHub Pages: it goes on to GitHub (internet needed). To have them all on this machine (hundreds of repositories, a long download), run `git submodule update --init --recursive WBSps.ca/Github.WardBeckSystems` in the clone.
+- **`2026/`** is not needed here. It was the old web root and is now only the untracked working tree of the archive's page-building pipeline.
+
+### The originals
+
+`WBSps.env/` is the original collection that the "open original" links on the Everything page point to. It is not in any git repository, and a clone cannot fetch it: only a holder of the archive has it. Without it the site works and the container is healthy; those links answer "This original is not on this machine" (where there is a copy on Google Drive, the same card links to it).
+
+If you have the folder, name it in `docker/.env` and recreate the container:
+
+```
+WBSPS_ORIGINALS=/path/to/WBSps.env
+```
+
+A path that does not exist stops the start with "bind source path does not exist".
 
 ## Local FTP Service
 
