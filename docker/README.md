@@ -18,7 +18,7 @@ Name the service (`wbsps`) as above unless you also want the FTP drop box below,
 - `WBSps.ca/` is the web root. It and the originals are mounted read-only, so the container can never change the archive.
 - It is bound to 127.0.0.1. To share it on your local network, change the port line in `docker-compose.yml` to `"8067:80"`.
 - Nothing needs rebuilding in the container: after a `git pull`, refresh the browser.
-- Databases, scripts, history bundles and `.git` are never served.
+- Databases, scripts and history bundles (in capitals or not), and any file or folder whose name starts with a dot (`.git`, `.env`), are never served.
 
 ## What a fresh clone does not have
 
