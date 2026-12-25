@@ -1,6 +1,6 @@
 # WBSps.ca: local deployment of the whole archive site, every image, scan and PDF included.
 #   docker compose up -d        then open http://localhost:8067
-# The site (2026/) and the original archive (WBSps.env/) are mounted read-only: nothing in the container can change them.
+# The site (2026/) and the original archive (WBSps.env/) are mounted read-only: nothing in the web container can change them.
 name: wbsps_ca
 services:
   wbsps:
@@ -18,6 +18,8 @@ services:
       interval: 60s
       timeout: 5s
 
+  # FTP (File Transfer Protocol) drop box. It sees only ./ftp-upload, never the workspace, and it
+  # refuses any login or transfer that is not protected by TLS (Transport Layer Security).
   ftp:
     image: stilliard/pure-ftpd:latest
     container_name: WBSps.ca-ftp
@@ -31,17 +33,30 @@ services:
       FTP_USER_HOME: /home/wbsps
       FTP_PUBLIC_HOST: ${FTP_PUBLIC_HOST:-127.0.0.1}
     volumes:
-      - ../:/home/wbsps:rw
+      - ./ftp-upload:/home/wbsps:rw
       - ./ftp-passwd:/etc/pure-ftpd/passwd
-    command: >
-      bash -c '
-        mkdir -p /etc/pure-ftpd/passwd &&
-        touch /etc/pure-ftpd/passwd/pureftpd.passwd &&
-        mkdir -p "$$FTP_USER_HOME" &&
-        if ! pure-pw show "$$FTP_USER_NAME" -f /etc/pure-ftpd/passwd/pureftpd.passwd >/dev/null 2>&1; then
-          printf "%s\n%s\n" "$$FTP_USER_PASS" "$$FTP_USER_PASS" | pure-pw useradd "$$FTP_USER_NAME" -f /etc/pure-ftpd/passwd/pureftpd.passwd -m -d "$$FTP_USER_HOME" -u ftpuser -g ftpgroup;
+      - ./ftp-tls:/etc/ssl/private      # certificate and private key; put your own pure-ftpd.pem here to replace them
+    command:
+      - bash
+      - -c
+      - |
+        set -e
+        if [ -z "$$FTP_USER_PASS" ]; then
+          echo "FTP_USER_PASS is not set in docker/.env: the FTP service will not start" >&2
+          exit 1
+        fi
+        certificate=/etc/ssl/private/pure-ftpd.pem
+        if [ ! -s "$$certificate" ]; then
+          (umask 077 && openssl req -x509 -nodes -newkey rsa:2048 -sha256 -days 825 -subj "/CN=$$FTP_PUBLIC_HOST" -keyout "$$certificate" -out "$$certificate")
+        fi
+        password_file=/etc/pure-ftpd/passwd/pureftpd.passwd
+        touch "$$password_file"
+        chown ftpuser:ftpgroup "$$FTP_USER_HOME"
+        if pure-pw show "$$FTP_USER_NAME" -f "$$password_file" >/dev/null 2>&1; then
+          action=(passwd "$$FTP_USER_NAME")
         else
-          printf "%s\n%s\n" "$$FTP_USER_PASS" "$$FTP_USER_PASS" | pure-pw passwd "$$FTP_USER_NAME" -f /etc/pure-ftpd/passwd/pureftpd.passwd -m;
-        fi &&
-        exec /usr/sbin/pure-ftpd -c 10 -C 5 -l puredb:/etc/pure-ftpd/pureftpd.pdb -E -j -R -P "$$FTP_PUBLIC_HOST" -p 30000:30009
-      '
+          action=(useradd "$$FTP_USER_NAME" -d "$$FTP_USER_HOME" -u ftpuser -g ftpgroup)
+        fi
+        printf "%s\n%s\n" "$$FTP_USER_PASS" "$$FTP_USER_PASS" | pure-pw "$${action[@]}" -f "$$password_file" -m
+        # --tls=3: TLS is compulsory on both the control channel and the data channel
+        exec /usr/sbin/pure-ftpd --tls=3 -c 10 -C 5 -l puredb:/etc/pure-ftpd/pureftpd.pdb -E -j -R -P "$$FTP_PUBLIC_HOST" -p 30000:30009

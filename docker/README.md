@@ -19,9 +19,12 @@ docker compose down           # stop it
 
 ## Local FTP Service
 
-The stack includes a local Pure-FTPd service (`WBSps.ca-ftp`) bound to `127.0.0.1:21` with access to the whole `WBSps.ca` project tree.
+The stack includes a local Pure-FTPd service (`WBSps.ca-ftp`) bound to `127.0.0.1:21`. It is a drop box: it can read and write `docker/ftp-upload/` and nothing else. The rest of the project tree, including `.git` and `.env` files, is not mounted in the container.
 
-- Credentials and configuration are maintained in `docker/.env` (gitignored).
+- TLS is required (explicit FTP over TLS). Plain FTP logins are refused.
+- On first start a self-signed certificate is written to `docker/ftp-tls/pure-ftpd.pem`. Your client will ask you to trust it. To use your own, put the certificate and private key together in that file and restart.
+- Credentials are maintained in `docker/.env` (gitignored). The service does not start without `FTP_USER_PASS`.
 - Account: `wbsps@wbsps.ca`
-- Pre-configured in FileZilla Site Manager as `WBSps.ca (Local)`.
-
+- In FileZilla Site Manager (`WBSps.ca (Local)`), set Encryption to "Require explicit FTP over TLS".
+- Files arrive in `docker/ftp-upload/`; move them into the archive yourself after checking them.
+- A container created before this change still has the old mount: run `docker compose up -d` again to recreate it.
