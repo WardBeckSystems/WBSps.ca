@@ -31,8 +31,9 @@ jobs:
           ssh-key: ${{ secrets.TOOLS_DEPLOY_KEY }}
           path: tools
           fetch-depth: 1
+      # Media over 250 kilobytes that has a public copy on Google Drive is linked there; the file stays on the site too.
       - name: Site (files up to 1 MB; larger ones open from their repo on GitHub)
-        run: python3 tools/pages_build.py _site --max-bytes 1000000 --jobs 16
+        run: python3 tools/pages_build.py _site --max-bytes 1000000 --jobs 16 --drive-index tools/drive_large_index.json
       - name: Site map (sitemap.html, sitemap.xml and llms.txt from the pages just built)
         run: python3 tools/make_sitemap.py --site _site
       - uses: actions/upload-pages-artifact@v3
