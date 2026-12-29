@@ -120,7 +120,7 @@ disagree, the rule wins; when a rule is wrong, change it here.
 8. **Check links before pushing:** `python3 tools/qc_links.py --changed` (files in registered submodules count as
    published); after a move, `tools/move_relink.py OLD NEW ...` rewrites every link to it.
 
-## 8. The video series (YOU_TUBE)
+## 8. The video series
 
 1. **Episodes name library files by path.** When the library moves, rewrite every episode's paths (`episode.py`,
    `edits.json`, including joined strings, `D + "…"` concatenations and `triple:` parts), then re-plan the whole series.
