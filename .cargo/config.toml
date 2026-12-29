@@ -1,72 +1,72 @@
 # Copyright (c) 2016 Tony Kuzub, contributor and maintainer (i@like.audio). Licensed under the Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0). Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca).
-# Builds anywhere inside the WBSps.ca checkout (the module plugins under 2026/Modules/*/*/plugin) use the
+# Builds anywhere inside the WBSps.ca checkout (the module plugins under MODULES/*/*/SOFTWARE/plugin) use the
 # local Ward-Beck-Plugin-Core instead of fetching it, and the Linux pkg-config shims.
 [patch."https://github.com/WardBeckSystems/Ward-Beck-Plugin-Core"]
-wbs-panel = { path = "ONLINE - Ward-Beck-Plugin-Core/panel" }
-wbs-inserts = { path = "ONLINE - Ward-Beck-Plugin-Core/inserts" }
-wbs-filter-design = { path = "ONLINE - Ward-Beck-Plugin-Core/filter-design" }
+wbs-panel = { path = "SUB MODULE - ONLINE - Ward-Beck-Plugin-Core/panel" }
+wbs-inserts = { path = "SUB MODULE - ONLINE - Ward-Beck-Plugin-Core/inserts" }
+wbs-filter-design = { path = "SUB MODULE - ONLINE - Ward-Beck-Plugin-Core/filter-design" }
 
 # The module DSP crates (Ward-Beck-Plugin-Core/inserts) from the local module clones
 [patch."https://github.com/WardBeckSystems/MODULES.DYNAMICS.M466-Limiter-Compressor-Module"]
-wbs-m466 = { path = "2026/Modules/DYNAMICS/M466/SOFTWARE/plugin" }
+wbs-m466 = { path = "ONLINE - PRESERVATION SOCIETY ARCHIVE/Github.WardBeckSystems/MODULES/DYNAMICS/SUB MODULE - MODULES.DYNAMICS.M466-Limiter-Compressor-Module/SOFTWARE/plugin" }
 [patch."https://github.com/WardBeckSystems/MODULES.DYNAMICS.M467-Noise-Gate-and-Meter-Module"]
-wbs-m467 = { path = "2026/Modules/DYNAMICS/M467/SOFTWARE/plugin" }
+wbs-m467 = { path = "ONLINE - PRESERVATION SOCIETY ARCHIVE/Github.WardBeckSystems/MODULES/DYNAMICS/SUB MODULE - MODULES.DYNAMICS.M467-Noise-Gate-and-Meter-Module/SOFTWARE/plugin" }
 [patch."https://github.com/WardBeckSystems/MODULES.FILTERS.M462-Equalizer-Module"]
-wbs-m462 = { path = "2026/Modules/FILTERS/M462/SOFTWARE/plugin" }
+wbs-m462 = { path = "ONLINE - PRESERVATION SOCIETY ARCHIVE/Github.WardBeckSystems/MODULES/FILTERS/SUB MODULE - MODULES.FILTERS.M462-Equalizer-Module/SOFTWARE/plugin" }
 [patch."https://github.com/WardBeckSystems/MODULES.FILTERS.M462A-Equalizer-Module"]
-wbs-m462a = { path = "2026/Modules/FILTERS/M462A/SOFTWARE/plugin" }
+wbs-m462a = { path = "ONLINE - PRESERVATION SOCIETY ARCHIVE/Github.WardBeckSystems/MODULES/FILTERS/SUB MODULE - MODULES.FILTERS.M462A-Equalizer-Module/SOFTWARE/plugin" }
 [patch."https://github.com/WardBeckSystems/MODULES.FILTERS.M462B-Equalizer-Module"]
-wbs-m462b = { path = "2026/Modules/FILTERS/M462B/SOFTWARE/plugin" }
+wbs-m462b = { path = "ONLINE - PRESERVATION SOCIETY ARCHIVE/Github.WardBeckSystems/MODULES/FILTERS/SUB MODULE - MODULES.FILTERS.M462B-Equalizer-Module/SOFTWARE/plugin" }
 [patch."https://github.com/WardBeckSystems/MODULES.FILTERS.M464-High-Pass-Low-Pass-Filter"]
-wbs-m464 = { path = "2026/Modules/FILTERS/M464/SOFTWARE/plugin" }
+wbs-m464 = { path = "ONLINE - PRESERVATION SOCIETY ARCHIVE/Github.WardBeckSystems/MODULES/FILTERS/SUB MODULE - MODULES.FILTERS.M464-High-Pass-Low-Pass-Filter/SOFTWARE/plugin" }
 [patch."https://github.com/WardBeckSystems/MODULES.FILTERS.M404-Equalizer"]
-wbs-m404 = { path = "2026/Modules/FILTERS/M404/SOFTWARE/plugin" }
+wbs-m404 = { path = "ONLINE - PRESERVATION SOCIETY ARCHIVE/Github.WardBeckSystems/MODULES/FILTERS/SUB MODULE - MODULES.FILTERS.M404-Equalizer/SOFTWARE/plugin" }
 
 [env]
-PKG_CONFIG_PATH = { value = "ONLINE - Ward-Beck-Plugin-Core/build-shims/linux", relative = true }
-LIBRARY_PATH = { value = "ONLINE - Ward-Beck-Plugin-Core/build-shims/linux/lib", relative = true }
+PKG_CONFIG_PATH = { value = "SUB MODULE - ONLINE - Ward-Beck-Plugin-Core/build-shims/linux", relative = true }
+LIBRARY_PATH = { value = "SUB MODULE - ONLINE - Ward-Beck-Plugin-Core/build-shims/linux/lib", relative = true }
 [patch."https://github.com/WardBeckSystems/MODULES.FILTERS.M402B-Effects-Equalizer"]
-wbs-m402b = { path = "2026/Modules/FILTERS/M402B/SOFTWARE/plugin" }
+wbs-m402b = { path = "ONLINE - PRESERVATION SOCIETY ARCHIVE/Github.WardBeckSystems/MODULES/FILTERS/SUB MODULE - MODULES.FILTERS.M402B-Effects-Equalizer/SOFTWARE/plugin" }
 [patch."https://github.com/WardBeckSystems/MODULES.DYNAMICS.M406B-Compressor-Limiter"]
-wbs-m406b = { path = "2026/Modules/DYNAMICS/M406B/SOFTWARE/plugin" }
+wbs-m406b = { path = "ONLINE - PRESERVATION SOCIETY ARCHIVE/Github.WardBeckSystems/MODULES/DYNAMICS/SUB MODULE - MODULES.DYNAMICS.M406B-Compressor-Limiter/SOFTWARE/plugin" }
 # The new modules' DSP crates (DSP audit 2026-12-13), each in its own repo, from the Tap's clone
 [patch."https://github.com/WardBeckSystems/M425-Trim.WBSps.ca"]
-wbs-m425 = { path = "ONLINE - Ward-Beck-Audio-Tap/modules/Trim.WBSps.ca/rust" }
+wbs-m425 = { path = "SUB MODULE - ONLINE - Ward-Beck-Audio-Tap/modules/SUB MODULE - Trim.WBSps.ca/rust" }
 [patch."https://github.com/WardBeckSystems/M464V-Variable-Filter.WBSps.ca"]
-wbs-variable-filter = { path = "ONLINE - Ward-Beck-Audio-Tap/modules/Variable-Filter.WBSps.ca/rust" }
+wbs-variable-filter = { path = "SUB MODULE - ONLINE - Ward-Beck-Audio-Tap/modules/SUB MODULE - Variable-Filter.WBSps.ca/rust" }
 [patch."https://github.com/WardBeckSystems/M401F-Feedback-Suppressor.WBSps.ca"]
-wbs-feedback-suppressor = { path = "ONLINE - Ward-Beck-Audio-Tap/modules/Feedback-Suppressor.WBSps.ca/rust" }
+wbs-feedback-suppressor = { path = "SUB MODULE - ONLINE - Ward-Beck-Audio-Tap/modules/SUB MODULE - Feedback-Suppressor.WBSps.ca/rust" }
 [patch."https://github.com/WardBeckSystems/M417-Ambient-Compensator.WBSps.ca"]
-wbs-ambient-compensator = { path = "ONLINE - Ward-Beck-Audio-Tap/modules/Ambient-Compensator.WBSps.ca/rust" }
+wbs-ambient-compensator = { path = "SUB MODULE - ONLINE - Ward-Beck-Audio-Tap/modules/SUB MODULE - Ambient-Compensator.WBSps.ca/rust" }
 [patch."https://github.com/WardBeckSystems/M423-Long-Delay.WBSps.ca"]
-wbs-m423 = { path = "ONLINE - Ward-Beck-Audio-Tap/modules/Long-Delay.WBSps.ca/rust" }
+wbs-m423 = { path = "SUB MODULE - ONLINE - Ward-Beck-Audio-Tap/modules/SUB MODULE - Long-Delay.WBSps.ca/rust" }
 [patch."https://github.com/WardBeckSystems/M462P-Parametric-EQ.WBSps.ca"]
-wbs-parametric-eq = { path = "ONLINE - Ward-Beck-Audio-Tap/modules/Parametric-EQ.WBSps.ca/rust" }
+wbs-parametric-eq = { path = "SUB MODULE - ONLINE - Ward-Beck-Audio-Tap/modules/SUB MODULE - Parametric-EQ.WBSps.ca/rust" }
 [patch."https://github.com/WardBeckSystems/M406L-Leveler.WBSps.ca"]
-wbs-leveler = { path = "ONLINE - Ward-Beck-Audio-Tap/modules/Leveler.WBSps.ca/rust" }
+wbs-leveler = { path = "SUB MODULE - ONLINE - Ward-Beck-Audio-Tap/modules/SUB MODULE - Leveler.WBSps.ca/rust" }
 [patch."https://github.com/WardBeckSystems/M402G-Graphic-EQ.WBSps.ca"]
-wbs-graphic-eq = { path = "ONLINE - Ward-Beck-Audio-Tap/modules/Graphic-EQ.WBSps.ca/rust" }
+wbs-graphic-eq = { path = "SUB MODULE - ONLINE - Ward-Beck-Audio-Tap/modules/SUB MODULE - Graphic-EQ.WBSps.ca/rust" }
 [patch."https://github.com/WardBeckSystems/M418-Crossover.WBSps.ca"]
-wbs-crossover = { path = "ONLINE - Ward-Beck-Audio-Tap/modules/Crossover.WBSps.ca/rust" }
+wbs-crossover = { path = "SUB MODULE - ONLINE - Ward-Beck-Audio-Tap/modules/SUB MODULE - Crossover.WBSps.ca/rust" }
 [patch."https://github.com/WardBeckSystems/M404F-FIR-Filter.WBSps.ca"]
-wbs-fir-filter = { path = "ONLINE - Ward-Beck-Audio-Tap/modules/FIR-Filter.WBSps.ca/rust" }
+wbs-fir-filter = { path = "SUB MODULE - ONLINE - Ward-Beck-Audio-Tap/modules/SUB MODULE - FIR-Filter.WBSps.ca/rust" }
 [patch."https://github.com/WardBeckSystems/M426-Pitch-Shifter.WBSps.ca"]
-wbs-pitch-shifter = { path = "ONLINE - Ward-Beck-Audio-Tap/modules/Pitch-Shifter.WBSps.ca/rust" }
+wbs-pitch-shifter = { path = "SUB MODULE - ONLINE - Ward-Beck-Audio-Tap/modules/SUB MODULE - Pitch-Shifter.WBSps.ca/rust" }
 [patch."https://github.com/WardBeckSystems/CM-14-RTA.WBSps.ca"]
-wbs-rta = { path = "ONLINE - Ward-Beck-Audio-Tap/modules/RTA.WBSps.ca/rust" }
+wbs-rta = { path = "SUB MODULE - ONLINE - Ward-Beck-Audio-Tap/modules/SUB MODULE - RTA.WBSps.ca/rust" }
 [patch."https://github.com/WardBeckSystems/CM-15-Transfer-Function.WBSps.ca"]
-wbs-transfer-function = { path = "ONLINE - Ward-Beck-Audio-Tap/modules/Transfer-Function.WBSps.ca/rust" }
+wbs-transfer-function = { path = "SUB MODULE - ONLINE - Ward-Beck-Audio-Tap/modules/SUB MODULE - Transfer-Function.WBSps.ca/rust" }
 [patch."https://github.com/WardBeckSystems/M467E-Expander.WBSps.ca"]
-wbs-expander = { path = "ONLINE - Ward-Beck-Audio-Tap/modules/Expander.WBSps.ca/rust" }
+wbs-expander = { path = "SUB MODULE - ONLINE - Ward-Beck-Audio-Tap/modules/SUB MODULE - Expander.WBSps.ca/rust" }
 [patch."https://github.com/WardBeckSystems/M466R-RMS-Limiter.WBSps.ca"]
-wbs-rms-limiter = { path = "ONLINE - Ward-Beck-Audio-Tap/modules/RMS-Limiter.WBSps.ca/rust" }
+wbs-rms-limiter = { path = "SUB MODULE - ONLINE - Ward-Beck-Audio-Tap/modules/SUB MODULE - RMS-Limiter.WBSps.ca/rust" }
 [patch."https://github.com/WardBeckSystems/M465E-Multi-Tap-Echo.WBSps.ca"]
-wbs-multi-tap-echo = { path = "ONLINE - Ward-Beck-Audio-Tap/modules/Multi-Tap-Echo.WBSps.ca/rust" }
+wbs-multi-tap-echo = { path = "SUB MODULE - ONLINE - Ward-Beck-Audio-Tap/modules/SUB MODULE - Multi-Tap-Echo.WBSps.ca/rust" }
 [patch."https://github.com/WardBeckSystems/M427-Flanger.WBSps.ca"]
-wbs-flanger = { path = "ONLINE - Ward-Beck-Audio-Tap/modules/Flanger.WBSps.ca/rust" }
+wbs-flanger = { path = "SUB MODULE - ONLINE - Ward-Beck-Audio-Tap/modules/SUB MODULE - Flanger.WBSps.ca/rust" }
 [patch."https://github.com/WardBeckSystems/M428-Frequency-Shifter.WBSps.ca"]
-wbs-frequency-shifter = { path = "ONLINE - Ward-Beck-Audio-Tap/modules/Frequency-Shifter.WBSps.ca/rust" }
+wbs-frequency-shifter = { path = "SUB MODULE - ONLINE - Ward-Beck-Audio-Tap/modules/SUB MODULE - Frequency-Shifter.WBSps.ca/rust" }
 [patch."https://github.com/WardBeckSystems/M468S-Channel-Shuffler.WBSps.ca"]
-wbs-m468s = { path = "ONLINE - Ward-Beck-Audio-Tap/modules/Channel-Shuffler.WBSps.ca/rust" }
+wbs-m468s = { path = "SUB MODULE - ONLINE - Ward-Beck-Audio-Tap/modules/SUB MODULE - Channel-Shuffler.WBSps.ca/rust" }
 [patch."https://github.com/WardBeckSystems/M452S-Generators.WBSps.ca"]
-wbs-generators = { path = "ONLINE - Ward-Beck-Audio-Tap/Generators/rust" }
+wbs-generators = { path = "SUB MODULE - ONLINE - Ward-Beck-Audio-Tap/SUB MODULE - Generators/rust" }
