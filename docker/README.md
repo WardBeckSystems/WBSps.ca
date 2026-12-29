@@ -2,7 +2,7 @@
 
 > **The archive online: https://wardbecksystems.github.io/WBSps.ca/** (repository: https://github.com/WardBeckSystems/WBSps.ca)
 
-The archive site served from this machine, straight from the repository's `WBSps.ca/` folder (the same folder GitHub Pages publishes).
+The archive site served from this machine, straight from the repository's `ONLINE - PRESERVATION SOCIETY ARCHIVE/` folder (the same folder GitHub Pages publishes).
 
 ```
 git clone https://github.com/WardBeckSystems/WBSps.ca.git   # large: the site alone is most of a gigabyte
@@ -15,14 +15,14 @@ docker compose down           # stop it
 
 Name the service (`wbsps`) as above unless you also want the FTP drop box below, which needs a password first.
 
-- `WBSps.ca/` is the web root. It and the originals are mounted read-only, so the container can never change the archive.
+- `ONLINE - PRESERVATION SOCIETY ARCHIVE/` is the web root. It and the originals are mounted read-only, so the container can never change the archive.
 - It is bound to 127.0.0.1. To share it on your local network, change the port line in `docker-compose.yml` to `"8067:80"`.
 - Nothing needs rebuilding in the container: after a `git pull`, refresh the browser.
 - Databases, scripts and history bundles (in capitals or not), and any file or folder whose name starts with a dot (`.git`, `.env`), are never served.
 
 ## What a fresh clone does not have
 
-- **Module repositories** (`WBSps.ca/Github.WardBeckSystems/`) are git submodules, so their scans, drawings and PDFs are missing until you fetch them. A link to a missing one is handled as on GitHub Pages: it goes on to GitHub (internet needed). To have them all on this machine (hundreds of repositories, a long download), run `git submodule update --init --recursive WBSps.ca/Github.WardBeckSystems` in the clone.
+- **Module repositories** (`ONLINE - PRESERVATION SOCIETY ARCHIVE/Github.WardBeckSystems/`) are git submodules, so their scans, drawings and PDFs are missing until you fetch them. A link to a missing one is handled as on GitHub Pages: it goes on to GitHub (internet needed). To have them all on this machine (hundreds of repositories, a long download), run `git submodule update --init --recursive WBSps.ca/Github.WardBeckSystems` in the clone.
 - **`2026/`** is not needed here. It was the old web root and is now only the untracked working tree of the archive's page-building pipeline.
 
 ### The originals

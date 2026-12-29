@@ -1,6 +1,6 @@
 # WBSps.ca: local deployment of the whole archive site, every image, scan and PDF included.
 #   docker compose up -d        then open http://localhost:8067
-# The site (../WBSps.ca/) and the originals are mounted read-only: nothing in the web container can change them.
+# The site (../ONLINE - PRESERVATION SOCIETY ARCHIVE/) and the originals are mounted read-only: nothing in the web container can change them.
 # The originals (WBSps.env/) are not in any git repository: without them an empty stand-in folder is mounted.
 # See README.md.
 name: wbsps_ca
@@ -14,7 +14,7 @@ services:
     volumes:
       # create_host_path: false stops with "bind source path does not exist" instead of serving an empty folder
       - type: bind
-        source: ../WBSps.ca
+        source: "../ONLINE - PRESERVATION SOCIETY ARCHIVE"
         target: /srv/WBSps.ca
         read_only: true
         bind:

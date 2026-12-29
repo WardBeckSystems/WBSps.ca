@@ -27,7 +27,7 @@ docker/ftp-passwd/
 *.[sS][vV][gG]
 # ...except the site's own logo, on every page's header (site chrome, not archive media)
 !/WBS_Logo.svg
-!/WBSps.ca/WBS_Logo.svg
+!/ONLINE - PRESERVATION SOCIETY ARCHIVE/WBS_Logo.svg
 !/2026/WBS_Logo.svg
 *.[iI][cC][oO]
 *.[pP][sS][dD]
@@ -115,24 +115,24 @@ site/
 
 # local clones of every WardBeckSystems repo: the one local copy, names repeated ten or more times in a folder
 # (tools/wbs_home.py, tools/nest_home.py). Registered ones are submodules; private clones stay ignored.
-/WBSps.ca/Github.WardBeckSystems/*
-!/WBSps.ca/Github.WardBeckSystems/CONSOLE/
-!/WBSps.ca/Github.WardBeckSystems/INTERCOM/
-!/WBSps.ca/Github.WardBeckSystems/MODULES/
-!/WBSps.ca/Github.WardBeckSystems/PRODUCTS/
-!/WBSps.ca/Github.WardBeckSystems/SUBASSEMBLY/
-!/WBSps.ca/Github.WardBeckSystems/ADVERTISEMENTS
-!/WBSps.ca/Github.WardBeckSystems/Microcom-Simulator
-!/WBSps.ca/Github.WardBeckSystems/Premote.WBSps.ca
-!/WBSps.ca/Github.WardBeckSystems/SIMULATIONS.RD
-!/WBSps.ca/Github.WardBeckSystems/Transformers
-!/WBSps.ca/Github.WardBeckSystems/Potentiometers
-!/WBSps.ca/Github.WardBeckSystems/Ward-Beck-VST-Plugins
-!/WBSps.ca/Github.WardBeckSystems/DOCUMENTS
-!/WBSps.ca/Github.WardBeckSystems/Metering
-!/WBSps.ca/Github.WardBeckSystems/PHOTOS
-!/WBSps.ca/Github.WardBeckSystems/timelines
-!/WBSps.ca/Github.WardBeckSystems/WBSps
+/ONLINE - PRESERVATION SOCIETY ARCHIVE/Github.WardBeckSystems/*
+!/ONLINE - PRESERVATION SOCIETY ARCHIVE/Github.WardBeckSystems/CONSOLE/
+!/ONLINE - PRESERVATION SOCIETY ARCHIVE/Github.WardBeckSystems/INTERCOM/
+!/ONLINE - PRESERVATION SOCIETY ARCHIVE/Github.WardBeckSystems/MODULES/
+!/ONLINE - PRESERVATION SOCIETY ARCHIVE/Github.WardBeckSystems/PRODUCTS/
+!/ONLINE - PRESERVATION SOCIETY ARCHIVE/Github.WardBeckSystems/SUBASSEMBLY/
+!/ONLINE - PRESERVATION SOCIETY ARCHIVE/Github.WardBeckSystems/ADVERTISEMENTS
+!/ONLINE - PRESERVATION SOCIETY ARCHIVE/Github.WardBeckSystems/Microcom-Simulator
+!/ONLINE - PRESERVATION SOCIETY ARCHIVE/Github.WardBeckSystems/Premote.WBSps.ca
+!/ONLINE - PRESERVATION SOCIETY ARCHIVE/Github.WardBeckSystems/SIMULATIONS.RD
+!/ONLINE - PRESERVATION SOCIETY ARCHIVE/Github.WardBeckSystems/Transformers
+!/ONLINE - PRESERVATION SOCIETY ARCHIVE/Github.WardBeckSystems/Potentiometers
+!/ONLINE - PRESERVATION SOCIETY ARCHIVE/Github.WardBeckSystems/Ward-Beck-VST-Plugins
+!/ONLINE - PRESERVATION SOCIETY ARCHIVE/Github.WardBeckSystems/DOCUMENTS
+!/ONLINE - PRESERVATION SOCIETY ARCHIVE/Github.WardBeckSystems/Metering
+!/ONLINE - PRESERVATION SOCIETY ARCHIVE/Github.WardBeckSystems/PHOTOS
+!/ONLINE - PRESERVATION SOCIETY ARCHIVE/Github.WardBeckSystems/timelines
+!/ONLINE - PRESERVATION SOCIETY ARCHIVE/Github.WardBeckSystems/WBSps
 
 
 # 7 GB of recovered drives, distributed to repos by hand
@@ -236,7 +236,7 @@ hard drive recovery/
 # WardBeckSystems/WBSps.ca-Site-building-tools (private), never tracked here
 /tools/
 # make_catalog.py full-text records (87 MB, a build product; search reads catalog.js)
-/WBSps.ca/_catalog/catalog.json
+/ONLINE - PRESERVATION SOCIETY ARCHIVE/_catalog/catalog.json
 
 # tool run logs (audit_site, device_pages_home, smoke tests): local output
 logs/
@@ -246,3 +246,11 @@ tools/Business Case/
 
 # private: Facebook group scrape, eBay finds, grow-repo tools (user 2026-12-14)
 /2027/
+
+# local only: private tools, side checkout, assistant data and caches
+/PRIVATE - SITE BUILDING TOOLS/
+/SUB MODULE mxl-stack-main/
+.claude/
+.gemini/
+.ruff_cache/
+.sweep-tmp/
