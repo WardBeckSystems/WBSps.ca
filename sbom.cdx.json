@@ -13424,34 +13424,6 @@
           "url": "https://github.com/WardBeckSystems/XTM.WBSps.ca"
         }
       ]
-    },
-    {
-      "bom-ref": "pkg:github/WardBeckSystems/YOU_TUBE@68b2f11441067b772bb7fed40622cf70bcf38bd5",
-      "type": "library",
-      "name": "YOU_TUBE",
-      "version": "68b2f1144106",
-      "scope": "required",
-      "properties": [
-        {
-          "name": "wbs:ecosystem",
-          "value": "git-submodule"
-        },
-        {
-          "name": "git:submodule:path",
-          "value": "YOU_TUBE"
-        },
-        {
-          "name": "git:commit",
-          "value": "68b2f11441067b772bb7fed40622cf70bcf38bd5"
-        }
-      ],
-      "purl": "pkg:github/WardBeckSystems/YOU_TUBE@68b2f11441067b772bb7fed40622cf70bcf38bd5",
-      "externalReferences": [
-        {
-          "type": "vcs",
-          "url": "https://github.com/WardBeckSystems/YOU_TUBE"
-        }
-      ]
     }
   ],
   "dependencies": [
@@ -13935,7 +13907,6 @@
         "pkg:github/WardBeckSystems/Ward-Beck-Plugin-Core@a76c427dd849a9b268e49155c4ad7ce64991eb68",
         "pkg:github/WardBeckSystems/Ward-Beck-VST-Plugins@27a64ccc7966eaa28d35b4e2026efab7a558d89a",
         "pkg:github/WardBeckSystems/XTM.WBSps.ca@85e6758f96f54c7f85e15034dc4b135ebfe7b967",
-        "pkg:github/WardBeckSystems/YOU_TUBE@68b2f11441067b772bb7fed40622cf70bcf38bd5",
         "pkg:github/WardBeckSystems/timelines@5354f6d33a5a8270ec402e935ff17f53c23ef23e"
       ]
     }
