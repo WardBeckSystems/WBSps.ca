@@ -9,7 +9,7 @@ disagree, the rule wins; when a rule is wrong, change it here.
 1. **Every repository lives in `WBSps.ca/Github.WardBeckSystems/`**, the official local copy, never under `Products/`,
    `2026/` or `Console/`. Names repeated ten or more times are kept in a folder: `MODULES/<CAT>/`, `SUBASSEMBLY/`,
    `PRODUCTS/`. Each repo's own folder keeps its full GitHub name. The repos under the WBSps.ca root itself (the XTM,
-   the Tap, Plugin-Core, YOU_TUBE) are the registered working copies; never a second clone of them in the home.
+   the Tap, Plugin-Core) are the registered working copies; never a second clone of them in the home.
 2. **The disk represents git: one checkout per repository, where git says it is** (user, 2026-12-06: "folders are git
    repos", "don't duplicate anything, reference one another"). A family's **index repo is the one home of its
    projects**: every CONSOLE.\* / CONSOLE.MODEL.\* clone is checked out inside `CONSOLE/Console/<job folder>` and every

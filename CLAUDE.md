@@ -13,4 +13,4 @@ module repositories) SHALL NEVER use abbreviations or tiny shorthand names: no s
 - Public-facing text and wire / file formats (representation) are not renamed.
 
 Full rule, tool and process: the `full-expanded-variable-sweep` skill and
-`tools/expanded_variable_sweep.py --check <changed files>` (must exit 0 before code work is done).
+`"PRIVATE - SITE BUILDING TOOLS/expanded_variable_sweep.py" --check <changed files>` (must exit 0 before code work is done).
