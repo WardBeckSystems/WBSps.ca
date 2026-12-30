@@ -14,3 +14,9 @@ module repositories) SHALL NEVER use abbreviations or tiny shorthand names: no s
 
 Full rule, tool and process: the `full-expanded-variable-sweep` skill and
 `"PRIVATE - SITE BUILDING TOOLS/expanded_variable_sweep.py" --check <changed files>` (must exit 0 before code work is done).
+
+## Complexity rule: checked on this computer
+
+GitHub CI is avoided, so before code work is done run
+`python3 "PRIVATE - SITE BUILDING TOOLS/complexity_check.py"` (must exit 0): no new or grown complex function
+(XTM #300).
